@@ -107,3 +107,7 @@ when the risk of immediate public disclosure exceeds the risk of delay.
 There is no formal bug bounty program at this time. CEXAI is an open-source project
 under the MIT license. We gratefully credit all security reporters in release notes
 and the GitHub Security Advisory.
+
+## Audit History
+
+- **2026-04-27** — First public CodeQL scan after v1.0.0 release. 100 alerts triaged across 4 tiers (1 critical fixed, 11 medium fixed, 6 high audited+fixed, 71 high false-positives bulk-dismissed with documented reasoning). See [.github/SECURITY_TRIAGE.md](.github/SECURITY_TRIAGE.md) for the full triage log and re-triage protocol for future scans.
