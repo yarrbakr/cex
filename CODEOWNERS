@@ -1,0 +1,60 @@
+# CEXAI Codeowners
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# ──────────────────────────────────────────────
+# Core system (changes here affect ALL nuclei)
+# ──────────────────────────────────────────────
+CLAUDE.md               @GatoaoCubo
+.claude/                @GatoaoCubo
+.cex/                   @GatoaoCubo
+_tools/                 @GatoaoCubo
+cex_sdk/                @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# Boot + dispatch (security-sensitive)
+# ──────────────────────────────────────────────
+boot/                   @GatoaoCubo
+_spawn/                 @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# Tests
+# ──────────────────────────────────────────────
+tests/                  @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# Nucleus directories (N00 archetype + N01-N07)
+# ──────────────────────────────────────────────
+N0[0-7]_*/              @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# Builders and archetypes (community contributions welcome)
+# ──────────────────────────────────────────────
+archetypes/             @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# Documentation + governance
+# ──────────────────────────────────────────────
+docs/                   @GatoaoCubo
+_docs/                  @GatoaoCubo
+examples/               @GatoaoCubo
+README.md               @GatoaoCubo
+CONTRIBUTING.md         @GatoaoCubo
+CODE_OF_CONDUCT.md      @GatoaoCubo
+SECURITY.md             @GatoaoCubo
+LICENSE                 @GatoaoCubo
+QUICKSTART.md           @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# CI/CD + GitHub config
+# ──────────────────────────────────────────────
+.github/                @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# Data, training, and fine-tuning
+# ──────────────────────────────────────────────
+_data/                  @GatoaoCubo
+
+# ──────────────────────────────────────────────
+# Dependency manifests
+# ──────────────────────────────────────────────
+requirements*.txt       @GatoaoCubo

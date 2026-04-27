@@ -1,0 +1,139 @@
+# Generator Configuration for cex_ft_dataset.py
+# 7 generators producing ~8,635 training pairs for cex-student
+# Source: spec_student_model.md section 6
+
+version: "1.0.0"
+created: "2026-04-25"
+
+output:
+  train_path: "_data/ft/cex_student_train.jsonl"
+  eval_path: "_data/ft/cex_student_eval.jsonl"
+  stats_path: "_data/ft/dataset_stats.json"
+
+splits:
+  train_kinds: 270          # 90% of 300 kinds
+  eval_kinds: 30            # 10% holdout (at least 2 per pillar)
+  external_mix_ratio: 0.05  # 5% Alpaca-cleaned general instruction data
+  seed: 42
+
+dedup:
+  hash_fields: ["instruction", "output"]
+  hash_prefix_len: 500      # hash(output[:500]) for collision detection
+  min_output_len: 200        # drop pairs where output < 200 chars
+
+language_filter:
+  reject_patterns:
+    - "\\b(voce|voces|tambem|nao|entao|porque|atraves)\\b"
+    - "\\b(funcao|funcoes|acao|acoes|solucao|producao)\\b"
+    - "\\b(analise|indice|indices|conteudo|titulo)\\b"
+  allow_in_fields: []        # reject from all fields
+
+generators:
+  g1_artifact_completion:
+    enabled: true
+    target_pairs: 4000
+    weight: 0.463
+    task_type: "artifact_completion"
+    sources:
+      - "N0[0-7]_*/**/*.md"
+      - "archetypes/builders/**/*.md"
+    sampling:
+      strategy: stratified_by_kind
+      cap_per_kind: 20
+      floor_per_kind: 3
+      min_body_chars: 200
+      require_frontmatter: true
+    instruction_template: "Produce a {kind} artifact for domain: {domain}. Follow the 8F pipeline."
+    input_template: "Kind: {kind}\nPillar: {pillar}\n8F: {primary_8f}\nKeywords: {keywords}\nPurpose: {description}"
+
+  g2_intent_classification:
+    enabled: true
+    target_pairs: 1700
+    weight: 0.197
+    task_type: "intent_classification"
+    sources:
+      kinds_meta: ".cex/kinds_meta.json"
+      prompt_compiler: "N00_genesis/P03_prompt/layers/p03_pc_cex_universal.md"
+      knowledge_cards: "N0[0-7]_*/P01_knowledge/kc_*_vocabulary.md"
+    phases:
+      template_expansion:
+        enabled: true
+        verb_variants: ["create", "build", "make", "set up", "configure", "generate", "design"]
+      ollama_paraphrase:
+        enabled: true
+        model: "llama3.1:8b"
+        prompt: "Rephrase this as 3 different user requests. Output JSON array of strings only."
+        min_variants_trigger: 5
+        timeout_seconds: 30
+      kc_enrichment:
+        enabled: true
+    output_template: "kind: {kind}\npillar: {pillar}\nnucleus: {nucleus}\nverb: {verb}\nconfidence: {confidence}"
+
+  g3_frontmatter_validation:
+    enabled: true
+    target_pairs: 1500
+    weight: 0.159
+    task_type: "frontmatter_validation"
+    sources:
+      compiled_yamls: "*/compiled/*.yaml"
+      schemas: "N00_genesis/P{01..12}_*/_schema.yaml"
+    split:
+      valid_pairs: 750
+      corrupted_pairs: 750
+    corruption_types:
+      - missing_required_field
+      - wrong_type
+      - invalid_enum_value
+      - extra_unknown_field
+      - malformed_yaml
+      - missing_closing_delimiter
+
+  g4_handoff_drafting:
+    enabled: true
+    target_pairs: 335
+    weight: 0.036
+    task_type: "handoff_drafting"
+    sources:
+      real_handoffs: ".cex/runtime/handoffs/*.md"
+      specs: "_docs/specs/spec_*.md"
+    synthetic_per_spec: 5
+    upsample_factor: 2
+
+  g5_8f_pipeline_reasoning:
+    enabled: true
+    target_pairs: 600
+    weight: 0.064
+    task_type: "8f_pipeline_reasoning"
+    sources:
+      instruction_isos: "archetypes/builders/*/bld_prompt_*.md"
+      eval_isos: "archetypes/builders/*/bld_eval_*.md"
+    pairs_per_builder: 2
+
+  g6_vocabulary_terminology:
+    enabled: true
+    target_pairs: 500
+    weight: 0.053
+    task_type: "vocabulary_terminology"
+    sources:
+      metaphor_dict: "_docs/specs/spec_metaphor_dictionary.md"
+      vocabulary_kcs: "N0[0-7]_*/P01_knowledge/kc_*_vocabulary.md"
+      rules: ".claude/rules/*.md"
+
+  g7_error_correction:
+    enabled: true
+    target_pairs: 300
+    weight: 0.030
+    task_type: "error_correction"
+    sources:
+      feedback_isos: "archetypes/builders/*/bld_feedback_*.md"
+    upsample_factor: 2
+
+post_processing:
+  pipeline:
+    - dedup
+    - length_filter
+    - language_filter
+    - yaml_check
+    - kind_level_split
+    - stratified_holdout
+    - external_mix

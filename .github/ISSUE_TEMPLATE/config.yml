@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / Discussion
+    url: https://github.com/GatoaoCubo/cex/discussions
+    about: Ask questions, share use cases, propose ideas (no bug or feature scope yet)
+  - name: Security vulnerability
+    url: https://github.com/GatoaoCubo/cex/security/advisories/new
+    about: Report a security issue privately. See SECURITY.md for the policy.
+  - name: Sponsor / Support
+    url: https://github.com/sponsors/GatoaoCubo
+    about: Fund continued development of CEXAI

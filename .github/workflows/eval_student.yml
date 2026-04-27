@@ -1,0 +1,98 @@
+name: cex-student eval
+
+on:
+  pull_request:
+    paths:
+      - '_data/ft/**'
+  workflow_dispatch:
+    inputs:
+      full_eval:
+        description: 'Run full eval (requires Ollama + models)'
+        type: boolean
+        default: false
+
+jobs:
+  syntax-check:
+    name: Validate training config + dataset format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Validate QLoRA config
+        run: |
+          python -c "
+          import yaml, sys
+          with open('_data/ft/config_qlora.yaml') as f:
+              cfg = yaml.safe_load(f)
+          required = ['base_model', 'lora', 'quantization', 'training', 'dataset']
+          missing = [k for k in required if k not in cfg]
+          if missing:
+              print(f'[FAIL] Missing config keys: {missing}')
+              sys.exit(1)
+          print('[OK] QLoRA config valid')
+          "
+
+      - name: Validate dataset format (5-sample smoke)
+        run: |
+          python -c "
+          import json, sys, pathlib
+          for name in ['train', 'eval']:
+              path = pathlib.Path(f'_data/ft/cex_{name}.jsonl')
+              if not path.exists():
+                  print(f'[SKIP] {path} not found (gitignored, expected)')
+                  continue
+              with open(path) as f:
+                  lines = f.readlines()[:5]
+              for i, line in enumerate(lines):
+                  obj = json.loads(line)
+                  required = ['instruction', 'output']
+                  missing = [k for k in required if k not in obj]
+                  if missing:
+                      print(f'[FAIL] {path} line {i}: missing {missing}')
+                      sys.exit(1)
+              print(f'[OK] {path}: {len(lines)} samples validated')
+          "
+
+      - name: Validate MODEL_CARD.md exists
+        run: test -f _data/ft/MODEL_CARD.md && echo "[OK] MODEL_CARD.md exists"
+
+  full-eval:
+    name: Full eval (manual trigger only)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.full_eval == 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pyyaml requests
+
+      - name: Check Ollama availability
+        run: |
+          if ! curl -sf http://localhost:11434/api/tags > /dev/null 2>&1; then
+            echo "[FAIL] Ollama not reachable at localhost:11434"
+            echo "This job must run on a self-hosted runner with Ollama + cex-student model"
+            exit 1
+          fi
+          echo "[OK] Ollama reachable"
+
+      - name: Run eval (15 samples, 2 models)
+        run: python _data/ft/eval_runner.py --samples 15
+        timeout-minutes: 30
+
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: _data/ft/eval_results.json

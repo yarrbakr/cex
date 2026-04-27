@@ -1,0 +1,26 @@
+{
+  "generated": "2026-04-25T20:28:30",
+  "total_pairs": 4112,
+  "train_pairs": 3746,
+  "eval_pairs": 366,
+  "train_kinds": 271,
+  "eval_kinds": 30,
+  "generators_run": [
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7"
+  ],
+  "task_type_distribution": {
+    "intent_classification": 1322,
+    "artifact_completion": 1125,
+    "8f_pipeline_reasoning": 600,
+    "vocabulary_terminology": 455,
+    "frontmatter_validation": 251,
+    "error_correction": 226,
+    "handoff_drafting": 133
+  }
+}

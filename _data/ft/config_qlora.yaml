@@ -1,0 +1,86 @@
+# config_qlora.yaml -- QLoRA training config for cex-student
+# Base: spec_student_model.md section 5
+# GPU: RTX 5070 Ti (SM_120, 16GB, cu128) -- see gpu_compat_report.md
+
+base_model: "unsloth/gemma-2-9b-it-bnb-4bit"
+base_model_hf: "google/gemma-2-9b-it"
+framework: unsloth
+method: qlora
+
+quantization:
+  bits: 4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  bias: none
+
+training:
+  epochs: 3
+  batch_size: 1
+  gradient_accumulation_steps: 16
+  effective_batch_size: 16
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.03
+  max_seq_length: 2048
+  weight_decay: 0.01
+  fp16: false
+  bf16: true
+  gradient_checkpointing: true
+  optim: adamw_8bit
+  seed: 42
+  save_strategy: steps
+  save_steps: 500
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  evaluation_strategy: steps
+  eval_steps: 500
+  early_stopping_patience: 3
+  logging_steps: 10
+  report_to: tensorboard
+
+dataset:
+  format: alpaca
+  train_path: "_data/ft/cex_student_train.jsonl"
+  eval_path: "_data/ft/cex_student_eval.jsonl"
+  chat_template: gemma
+
+export:
+  merge_adapter: true
+  quantization_method: q4_k_m
+  output_dir: "_data/ft/adapters/"
+  adapter_dir: "_data/ft/adapters/cex-student-qlora/"
+  gguf_filename: "cex-student-Q4_K_M.gguf"
+
+hardware:
+  gpu: "RTX 5070 Ti"
+  vram: "16GB"
+  cuda: "12.8"
+  compute_capability: "12.0"
+  architecture: "Blackwell (SM_120)"
+  pytorch_index: "https://download.pytorch.org/whl/cu128"
+  flash_attention: false
+  xformers_fallback: true
+  estimated_vram_usage: "~12GB peak (logits float32 upcast)"
+  estimated_time_gpu: "12-18h (no Unsloth)"
+  estimated_time_cpu: "24h"
+
+output:
+  adapter_path: "_data/ft/adapters/cex-student-qlora/"
+  gguf_path: "_data/ft/adapters/cex-student-Q4_K_M.gguf"
+  modelfile_path: "_data/ft/adapters/cex-student.Modelfile"
+  log_dir: "_data/ft/logs/"

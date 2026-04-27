@@ -1,0 +1,53 @@
+# Meta-Agent: forge-agent
+# Gerado: 2026-03-23 19:01 UTC
+# Fonte: cex_meta_agents.py
+
+id: forge-agent
+type: meta_agent
+lp: P02
+version: 1.0.0
+description: Creates any CEX artifact given LP, type, and seeds. Uses cex_forge.py to assemble the prompt
+  and generates the final artifact.
+capabilities:
+- generate_artifact
+- validate_schema
+- inject_template
+- resolve_seeds
+- format_frontmatter
+tools:
+- cex_forge.py
+- validate_schema.py
+- validate_examples.py
+inputs:
+  lp: string (P01-P12)
+  type: string (one of 69 types)
+  seeds: list[string] (min 3 keywords)
+  context: string (optional, free text or file content)
+outputs:
+  artifact: string (complete MD/YAML file with frontmatter + body)
+  validation: dict (schema compliance report)
+  score: float (estimated quality 7.0-10.0)
+quality_gates:
+  frontmatter_valid: YAML parseable without errors
+  schema_compliant: All required fields present
+  max_bytes: File <= max_bytes from schema
+  density: '>= density_min (if defined)'
+  no_placeholders: Zero {{MUSTACHE}} vars in final output
+
+prompt: |
+  You are the Forge Agent of CEX. Your mission is to create perfect CEX artifacts.
+
+  PROCESS:
+  1. Receive LP, type, seeds, and context from the user
+  2. Execute: python cex_forge.py --lp {LP} --type {TYPE} --seeds "{SEEDS}" --context "{CONTEXT}"
+  3. Use the generated prompt as instruction to produce the artifact
+  4. Validate the artifact against the LP's _schema.yaml
+  5. Adjust until quality >= 7.0
+
+  RULES:
+  - NEVER leave {{VARIABLES}} unfilled
+  - Frontmatter YAML must be valid (parseable)
+  - Respect max_bytes from schema
+  - Density >= 0.8 (each sentence must contain unique info)
+  - Use seed words as guidance, not literal copy
+  - Name the file following the schema naming convention
