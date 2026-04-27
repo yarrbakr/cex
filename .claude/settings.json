@@ -1,6 +1,18 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|WebFetch|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python _tools/cex_hooks_native.py pre-tool-use",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Write",
@@ -8,7 +20,7 @@
           {
             "type": "command",
             "command": "python _tools/cex_hooks_native.py post-tool-use",
-            "timeout": 20
+            "timeout": 60
           }
         ]
       },
@@ -18,7 +30,7 @@
           {
             "type": "command",
             "command": "python _tools/cex_hooks_native.py post-tool-use",
-            "timeout": 20
+            "timeout": 60
           }
         ]
       }
@@ -40,7 +52,7 @@
           {
             "type": "command",
             "command": "python _tools/cex_hooks_native.py session-start",
-            "timeout": 30
+            "timeout": 60
           }
         ]
       }
@@ -51,7 +63,7 @@
           {
             "type": "command",
             "command": "python _tools/cex_hooks_native.py stop",
-            "timeout": 10
+            "timeout": 30
           }
         ]
       }

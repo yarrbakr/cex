@@ -1,0 +1,42 @@
+name: Hygiene Drift Check
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml
+      - name: Run hygiene scan
+        id: scan
+        run: |
+          python _tools/cex_hygiene.py scan --json > hygiene_report.json || true
+          if [ -s hygiene_report.json ]; then
+            count=$(python -c "import json; d=json.load(open('hygiene_report.json')); print(len(d) if isinstance(d, list) else len(d.get('issues', [])))")
+          else
+            count=0
+          fi
+          echo "issues_count=$count" >> "$GITHUB_OUTPUT"
+          echo "Hygiene scan: $count issues"
+      - name: Open issue if drift detected
+        if: steps.scan.outputs.issues_count > 50
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "Weekly hygiene drift: ${{ steps.scan.outputs.issues_count }} issues"
+          content-filepath: hygiene_report.json
+          labels: hygiene, drift

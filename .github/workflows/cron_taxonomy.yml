@@ -1,0 +1,40 @@
+name: Weekly Taxonomy Discovery
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  taxonomy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps (best-effort)
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pyyaml
+      - name: Scout taxonomy candidates
+        run: |
+          python _tools/cex_taxonomy_scout.py --since 7 --report --dry-run > scout_report.md || true
+          if [ ! -s scout_report.md ]; then
+            echo "# Weekly Taxonomy Scout" > scout_report.md
+            echo "" >> scout_report.md
+            echo "No new candidates this week." >> scout_report.md
+          fi
+          echo "Report size: $(wc -c < scout_report.md) bytes"
+      - name: Open issue with candidates
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "Weekly taxonomy candidates"
+          content-filepath: scout_report.md
+          labels: taxonomy, candidate
