@@ -84,7 +84,7 @@ _STOPWORDS = frozenset([
     "using", "via", "into", "this", "that", "which", "when", "where",
 ])
 
-_TAG_RE = re.compile(r"<(script|style)[^>]*>.*?</(script|style)>",
+_TAG_RE = re.compile(r"<(script|style)[^>]*>.*?</(script|style)\s*>",
                      re.IGNORECASE | re.DOTALL)
 _ANY_TAG_RE = re.compile(r"<[^>]+>")
 

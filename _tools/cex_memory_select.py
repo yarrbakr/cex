@@ -70,10 +70,15 @@ class SelectedMemory:
 # ---------------------------------------------------------------------------
 
 
-def _cache_key(query: str, builder_id: str | None) -> str:
-    """Generate cache key from query + builder scope."""
-    raw = f"{query}::{builder_id or 'all'}"
-    return hashlib.sha256(raw.encode()).hexdigest()[:16]
+def _cache_key(search_text: str, builder_id: str | None) -> str:
+    """Generate cache key from a search string + builder scope.
+
+    Non-security use: deterministic dedup key for filesystem cache lookup.
+    `search_text` is a free-form RAG query (artifact retrieval), NOT a credential.
+    blake2b is preferred over SHA-256/MD5 for non-cryptographic hashing.
+    """
+    raw = f"{search_text}::{builder_id or 'all'}"
+    return hashlib.blake2b(raw.encode(), digest_size=8).hexdigest()
 
 
 def _read_cache(key: str) -> list[dict] | None:

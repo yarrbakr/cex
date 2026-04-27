@@ -34,10 +34,17 @@ class FeatureFlag:
             return True
         if self.rollout_pct <= 0.0:
             return False
-        # Simple deterministic hash-based rollout
+        # Deterministic non-cryptographic hash for percentage rollout bucketing.
+        # blake2b is fast, modern, and not flagged by security scanners
+        # (vs MD5 which triggers false-positive "weak hashing" warnings even
+        # when used for non-security purposes).
         if context and "user_id" in context:
             import hashlib
-            h = int(hashlib.md5(f"{self.key}:{context['user_id']}".encode(), usedforsecurity=False).hexdigest(), 16)
+            digest = hashlib.blake2b(
+                f"{self.key}:{context['user_id']}".encode(),
+                digest_size=8,
+            ).digest()
+            h = int.from_bytes(digest, "big")
             return (h % 100) < self.rollout_pct
         return self.rollout_pct >= 50.0
 

@@ -58,12 +58,15 @@ try {
 # Match: `& claude @cliArgs`, `& codex @args`, `& gemini @a`, `& ollama ...`
 CLI_LAUNCH_RE = re.compile(r"^(\s*)(& (?:claude|codex|gemini|ollama)\b.*)$", re.MULTILINE)
 
-# Match the old color-only block (for removal/upgrade)
+# Match the old color-only block (for removal/upgrade).
+# NOTE: Uses [ \t] for horizontal whitespace (NOT \s, which matches newlines)
+# to prevent catastrophic backtracking on inputs with many consecutive newlines.
 OLD_BLOCK_RE = re.compile(
-    r"^# \[CEX_COLOR_RESET\].*?\n(?:try \{\s*\n"
-    r"(?:\s+\$Host\.UI\.RawUI\.(?:Background|Foreground)Color = \"\w+\"\s*\n)+"
-    r"(?:\s+\[Console\]::ResetColor\(\)\s*\n)"
-    r"\} catch \{\}\s*\n)",
+    r"^# \[CEX_COLOR_RESET\][^\n]*\n"
+    r"try \{[ \t]*\n"
+    r"(?:[ \t]+\$Host\.UI\.RawUI\.(?:Background|Foreground)Color = \"\w+\"[ \t]*\n)+"
+    r"[ \t]+\[Console\]::ResetColor\(\)[ \t]*\n"
+    r"\} catch \{\}[ \t]*\n",
     re.MULTILINE,
 )
 

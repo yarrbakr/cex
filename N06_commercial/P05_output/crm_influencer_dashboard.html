@@ -1836,9 +1836,16 @@ tr.high-priority {
       { val: "converted", label: "Converted" },
       { val: "declined", label: "Declined" }
     ];
-    var s = '<select class="status-select status-' + current + '" data-num="' + num + '">';
+    // Whitelist: only allow current to be one of the known status values.
+    // Anything else falls back to "not_started" (XSS-safe default).
+    var safeCurrent = "not_started";
+    for (var k = 0; k < statuses.length; k++) {
+      if (statuses[k].val === current) { safeCurrent = current; break; }
+    }
+    // num is also escaped to prevent attribute-injection XSS.
+    var s = '<select class="status-select status-' + safeCurrent + '" data-num="' + escAttr(String(num)) + '">';
     for (var i = 0; i < statuses.length; i++) {
-      var sel = statuses[i].val === current ? " selected" : "";
+      var sel = statuses[i].val === safeCurrent ? " selected" : "";
       s += '<option value="' + statuses[i].val + '"' + sel + '>' + statuses[i].label + '</option>';
     }
     s += '</select>';
