@@ -11,6 +11,10 @@ on:
         type: boolean
         default: false
 
+# Least-privilege: workflow only reads. Override per-job if write is needed.
+permissions:
+  contents: read
+
 jobs:
   syntax-check:
     name: Validate training config + dataset format

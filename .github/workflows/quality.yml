@@ -19,6 +19,10 @@ on:
       - '_tools/**'
   workflow_dispatch:
 
+# Least-privilege: workflow defaults to read-only. Override per-job if write is needed.
+permissions:
+  contents: read
+
 env:
   PYTHON_VERSION: '3.12'
 

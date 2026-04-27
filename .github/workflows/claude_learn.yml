@@ -10,16 +10,35 @@ permissions:
 
 jobs:
   learn:
-    # Only run on PR comments that start with "@.claude learn"
+    # Security gate: only trusted authors can trigger this workflow.
+    # PR comments execute with write permissions on the base repo,
+    # so we MUST verify the commenter is a trusted maintainer before
+    # checking out (potentially untrusted) PR head code.
     if: |
       github.event.issue.pull_request != null &&
-      startsWith(github.event.comment.body, '@.claude learn')
+      startsWith(github.event.comment.body, '@.claude learn') &&
+      (github.event.comment.author_association == 'OWNER' ||
+       github.event.comment.author_association == 'MEMBER' ||
+       github.event.comment.author_association == 'COLLABORATOR')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout PR head
+      - name: Verify trusted author
+        run: |
+          echo "Author: ${{ github.event.comment.user.login }}"
+          echo "Association: ${{ github.event.comment.author_association }}"
+          # Belt-and-suspenders: re-check at runtime in case `if` was bypassed
+          case "${{ github.event.comment.author_association }}" in
+            OWNER|MEMBER|COLLABORATOR) echo "Authorized" ;;
+            *) echo "REJECTED: untrusted author"; exit 1 ;;
+          esac
+
+      - name: Checkout base ref (NOT PR head -- safer)
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.issue.pull_request.head.ref }}
+          # Checkout the base branch (main), not the PR head.
+          # The "lesson" is parsed from the PR comment body which is the trusted input;
+          # we don't need PR head code to append a lesson to CLAUDE.md on main.
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
 
       - name: Set up Python
