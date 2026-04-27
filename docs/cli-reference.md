@@ -1,6 +1,6 @@
 # CLI Reference
 
-CEXAI ships 153 command-line tools in `_tools/cex_*.py` plus slash commands for use inside Claude Code sessions. This document covers every tool, grouped by domain.
+CEXAI ships 154 command-line tools in `_tools/cex_*.py` plus slash commands for use inside Claude Code sessions. This document covers every tool, grouped by domain.
 
 ---
 
@@ -1831,3 +1831,50 @@ These are one-shot maintenance tools for specific migrations.
 | `cex_patch_boot_timeout.py` | Add timeout watchdog to boot wrappers (`--dry-run`) |
 | `cex_patch_exit_signal.py` | Add exit signal to boot wrappers |
 | `cex_flywheel_worker.py` | Flywheel worker for a specific nucleus (`--nucleus N0X --cycle N --level {1,2}`) |
+
+---
+
+## 8F Pipeline Internals
+
+Lower-level tools used by the 8F orchestration layer. Most users go through `cex_8f_runner.py` or the `/build` slash command instead. These are exposed for advanced use, debugging, and custom orchestrators.
+
+| Tool | Purpose |
+|------|---------|
+| `cex_8f_motor.py` | Core 8F state machine -- F1 through F8 transition logic. Used internally by `cex_8f_runner.py`. |
+| `cex_8f_normalizer.py` | Normalize 8F trace output across runtimes (Claude/Codex/Gemini/Ollama emit different formats). |
+| `cex_8f_tagger.py` | Auto-tag artifacts with their 8F provenance metadata. |
+| `cex_8f_runner.py` | **Public entry**: full 8F pipeline runner (`--execute --nucleus n0X --kind <kind>`). |
+
+## Search & Retrieval Backends
+
+| Tool | Purpose |
+|------|---------|
+| `cex_fts5_search.py` | SQLite FTS5 full-text search backend. Faster than `cex_retriever.py` for keyword queries; less semantic. Used as drop-in alternative when TF-IDF is overkill. |
+| `cex_router_v2.py` | Hybrid router (CLI + model picker). v2 is the canonical version going forward; v1 is kept for backward-compat shims. |
+
+## Test & Eval Harness
+
+| Tool | Purpose |
+|------|---------|
+| `cex_e2e_test.py` | End-to-end test harness. Runs a full 8F build cycle for one kind and verifies output structure. Used by CI for smoke tests. |
+
+## Evolution Variants
+
+`cex_evolve.py` is the main public tool. Specialized variants exist for specific scopes:
+
+| Tool | When to use |
+|------|-------------|
+| `cex_evolve.py` | Default sweep, multi-runtime, paid+free fallback chain |
+| `cex_evolve_below9.py` | Targeted sweep of only artifacts with quality < 9.0 (post-launch polish run) |
+| `cex_evolve_ollama.py` | Force-route all evolution calls to Ollama (fully free, slower, less precise) |
+
+## Auto / Mission Variants
+
+Three closely-related orchestration tools. Pick by scope:
+
+| Tool | Scope |
+|------|-------|
+| `cex_auto.py` | Single artifact auto-improvement. Smallest unit. |
+| `cex_auto_research.py` | Auto-improve via research pipeline (queries + cites sources). |
+| `cex_auto_run.py` | Run a saved auto-config from disk. |
+| `cex_mission_runner.py` | **Public entry**: top-level multi-wave mission orchestrator. Use this for `/mission`-style work. |
