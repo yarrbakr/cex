@@ -877,10 +877,13 @@ def cmd_reauth(args: argparse.Namespace) -> None:
             print("  [INFO] Waiting for login (up to 120s)...")
 
             # Poll for successful login (redirect away from accounts.google.com)
+            from urllib.parse import urlparse as _urlparse
             for _ in range(24):  # 24 * 5s = 120s
                 time.sleep(5)
                 url = page.url
-                if "myaccount.google.com" in url or "notebooklm.google.com" in url:
+                _host = _urlparse(url).netloc.lower().split(":", 1)[0]
+                # Hostname-exact match prevents 'evil.com/?r=notebooklm.google.com' bypass
+                if _host == "myaccount.google.com" or _host == "notebooklm.google.com":
                     print("  [OK] Login detected!")
                     break
             else:

@@ -112,24 +112,36 @@ def is_skip_url(url: str) -> bool:
 
 
 def classify_url(url: str) -> str:
-    u = url.lower()
-    if "github.com/" in u:
+    """Classify a URL by source type via hostname-suffix match.
+
+    NON-SECURITY classification (just a label for routing). Uses urlparse
+    netloc + path to satisfy CodeQL strict URL sanitization checks.
+    """
+    from urllib.parse import urlparse
+    p = urlparse(url.lower())
+    host = p.netloc.split(":", 1)[0]  # strip port
+    path = p.path or "/"
+
+    def host_match(*suffixes: str) -> bool:
+        return any(host == s or host.endswith("." + s) for s in suffixes)
+
+    if host_match("github.com"):
         return "github"
-    if "arxiv.org/" in u:
+    if host_match("arxiv.org"):
         return "arxiv"
-    if "w3.org/tr/" in u or "w3.org/groups/" in u:
+    if host_match("w3.org") and (path.startswith("/tr/") or path.startswith("/groups/")):
         return "w3c"
-    if "datatracker.ietf.org" in u or "ietf.org/rfc" in u:
+    if host_match("datatracker.ietf.org") or (host_match("ietf.org") and path.startswith("/rfc")):
         return "iet"
-    if "iso.org" in u:
+    if host_match("iso.org"):
         return "iso"
-    if "standards.ieee.org" in u or "ieeexplore.ieee.org" in u:
+    if host_match("standards.ieee.org", "ieeexplore.ieee.org"):
         return "ieee"
-    if "nist.gov" in u or "airc.nist.gov" in u:
+    if host_match("nist.gov", "airc.nist.gov"):
         return "nist"
-    if "huggingface.co/" in u:
+    if host_match("huggingface.co"):
         return "huggingface"
-    if "doi.org/" in u:
+    if host_match("doi.org"):
         return "doi"
     return "website"
 
