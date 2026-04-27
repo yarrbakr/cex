@@ -84,7 +84,10 @@ _STOPWORDS = frozenset([
     "using", "via", "into", "this", "that", "which", "when", "where",
 ])
 
-_TAG_RE = re.compile(r"<(script|style)[^>]*>.*?</(script|style)\s*>",
+# Word boundary + [^>]* on close tag to handle malformed tags like
+# </script bar> or </script\t\n>. Browsers tolerate these even though
+# they're invalid HTML.
+_TAG_RE = re.compile(r"<(script|style)\b[^>]*>.*?</(?:script|style)\b[^>]*>",
                      re.IGNORECASE | re.DOTALL)
 _ANY_TAG_RE = re.compile(r"<[^>]+>")
 

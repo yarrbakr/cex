@@ -29,10 +29,11 @@ def fetch(url: str, timeout: int = 20) -> str:
 
 
 def html_to_text(html: str) -> str:
-    # Strip script/style blocks. Use \s* before > to handle malformed close
-    # tags like </script > (space before close bracket).
-    html = re.sub(r"<script[^>]*>.*?</script\s*>", "", html, flags=re.DOTALL | re.IGNORECASE)
-    html = re.sub(r"<style[^>]*>.*?</style\s*>", "", html, flags=re.DOTALL | re.IGNORECASE)
+    # Strip script/style blocks. Use [^>]* to handle malformed close tags
+    # with whitespace OR junk between tag name and '>' (e.g. '</script bar>').
+    # Note the \b word boundary to avoid matching </scripted-foo>.
+    html = re.sub(r"<script\b[^>]*>.*?</script\b[^>]*>", "", html, flags=re.DOTALL | re.IGNORECASE)
+    html = re.sub(r"<style\b[^>]*>.*?</style\b[^>]*>", "", html, flags=re.DOTALL | re.IGNORECASE)
     html = re.sub(r"<[^>]+>", " ", html)
     html = re.sub(r"\s+", " ", html)
     return html.strip()
