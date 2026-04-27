@@ -38,15 +38,17 @@ N00 is not operational. It is the pre-sin archetype -- the template from which N
 
 ### Operational Nuclei (N01-N07)
 
-| Nucleus | Role | Sin Lens | Optimization Bias | Model Tier |
-|---------|------|----------|-------------------|------------|
-| N01 | Intelligence | Analytical Envy | Competitive analysis, benchmarking | Sonnet |
-| N02 | Marketing | Creative Lust | Creative output, aesthetic | Sonnet |
-| N03 | Engineering | Inventive Pride | Technical excellence, precision | **Opus** |
-| N04 | Knowledge | Knowledge Gluttony | Volume, completeness, depth | Sonnet |
-| N05 | Operations | Gating Wrath | Quality gating, enforcement | Sonnet |
-| N06 | Commercial | Strategic Greed | Revenue, monetization | Sonnet |
-| N07 | Orchestrator | Orchestrating Sloth | Delegation, efficiency | **Opus** |
+| Nucleus | Role | Sin Lens | Optimization Bias |
+|---------|------|----------|-------------------|
+| N01 | Intelligence | Analytical Envy | Competitive analysis, benchmarking |
+| N02 | Marketing | Creative Lust | Creative output, aesthetic |
+| N03 | Engineering | Inventive Pride | Technical excellence, precision |
+| N04 | Knowledge | Knowledge Gluttony | Volume, completeness, depth |
+| N05 | Operations | Gating Wrath | Quality gating, enforcement |
+| N06 | Commercial | Strategic Greed | Revenue, monetization |
+| N07 | Orchestrator | Orchestrating Sloth | Delegation, efficiency |
+
+> **Models are configurable** in `.cex/config/nucleus_models.yaml`. Defaults route reasoning-heavy work (N03 builder, N07 orchestrator) to higher-tier models, but every choice is one YAML edit away. Sin lenses are architectural commitments; models are deployment choices.
 
 **Key constraint:** N07 never builds artifacts directly. It decomposes goals, writes handoffs, dispatches to N01-N06, monitors progress, and consolidates results.
 
@@ -146,9 +148,9 @@ CEXAI runs on 4 LLM runtimes. Knowledge lives in the repo, not in the runtime:
 
 | Runtime | Model Support | MCP Support | Sub-agents |
 |---------|--------------|-------------|------------|
-| Claude Code | Opus, Sonnet, Haiku | Full | Yes (5 parallel) |
-| Codex CLI | GPT models | None | Limited |
-| Gemini CLI | Gemini models | Partial | Limited |
+| Claude Code | All Anthropic tiers | Full | Yes (5 parallel) |
+| Codex CLI | All OpenAI models | None | Limited |
+| Gemini CLI | All Gemini models | Partial | Limited |
 | Ollama | Local models (llama, qwen, gemma) | None | No |
 
 Model routing is configured in `.cex/config/nucleus_models.yaml` with per-nucleus fallback chains.

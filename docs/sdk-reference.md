@@ -75,7 +75,7 @@ from cex_sdk import CEXAgent
 agent = CEXAgent(
     nucleus="n03",                # nucleus identity
     kind="knowledge_card",        # artifact type (optional, inferred from intent)
-    model="claude-sonnet-4-6",    # LLM model
+    model="sonnet",               # LLM alias (auto-resolves to latest); or use full slug
     repo_root=".",                # path to CEX repo
     min_score=8.0,                # minimum quality threshold
 )

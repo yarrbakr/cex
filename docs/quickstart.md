@@ -48,8 +48,8 @@ CEXAI loads rules automatically when a Claude Code session starts. This is the "
 | **Total** | **~15K** | Loaded once per session |
 
 **Cost in context window:**
-- Sonnet (200K context): ~8% -- noticeable, but leaves 185K for work
-- Opus (1M context): ~1.5% -- negligible
+- 200K-context model: ~8% -- noticeable, but leaves 185K for work
+- 1M-context model: ~1.5% -- negligible
 
 The boot tax gives you the full 8F pipeline, GDP, and multi-nucleus routing for free. Every subsequent build benefits from the loaded rules without re-reading them.
 

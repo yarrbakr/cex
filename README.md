@@ -150,15 +150,17 @@ Every artifact CEX produces lives in one of twelve pillars. Pillars are taxonomi
 
 Each nucleus is driven by one of the seven deadly sins — a behavioral bias that determines what it optimizes for under ambiguity. The sin is not branding; it is a decision heuristic baked into the nucleus definition. Values are from `N0X_*/P08_architecture/nucleus_def_n0X.md`.
 
-| Nucleus | Role | Sin Lens | Model Tier |
-|---------|------|----------|------------|
-| **N01** | intelligence | **Analytical Envy** | Sonnet |
-| **N02** | marketing | **Creative Lust** | Sonnet |
-| **N03** | engineering | **Inventive Pride** | **Opus** |
-| **N04** | knowledge | **Knowledge Gluttony** | Sonnet |
-| **N05** | operations | **Gating Wrath** | Sonnet |
-| **N06** | commercial | **Strategic Greed** | Sonnet |
-| **N07** | orchestrator | **Orchestrating Sloth** | **Opus** |
+| Nucleus | Role | Sin Lens |
+|---------|------|----------|
+| **N01** | intelligence | **Analytical Envy** |
+| **N02** | marketing | **Creative Lust** |
+| **N03** | engineering | **Inventive Pride** |
+| **N04** | knowledge | **Knowledge Gluttony** |
+| **N05** | operations | **Gating Wrath** |
+| **N06** | commercial | **Strategic Greed** |
+| **N07** | orchestrator | **Orchestrating Sloth** |
+
+> **Models are configurable per nucleus** in `.cex/config/nucleus_models.yaml`. Pick any provider (Claude/Codex/Gemini/Ollama) and any tier per nucleus. Defaults ship with reasoning-heavy work routed to higher-tier models, but everything is one YAML edit away. The sin lens is the architectural commitment; the model is a deployment choice.
 
 **N00 Genesis** is the pre-sin archetype — the base class from which N01-N07 inherit. **N08+** are community verticals: clone N00, assign a sin, populate 12 pillars with domain artifacts. The taxonomy scales horizontally without architectural changes.
 
@@ -217,14 +219,14 @@ See [QUICKSTART.md](QUICKSTART.md) for a 5-minute walkthrough, or browse the ful
 
 ### Boot cost
 
-When you open a session inside a CEX repo, Claude Code automatically loads ~15K tokens of rules (8F pipeline, GDP protocol, nucleus routing, ubiquitous language). This is the cost of getting the full pipeline for free on every interaction.
+When you open a session inside a CEX repo, your runtime automatically loads ~15K tokens of rules (8F pipeline, GDP protocol, nucleus routing, ubiquitous language). This is the cost of getting the full pipeline for free on every interaction.
 
-| Runtime | Context window | Boot cost | Remaining |
-|---------|---------------|-----------|-----------|
-| Sonnet | 200K tokens | ~15K (~8%) | ~185K |
-| Opus | 1M tokens | ~15K (~1.5%) | ~985K |
+| Context window | Boot cost | Remaining |
+|----------------|-----------|-----------|
+| 200K tokens (mid-tier) | ~15K (~8%) | ~185K |
+| 1M tokens (top-tier) | ~15K (~1.5%) | ~985K |
 
-Opus users will not notice. Sonnet users lose about 8% of context to system rules — still enough for most tasks, but worth knowing if you are working near the context ceiling.
+Top-tier users will not notice. Mid-tier loses about 8% of context to system rules — still enough for most tasks, but worth knowing if you are working near the context ceiling.
 
 ---
 
@@ -234,10 +236,10 @@ CEX is provider-agnostic by construction. The same artifact, pipeline, and gover
 
 | Runtime | Auth | When to use |
 |---------|------|-------------|
-| **Claude** (Anthropic) | API key or Anthropic Max | Default — highest quality, largest context (200K Sonnet / 1M Opus) |
-| **Codex** (OpenAI) | ChatGPT-plus or API key | GPT-5 / GPT-5-codex runtime via OpenAI CLI |
-| **Gemini** (Google) | oauth-personal or API key | Free tier via `gemini-2.5-flash-lite` |
-| **Ollama** (local) | none — runs on your GPU | Fully offline; `llama3.1:8b` / `qwen3:14b` / `gemma2:9b` |
+| **Claude** (Anthropic) | API key or Anthropic Max | High-quality reasoning, large context windows |
+| **Codex** (OpenAI) | ChatGPT-plus or API key | GPT runtime via OpenAI CLI |
+| **Gemini** (Google) | oauth-personal or API key | Free tier available; large context |
+| **Ollama** (local) | none — runs on your GPU | Fully offline; pick any local model |
 
 Routing lives in a single YAML (`.cex/config/nucleus_models.yaml`). Change providers, set fallback chains, pin per-nucleus models — no code changes.
 
@@ -249,7 +251,15 @@ python _tools/cex_quota_check.py --all --cache
 python _tools/cex_model_updater.py --full
 ```
 
-**Budget-optimized default**: 2 Opus (N03, N07) + 5 Sonnet (N01, N02, N04, N05, N06). Pre-flight context compression via `cex_preflight.py` (local Ollama or Haiku) reduces token burn ~70% before nucleus boot.
+**Three budget profiles** (pick whichever fits):
+
+| Profile | Setup | Cost |
+|---------|-------|------|
+| **Free** | Ollama everywhere (`ollama pull <model>`) | $0 — pure local |
+| **Mixed** | Cloud reasoning models for builders + local Ollama for orchestration | low |
+| **Premium** | Best cloud model per nucleus (configurable) | high but optimal |
+
+Pre-flight context compression via `cex_preflight.py` (local Ollama or a small cloud model) reduces token burn ~70% before nucleus boot regardless of profile.
 
 ### Secretariat tier (pre-flight intelligence)
 

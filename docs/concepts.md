@@ -200,31 +200,33 @@ N00 is not operational. It is the template that all other nuclei inherit from. T
 
 ### N01 Intelligence (Analytical Envy)
 
-Research, competitive analysis, data gathering. Optimizes for depth and coverage under ambiguity. Uses Sonnet-tier models.
+Research, competitive analysis, data gathering. Optimizes for depth and coverage under ambiguity.
 
 ### N02 Marketing (Creative Lust)
 
-Copy, campaigns, brand voice, content. Optimizes for creative quality and emotional impact. Uses Sonnet-tier models.
+Copy, campaigns, brand voice, content. Optimizes for creative quality and emotional impact.
 
 ### N03 Engineering (Inventive Pride)
 
-Builds artifacts, scaffolds code, creates new kinds and builders. Optimizes for technical precision. Uses Opus-tier models (1M context).
+Builds artifacts, scaffolds code, creates new kinds and builders. Optimizes for technical precision. Defaults to higher-tier models (large context for full repo awareness).
 
 ### N04 Knowledge (Knowledge Gluttony)
 
-Documentation, RAG setup, knowledge organization. Optimizes for completeness and density. Uses Sonnet-tier models.
+Documentation, RAG setup, knowledge organization. Optimizes for completeness and density.
 
 ### N05 Operations (Gating Wrath)
 
-Testing, deployment, CI/CD, code review. Optimizes for correctness enforcement. Uses Sonnet-tier models.
+Testing, deployment, CI/CD, code review. Optimizes for correctness enforcement.
 
 ### N06 Commercial (Strategic Greed)
 
-Pricing, monetization, sales funnels, brand strategy. Optimizes for revenue and market advantage. Uses Sonnet-tier models.
+Pricing, monetization, sales funnels, brand strategy. Optimizes for revenue and market advantage.
 
 ### N07 Orchestrator (Orchestrating Sloth)
 
-Dispatches work to N01-N06. Never builds artifacts directly. Plans waves, manages handoffs, monitors signals, consolidates results. Uses Opus-tier models (1M context).
+Dispatches work to N01-N06. Never builds artifacts directly. Plans waves, manages handoffs, monitors signals, consolidates results. Defaults to higher-tier models (large context for grid coordination).
+
+> Per-nucleus model is configurable in `.cex/config/nucleus_models.yaml`. The defaults route reasoning-heavy roles to higher tiers, but every nucleus can run on any provider (Claude / Codex / Gemini / Ollama) at any tier.
 
 ### Sin lenses
 
