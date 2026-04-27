@@ -151,12 +151,32 @@ def diff_view() -> int:
     return 1
 
 
+VERB_HELP = {
+    "status": "Read-only drift report. Returns rc=1 if drift detected, 0 otherwise. "
+              "Compares filename set + content hashes between .claude/skills/ and "
+              ".cex/skills/. Suitable for CI gate.",
+    "apply":  "Mirror .claude/skills/ -> .cex/skills/ (one-way; .claude is canonical). "
+              "Use --dry-run to preview. Adds missing files, updates differing files, "
+              "removes orphans in .cex/skills/. rc=0 on success, 2 on file error.",
+    "diff":   "Show line-level unified diff for files present in both but with "
+              "differing content. Useful before running `apply` to see what would "
+              "change. rc=1 if any diffs exist.",
+}
+
+
 def main(argv: list[str]) -> int:
+    # Article Sec 2.1: per-verb help.
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(argv, VERB_HELP):
+            return 0
+    except ImportError:
+        pass
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("verb", nargs="?", default="status",
                         choices=("status", "apply", "diff"),
-                        help="Subcommand (default: status)")
+                        help="Subcommand (default: status). Try `tool <verb> --help` for verb-specific help.")
     parser.add_argument("--status", action="store_true", help="Alias for `status`")
     parser.add_argument("--apply", action="store_true", help="Alias for `apply`")
     parser.add_argument("--diff", action="store_true", help="Alias for `diff`")
@@ -181,4 +201,8 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        from cex_agent_io import wrap_main
+        sys.exit(wrap_main(main, sys.argv[1:], label="skill_sync"))
+    except ImportError:
+        sys.exit(main(sys.argv[1:]))

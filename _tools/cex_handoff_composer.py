@@ -476,7 +476,10 @@ def main():
 """,
     )
     parser.add_argument("--task", "-t", type=str, default="",
-                        help="Natural-language task description")
+                        help="Natural-language task description. Use '-' or "
+                             "@path/to/file or --stdin to avoid escape hell.")
+    parser.add_argument("--stdin", action="store_true",
+                        help="Read --task from stdin (v1.3.0 agent-IO convention)")
     parser.add_argument("--nucleus", "-n", type=str, required=True,
                         help="Target nucleus (n01-n07)")
     parser.add_argument("--kinds", "-k", type=str, default="",
@@ -496,8 +499,20 @@ def main():
 
     args = parser.parse_args()
 
+    # Article Sec 2.5 stdin separation: avoid JSON+shell double-escape hell
+    # for long task descriptions with quotes/newlines.
+    if args.stdin or args.task == "-" or (args.task and args.task.startswith("@")):
+        try:
+            from cex_agent_io import read_content
+            args.task = read_content(args.task, stdin_flag=args.stdin)
+        except ImportError:
+            if args.stdin or args.task == "-":
+                args.task = sys.stdin.read()
+
     if not args.task and not args.kinds:
-        parser.error("Provide --task (for auto-discovery) or --kinds (explicit)")
+        parser.error("Provide --task (for auto-discovery) or --kinds (explicit). "
+                     "For long task text, use: --stdin (pipe content) or "
+                     "--task @file.txt (read from file).")
 
     kinds_meta = load_kinds_meta()
 

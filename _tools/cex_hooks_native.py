@@ -71,10 +71,22 @@ def _log(event: str, payload: dict) -> None:
 
 
 def _run(cmd: list[str], timeout: int = 20) -> tuple[int, str]:
-    """Synchronous subprocess runner. Returns (rc, combined_output)."""
+    """Synchronous subprocess runner. Returns (rc, combined_output).
+
+    Article Sec 3.2 ("Always attach stderr on failure"): on non-zero rc,
+    output is `stdout + '--- stderr ---' + stderr` so the agent can
+    distinguish channels. On success, stderr is suppressed (matches the
+    article's "stderr is what the agent needs MOST when a command fails"
+    phrasing). Empty stderr collapses to no-op either way.
+    """
     try:
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
-        return r.returncode, (r.stdout or "") + (r.stderr or "")
+        out = r.stdout or ""
+        err = (r.stderr or "").rstrip()
+        if r.returncode != 0 and err:
+            sep = "" if (out == "" or out.endswith("\n")) else "\n"
+            return r.returncode, f"{out}{sep}--- stderr ---\n{err}"
+        return r.returncode, out
     except Exception as e:
         return 1, str(e)
 

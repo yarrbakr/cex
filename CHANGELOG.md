@@ -6,6 +6,76 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [1.3.0] - 2026-04-27 — Agent-IO Helper, Per-Verb Help, Stdin Separation
+
+Aligns CEX tool output with the 7 agent-CLI principles from
+[*"CLI is All Agents Need -- Part 2"*](https://www.reddit.com/r/LocalLLaMA/comments/1rso48p/cli_is_all_agents_need_part_2_misconceptions/)
+(LocalLLaMA, 2026). User asked for an audit; v1.3.0 ships the fixes for all 7 gaps.
+
+### Added
+
+- **`_tools/cex_agent_io.py` (NEW, ~260 LOC)** -- shared helper module with 7 functions:
+  - `agent_print(stdout, stderr, exit_code, started_at)` -- emits `[exit:N | Xms]`
+    metadata tail and `--- stderr ---` separator on failure (article Sec 3.2 + 3.4).
+  - `truncate_or_file(content, max_lines=200, max_bytes=51200, label)` -- article
+    Sec 3.1 truncation: writes overflow to `.cex/runtime/tmp_output/<label>-XXX.txt`
+    and returns first-200-lines + truncation marker + grep/tail hint.
+  - `read_content(arg, stdin_flag, stdin_path)` -- article Sec 2.5 stdin separation.
+    Supports `--stdin` flag, literal `-`, or `@path/to/file` prefix.
+  - `strip_ansi(text)` -- article Sec 3.3 ANSI escape removal.
+  - `error_with_tip(message, hint, usage, example)` -- article Sec 2.1 Tips Thinking
+    error formatter.
+  - `wrap_main(main_fn, argv, label)` -- decorator: any tool with
+    `def main(argv) -> int` opts into agent-IO via `--agent-io` flag.
+  - `maybe_print_verb_help(argv, verb_help_dict)` -- article Sec 2.1 per-verb help
+    resolver. Detects `tool <verb> --help` without argparse subparsers refactor.
+- **`_docs/audit_cli_principles_v1.md`** -- maps each article principle to CEX
+  state at v1.2.0 + the v1.3.0 fix.
+- **`_docs/specs/spec_v1_3_0_cli_principles_tuning.md`** -- mission spec.
+- **22 per-verb help endpoints** across 9 standardized tools (cex_doctor,
+  cex_8f_enforcer, cex_cost_tracker, cex_quota_check, cex_preflight,
+  cex_skill_sync, cex_runtime_health, cex_doc_gen, cex_compliance_dashboard).
+
+### Changed
+
+- **`_tools/cex_hooks_native.py`** -- `_run()` now separates stderr with
+  `--- stderr ---` marker on non-zero rc (article Sec 3.2: "always attach stderr
+  on failure"). Empty stderr collapses to no-op. Hooks themselves return rc=0
+  unchanged.
+- **`_tools/cex_skill_log.py`** -- `--stdin` flag + `@file` prefix on `--note`.
+  Avoids JSON+shell double-escape hell when notes contain quotes/newlines.
+- **`_tools/cex_handoff_composer.py`** -- `--stdin` flag + `@file` prefix on
+  `--task`. The dispatch hot path: agents now pipe long task descriptions
+  without shell escape concerns.
+- **`_tools/cex_doctor.py`** -- new `--agent-io` flag captures output, applies
+  200-line/50KB truncation, appends `[exit:N | Xms]` metadata. The `summary`
+  verb auto-applies. Default invocation unchanged.
+- **`_tools/cex_runtime_health.py`, cex_doc_gen.py, cex_skill_sync.py,
+  cex_compliance_dashboard.py** -- entry-point switched to `wrap_main()` so
+  `--agent-io` flag enables truncation + metadata for free.
+
+### Verified
+
+- doctor: 301 PASS / 0 WARN / 0 FAIL (legacy invocation unchanged)
+- sanitize: 0 ASCII issues across all touched files
+- 22/22 per-verb help endpoints (`tool <verb> --help`) print verb-specific text
+- doctor `summary`: 326-line output -> 200 visible lines + `--- output truncated
+  (326 lines, 24.0KB) ---` + path + grep hint + `[exit:0 | XXXXms]` tail
+- handoff_composer `--stdin`: accepts `task with "quotes" and \`backticks\``
+  via pipe without escape errors
+- hooks_native `_run()`: combined output now has `--- stderr ---` separator
+  when sub-tool returns non-zero (verified via session-start which has 2
+  steps that legitimately exit non-zero in dev mode)
+
+### Deferred to v1.4.0
+
+- Migrating the remaining 154 tools (organic adoption as touched)
+- ANSI stripping in non-CLI surfaces (PowerShell boots, hooks)
+- Auto-routing dispatch handoffs to use `--stdin` for task content
+- Tips Thinking sweep on argparse.error() default messages
+
+---
+
 ## [1.2.0] - 2026-04-27 — Telemetry, Tier-3 Dashboards, CLI Standardization
 
 Resolves all 11 items from the v1.1.0 known-issues + REFINE_v1.1 backlog plus
@@ -221,6 +291,7 @@ The X in CEX is a variable. Fill it with your identity.
 
 ---
 
+[1.3.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.3.0
 [1.2.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.2.0
 [1.1.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.1.0
 [1.0.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.0.0

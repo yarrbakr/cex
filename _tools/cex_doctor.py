@@ -641,6 +641,25 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Article Sec 2.1: per-verb help.
+    VERB_HELP = {
+        "check":   "Read-only diagnostic across all builders. Verifies naming, "
+                   "density, size, frontmatter, 12P completeness, related links. "
+                   "rc=0 if all PASS, 1 if any FAIL. Default verb.",
+        "summary": "Same diagnostic as `check` but with --agent-io applied "
+                   "automatically: output captured, truncated to 200 lines, "
+                   "[exit:N | Xms] tail emitted. Use this from agent contexts.",
+        "fix":     "Diagnostic + auto-fix naming issues (renames misspelled files "
+                   "to canonical form). DESTRUCTIVE: makes git-trackable changes. "
+                   "Review the diff before committing.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -649,9 +668,41 @@ if __name__ == "__main__":
     # summary (alias for check), fix (sets --fix). Flag --fix preserved.
     parser.add_argument("verb", nargs="?", default="check",
                         choices=("check", "summary", "fix"),
-                        help="Subcommand (default: check)")
+                        help="Subcommand (default: check). Try `tool <verb> --help`.")
     parser.add_argument("--fix", action="store_true", help="Diagnose and auto-fix naming issues.")
+    parser.add_argument("--agent-io", action="store_true",
+                        help="Capture output, truncate to 200 lines / 50 KiB, "
+                             "append [exit:N | Xms] metadata. v1.3.0+ agent-friendly mode.")
     args, _ = parser.parse_known_args()
     # Positional verb -> set fix mode if needed.
     FIX_MODE = args.fix or (args.verb == "fix")
+
+    # `summary` verb implies --agent-io (read-only short-form output).
+    use_agent_io = args.agent_io or (args.verb == "summary")
+
+    if use_agent_io:
+        # Article Sec 3.1 + 3.4: capture output, truncate, append metadata.
+        import io as _io
+        import time as _time
+        try:
+            from cex_agent_io import agent_print, truncate_or_file
+        except Exception:
+            agent_print = truncate_or_file = None
+
+        if agent_print is not None:
+            buf = _io.StringIO()
+            old_stdout, sys.stdout = sys.stdout, buf
+            t0 = _time.time()
+            rc = 0
+            try:
+                main()
+            except SystemExit as e:
+                rc = e.code if isinstance(e.code, int) else 0
+            finally:
+                sys.stdout = old_stdout
+            captured = buf.getvalue()
+            display, _full = truncate_or_file(captured, label="doctor")
+            agent_print(stdout=display, exit_code=rc, started_at=t0)
+            sys.exit(rc)
+
     main()

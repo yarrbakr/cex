@@ -229,12 +229,30 @@ def watch_loop(interval: int, days: int) -> int:
         return 0
 
 
+VERB_HELP = {
+    "status": "Print one-screen health report rolling 5 telemetry layers (hook, "
+              "boot, 8F compliance, skill auto-fire, cost). Verdict: GREEN/YELLOW/RED "
+              "with concerns enumerated. Use --days N to set window (default 7).",
+    "json":   "Emit collected metrics as a JSON object. Same data as `status`, "
+              "machine-readable. Pipe to jq or another tool. Use --days for window.",
+    "watch":  "Refresh `status` every 30 seconds (or pass --watch SEC for a custom "
+              "interval). Ctrl+C to exit. For production, prefer a cron pulling "
+              "`json` instead.",
+}
+
+
 def main(argv: list[str]) -> int:
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(argv, VERB_HELP):
+            return 0
+    except ImportError:
+        pass
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("verb", nargs="?", default="status",
                         choices=("status", "json", "watch"),
-                        help="Subcommand (default: status)")
+                        help="Subcommand (default: status). Try `tool <verb> --help` for details.")
     parser.add_argument("--status", action="store_true", help="Alias for `status`")
     parser.add_argument("--json", action="store_true", help="Alias for `json`")
     parser.add_argument("--watch", type=int, metavar="SEC", help="Watch loop, refresh every SEC seconds")
@@ -262,4 +280,8 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        from cex_agent_io import wrap_main
+        sys.exit(wrap_main(main, sys.argv[1:], label="runtime_health"))
+    except ImportError:
+        sys.exit(main(sys.argv[1:]))

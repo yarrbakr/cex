@@ -63,13 +63,27 @@ def log_fire(skill_id: str, note: str = "", session: str | None = None) -> int:
 
 
 def main(argv: list[str]) -> int:
+    # Lazy import to keep this module fast for hot-path skill calls.
+    try:
+        from cex_agent_io import read_content
+    except Exception:
+        read_content = None  # graceful degradation
+
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("skill_id", help="Skill identifier (filename stem)")
     parser.add_argument("--session", default=None, help="Session id (else env / random)")
-    parser.add_argument("--note", default="", help="Optional context note (capped 500 chars)")
+    parser.add_argument("--note", default="",
+                        help="Context note. Use '-' or @path/to/file or --stdin to avoid escape hell.")
+    parser.add_argument("--stdin", action="store_true",
+                        help="Read note from stdin (agent-IO convention)")
     args = parser.parse_args(argv)
-    return log_fire(args.skill_id, args.note, args.session)
+
+    note = args.note
+    if read_content is not None and (args.stdin or note == "-" or note.startswith("@")):
+        note = read_content(args.note, stdin_flag=args.stdin)
+
+    return log_fire(args.skill_id, note, args.session)
 
 
 if __name__ == "__main__":

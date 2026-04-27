@@ -168,12 +168,28 @@ def check() -> int:
     return 0
 
 
+VERB_HELP = {
+    "generate": "Walk _tools/, run --help on each tool, write docs/CLI_REFERENCE.md "
+                "with categorized table. Default verb. Use --output to override path.",
+    "scan":     "Same as generate but does NOT write the file -- prints inventory "
+                "to stdout. Useful for previewing categorization changes.",
+    "check":    "Read-only validation: list tools whose --help fails to parse. "
+                "Returns rc=1 if any tool lacks --help (4 library modules expected to fail).",
+}
+
+
 def main(argv: list[str]) -> int:
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(argv, VERB_HELP):
+            return 0
+    except ImportError:
+        pass
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("verb", nargs="?", default="generate",
                         choices=("generate", "scan", "check"),
-                        help="Subcommand (default: generate)")
+                        help="Subcommand (default: generate). Try `tool <verb> --help`.")
     parser.add_argument("--generate", action="store_true", help="Alias for `generate`")
     parser.add_argument("--scan", action="store_true", help="Alias for `scan`")
     parser.add_argument("--check", action="store_true", help="Alias for `check`")
@@ -205,4 +221,8 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        from cex_agent_io import wrap_main
+        sys.exit(wrap_main(main, sys.argv[1:], label="doc_gen"))
+    except ImportError:
+        sys.exit(main(sys.argv[1:]))

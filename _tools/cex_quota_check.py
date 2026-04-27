@@ -173,11 +173,27 @@ def save_cache(data: dict):
 
 
 def main():
+    VERB_HELP = {
+        "check":  "Probe all known CLIs (claude, gemini, codex, ollama) for "
+                  "quota / health. Returns rc=0 if all healthy, 1 otherwise. "
+                  "Use --use-cache N to skip if cached result is fresh.",
+        "cache":  "Same as `check` but persists results to "
+                  ".cex/cache/quota_cache.json so subsequent --use-cache calls "
+                  "can read it. Run on a cron.",
+        "report": "Same as `check` (alias).",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            return 0
+    except ImportError:
+        pass
+
     ap = argparse.ArgumentParser(description=__doc__)
     # Positional verb (v1.2.0+ canonical form). Flag form preserved.
     ap.add_argument("verb", nargs="?", default=None,
                     choices=("check", "cache", "report"),
-                    help="Subcommand (check probes all CLIs; cache writes to quota_cache.json)")
+                    help="Subcommand. Try `tool <verb> --help`.")
     ap.add_argument("--cli", default="", help="Probe only this CLI")
     ap.add_argument("--all", action="store_true", help="Probe all known CLIs")
     ap.add_argument("--json", action="store_true", help="Emit JSON report")

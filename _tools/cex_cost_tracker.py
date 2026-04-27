@@ -275,13 +275,30 @@ def _print_aggregate(report: dict) -> None:
 
 
 def main() -> int:
+    VERB_HELP = {
+        "aggregate": "30-day rollup (or --days N). Prints calls, total USD, "
+                     "ROI vs baseline, by-provider table.",
+        "record":    "Append a manual cost event. Requires --provider --model "
+                     "and at least --usd or --input/--output token counts.",
+        "report":    "Same as `aggregate` (alias).",
+        "session":   "Show cost summary for a single session. Use --session SID.",
+        "mission":   "Roll up costs across all sessions tagged with a mission. "
+                     "Use --mission NAME.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            return 0
+    except ImportError:
+        pass
+
     parser = argparse.ArgumentParser(
         description="Aggregate token + USD costs from cex_router_v2 cost_log.jsonl",
     )
     # Positional verb (v1.2.0+ canonical form). Flag form preserved below.
     parser.add_argument("verb", nargs="?", default=None,
                         choices=("aggregate", "record", "report", "session", "mission"),
-                        help="Subcommand (aliases for --aggregate-30d / --record / etc.)")
+                        help="Subcommand. Try `tool <verb> --help`.")
     parser.add_argument("--session", default=None, help="Filter by session id")
     parser.add_argument("--mission", default=None, help="Filter by mission name")
     parser.add_argument("--since", default=None,

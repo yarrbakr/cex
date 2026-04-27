@@ -183,12 +183,28 @@ def build(output: Path, days: int, verbose: bool = True) -> int:
     return 0
 
 
+VERB_HELP = {
+    "build":  "Render the dashboard to .cex/runtime/dashboard.html (or --output PATH). "
+              "Self-contained HTML, no external CDN. Reuses cex_runtime_health.collect().",
+    "open":   "Same as `build` but launches the file in the default browser via "
+              "webbrowser.open(). Convenient for local inspection.",
+    "stdout": "Emit the rendered HTML to stdout (no file). Pipe to a server or "
+              "static-site uploader. Useful for CI-driven dashboard hosting.",
+}
+
+
 def main(argv: list[str]) -> int:
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(argv, VERB_HELP):
+            return 0
+    except ImportError:
+        pass
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("verb", nargs="?", default="build",
                         choices=("build", "open", "stdout"),
-                        help="Subcommand (default: build)")
+                        help="Subcommand (default: build). Try `tool <verb> --help`.")
     parser.add_argument("--build", action="store_true", help="Alias for `build`")
     parser.add_argument("--open", action="store_true", help="Alias for `open`")
     parser.add_argument("--stdout", action="store_true", help="Alias for `stdout`")
@@ -224,4 +240,8 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        from cex_agent_io import wrap_main
+        sys.exit(wrap_main(main, sys.argv[1:], label="compliance_dashboard"))
+    except ImportError:
+        sys.exit(main(sys.argv[1:]))

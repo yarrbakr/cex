@@ -260,14 +260,33 @@ def _print_aggregate(report: dict) -> None:
 
 
 def main() -> int:
+    # Article Sec 2.1: per-verb help (light resolver, no subparsers refactor).
+    VERB_HELP = {
+        "mark":   "Record that a stage fired. Requires --mark Fx (F1..F8) and "
+                  "usually --session SID. Optional --kind to tag the artifact "
+                  "kind. Idempotent per (session, stage).",
+        "check":  "Validate session compliance. Reports which Fx stages have/"
+                  "haven't fired. Use --session SID; rc=0 if 8F complete, 1 otherwise.",
+        "report": "Aggregate compliance over a window (default 7 days). Counts "
+                  "complete F1-F8 sessions vs total. --json for machine output.",
+        "watch":  "Daemon mode: print rolling report every --interval seconds.",
+        "parse":  "Parse a transcript file for F-stage markers (=== F1 CONSTRAIN === "
+                  "etc). Use --parse path/to/transcript.txt.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            return 0
+    except ImportError:
+        pass
+
     parser = argparse.ArgumentParser(
         description="CEX 8F Enforcer -- track F1-F8 compliance per session.",
     )
     # Positional verb (v1.2.0+ canonical form). Flag form preserved below.
     parser.add_argument("verb", nargs="?", default=None,
                         choices=("mark", "check", "report", "watch", "parse"),
-                        help="Subcommand. Use with --session for mark/check, "
-                             "or alone for report/watch.")
+                        help="Subcommand. Try `tool <verb> --help` for verb-specific help.")
     parser.add_argument("--session", default=None, help="Session id to check/mark")
     parser.add_argument("--check", action="store_true",
                         help="Validate session compliance")

@@ -847,14 +847,33 @@ def _print_stats() -> None:
 
 
 def main() -> int:
+    VERB_HELP = {
+        "stats":   "Read-only cache statistics: total entries, total size, "
+                   "freshness. Suitable for SessionStart hook (fast, no LLM "
+                   "calls). Replaces the v1.0.0-broken --quick flag.",
+        "clean":   "Clear preflight cache. Destructive but bounded -- only "
+                   "removes .cex/cache/preflight/. Use --dry-run to preview.",
+        "compile": "LLMLingua-2 boot context compression. Pass --ratio FLOAT "
+                   "(default 0.7, lower = more aggressive). --in-place rewrites "
+                   "source files (DESTRUCTIVE -- review diff first).",
+        "phase0":  "N07-only Phase 0 MCP external context gather. Run before "
+                   "dispatching to non-Claude runtimes. Requires --kind and "
+                   "--task. Output: external context block injected in handoff.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            return 0
+    except ImportError:
+        pass
+
     parser = argparse.ArgumentParser(
         description="CEX Preflight -- hybrid local/cloud context pre-compiler"
     )
     # Positional verb (v1.2.0+ canonical form). Flag form preserved.
     parser.add_argument("verb", nargs="?", default=None,
                         choices=("stats", "clean", "compile", "phase0"),
-                        help="Subcommand (aliases for --stats / --clean / "
-                             "--compress-boot / --phase0)")
+                        help="Subcommand. Try `tool <verb> --help`.")
     parser.add_argument("--nucleus", "-n", help="Nucleus ID (e.g., n03)")
     parser.add_argument("--task", "-t", help="Task description")
     parser.add_argument("--kind", "-k", help="CEX kind (e.g., agent, knowledge_card)")
