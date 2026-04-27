@@ -1,10 +1,19 @@
 # CEXAI dependency update automation
 # https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Strategy:
+#   - Weekly schedule (Monday 06:00 BRT) -- predictable PR cadence
+#   - Grouped minor/patch bumps to reduce PR noise
+#   - Major bumps as separate PRs (need manual review)
+#   - Auto-labeled + reviewer-assigned + commit-prefixed
+#   - Conservative limits to prevent PR flood
 
 version: 2
 
 updates:
-  # Python dependencies (pip / requirements.txt + pyproject.toml)
+  # ============================================================
+  # Python dependencies (requirements.txt + pyproject.toml)
+  # ============================================================
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
@@ -18,11 +27,41 @@ updates:
       - "python"
     commit-message:
       prefix: "[deps]"
+      prefix-development: "[deps-dev]"
       include: "scope"
     reviewers:
       - "GatoaoCubo"
+    assignees:
+      - "GatoaoCubo"
+    rebase-strategy: "auto"
+    versioning-strategy: "increase-if-necessary"
+    # Group minor + patch into one PR per package category
+    groups:
+      python-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+      python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    # Don't auto-bump these (need manual review for compatibility)
+    ignore:
+      # Pin LLM SDK majors -- breaking changes between versions need migration
+      - dependency-name: "anthropic"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "openai"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "google-genai"
+        update-types: ["version-update:semver-major"]
+      # Pydantic majors break schemas
+      - dependency-name: "pydantic"
+        update-types: ["version-update:semver-major"]
 
+  # ============================================================
   # GitHub Actions workflow dependencies
+  # ============================================================
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -39,3 +78,10 @@ updates:
       include: "scope"
     reviewers:
       - "GatoaoCubo"
+    rebase-strategy: "auto"
+    groups:
+      actions-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
