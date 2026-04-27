@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+# -*- coding: ascii -*-
+"""CEX Boot Pipeline -- runs BEFORE the CLI launches.
+
+Resolves CLI + model + flags + env vars for a nucleus by chaining
+optional pre-flight steps (intent resolver -> secretariat -> preflight ->
+router). Output is JSON consumed by boot/n0X.ps1 and boot/cex_nucleus.sh.
+
+Behaviors (DP1 Balanced default):
+  - Layer 1 (intent resolver) and final yaml resolution always run
+  - Layer 2 (secretariat / preflight) opt-in via CEX_AUTOWIRE_PREFLIGHT=1
+    or --preflight CLI flag
+  - Cache resolved env in .cex/cache/boot/{nucleus}.json with 5-min TTL
+  - On any error, fall back to direct nucleus_models.yaml read
+  - Append decision log to .cex/runtime/boot_log.jsonl
+
+Usage:
+  python _tools/cex_boot_pipeline.py --nucleus n07 --json
+  python _tools/cex_boot_pipeline.py --nucleus n03 --task /path/handoff.md --preflight
+  python _tools/cex_boot_pipeline.py --nucleus n07 --no-cache --json
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / ".cex" / "config" / "nucleus_models.yaml"
+CACHE_DIR = ROOT / ".cex" / "cache" / "boot"
+BOOT_LOG = ROOT / ".cex" / "runtime" / "boot_log.jsonl"
+TTL_SECONDS = 300  # 5 minutes
+
+VALID_NUCLEI = {"n01", "n02", "n03", "n04", "n05", "n06", "n07"}
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _hash_task(task: str | None) -> str:
+    if not task:
+        return "no-task"
+    h = hashlib.sha256(task.encode("utf-8", errors="replace")).hexdigest()
+    return h[:12]
+
+
+def _log(event: str, payload: dict) -> None:
+    """Append decision to boot_log.jsonl. Never raises."""
+    try:
+        BOOT_LOG.parent.mkdir(parents=True, exist_ok=True)
+        line = {"ts": _now_iso(), "event": event, **payload}
+        with BOOT_LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(line) + "\n")
+    except Exception:
+        pass
+
+
+def _read_yaml() -> dict:
+    """Direct read of nucleus_models.yaml. Last-resort fallback path."""
+    if not CONFIG.exists():
+        return {}
+    try:
+        return yaml.safe_load(CONFIG.read_text(encoding="utf-8")) or {}
+    except Exception as exc:
+        _log("yaml_read_error", {"error": str(exc)})
+        return {}
+
+
+def _cache_path(nucleus: str, task_hash: str) -> Path:
+    return CACHE_DIR / f"{nucleus}_{task_hash}.json"
+
+
+def _cache_load(nucleus: str, task_hash: str) -> dict | None:
+    """Return cached resolution if fresh, else None."""
+    path = _cache_path(nucleus, task_hash)
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        ts = data.get("_cached_at", 0)
+        if time.time() - ts > TTL_SECONDS:
+            return None
+        data.pop("_cached_at", None)
+        return data
+    except Exception:
+        return None
+
+
+def _cache_store(nucleus: str, task_hash: str, payload: dict) -> None:
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        out = dict(payload)
+        out["_cached_at"] = time.time()
+        _cache_path(nucleus, task_hash).write_text(
+            json.dumps(out, indent=2), encoding="utf-8"
+        )
+    except Exception as exc:
+        _log("cache_write_error", {"nucleus": nucleus, "error": str(exc)})
+
+
+def _run_intent_resolver(task: str) -> dict | None:
+    """Call cex_intent_resolver as subprocess (Python-first, 0 tokens)."""
+    try:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "_tools" / "cex_intent_resolver.py"),
+             "--json", task],
+            capture_output=True, text=True, timeout=10,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return json.loads(result.stdout)
+    except Exception as exc:
+        _log("intent_resolver_error", {"error": str(exc)})
+    return None
+
+
+def _run_router(nucleus: str, task: str | None, kind: str | None) -> dict | None:
+    """Call cex_router_v2 as subprocess to pick CLI + model dynamically."""
+    cmd = [sys.executable, str(ROOT / "_tools" / "cex_router_v2.py"), "--json"]
+    if kind:
+        cmd += ["--kind", kind]
+    if task:
+        cmd += ["--task", task]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+        if result.returncode == 0 and result.stdout.strip():
+            return json.loads(result.stdout)
+    except Exception as exc:
+        _log("router_error", {"error": str(exc)})
+    return None
+
+
+def _run_preflight(nucleus: str, task: str | None) -> dict | None:
+    """Optional Layer 2: compress context via cex-student / Haiku."""
+    if not task:
+        return None
+    cmd = [sys.executable, str(ROOT / "_tools" / "cex_preflight.py"),
+           "--nucleus", nucleus, "--task", task, "--json"]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if result.returncode == 0 and result.stdout.strip():
+            return json.loads(result.stdout)
+    except Exception as exc:
+        _log("preflight_error", {"error": str(exc)})
+    return None
+
+
+def _resolve_from_yaml(nucleus: str, yaml_data: dict) -> dict:
+    """Direct yaml read -> {cli, model, flags, mcps, context}. Always succeeds."""
+    block = yaml_data.get(nucleus, {})
+    return {
+        "cli": block.get("cli", "claude"),
+        "model": block.get("model", "opus"),
+        "flags": block.get("flags", ""),
+        "mcps": block.get("mcps", ""),
+        "context": block.get("context", 200000),
+        "domain": block.get("domain", ""),
+        "settings": block.get("settings", ""),
+    }
+
+
+def resolve_boot(
+    nucleus: str,
+    task: str | None = None,
+    use_preflight: bool = False,
+    use_cache: bool = True,
+) -> dict:
+    """Top-level resolver. Chains pre-flight phases then yaml fallback.
+
+    Returns dict with: cli, model, flags, args (list), env (dict),
+    domain, mcps, settings, context, source (cache|pipeline|yaml_fallback).
+    """
+    nucleus = nucleus.lower()
+    if nucleus not in VALID_NUCLEI:
+        raise ValueError(f"Invalid nucleus '{nucleus}'. Must be one of: {sorted(VALID_NUCLEI)}")
+
+    task_hash = _hash_task(task)
+
+    # 1. Cache check (skip if --no-cache or preflight forced)
+    if use_cache and not use_preflight:
+        cached = _cache_load(nucleus, task_hash)
+        if cached:
+            cached["source"] = "cache"
+            _log("cache_hit", {"nucleus": nucleus, "task_hash": task_hash})
+            return cached
+
+    # 2. Read yaml (always, used for fallback + as base resolution)
+    yaml_data = _read_yaml()
+    base = _resolve_from_yaml(nucleus, yaml_data)
+
+    # 3. Optional Layer 1 -- intent resolver (zero-token, fast)
+    intent = _run_intent_resolver(task) if task else None
+
+    # 4. Optional Layer 2 -- preflight context compression (only when opted in)
+    preflight = None
+    if use_preflight or os.environ.get("CEX_AUTOWIRE_PREFLIGHT") == "1":
+        preflight = _run_preflight(nucleus, task)
+
+    # 5. Router for dynamic CLI/model choice (kind-aware if intent resolved)
+    kind = intent.get("kind") if intent else None
+    router = _run_router(nucleus, task, kind)
+
+    # Merge: router > yaml base. Router output may override cli/model.
+    cli = base["cli"]
+    model = base["model"]
+    if router and isinstance(router, dict):
+        if router.get("cli"):
+            cli = router["cli"]
+        if router.get("model"):
+            model = router["model"]
+
+    # Build env vars + CLI args
+    env = {
+        "CEX_NUCLEUS": nucleus.upper(),
+        "CEX_ROOT": str(ROOT),
+        "CEX_BOOT_PIPELINE": "1",
+    }
+    if intent and intent.get("kind"):
+        env["CEX_INTENT_KIND"] = intent["kind"]
+    if preflight and preflight.get("compiled_context_path"):
+        env["CEX_PREFLIGHT_CONTEXT"] = preflight["compiled_context_path"]
+
+    args = base["flags"].split() if base["flags"] else []
+
+    payload = {
+        "cli": cli,
+        "model": model,
+        "flags": base["flags"],
+        "args": args,
+        "env": env,
+        "domain": base["domain"],
+        "mcps": base["mcps"],
+        "settings": base["settings"],
+        "context": base["context"],
+        "intent": intent,
+        "preflight_used": preflight is not None,
+        "router_used": router is not None,
+        "source": "pipeline",
+    }
+
+    if use_cache:
+        _cache_store(nucleus, task_hash, payload)
+
+    _log("resolve", {"nucleus": nucleus, "cli": cli, "model": model,
+                     "task_hash": task_hash, "preflight": preflight is not None})
+    return payload
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="CEX Boot Pipeline -- resolve CLI/model/flags before nucleus launch.",
+    )
+    parser.add_argument("--nucleus", required=True, help="Nucleus id (n01..n07)")
+    parser.add_argument("--task", default=None, help="Task description or handoff path")
+    parser.add_argument("--preflight", action="store_true",
+                        help="Force Layer 2 preflight (cex-student context compression)")
+    parser.add_argument("--no-cache", action="store_true",
+                        help="Bypass cache; always run full pipeline")
+    parser.add_argument("--json", action="store_true",
+                        help="Output JSON (default: human-readable)")
+    args = parser.parse_args()
+
+    try:
+        result = resolve_boot(
+            nucleus=args.nucleus,
+            task=args.task,
+            use_preflight=args.preflight,
+            use_cache=not args.no_cache,
+        )
+    except ValueError as exc:
+        # Fall back to safe defaults rather than crash boot
+        print(json.dumps({"error": str(exc), "cli": "claude",
+                          "model": "opus", "args": [], "env": {}}))
+        return 1
+    except Exception as exc:  # pylint: disable=broad-except
+        # Last-resort fallback: read yaml directly
+        _log("pipeline_error", {"error": str(exc)})
+        yaml_data = _read_yaml()
+        base = _resolve_from_yaml(args.nucleus.lower(), yaml_data)
+        fallback = {
+            "cli": base["cli"], "model": base["model"], "flags": base["flags"],
+            "args": base["flags"].split() if base["flags"] else [],
+            "env": {"CEX_NUCLEUS": args.nucleus.upper(), "CEX_ROOT": str(ROOT)},
+            "domain": base["domain"], "mcps": base["mcps"],
+            "settings": base["settings"], "context": base["context"],
+            "source": "yaml_fallback",
+        }
+        print(json.dumps(fallback))
+        return 0
+
+    if args.json:
+        print(json.dumps(result))
+    else:
+        print(f"nucleus: {args.nucleus}")
+        print(f"cli:     {result['cli']}")
+        print(f"model:   {result['model']}")
+        print(f"flags:   {result['flags']}")
+        print(f"source:  {result['source']}")
+        if result.get("intent"):
+            print(f"intent:  kind={result['intent'].get('kind')}, "
+                  f"pillar={result['intent'].get('pillar')}, "
+                  f"nucleus={result['intent'].get('nucleus')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

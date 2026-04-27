@@ -96,8 +96,22 @@ $initialMsg = @'
 Read .cex/runtime/handoffs/n07_task.md and execute. If no handoff, report ready.
 '@
 
+# --- Resolve CLI args via boot pipeline (yaml-driven, cached 5min) ---
+# Pipeline reads .cex/config/nucleus_models.yaml + optional intent_resolver/router/preflight.
+# Falls back to direct yaml read if pipeline errors. Never blocks boot.
+$resolvedModel = "claude-opus-4-6"  # safety default
+try {
+    $pipelineJson = python "$cexRoot/_tools/cex_boot_pipeline.py" --nucleus n07 --json 2>$null
+    if ($LASTEXITCODE -eq 0 -and $pipelineJson) {
+        $pipeline = $pipelineJson | ConvertFrom-Json
+        if ($pipeline.model) { $resolvedModel = $pipeline.model }
+    }
+} catch {
+    # Pipeline failed; keep default. Boot must never break.
+}
+
 # Build argument list (avoids PowerShell parsing -- flags as operators)
-$cliArgs = @("--dangerously-skip-permissions", "--permission-mode", "bypassPermissions", "--no-chrome", "--effort", "max", "--model", "claude-opus-4-6", "--name", "CEX-N07")
+$cliArgs = @("--dangerously-skip-permissions", "--permission-mode", "bypassPermissions", "--no-chrome", "--effort", "max", "--model", $resolvedModel, "--name", "CEX-N07")
 $cliArgs += "--append-system-prompt", "N07_admin/agent_card_n07.md"
 $cliArgs += "--append-system-prompt", ".cex/P09_config/context_self_select.md"
 $cliArgs += "--append-system-prompt", $sysPrompt

@@ -41,21 +41,34 @@ cd "$CEX_ROOT"
 export CEX_NUCLEUS="$(echo "$NUCLEUS" | tr 'a-z' 'A-Z')"
 export CEX_ROOT
 
-# --- Resolve CLI + model from nucleus_models.yaml ---
-if [ -z "$CLI" ]; then
-  # Pull `cli:` field for this nucleus (top-level block)
-  CLI=$(awk -v nuc="$NUCLEUS" '
-    $0 ~ "^"nuc":" { in_block=1; next }
-    in_block && /^[a-z]/ && !/^  / { in_block=0 }
-    in_block && /^  cli:/ { print $2; exit }
-  ' .cex/config/nucleus_models.yaml 2>/dev/null || echo "claude")
+# --- Resolve CLI + model via boot pipeline (yaml-driven, 5min cache) ---
+# Try cex_boot_pipeline.py first (handles intent resolver + router + cache).
+# Fall back to direct yaml awk if pipeline unavailable. Boot must never break.
+PIPELINE_JSON=""
+if command -v python >/dev/null 2>&1; then
+  PIPELINE_JSON=$(python _tools/cex_boot_pipeline.py --nucleus "$NUCLEUS" --json 2>/dev/null || echo "")
 fi
 
-MODEL=$(awk -v nuc="$NUCLEUS" '
-  $0 ~ "^"nuc":" { in_block=1; next }
-  in_block && /^[a-z]/ && !/^  / { in_block=0 }
-  in_block && /^  model:/ { print $2; exit }
-' .cex/config/nucleus_models.yaml 2>/dev/null || echo "opus")
+if [ -n "$PIPELINE_JSON" ] && command -v python >/dev/null 2>&1; then
+  if [ -z "$CLI" ]; then
+    CLI=$(printf '%s' "$PIPELINE_JSON" | python -c "import json,sys; print(json.load(sys.stdin).get('cli','claude'))" 2>/dev/null || echo "claude")
+  fi
+  MODEL=$(printf '%s' "$PIPELINE_JSON" | python -c "import json,sys; print(json.load(sys.stdin).get('model','opus'))" 2>/dev/null || echo "opus")
+else
+  # Fallback: direct yaml awk read (legacy path)
+  if [ -z "$CLI" ]; then
+    CLI=$(awk -v nuc="$NUCLEUS" '
+      $0 ~ "^"nuc":" { in_block=1; next }
+      in_block && /^[a-z]/ && !/^  / { in_block=0 }
+      in_block && /^  cli:/ { print $2; exit }
+    ' .cex/config/nucleus_models.yaml 2>/dev/null || echo "claude")
+  fi
+  MODEL=$(awk -v nuc="$NUCLEUS" '
+    $0 ~ "^"nuc":" { in_block=1; next }
+    in_block && /^[a-z]/ && !/^  / { in_block=0 }
+    in_block && /^  model:/ { print $2; exit }
+  ' .cex/config/nucleus_models.yaml 2>/dev/null || echo "opus")
+fi
 
 # Map runtime to entry file
 case "$RUNTIME" in
