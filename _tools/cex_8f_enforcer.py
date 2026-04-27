@@ -282,7 +282,14 @@ def main() -> int:
                         help="Watch interval seconds (default: 30)")
     parser.add_argument("--json", action="store_true",
                         help="JSON output (default: human-readable)")
+    parser.add_argument("--nucleus", default=None,
+                        help="Nucleus id (e.g. n03). Overrides CEX_NUCLEUS env var.")
     args = parser.parse_args()
+
+    # --nucleus flag wins over env var for this invocation.
+    # Allows ad-hoc CLI use without exporting CEX_NUCLEUS.
+    if args.nucleus:
+        os.environ["CEX_NUCLEUS"] = args.nucleus.upper()
 
     if args.watch:
         watch_loop(args.interval)

@@ -3,7 +3,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|WebFetch|Write",
+        "matcher": "Bash|WebFetch|Write|Skill",
         "hooks": [
           {
             "type": "command",

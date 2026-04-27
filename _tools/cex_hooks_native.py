@@ -318,6 +318,22 @@ def pre_tool_use() -> int:
 
     _log("pre-tool-use", {"tool": tool_name, "session": _SESSION_ID})
 
+    # Skill auto-fire telemetry (DP1: hook_proxy via PreToolUse).
+    # Captures every Skill invocation without touching skill files.
+    # Result lands in .cex/runtime/skill_log.jsonl alongside hook_log.
+    if tool_name == "Skill":
+        skill_id = (tool_input.get("skill") or tool_input.get("name") or "unknown")[:80]
+        skill_args = (tool_input.get("args") or "")[:200]
+        try:
+            _run(
+                ["python", "_tools/cex_skill_log.py", skill_id,
+                 "--session", _SESSION_ID,
+                 "--note", skill_args],
+                timeout=5,
+            )
+        except Exception:
+            pass  # Best-effort; never block skill invocation.
+
     # Bash dispatch.sh -> quota cache check (fast, advisory only)
     if tool_name == "Bash":
         cmd = (tool_input.get("command") or "")[:500]
