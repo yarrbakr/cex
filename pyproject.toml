@@ -24,7 +24,7 @@ packages = ["cex_sdk", "_tools"]
 
 [project]
 name = "cex-tools"
-version = "1.0.0"
+version = "1.1.0"
 description = "CEX 8F pipeline toolchain -- 154 Python tools for typed knowledge construction"
 license = {text = "MIT"}
 requires-python = ">=3.10"

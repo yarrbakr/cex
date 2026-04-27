@@ -185,7 +185,14 @@ def roi_delta(rows: list[dict]) -> dict:
     Reduction = 1 - actual / baseline (negative means we got more expensive).
     """
     if not rows:
-        return {"baseline_usd": 0.0, "actual_usd": 0.0, "reduction": 0.0}
+        # Empty path must return identical schema to non-empty path
+        # so _print_aggregate / _print_mission don't KeyError.
+        return {
+            "baseline_usd": 0.0,
+            "actual_usd": 0.0,
+            "reduction": 0.0,
+            "reduction_pct": 0.0,
+        }
     baseline = len(rows) * BASELINE_PER_BUILD_USD
     actual = sum(float(r.get("usd", 0.0)) for r in rows)
     reduction = (1 - actual / baseline) if baseline else 0.0

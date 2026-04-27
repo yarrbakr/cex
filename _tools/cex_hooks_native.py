@@ -348,28 +348,40 @@ def post_compact() -> int:
 
 
 def session_start() -> int:
-    """Layer 1 SessionStart: 6-tool fan-out + nudge. Each call short-timeout, never blocks."""
-    # Existing: preflight + nudge
-    rc, _ = _run(["python", "_tools/cex_preflight.py", "--quick"], timeout=20)
-    _log("session-start", {"step": "preflight", "rc": rc})
+    """Layer 1 SessionStart: 6-tool fan-out + nudge. Each call short-timeout, never blocks.
+
+    Per-step rc is logged but never propagates upward; non-zero is treated as a
+    soft skip (logs `degraded: true`). v1.1.0 contract: hook itself ALWAYS returns 0.
+    """
+    # Existing: preflight stats (read-only cache health) + nudge.
+    # Note: --quick is not a real flag on cex_preflight.py; --stats is the
+    # correct read-only fast path. Fixed in v1.1.0.
+    rc, _ = _run(["python", "_tools/cex_preflight.py", "--stats"], timeout=20)
+    _log("session-start", {"step": "preflight", "rc": rc, "degraded": rc != 0})
     _run(["python", "_tools/cex_nudge.py", "check", "--session", _SESSION_ID], timeout=10)
 
-    # Wave 2 fan-out: best-effort, short timeout each, log per-step
+    # Wave 2 fan-out: best-effort, short timeout each, log per-step.
+    # quota_cache requires --all (or --cli); previous form invoked without
+    # either and exited non-zero. v1.2.0 fix.
     fanout: list[tuple[str, list[str], int]] = [
         ("bootstrap_check",     ["python", "_tools/cex_bootstrap.py", "--check"],                                  8),
         ("doctor_quick",        ["python", "_tools/cex_doctor.py"],                                                10),
-        ("quota_cache",         ["python", "_tools/cex_quota_check.py", "--cache", "--use-cache", "300"],          12),
+        ("quota_cache",         ["python", "_tools/cex_quota_check.py", "--all", "--cache", "--use-cache", "300"], 12),
         ("intent_warmup",       ["python", "_tools/cex_intent_resolver.py", "--test"],                             8),
         ("capability_refresh",  ["python", "_tools/cex_capability_index.py", "--dry-run"],                         10),
         ("8f_enforcer_session", ["python", "_tools/cex_8f_enforcer.py", "--session", "new"],                       10),
     ]
     for name, cmd, t in fanout:
-        # Skip if tool missing (e.g., cex_8f_enforcer.py is Wave 7 work, may not exist)
+        # Skip if tool missing (defensive -- pre-Wave 7 builds may lack 8f_enforcer)
         if not _tool_exists(cmd[1].split("/")[-1]):
             _log("session-start", {"step": name, "skipped": "tool_missing"})
             continue
-        rc, _ = _run(cmd, timeout=t)
-        _log("session-start", {"step": name, "rc": rc})
+        try:
+            rc, _ = _run(cmd, timeout=t)
+            _log("session-start", {"step": name, "rc": rc, "degraded": rc != 0})
+        except Exception as exc:
+            # Never propagate sub-tool failures; log and continue.
+            _log("session-start", {"step": name, "skipped": "exception", "reason": str(exc)[:200]})
     return 0
 
 

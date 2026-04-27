@@ -28,6 +28,32 @@ function Resolve-NucleusModel {
         [string]$CexRoot
     )
 
+    # --- Boot pipeline (primary) ---
+    # Tries cex_boot_pipeline.py for full resolution chain (intent resolver,
+    # router_v2, preflight cache, boot_log audit). On any failure, falls
+    # through to the legacy YAML regex parser below. Boot must NEVER break.
+    # v1.1.0: previously only n07 called the pipeline; n01-n06 bypassed it.
+    if (-not $env:CEX_SKIP_BOOT_PIPELINE) {
+        try {
+            $pipelineJson = python "$CexRoot\_tools\cex_boot_pipeline.py" --nucleus $Nucleus --json 2>$null
+            if ($LASTEXITCODE -eq 0 -and $pipelineJson) {
+                $p = $pipelineJson | ConvertFrom-Json
+                if ($p.model) {
+                    return @{
+                        cli      = if ($p.cli)      { $p.cli }      else { "claude" }
+                        model    = $p.model
+                        context  = if ($p.context)  { [int]$p.context } else { 1000000 }
+                        flags    = if ($p.flags)    { $p.flags }    else { "--dangerously-skip-permissions --permission-mode bypassPermissions" }
+                        mcps     = if ($p.mcps)     { $p.mcps }     else { "" }
+                        settings = if ($p.settings) { $p.settings } else { "" }
+                    }
+                }
+            }
+        } catch {
+            # Pipeline failed (no python, missing deps, etc). Fall through.
+        }
+    }
+
     $yamlPath = Join-Path $CexRoot ".cex\config\nucleus_models.yaml"
     if (-not (Test-Path $yamlPath)) {
         Write-Host "  [WARN] nucleus_models.yaml not found at $yamlPath" -ForegroundColor Yellow

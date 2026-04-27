@@ -6,6 +6,54 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [1.1.0] - 2026-04-27 — Autonomous Tool Wiring
+
+Validates and ships the autowire infrastructure (commit `5f8cb839a`) introduced
+after v1.0.0. PostToolUse fan-out (compile + score + wikilink + lint + 8f_tag),
+SessionStart 6-tool warmup, PreToolUse safety gate, Stop signal, PostCompact
+re-warm, F3b PERSIST sub-step. 22 auto-fire skills + 3 cron workflows
+(hygiene, evolve, taxonomy).
+
+### Fixed (v1.1.0 blockers from REFINE_v1.1 report)
+
+- **SessionStart hook rc=2 (70.8% failure rate)** — `cex_preflight.py --quick` was an
+  invalid flag; replaced with `--stats` (read-only fast path). Each fan-out step
+  now wraps in try/except and logs `degraded: true` instead of propagating
+  non-zero rc upward. Hook itself always returns 0.
+- **Boot pipeline only wired for N07** — `boot/_shared/resolve_model.ps1` now
+  calls `cex_boot_pipeline.py` first (intent resolver -> router_v2 -> preflight
+  cache + boot_log audit), with the legacy YAML regex parser as fallback. All
+  six builder nuclei (N01-N06) + N07 now share the same resolution chain. Set
+  `CEX_SKIP_BOOT_PIPELINE=1` to force legacy path.
+- **`cex_cost_tracker.py` KeyError on empty data** — `roi_delta()` empty path
+  returned wrong schema (key `reduction` instead of `reduction_pct`). Both paths
+  now return identical 4-key dict so `_print_aggregate` and `_print_mission`
+  work on fresh installs with zero cost rows.
+
+### Validated (REFINE_v1.1 mission)
+
+- 1779 PostToolUse events captured during a single 7-minute N07 session — every
+  Write triggers compile -> score + wikilink + lint + 8f_tag fan-out. The
+  autowire is multiplicative: ~50 tool reactions per human action.
+- N04 smoke test PASSED end-to-end: dispatched, produced kc_autonomous_orchestration
+  (3860 words, density 0.92, 15 wikilinks), Stop hook fired with quality_score 9.0,
+  exited cleanly.
+- Wikilink auto-injection confirmed: 6 handoff files received auto-generated
+  `## Related Artifacts` tables with TF-IDF-ranked siblings.
+
+### Known Issues (deferred to 1.2.0)
+
+- `cex_8f_enforcer.py --report` shows 0% F1-F8 compliance because no production
+  code path calls `--mark Fx` during real builds yet. Tool is wired; canonical
+  builders/sub-agents need to inject markers per phase.
+- Skill auto-fire telemetry is not yet captured in `hook_log.jsonl` (skills
+  fire at the LLM layer, not the harness layer).
+- `cex_boot_gen.py` template has pre-existing substitution bug (placeholders
+  like `{nuc_upper}` aren't rendered). Live boot scripts are correct because
+  they were generated before the regression and have been edited since.
+
+---
+
 ## [1.0.0] - 2026-04-27 — Initial Open Source Release
 
 The X in CEX is a variable. Fill it with your identity.
@@ -93,4 +141,5 @@ The X in CEX is a variable. Fill it with your identity.
 
 ---
 
+[1.1.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.1.0
 [1.0.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.0.0
