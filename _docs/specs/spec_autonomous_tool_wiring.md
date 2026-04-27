@@ -181,6 +181,40 @@ This shifts 8F from "rule the LLM should follow" to "rule the system measures an
 | CREATE | `docs/AUTONOMOUS_FLOW.md` | context_doc | User-facing explainer: "When you type X, what fires automatically." Cover all 4 boot scenarios. Aligned with QUICKSTART.md. |
 | CREATE | `tests/test_autonomous_flow.py` | (pytest) | Smoke tests: open Claude session → verify SessionStart fired → verify intent_resolver in cache → run grid → verify all 5 layer hooks logged events. |
 
+### Wave 9: New Tools to Cover Theoretical Promises — 4 NEW tools (Tier 1)
+
+Audit found 15 tools the CEX theory implies but don't exist. Tier 1 (must-have for autonomous wiring) adds 4 new tools beyond `cex_boot_pipeline.py` (W1) and `cex_8f_enforcer.py` (W7):
+
+| Action | Path | Purpose |
+|--------|------|---------|
+| CREATE | `_tools/cex_hook_compiler.py` (~150 lines) | Compile hook-kind artifacts → `.claude/settings.json` entries + register handler in `cex_hooks_native.py`. Closes the gap where hook-builder produces specs but they don't become running hooks. Makes the autowiring itself follow the typed-knowledge pattern. CLI: `--scope path --apply`. |
+| CREATE | `_tools/cex_template_init.py` (~120 lines) | Detect when user used "Use this template" on GitHub (vs fork or clone) and run first-time setup: prompts for brand identity, generates `.cex/brand/brand_config.yaml`, populates `.cex/instance/instance_config.yaml`, runs initial `cex_doctor`. Triggered by SessionStart hook when `.cex/brand/.bootstrapped` is missing. |
+| CREATE | `_tools/cex_cost_tracker.py` (~180 lines) | Aggregate token + USD costs across all provider calls per session/mission. Reads JSONL log emitted by `cex_router_v2`. Outputs: per-session cost table + per-mission rollup + ROI deltas. README promises "~70% reduction via preflight" -- this tool verifies. CLI: `--session ID --mission NAME --since DATE --json`. |
+| CREATE | `_tools/cex_new_nucleus_scaffold.py` (~200 lines) | Clone N00_genesis archetype + assign sin lens + populate 12 pillar dirs → create N08+ community vertical. Theory says "N08+ are community verticals: clone N00, assign a sin, populate 12 pillars" but no dedicated tool. CLI: `--id n08 --domain healthcare --sin "Compassion Wrath" --apply`. Creates: `N08_healthcare/` with 12 pillar dirs + agent_card + nucleus_def + rules. |
+
+### Wave 10: New Tools (Tier 2 high-value, can defer to v1.2.0) — 4 NEW tools
+
+These cover gaps in operational visibility but don't block autonomous wiring:
+
+| Action | Path | Purpose |
+|--------|------|---------|
+| CREATE | `_tools/cex_runtime_health.py` (~120 lines) | Daemon mode of `cex_quota_check`: continuous probe of all 4 runtimes (Claude/Codex/Gemini/Ollama) every 5min, logs to `.cex/runtime/health.jsonl`. Used by router_v2 to skip dead providers. |
+| CREATE | `_tools/cex_doc_gen.py` (~100 lines) | Auto-generate `docs/cli-reference.md` from `--help` output of every `_tools/cex_*.py`. Replaces manual doc maintenance for 145+ entries. CLI: `--check --apply --tool NAME`. |
+| CREATE | `_tools/cex_skill_sync.py` (~80 lines) | Sync `.claude/skills/*.md` → `.cex/skills/` mirror on every change (currently manual). Triggered by PostToolUse hook on `.claude/skills/*.md` Write. |
+| CREATE | `_tools/cex_compliance_dashboard.py` (~250 lines) | Unified ASCII dashboard: 8F compliance + hygiene drift + quality trends + cost. Reads logs from enforcer + hygiene + score + cost_tracker. Replaces 4 separate report views. CLI: `--web (HTTP) --tsv --since DATE`. |
+
+### Theoretical Tools Identified But Deferred (Tier 3) — 5 NEW tools post-launch
+
+Useful but addressable via extension of existing tools:
+
+| Tool | What it would do | Existing tool to extend instead |
+|------|------------------|-------------------------------|
+| `cex_council_history.py` | Persist council outcomes, trend analysis | Add `--persist` flag to `cex_council.py` |
+| `cex_graph_explorer.py` | Visualize wikilink graph (web/ASCII) | Add `--visualize` to `cex_wikilink.py` |
+| `cex_brand_propagator.py` | Re-propagate brand on config change | Add `--repropagate` to `cex_bootstrap.py` |
+| `cex_taxonomy_diff.py` | Diff kinds_meta.json between versions | Add `--diff` to `cex_kind_register.py` |
+| `cex_artifact_genealogy.py` | Trace builder→artifact provenance | Add `--genealogy` to `cex_8f_tagger.py` |
+
 ## Done When
 
 - [ ] **Wave 1**: `cex_boot_pipeline.py` runs end-to-end on a sample intent; produces resolved env vars
@@ -255,8 +289,11 @@ grep -c "cex_" tests/test_autonomous_flow.py
 | 6 — Skills auto-fire | N04 (knowledge) | 2h | Low | Yes |
 | 7 — 8F enforcement | N03 | 2h | Medium | Yes (just don't read the log) |
 | 8 — Doc + tests | N04 | 1h | Low | Yes |
+| 9 — New Tier-1 tools (4 NEW) | N03 | 2.5h | Low | Yes |
+| 10 — New Tier-2 tools (4 NEW, optional v1.2.0) | N03 | 2h | Low | Yes |
 
-**Sequential total**: ~10h. **Parallelized via /grid**: ~4-5h (waves 1+2 first; 3+4+5+6+7 parallel; 8 last).
+**Sequential total**: ~14.5h (with all 10 waves). **Parallelized via /grid**: ~5-6h (waves 1+2+9 first; 3+4+5+6+7+10 parallel; 8 last).
+**Minimum-viable scope** (waves 1-9 only, defer Wave 10): ~12.5h sequential, ~4-5h parallelized.
 
 ## Out of Scope
 
