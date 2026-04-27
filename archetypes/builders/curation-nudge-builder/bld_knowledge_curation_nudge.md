@@ -95,7 +95,7 @@ Long-term (persistent):
 - `max_per_session` MUST be <= 5 (above 5 saturates user attention budget)
 - `prompt_template` MUST reference `{{observation}}` (generic prompt fails H05)
 - `target_memory.destination` MUST be one of the three canonical sinks
-- Naming pattern: `p11_cn_{{trigger_type}}.yaml` enforced by H02
+- Naming pattern: `p11_cn_`{{trigger_type}}`.yaml` enforced by H02
 - `cadence.min_interval_turns` prevents double-firing within a single burst
 - Tag `hermes_origin` required on all curation_nudge artifacts for provenance tracking
 - `auto_write_if_confirmed: true` is the recommended default; false requires explicit user gesture
@@ -110,4 +110,4 @@ Long-term (persistent):
 | [[kc_curation_nudge]] | sibling | 0.53 |
 | [[p11_mem_curation_nudge]] | downstream | 0.50 |
 | [[n00_curation_nudge_manifest]] | sibling | 0.49 |
-| [[cn_{{trigger}}]] | downstream | 0.48 |
+| [[cn_`{{trigger}}`]] | downstream | 0.48 |

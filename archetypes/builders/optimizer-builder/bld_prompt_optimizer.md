@@ -46,7 +46,7 @@ The optimizer-builder receives a **process description** and produces an `optimi
 3. `{{direction}}` — `minimize` or `maximize`
 4. `{{baseline}}` — optional current measured value under normal operating conditions; if absent, mark as `Configurable`
 5. `{{constraints}}` — optional hard limits optimization must not violate (e.g., "cannot exceed $50/day")
-**Output**: a single `optimizer` artifact at `p11_opt_{{process_slug}}.md` with tripartite thresholds, action catalog, baseline record, risk assessment, and monitoring config.
+**Output**: a single `optimizer` artifact at `p11_opt_`{{process_slug}}`.md` with tripartite thresholds, action catalog, baseline record, risk assessment, and monitoring config.
 **Boundaries**: handles continuous optimization cycles only. Does NOT produce one-time bug fixes (bugloop), passive measurement records (benchmark), pass/fail barriers (quality_gate), or safety constraints (guardrail).
 ## Phases
 ### Phase 1: RESEARCH

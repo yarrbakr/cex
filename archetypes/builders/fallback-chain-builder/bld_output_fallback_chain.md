@@ -50,9 +50,9 @@ density_score: {{0.80_to_1.00}}
 ## Chain
 | Position | Model | Provider | Timeout (ms) | Quality Min | Cost/1M tokens (USD) | Retry |
 |----------|-------|----------|-------------|-------------|---------------------|-------|
-| 1 | `{{primary_model}}` | {{provider_1}} | {{timeout_1}} | {{quality_1}} | {{cost_1}} | `{{retry_1}}` |
-| 2 | `{{fallback_model}}` | {{provider_2}} | {{timeout_2}} | {{quality_2}} | {{cost_2}} | `{{retry_2}}` |
-| 3 | `{{minimum_model}}` | {{provider_3}} | {{timeout_3}} | {{quality_3}} | {{cost_3}} | `{{retry_3}}` |
+| 1 | `{{primary_model}}` | `{{provider_1}}` | `{{timeout_1}}` | `{{quality_1}}` | `{{cost_1}}` | `{{retry_1}}` |
+| 2 | `{{fallback_model}}` | `{{provider_2}}` | `{{timeout_2}}` | `{{quality_2}}` | `{{cost_2}}` | `{{retry_2}}` |
+| 3 | `{{minimum_model}}` | `{{provider_3}}` | `{{timeout_3}}` | `{{quality_3}}` | `{{cost_3}}` | `{{retry_3}}` |
 ## Degradation Logic
 Step transition trigger: {{timeout_exceeded|quality_below_threshold|error_response|rate_limited}}
 Quality evaluation: {{automatic_score|human_review|rubric_check}}
@@ -65,8 +65,8 @@ Cooldown: `{{cooldown_seconds}}` seconds.
 ## Cost Analysis
 | Step | Cost/1M tokens | Expected usage | Projected cost |
 |------|---------------|----------------|----------------|
-| `{{step_1}}` | {{cost_1}} | {{usage_1}} | `{{projected_1}}` |
-| `{{step_2}}` | {{cost_2}} | {{usage_2}} | `{{projected_2}}` |
+| `{{step_1}}` | `{{cost_1}}` | `{{usage_1}}` | `{{projected_1}}` |
+| `{{step_2}}` | `{{cost_2}}` | `{{usage_2}}` | `{{projected_2}}` |
 | Total | - | - | `{{total_projected}}` |
 Ceiling: `{{cost_ceiling_usd}}` USD.
 ## Integration

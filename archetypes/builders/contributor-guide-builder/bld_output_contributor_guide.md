@@ -90,7 +90,7 @@ All code must pass the CI lint gate before a PR is eligible for review.
 ## Commit Messages
 We follow **{{Conventional Commits / Custom spec}}**. Each commit message must have this format:
 ```
-`{{type}}`({{scope}}): `{{short description}}`
+`{{type}}`(`{{scope}}`): `{{short description}}`
 {{optional body: explain why, not what}}
 {{optional footer: references, breaking changes}}
 ```

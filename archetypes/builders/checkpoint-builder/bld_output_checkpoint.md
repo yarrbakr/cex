@@ -58,8 +58,8 @@ error: {{null|"error_message_string"}}
 ## State
 | Key | Type | Size | Description |
 |-----|------|------|-------------|
-| `{{key_1}}` | {{type}} | {{bytes_or_count}} | `{{what_this_value_represents}}` |
-| `{{key_2}}` | {{type}} | {{bytes_or_count}} | `{{what_this_value_represents}}` |
+| `{{key_1}}` | `{{type}}` | `{{bytes_or_count}}` | `{{what_this_value_represents}}` |
+| `{{key_2}}` | `{{type}}` | `{{bytes_or_count}}` | `{{what_this_value_represents}}` |
 Serialization format: {{yaml|json}}
 Total state budget: `{{N}}` bytes (max 2048)
 ## Resume

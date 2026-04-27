@@ -118,8 +118,8 @@ chunk_size_bytes: {{chunk_size}} # Typical: 1024-4096 bytes
 
 | Voice ID | Name | Gender | Accent | MOS | Use Case |
 |---|---|---|---|---|---|
-| `{{voice_id_1}}` | {{voice_name_1}} | {{gender}} | {{accent}} | {{mos}} | `{{use_case}}` |
-| `{{voice_id_2}}` | {{voice_name_2}} | {{gender}} | {{accent}} | {{mos}} | `{{use_case}}` |
+| `{{voice_id_1}}` | `{{voice_name_1}}` | `{{gender}}` | `{{accent}}` | `{{mos}}` | `{{use_case}}` |
+| `{{voice_id_2}}` | `{{voice_name_2}}` | `{{gender}}` | `{{accent}}` | `{{mos}}` | `{{use_case}}` |
 
 ## Latency Optimization
 

@@ -46,7 +46,7 @@ left-to-right into full workflows.
 - `{{name}}`: descriptive name for this primitive instance (e.g. `research_step`, `quality_gate`)
 - `{{inputs}}`: list of typed input fields the primitive consumes
 - `{{outputs}}`: list of typed output fields the primitive produces
-**Output contract**: A single `workflow_primitive` YAML file named `p12_wp_{{type}}.yaml`,
+**Output contract**: A single `workflow_primitive` YAML file named `p12_wp_`{{type}}`.yaml`,
 under 4096 bytes, with type, inputs, outputs, and guard clauses. No full workflow graphs,
 no DAG edges, no signal payloads.
 **Boundaries**:

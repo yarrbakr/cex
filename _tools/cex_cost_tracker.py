@@ -278,6 +278,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Aggregate token + USD costs from cex_router_v2 cost_log.jsonl",
     )
+    # Positional verb (v1.2.0+ canonical form). Flag form preserved below.
+    parser.add_argument("verb", nargs="?", default=None,
+                        choices=("aggregate", "record", "report", "session", "mission"),
+                        help="Subcommand (aliases for --aggregate-30d / --record / etc.)")
     parser.add_argument("--session", default=None, help="Filter by session id")
     parser.add_argument("--mission", default=None, help="Filter by mission name")
     parser.add_argument("--since", default=None,
@@ -297,6 +301,13 @@ def main() -> int:
     parser.add_argument("--json", action="store_true",
                         help="JSON output")
     args = parser.parse_args()
+
+    # Positional verb -> flag dispatch (back-compat: flags still work directly).
+    if args.verb == "aggregate" or args.verb == "report":
+        args.aggregate_30d = True
+    elif args.verb == "record":
+        args.record = True
+    # `session` and `mission` are activated by --session / --mission flag presence.
 
     if args.record:
         if not args.provider or not args.model:

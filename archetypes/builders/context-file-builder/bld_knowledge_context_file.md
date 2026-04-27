@@ -114,5 +114,5 @@ Lower priority number = loads earlier; later (higher number) wins conflicts in s
 | [[kc_context_file]] | sibling | 0.63 |
 | [[context-file-builder]] | related | 0.57 |
 | [[bld_memory_context_file]] | downstream | 0.51 |
-| [[ctx_{{scope}}]] | related | 0.49 |
+| [[ctx_`{{scope}}`]] | related | 0.49 |
 | [[n00_context_file_manifest]] | sibling | 0.47 |

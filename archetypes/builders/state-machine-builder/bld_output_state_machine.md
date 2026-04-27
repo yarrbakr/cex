@@ -57,7 +57,7 @@ tldr: "{{entity}} lifecycle FSM: {{states_count}} states, {{transitions_count}} 
 
 | from_state | event | to_state | guard | action |
 |------------|-------|----------|-------|--------|
-| `{{FROM}}` | {{EVENT}} | `{{TO}}` | {{guard_name()||"-"}} | {{action_name()||"-"}} |
+| `{{FROM}}` | `{{EVENT}}` | `{{TO}}` | {{guard_name()||"-"}} | {{action_name()||"-"}} |
 
 ## Guards
 
@@ -69,7 +69,7 @@ tldr: "{{entity}} lifecycle FSM: {{states_count}} states, {{transitions_count}} 
 
 | Action | Trigger | Effect |
 |--------|---------|--------|
-| {{actionName()}} | `{{from_state}}` -> {{to_state}} | `{{what_happens}}` |
+| {{actionName()}} | `{{from_state}}` -> `{{to_state}}` | `{{what_happens}}` |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

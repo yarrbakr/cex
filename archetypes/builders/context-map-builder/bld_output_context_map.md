@@ -45,26 +45,26 @@ tldr: "{{dense_summary_max_160ch}}"
 
 | Context | Team | Core Domain? | Description |
 |---------|------|-------------|-------------|
-| `{{ContextName1}}` | {{TeamName1}} | {{YES|SUPPORTING|GENERIC}} | `{{one_line_description}}` |
-| `{{ContextName2}}` | {{TeamName2}} | {{YES|SUPPORTING|GENERIC}} | `{{one_line_description}}` |
+| `{{ContextName1}}` | `{{TeamName1}}` | {{YES|SUPPORTING|GENERIC}} | `{{one_line_description}}` |
+| `{{ContextName2}}` | `{{TeamName2}}` | {{YES|SUPPORTING|GENERIC}} | `{{one_line_description}}` |
 
 ## Relationships
 
 | Upstream (U) | Downstream (D) | Pattern | Integration Type | Notes |
 |-------------|----------------|---------|-----------------|-------|
-| `{{ContextA}}` | {{ContextB}} | {{ACL|OHS|Conformist|Partnership|Shared_Kernel|Customer_Supplier}} | {{sync|async|batch}} | `{{brief_note}}` |
+| `{{ContextA}}` | `{{ContextB}}` | {{ACL|OHS|Conformist|Partnership|Shared_Kernel|Customer_Supplier}} | {{sync|async|batch}} | `{{brief_note}}` |
 
 ## Integration Details
 
 | Relationship | Translation Layer | Protocol | Sync/Async |
 |-------------|-----------------|----------|-----------|
-| `{{ContextA}}` -> {{ContextB}} {{Pattern}} | `{{layer_name_or_none}}` | {{REST|Kafka|gRPC|EventBus}} | {{sync|async}} |
+| `{{ContextA}}` -> `{{ContextB}}` `{{Pattern}}` | `{{layer_name_or_none}}` | {{REST|Kafka|gRPC|EventBus}} | {{sync|async}} |
 
 ## Team Coupling
 
 | Relationship | Coupling Level | Risk | Mitigation |
 |-------------|----------------|------|-----------|
-| `{{ContextA}}` -> {{ContextB}} ({{Pattern}}) | {{Low|Medium|High|Very High}} | {{risk_description}} | `{{mitigation_strategy}}` |
+| `{{ContextA}}` -> `{{ContextB}}` (`{{Pattern}}`) | {{Low|Medium|High|Very High}} | `{{risk_description}}` | `{{mitigation_strategy}}` |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

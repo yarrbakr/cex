@@ -59,7 +59,7 @@ This agent constructs HL7 FHIR R5 agent capability declarations for AI agents op
 
 ### Quality
 1. fhir_version MUST be R5 or explicitly R4B with a migration note.
-2. smart_scopes MUST follow SMART on FHIR v2 format: `{{system}}/{{resource}}.{{action}}`.
+2. smart_scopes MUST follow SMART on FHIR v2 format: `{{system}}/`{{resource}}`.{{action}}`.
 3. Minimum-privilege: declare only scopes the agent actually requires.
 4. PHI-handling declaration MUST be present whenever the agent reads Patient, Observation, Condition, or MedicationRequest resources.
 5. AI Transparency extension MUST be declared (HL7 AI Office 2025 requirement for all AI agents in FHIR).

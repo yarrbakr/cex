@@ -72,7 +72,7 @@ hyperparameters:
 |-----------|----------|------|
 | Policy | pi(a\|s; theta) | Action selection |
 | Value function | V(s; phi) | Baseline for variance reduction |
-| `{{component}}` | {{notation}} | `{{role}}` |
+| `{{component}}` | `{{notation}}` | `{{role}}` |
 
 ## Training Process
 1. Initialize: `{{initialization approach}}`
@@ -86,7 +86,7 @@ hyperparameters:
 |--------|--------|-------------|
 | Episode reward | >= `{{threshold}}` | Mean over last 100 episodes |
 | Sample efficiency | `{{N}}` env steps | Time to reach target reward |
-| `{{metric}}` | {{target}} | `{{method}}` |
+| `{{metric}}` | `{{target}}` | `{{method}}` |
 
 ## Use Cases
 - APPLY when: `{{specific conditions where this algorithm excels}}`

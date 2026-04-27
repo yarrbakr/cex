@@ -70,11 +70,11 @@ representations:
 ### `{{VALUE_3}}`
 `{{description_of_this_value_and_when_to_use_it}}`
 ## Usage
-JSON Schema: `{"enum": [{{quoted_values_csv}}]}`
-Pydantic: `class {{PydanticEnumClassName}}(str, Enum): {{VALUE_1}} = "{{VALUE_1}}"`
-Zod: `z.enum([{{quoted_values_csv}}])`
-GraphQL: `enum {{GraphQLEnumName}} { {{VALUES_SPACE_SEPARATED}} }`
-TypeScript: `type {{TypeName}} = {{quoted_values_pipe_separated}};`
+JSON Schema: `{"enum": [`{{quoted_values_csv}}`]}`
+Pydantic: `class `{{PydanticEnumClassName}}`(str, Enum): `{{VALUE_1}}` = "`{{VALUE_1}}`"`
+Zod: `z.enum([`{{quoted_values_csv}}`])`
+GraphQL: `enum `{{GraphQLEnumName}}` { `{{VALUES_SPACE_SEPARATED}}` }`
+TypeScript: `type `{{TypeName}}` = `{{quoted_values_pipe_separated}}`;`
 ## Constraints
 Default: {{default_value_or_"none"}}
 Extensible: {{yes — new values may be added in future versions | no — set is closed}}

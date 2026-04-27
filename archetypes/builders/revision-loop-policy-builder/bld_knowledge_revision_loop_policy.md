@@ -83,7 +83,7 @@ N00_genesis/P01_knowledge/library/kind/kc_revision_loop_policy.md
 - `max_iterations` MUST be a positive integer; default 3 unless scenario override applies
 - `priority_order` MUST contain exactly [security, quality, implementation] in that order
 - `escalation_target` MUST be one of: user, senior_nucleus, freeze
-- `escalation_message_template` MUST reference {{max_iterations}} and `{{failing_gates}}`
+- `escalation_message_template` MUST reference `{{max_iterations}}` and `{{failing_gates}}`
 - `iteration_on_quality_floor` MUST be a float between 0.0 and 10.0 (default 8.5)
 - Per-scenario overrides MUST be a mapping; at minimum include security_critical and documentation
 - Tag `hermes_origin` required on all revision_loop_policy artifacts for multi-agent provenance

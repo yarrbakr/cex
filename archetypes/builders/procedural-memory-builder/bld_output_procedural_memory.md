@@ -58,7 +58,7 @@ reflexion_enabled: {{true_or_false}}
 
 ## Overview
 
-`{{agent_name}}` procedural memory for {{agent_domain}}. Tier: `{{tier}}`.
+`{{agent_name}}` procedural memory for `{{agent_domain}}`. Tier: `{{tier}}`.
 Skill format: `{{skill_format}}`. Reference design: Voyager (Wang 2023) skill library.
 `{{free_tier_note}}`
 
@@ -69,8 +69,8 @@ Skill format: `{{skill_format}}`. Reference design: Voyager (Wang 2023) skill li
 
 | Skill ID | Name | Format | Storage Key | Verification | Tier Required |
 |----------|------|--------|-------------|-------------|---------------|
-| `{{skill_id_1}}` | {{skill_name_1}} | {{skill_format}} | {{namespace_pattern}}.{{task_1}} | {{verification}} | `{{tier_req_1}}` |
-| `{{skill_id_2}}` | {{skill_name_2}} | {{skill_format}} | {{namespace_pattern}}.{{task_2}} | {{verification}} | `{{tier_req_2}}` |
+| `{{skill_id_1}}` | `{{skill_name_1}}` | `{{skill_format}}` | `{{namespace_pattern}}`.`{{task_1}}` | `{{verification}}` | `{{tier_req_1}}` |
+| `{{skill_id_2}}` | `{{skill_name_2}}` | `{{skill_format}}` | `{{namespace_pattern}}`.`{{task_2}}` | `{{verification}}` | `{{tier_req_2}}` |
 
 <!-- Add rows per skill. Remove section entirely for free tier. -->
 

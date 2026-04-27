@@ -25,12 +25,12 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p02_ra_{{role_name}}.md`
+Pattern: `p02_ra_`{{role_name}}`.md`
 Examples: `p02_ra_domain_researcher.md`, `p02_ra_peer_reviewer.md`, `p02_ra_brief_editor.md`, `p02_ra_research_manager.md`
 
 ## Paths
-Artifacts stored in: `P02_model/role_assignments/{{role_name}}.md`
-Compiled YAML: `P02_model/role_assignments/compiled/{{role_name}}.yaml`
+Artifacts stored in: `P02_model/role_assignments/`{{role_name}}`.md`
+Compiled YAML: `P02_model/role_assignments/compiled/`{{role_name}}`.yaml`
 Index entry: `.cex/indices/roles.json`
 
 ## Limits

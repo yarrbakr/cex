@@ -55,8 +55,8 @@ tags: [{{tags}}]
 ## 5. Results
 | Metric | Target | Observed |
 |--------|--------|----------|
-| `{{metric_1}}` | {{target_1}} | `{{actual_1}}` |
-| `{{metric_2}}` | {{target_2}} | `{{actual_2}}` |
+| `{{metric_1}}` | `{{target_1}}` | `{{actual_1}}` |
+| `{{metric_2}}` | `{{target_2}}` | `{{actual_2}}` |
 
 ## 6. Analysis
 `{{interpretation_of_observed_data}}`

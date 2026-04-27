@@ -850,6 +850,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="CEX Preflight -- hybrid local/cloud context pre-compiler"
     )
+    # Positional verb (v1.2.0+ canonical form). Flag form preserved.
+    parser.add_argument("verb", nargs="?", default=None,
+                        choices=("stats", "clean", "compile", "phase0"),
+                        help="Subcommand (aliases for --stats / --clean / "
+                             "--compress-boot / --phase0)")
     parser.add_argument("--nucleus", "-n", help="Nucleus ID (e.g., n03)")
     parser.add_argument("--task", "-t", help="Task description")
     parser.add_argument("--kind", "-k", help="CEX kind (e.g., agent, knowledge_card)")
@@ -869,6 +874,16 @@ def main() -> int:
     parser.add_argument("--in-place", action="store_true",
                         help="With --compress-boot: rewrite source files (DESTRUCTIVE)")
     args = parser.parse_args()
+
+    # Positional verb -> activate equivalent flag.
+    if args.verb == "stats":
+        args.stats = True
+    elif args.verb == "clean":
+        args.clean = True
+    elif args.verb == "compile":
+        args.compress_boot = True
+    elif args.verb == "phase0":
+        args.phase0 = True
 
     # Compress-boot mode: thin pass-through to cex_compress.py
     if args.compress_boot:

@@ -112,8 +112,8 @@ Credential env var: `OPENAI_API_KEY`
 ## Input/Output Format
 - Input format: JSONL -- each line: `{"custom_id": "doc-001", "method": "POST", "url": "/v1/chat/completions", "body": {...}}`
 - Output format: JSONL -- each line: `{"id": "batch_req_...", "custom_id": "doc-001", "response": {...}, "error": null}`
-- Input path: `s3://batch-jobs/input/doc_classifier_{{date}}.jsonl`
-- Output path: `s3://batch-jobs/output/doc_classifier_{{date}}.jsonl`
+- Input path: `s3://batch-jobs/input/doc_classifier_`{{date}}`.jsonl`
+- Output path: `s3://batch-jobs/output/doc_classifier_`{{date}}`.jsonl`
 WHY THIS IS GOLDEN:
 - quality: null (H05 pass)
 - id matches p09_bc_ pattern (H02 pass)

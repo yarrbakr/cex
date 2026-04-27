@@ -56,7 +56,7 @@ The parser-builder receives a **raw input sample** and a **list of target fields
 - `{{target_fields}}` — named list of fields with expected type: e.g., `id: integer, title: string, price: float`
 - `{{consumer}}` — who/what receives the parsed output (e.g., "pricing API endpoint", "product database table")
 - `{{error_strategy}}` — one of: `skip` (default), `default`, `fail`, `retry`
-**Output**: a single `parser` artifact at `p05_parser_{{domain}}_{{input_format}}.md` with extraction rules, normalization pipeline, error handling config, and test vectors.
+**Output**: a single `parser` artifact at `p05_parser_`{{domain}}`_`{{input_format}}`.md` with extraction rules, normalization pipeline, error handling config, and test vectors.
 **Boundaries**: defines extraction logic only. Does NOT format output for display (formatter-builder), validate business rules on extracted values (validator-builder), or define naming conventions (naming-rule-builder).
 ## Phases
 ### Phase 1: RESEARCH
@@ -67,7 +67,7 @@ The parser-builder receives a **raw input sample** and a **list of target fields
    - `html`: CSS selectors (e.g., `div.product-title > span`) or XPath
    - `csv`: column index or header name
    - `xml` / `yaml`: XPath or key path
-2. Collect and inspect `{{raw_sample}}`. For each field in {{target_fields}}, locate the extraction point in the sample. Note whether the field is always present, sometimes present, or never guaranteed (`required` / `optional` / `conditional`).
+2. Collect and inspect `{{raw_sample}}`. For each field in `{{target_fields}}`, locate the extraction point in the sample. Note whether the field is always present, sometimes present, or never guaranteed (`required` / `optional` / `conditional`).
 3. Identify structural variations across samples (if multiple provided): field absent, nested differently, value encoded differently (ISO date vs Unix timestamp, string int vs integer).
 4. Determine normalization needs per field: trim whitespace, lowercase, type casting, date parsing, HTML entity decode, currency symbol strip, split to list.
 5. Confirm `{{error_strategy}}`. Default to `skip` if not specified:
@@ -75,7 +75,7 @@ The parser-builder receives a **raw input sample** and a **list of target fields
    - `default`: substitute configured default value
    - `fail`: raise extraction error with field name in message
    - `retry`: re-attempt with fallback rule before failing
-6. Search for existing parsers via brain_query [IF MCP]: `parser {{input_format}} {{domain}}`. Avoid duplicates; if found, determine whether an update is needed.
+6. Search for existing parsers via brain_query [IF MCP]: `parser `{{input_format}}` {{domain}}`. Avoid duplicates; if found, determine whether an update is needed.
 **Exit**: every target field has an identified extraction point, presence guarantee, and normalization plan. `{{error_strategy}}` is confirmed.
 ### Phase 2: COMPOSE
 **Goal**: Write all extraction rules, normalization steps, test vectors, and complete artifact body.

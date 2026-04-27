@@ -53,11 +53,11 @@ key_insights: "{{top_differentiator_one_sentence}}"
 ## Feature Parity Grid
 <!-- Rows = capabilities, Cols = us + competitors. Use: Yes / No / Partial / Roadmap -->
 
-| Capability | `{{our_product}}` | {{competitor_1}} | {{competitor_2}} | `{{competitor_3}}` | Notes |
+| Capability | `{{our_product}}` | `{{competitor_1}}` | `{{competitor_2}}` | `{{competitor_3}}` | Notes |
 |------------|-----------------|------------------|------------------|------------------|-------|
-| `{{feature_1}}` | {{val}} | {{val}} | {{val}} | {{val}} | `{{note}}` |
-| `{{feature_2}}` | {{val}} | {{val}} | {{val}} | {{val}} | `{{note}}` |
-| `{{feature_3}}` | {{val}} | {{val}} | {{val}} | {{val}} | `{{note}}` |
+| `{{feature_1}}` | `{{val}}` | `{{val}}` | `{{val}}` | `{{val}}` | `{{note}}` |
+| `{{feature_2}}` | `{{val}}` | `{{val}}` | `{{val}}` | `{{val}}` | `{{note}}` |
+| `{{feature_3}}` | `{{val}}` | `{{val}}` | `{{val}}` | `{{val}}` | `{{note}}` |
 
 <!-- feature_n: specific capability, not vague category -->
 <!-- val: Yes / No / Partial / Roadmap (Q`{{quarter}}` `{{year}}`) -->
@@ -67,20 +67,20 @@ key_insights: "{{top_differentiator_one_sentence}}"
 
 | Vendor | Ability to Execute (1-5) | Completeness of Vision (1-5) | Quadrant |
 |--------|--------------------------|------------------------------|----------|
-| `{{our_product}}` | {{score}} | `{{score}}` | {{Leaders/Challengers/Visionaries/Niche}} |
-| `{{competitor_1}}` | {{score}} | {{score}} | `{{quadrant}}` |
-| `{{competitor_2}}` | {{score}} | {{score}} | `{{quadrant}}` |
+| `{{our_product}}` | `{{score}}` | `{{score}}` | {{Leaders/Challengers/Visionaries/Niche}} |
+| `{{competitor_1}}` | `{{score}}` | `{{score}}` | `{{quadrant}}` |
+| `{{competitor_2}}` | `{{score}}` | `{{score}}` | `{{quadrant}}` |
 
 ## Battle Card: Us vs `{{primary_competitor}}`
 <!-- Sales-ready, one-competitor-at-a-time comparison -->
 
 | Dimension | `{{our_product}}` | `{{primary_competitor}}` | Win Reason |
 |-----------|-----------------|------------------------|------------|
-| `{{capability_1}}` | {{our_strength}} | {{their_weakness}} | `{{why_we_win}}` |
-| `{{capability_2}}` | {{our_strength}} | {{their_weakness}} | `{{why_we_win}}` |
-| Pricing | `{{our_pricing}}` | {{their_pricing}} | `{{pricing_rationale}}` |
-| Support | `{{our_support}}` | {{their_support}} | `{{support_rationale}}` |
-| Integrations | `{{our_count}}`+ | {{their_count}}+ | `{{integration_rationale}}` |
+| `{{capability_1}}` | `{{our_strength}}` | `{{their_weakness}}` | `{{why_we_win}}` |
+| `{{capability_2}}` | `{{our_strength}}` | `{{their_weakness}}` | `{{why_we_win}}` |
+| Pricing | `{{our_pricing}}` | `{{their_pricing}}` | `{{pricing_rationale}}` |
+| Support | `{{our_support}}` | `{{their_support}}` | `{{support_rationale}}` |
+| Integrations | `{{our_count}}`+ | `{{their_count}}`+ | `{{integration_rationale}}` |
 
 **Their likely objection:** "`{{competitor_objection}}`"
 **Our counter:** "`{{objection_counter}}`"
@@ -88,9 +88,9 @@ key_insights: "{{top_differentiator_one_sentence}}"
 ## Pricing Comparison
 | Vendor | Entry Tier | Mid Tier | Enterprise | Pricing Model |
 |--------|-----------|----------|------------|---------------|
-| `{{our_product}}` | {{price}} | {{price}} | `{{price}}` | {{per_user/flat/usage}} |
-| `{{competitor_1}}` | {{price}} | {{price}} | {{price}} | `{{model}}` |
-| `{{competitor_2}}` | {{price}} | {{price}} | {{price}} | `{{model}}` |
+| `{{our_product}}` | `{{price}}` | `{{price}}` | `{{price}}` | {{per_user/flat/usage}} |
+| `{{competitor_1}}` | `{{price}}` | `{{price}}` | `{{price}}` | `{{model}}` |
+| `{{competitor_2}}` | `{{price}}` | `{{price}}` | `{{price}}` | `{{model}}` |
 
 ## Strategic Insights
 **Our top differentiators:**

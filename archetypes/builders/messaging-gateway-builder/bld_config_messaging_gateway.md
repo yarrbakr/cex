@@ -80,7 +80,7 @@ Mirror nuclei MUST NOT change:
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
 | [[bld_schema_messaging_gateway]] | upstream | 0.39 |
-| [[p04_mg_{{platform}}]] | upstream | 0.36 |
+| [[p04_mg_`{{platform}}`]] | upstream | 0.36 |
 | [[bld_instruction_messaging_gateway]] | upstream | 0.35 |
 | [[n00_messaging_gateway_manifest]] | upstream | 0.35 |
 | [[bld_output_template_messaging_gateway]] | upstream | 0.34 |

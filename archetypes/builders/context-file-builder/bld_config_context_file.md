@@ -53,8 +53,8 @@ Rule: id MUST equal filename stem (without .md extension).
 | global | project root or `.cex/config/global_context.md` |
 | workspace | project root (CLAUDE.md equivalent): `workspace_context.md` or `CLAUDE.md` |
 | nucleus | `N0X_{domain}/P03_prompt/ctx_n0X_nucleus.md` |
-| session | `.cex/runtime/sessions/ctx_{{session_id}}.md` (ephemeral) |
-Compiled: `{same_dir}/compiled/ctx_{{scope_slug}}.yaml`
+| session | `.cex/runtime/sessions/ctx_`{{session_id}}`.md` (ephemeral) |
+Compiled: `{same_dir}/compiled/ctx_`{{scope_slug}}`.yaml`
 
 ## Size Limits (aligned with SCHEMA)
 | Scope | Recommended bytes | Max bytes |
@@ -93,7 +93,7 @@ Rule: lower number = loads earlier; higher number = overrides on conflict (last 
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[ctx_{{scope}}]] | upstream | 0.38 |
+| [[ctx_`{{scope}}`]] | upstream | 0.38 |
 | [[kc_context_file]] | upstream | 0.37 |
 | [[bld_schema_context_file]] | upstream | 0.36 |
 | [[bld_knowledge_card_context_file]] | upstream | 0.36 |

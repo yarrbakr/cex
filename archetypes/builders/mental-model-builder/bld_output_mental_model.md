@@ -95,11 +95,11 @@ density_score: {{0.80-1.00}}
 ## Routing Rules
 | Keywords | Action | Confidence |
 |----------|--------|------------|
-| `{{kw_set_1}}` | {{action_1}} | `{{conf_1}}` |
-| `{{kw_set_2}}` | {{action_2}} | `{{conf_2}}` |
-| `{{kw_set_3}}` | {{action_3}} | `{{conf_3}}` |
+| `{{kw_set_1}}` | `{{action_1}}` | `{{conf_1}}` |
+| `{{kw_set_2}}` | `{{action_2}}` | `{{conf_2}}` |
+| `{{kw_set_3}}` | `{{action_3}}` | `{{conf_3}}` |
 ## Decision Tree
-1. IF `{{condition_1}}` THEN {{action_a}} ELSE `{{action_b}}`
+1. IF `{{condition_1}}` THEN `{{action_a}}` ELSE `{{action_b}}`
 2. IF `{{condition_2}}` THEN `{{action_c}}`
 ## Priorities
 1. `{{priority_1}}` (highest)

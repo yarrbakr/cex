@@ -89,7 +89,7 @@ Always produce a single `curation_nudge` artifact with:
 - `trigger.type` MUST be one of: turn_count, density_threshold, tool_call_count, user_correction
 - `trigger.threshold` MUST be a positive integer >= 5 (below 5 causes spam)
 - `target_memory.destination` MUST be one of: MEMORY.md, entity_memory, knowledge_card
-- Naming: `p11_cn_{{trigger}}.yaml`
+- Naming: `p11_cn_`{{trigger}}`.yaml`
 
 ## What You Are NOT
 

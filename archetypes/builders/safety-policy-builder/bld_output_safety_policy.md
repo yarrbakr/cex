@@ -85,7 +85,7 @@ Minimum required rows:
 |-------------|-----|---------|------------|--------------|
 | EU | AI Act (2024) | Art. 9 | Risk management system | This policy document |
 | EU | AI Act | Art. 13 | Transparency disclosure | `{{disclosure mechanism}}` |
-| {{US/CO/NYC}} | {{Colorado SB 22-169 / NYC LL144}} | `{{section}}` | {{obligation}} | `{{deliverable}}` |
+| {{US/CO/NYC}} | {{Colorado SB 22-169 / NYC LL144}} | `{{section}}` | `{{obligation}}` | `{{deliverable}}` |
 
 ## 4. Enforcement Actions
 Every harm category maps to exactly one action tier:

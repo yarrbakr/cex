@@ -80,7 +80,7 @@ description: "{{what_tool_does_max_200ch}}"
 ## Query
 ### Parameters
 1. `query` (string, required): `{{query_description}}`
-2. `max_results` (integer, optional, default: {{N}}): `{{max_results_description}}`
+2. `max_results` (integer, optional, default: `{{N}}`): `{{max_results_description}}`
 3. `search_type` (enum, optional): `{{search_type_options}}`
 ### Filtering
 1. Date range: `{{date_filtering_description}}`

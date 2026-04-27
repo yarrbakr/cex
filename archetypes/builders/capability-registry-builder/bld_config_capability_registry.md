@@ -24,7 +24,7 @@ related:
   - bld_output_template_capability_registry
 ---
 ## Naming Convention
-Pattern: `p08_cr_{{registry_name}}.md`
+Pattern: `p08_cr_`{{registry_name}}`.md`
 Examples:
 - `p08_cr_builder_sub_agents.md` -- full index of .claude/agents/
 - `p08_cr_nucleus_domain_agents.md` -- all N0x_*/agents/ entries
@@ -33,7 +33,7 @@ Examples:
 - `p08_cr_knowledge_domain.md` -- scoped to knowledge/RAG agents
 
 ## Paths
-Artifacts stored in: `P08_architecture/registries/p08_cr_{{registry_name}}.md`
+Artifacts stored in: `P08_architecture/registries/p08_cr_`{{registry_name}}`.md`
 Builder ISOs stored in: `archetypes/builders/capability-registry-builder/`
 Sub-agent definition: `.claude/agents/capability-registry-builder.md`
 

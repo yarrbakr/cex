@@ -128,7 +128,7 @@ python _tools/cex_score.py --apply --verbose p10_lr_daemon_builder.md
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
 | [[bld_knowledge_card_daemon]] | upstream | 0.32 |
-| [[p04_daemon_{{NAME_SLUG}}]] | upstream | 0.32 |
+| [[p04_daemon_`{{NAME_SLUG}}`]] | upstream | 0.32 |
 | [[bld_instruction_daemon]] | upstream | 0.31 |
 | [[bld_tools_memory_type]] | upstream | 0.29 |
 | [[p11_qg_daemon]] | downstream | 0.28 |

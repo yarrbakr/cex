@@ -75,8 +75,8 @@ Rationale: `{{why_this_test_for_this_feature_type}}`
 ## Thresholds
 | Level | Value | Interpretation | Action |
 |-------|-------|---------------|--------|
-| Warning | `{{float}}` | {{what_this_score_means}} | `{{alert_and_investigate}}` |
-| Critical | `{{float}}` | {{what_this_score_means}} | `{{alert_and_retrain}}` |
+| Warning | `{{float}}` | `{{what_this_score_means}}` | `{{alert_and_investigate}}` |
+| Critical | `{{float}}` | `{{what_this_score_means}}` | `{{alert_and_retrain}}` |
 
 ## Alert Rule
 Destination: `{{destination}}`

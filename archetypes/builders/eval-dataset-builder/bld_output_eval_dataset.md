@@ -75,12 +75,12 @@ refresh_cadence: "{{weekly|monthly|on-demand|frozen}}"
 ### input
 Type: {{string|dict}}
 `{{description_of_what_input_contains}}`
-Example: `"{{example_input_value}}"`
+Example: `"`{{example_input_value}}`"`
 
 ### expected_output
 Type: {{string|list|dict}}
 `{{description_of_ground_truth_format}}`
-Example: `"{{example_expected_output_value}}"`
+Example: `"`{{example_expected_output_value}}`"`
 
 ### `{{optional_metadata_field}}`
 Type: {{dict|string|enum}}
@@ -90,9 +90,9 @@ Values: `{{enum_values_or_schema}}`
 ## Splits
 | Split | Percentage | Cases | Rationale |
 |-------|-----------|-------|-----------|
-| `{{train}}` | {{0-100}}% | {{n}} | `{{why_this_split_exists}}` |
+| `{{train}}` | {{0-100}}% | `{{n}}` | `{{why_this_split_exists}}` |
 | test | {{0-100}}% | `{{n}}` | `{{why_this_split_exists}}` |
-| `{{val}}` | {{0-100}}% | {{n}} | `{{why_this_split_exists}}` |
+| `{{val}}` | {{0-100}}% | `{{n}}` | `{{why_this_split_exists}}` |
 Total: 100% (`{{total_cases}}` cases)
 Split rationale: `{{why_these_percentages_were_chosen}}`
 

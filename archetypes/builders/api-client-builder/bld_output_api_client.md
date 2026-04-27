@@ -65,15 +65,15 @@ caching: "{{cache_strategy}}"
 `{{who_consumes_it_and_primary_use_case}}`
 ## Endpoints
 ### `{{endpoint_name_1}}`
-`{{METHOD}}` {{path}} — `{{endpoint_description}}`
+`{{METHOD}}` `{{path}}` — `{{endpoint_description}}`
 Parameters:
-1. `{{param_1}}` ({{type}}, {{required|optional}}): `{{param_description}}`
-2. `{{param_2}}` ({{type}}, {{required|optional}}): `{{param_description}}`
+1. `{{param_1}}` (`{{type}}`, {{required|optional}}): `{{param_description}}`
+2. `{{param_2}}` (`{{type}}`, {{required|optional}}): `{{param_description}}`
 Returns: `{{return_description}}`
 ### `{{endpoint_name_2}}`
-`{{METHOD}}` {{path}} — `{{endpoint_description}}`
+`{{METHOD}}` `{{path}}` — `{{endpoint_description}}`
 Parameters:
-- `{{param_1}}` ({{type}}, {{required|optional}}): `{{param_description}}`
+- `{{param_1}}` (`{{type}}`, {{required|optional}}): `{{param_description}}`
 
 Returns: `{{return_description}}`
 ## Auth & Config
@@ -81,8 +81,8 @@ Base URL: `{{base_url}}`
 Auth: `{{auth_method_and_header_format}}`
 Headers: `{{required_headers}}`
 ## Error Handling
-1. `{{error_code}}`: {{description}} — `{{retry_behavior}}`
-2. `{{error_code}}`: {{description}} — `{{retry_behavior}}`
+1. `{{error_code}}`: `{{description}}` — `{{retry_behavior}}`
+2. `{{error_code}}`: `{{description}}` — `{{retry_behavior}}`
 
 ## Properties
 

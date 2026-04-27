@@ -25,7 +25,7 @@ related:
 ---
 # Output Template: handoff
 Naming pattern: `p12_ho_{task}.md`
-Filename: `p12_ho_{{task_slug}}.md`
+Filename: `p12_ho_`{{task_slug}}`.md`
 ```yaml
 id: p12_ho_{{task_slug}}
 kind: handoff
@@ -59,7 +59,7 @@ linked_artifacts:
   primary: "{{primary_ref_or_omit}}"
   related: [{{related_refs_or_omit}}]
 ```
-# `{{AGENT_GROUP}}` — {{MISSION}}: `{{Title}}`
+# `{{AGENT_GROUP}}` — `{{MISSION}}`: `{{Title}}`
 **`{{Autonomy}}` Autonomy** | **Quality `{{quality_target}}`+**
 **REGRA: Commit and signal ANTES de qualquer pausa.**
 ## Context

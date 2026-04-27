@@ -52,8 +52,8 @@ density_score: {{0.80_to_1.00}}
 ## Routes
 | Pattern | Destination | Priority | Confidence Min | Conditions |
 |---------|-------------|----------|----------------|------------|
-| `{{pattern_1}}` | {{destination_1}} | {{1-100}} | {{0.0-1.0}} | `{{conditions_or_dash}}` |
-| `{{pattern_2}}` | {{destination_2}} | {{1-100}} | {{0.0-1.0}} | `{{conditions_or_dash}}` |
+| `{{pattern_1}}` | `{{destination_1}}` | {{1-100}} | {{0.0-1.0}} | `{{conditions_or_dash}}` |
+| `{{pattern_2}}` | `{{destination_2}}` | {{1-100}} | {{0.0-1.0}} | `{{conditions_or_dash}}` |
 ## Decision Logic
 Algorithm: {{priority_first|confidence_weighted|load_balanced}}
 Tie-breaking: {{highest_priority|most_specific_pattern|round_robin}}

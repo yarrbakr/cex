@@ -84,6 +84,6 @@ python _tools/cex_score.py --apply bld-config-smoke-eval.md
 |----------|-------------|-------|
 | [[bld_knowledge_card_smoke_eval]] | upstream | 0.41 |
 | [[smoke-eval-builder]] | upstream | 0.41 |
-| [[p07_se_{{SCOPE_SLUG}}]] | upstream | 0.38 |
+| [[p07_se_`{{SCOPE_SLUG}}`]] | upstream | 0.38 |
 | [[bld_memory_smoke_eval]] | downstream | 0.37 |
 | [[bld_collaboration_smoke_eval]] | upstream | 0.37 |

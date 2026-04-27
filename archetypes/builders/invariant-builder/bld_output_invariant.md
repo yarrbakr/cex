@@ -29,7 +29,7 @@ updated: "{{YYYY-MM-DD}}"
 author: "`{{who_produced}}`"
 domain: "`{{domain}}`"
 quality: null
-tags: [`{{tag_1}}`, {{tag_2}}, `{{tag_3}}`]
+tags: [`{{tag_1}}`, `{{tag_2}}`, `{{tag_3}}`]
 tldr: "`{{dense_summary_max_160ch}}`"
 number: `{{integer}}`
 statement: "`{{imperative_rule_one_sentence}}`"
@@ -38,7 +38,7 @@ enforcement: "`{{how_violation_detected}}`"
 scope: "{{system|agent_group|domain}}"
 exceptions: [`{{exception_1_or_empty}}`]
 priority: `{{integer_1_to_10}}`
-keywords: [`{{keyword_1}}`, {{keyword_2}}, `{{keyword_3}}`]
+keywords: [`{{keyword_1}}`, `{{keyword_2}}`, `{{keyword_3}}`]
 ---
 
 ## Statement
@@ -96,5 +96,5 @@ python _tools/cex_score.py --apply bld-output-template-invariant.md
 | [[bld_output_template_axiom]] | sibling | 0.36 |
 | [[bld_knowledge_card_invariant]] | related | 0.35 |
 | [[bld_schema_invariant]] | related | 0.35 |
-| [[p08_law_{{NUMBER}}]] | related | 0.31 |
+| [[p08_law_`{{NUMBER}}`]] | related | 0.31 |
 | [[p03_ins_law]] | related | 0.31 |

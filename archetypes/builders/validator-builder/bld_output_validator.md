@@ -80,8 +80,8 @@ density_score: {{0.80_to_1.00}}
 ## Conditions
 | # | Field | Operator | Value | Target |
 |---|-------|----------|-------|--------|
-| 1 | `{{field}}` | {{op}} | {{val}} | `{{target}}` |
-| 2 | `{{field}}` | {{op}} | {{val}} | `{{target}}` |
+| 1 | `{{field}}` | `{{op}}` | `{{val}}` | `{{target}}` |
+| 2 | `{{field}}` | `{{op}}` | `{{val}}` | `{{target}}` |
 ## Error Handling
 1. **Message**: `{{error_message}}`
 2. **Severity**: `{{severity}}`

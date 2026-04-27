@@ -44,7 +44,7 @@ related:
 10. Write `termination_criteria` as three conditions: success, failure, timeout.
 
 ## Phase 3: VALIDATE
-- [ ] charter_id present and unique (pattern: `p12_tc_{{mission}}_v{{n}}`).
+- [ ] charter_id present and unique (pattern: `p12_tc_`{{mission}}`_v{{n}}`).
 - [ ] crew_template_ref resolves to an existing template file.
 - [ ] mission_statement is one sentence, action-oriented, includes deadline.
 - [ ] deliverables list has at least one entry with kind and path.

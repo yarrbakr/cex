@@ -78,7 +78,7 @@ target_entity: "{{GPU cluster|edge node|serverless function|...}}"
 ## Parameters
 | Parameter | Type | Default | Range | Notes |
 |-----------|------|---------|-------|-------|
-| `{{param}}` | float | {{default}} | [{{min}}, {{max}}] | `{{tuning guidance}}` |
+| `{{param}}` | float | `{{default}}` | [`{{min}}`, `{{max}}`] | `{{tuning guidance}}` |
 | timeout_ms | int | 500 | [50, 5000] | Hard SLA cutoff |
 
 ## Constraints

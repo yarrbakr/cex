@@ -55,7 +55,7 @@ consolidation_enabled: {{true_or_false}}
 
 ## Overview
 
-`{{agent_name}}` memory architecture for {{agent_domain}}. Active layers: `{{active_layers}}`.
+`{{agent_name}}` memory architecture for `{{agent_domain}}`. Active layers: `{{active_layers}}`.
 Commercial tier: `{{tier}}`. Reference design: `{{reference_system}}`.
 
 ## Memory Layer Definitions
@@ -63,7 +63,7 @@ Commercial tier: `{{tier}}`. Reference design: `{{reference_system}}`.
 | Layer | Backend | Retention | Tier Required | Notes |
 |-------|---------|-----------|---------------|-------|
 | Working | In-context (`{{context_window_size}}` tokens) | Session only | Free | Always active |
-| Episodic | `{{episodic_backend}}` | {{episodic_retention_days}} days | Pro | `{{episodic_notes}}` |
+| Episodic | `{{episodic_backend}}` | `{{episodic_retention_days}}` days | Pro | `{{episodic_notes}}` |
 | Semantic | `{{semantic_backend}}` | Persistent | Pro | `{{semantic_notes}}` |
 | Procedural | `{{procedural_backend}}` | Persistent | Pro | `{{procedural_notes}}` |
 
@@ -123,7 +123,7 @@ Commercial tier: `{{tier}}`. Reference design: `{{reference_system}}`.
 
 | Feature | Free | Pro | Enterprise |
 |---------|------|-----|------------|
-| Working memory | `{{free_context_tokens}}` tokens | {{pro_context_tokens}} tokens | `{{enterprise_context_tokens}}` tokens |
+| Working memory | `{{free_context_tokens}}` tokens | `{{pro_context_tokens}}` tokens | `{{enterprise_context_tokens}}` tokens |
 | Episodic memory | None | Last `{{pro_episodic_sessions}}` sessions | Unlimited + searchable |
 | Semantic memory | None | Auto-extraction | Full knowledge graph |
 | Procedural memory | None | Shared skill library | Versioned + team-scoped |

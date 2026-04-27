@@ -79,17 +79,17 @@ extraction_prompt: "{{prompt_reference_or_short_description}}"
 
 | Name | Description | Extraction Hint | Examples |
 |------|-------------|----------------|----------|
-| `{{EntityType1}}` | {{what_this_entity_represents}} | {{phrase_or_pattern_in_text}} | {{ex1}}, `{{ex2}}` |
-| `{{EntityType2}}` | {{what_this_entity_represents}} | {{phrase_or_pattern_in_text}} | {{ex1}}, `{{ex2}}` |
-| `{{EntityType3}}` | {{what_this_entity_represents}} | {{phrase_or_pattern_in_text}} | {{ex1}}, `{{ex2}}` |
+| `{{EntityType1}}` | `{{what_this_entity_represents}}` | `{{phrase_or_pattern_in_text}}` | `{{ex1}}`, `{{ex2}}` |
+| `{{EntityType2}}` | `{{what_this_entity_represents}}` | `{{phrase_or_pattern_in_text}}` | `{{ex1}}`, `{{ex2}}` |
+| `{{EntityType3}}` | `{{what_this_entity_represents}}` | `{{phrase_or_pattern_in_text}}` | `{{ex1}}`, `{{ex2}}` |
 
 ## Relation Types
 
 | Name | Source Type | Target Type | Description | Directionality |
 |------|-------------|-------------|-------------|----------------|
-| `{{relation_type_1}}` | {{EntityType}} | {{EntityType}} | `{{what_relation_means}}` | directed |
-| `{{relation_type_2}}` | {{EntityType}} | {{EntityType}} | `{{what_relation_means}}` | directed |
-| `{{relation_type_3}}` | {{EntityType}} | {{EntityType}} | `{{what_relation_means}}` | undirected |
+| `{{relation_type_1}}` | `{{EntityType}}` | `{{EntityType}}` | `{{what_relation_means}}` | directed |
+| `{{relation_type_2}}` | `{{EntityType}}` | `{{EntityType}}` | `{{what_relation_means}}` | directed |
+| `{{relation_type_3}}` | `{{EntityType}}` | `{{EntityType}}` | `{{what_relation_means}}` | undirected |
 
 ## Extraction Config
 

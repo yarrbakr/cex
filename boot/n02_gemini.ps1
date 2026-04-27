@@ -3,6 +3,7 @@
 # Model: gemini-2.5-flash-lite | Handoff suffix: _gemini
 
 . $PSScriptRoot/_shared/vt_enable.ps1  # Enable ANSI/VT for TUI
+. $PSScriptRoot/_shared/emit_exit_signal.ps1
 . $PSScriptRoot/_shared/fix_pathext.ps1  # Guard: .PS1 before .CMD breaks npx-based MCP servers
 $cexRoot = Split-Path -Parent $PSScriptRoot
 $nucleus = "n02"
@@ -103,7 +104,9 @@ $cliArgs = @("--yolo", "--model", "gemini-2.5-flash-lite")
 $cliArgs += "--include-directories", $cexRoot
 
 Set-CexTitle "RUNNING"
+$cex_start_time = Get-Date
 & gemini @cliArgs $initialMsg
 Set-CexTitle "DONE"
 
 exit 0  # auto-close window after task complete (was lingering with -NoExit)
+Emit-ExitSignal -StartTime $cex_start_time

@@ -25,13 +25,13 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p12_pt_{{scenario}}.yaml`
+Pattern: `p12_pt_`{{scenario}}`.yaml`
 Examples: `p12_pt_new_feature.yaml`, `p12_pt_bug_fix_unknown.yaml`, `p12_pt_refactoring.yaml`
 Note: file extension is `.yaml` (not `.md`); pipeline_templates are data artifacts.
 
 ## Paths
-Artifacts stored in: `P12_orchestration/pipelines/p12_pt_{{scenario}}.yaml`
-Compiled JSON: `P12_orchestration/pipelines/compiled/p12_pt_{{scenario}}.json`
+Artifacts stored in: `P12_orchestration/pipelines/p12_pt_`{{scenario}}`.yaml`
+Compiled JSON: `P12_orchestration/pipelines/compiled/p12_pt_`{{scenario}}`.json`
 Index entry: `.cex/indices/pipelines.json`
 
 ## Limits

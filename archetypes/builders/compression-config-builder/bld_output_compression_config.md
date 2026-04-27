@@ -79,11 +79,11 @@ Trigger: `{{trigger_ratio}}` of context window. Target: `{{target_ratio}}` after
 | Message Type | Base Priority | Age Decay | Rationale |
 |-------------|--------------|-----------|-----------|
 | system_prompt | 1.00 | 0.00 | `{{rationale}}` |
-| `{{type}}` | {{priority}} | {{decay}} | `{{rationale}}` |
-| `{{type}}` | {{priority}} | {{decay}} | `{{rationale}}` |
+| `{{type}}` | `{{priority}}` | `{{decay}}` | `{{rationale}}` |
+| `{{type}}` | `{{priority}}` | `{{decay}}` | `{{rationale}}` |
 ## Compression Pipeline
-1. **`{{Stage 1 name}}`** (target: -{{N}}%): `{{description}}`
-2. **`{{Stage 2 name}}`** (target: -{{N}}%): `{{description}}`
+1. **`{{Stage 1 name}}`** (target: -`{{N}}`%): `{{description}}`
+2. **`{{Stage 2 name}}`** (target: -`{{N}}`%): `{{description}}`
 3. **`{{Stage 3 name}}`** (target: remaining): `{{description}}`
 ## References
 - `{{reference_1}}`

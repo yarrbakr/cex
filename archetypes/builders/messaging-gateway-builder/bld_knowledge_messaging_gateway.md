@@ -75,4 +75,4 @@ Minimum acceptable messaging_gateway artifact:
 | [[kc_messaging_gateway]] | sibling | 0.49 |
 | [[n00_messaging_gateway_manifest]] | sibling | 0.43 |
 | [[bld_architecture_messaging_gateway]] | downstream | 0.43 |
-| [[p04_mg_{{platform}}]] | downstream | 0.35 |
+| [[p04_mg_`{{platform}}`]] | downstream | 0.35 |

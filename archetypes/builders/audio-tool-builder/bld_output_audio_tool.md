@@ -72,7 +72,7 @@ provider: "{{primary_provider_name}}"
 `{{who_uses_it_and_primary_use_case}}`
 ## Direction
 `{{direction_processing_flow}}`
-`{{input_payload_description}}` -> {{model_processing_step}} -> `{{output_payload_description}}`
+`{{input_payload_description}}` -> `{{model_processing_step}}` -> `{{output_payload_description}}`
 `{{streaming_note_if_applicable}}`
 ## Models
 | Model | Provider | Accuracy | Latency | Cost |

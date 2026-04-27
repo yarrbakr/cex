@@ -67,8 +67,8 @@ overage_action: {{block|warn|log}}
 ## Budget Catalog
 | Provider | Model | Token Limit | USD Limit | Alert % | Reset | Overage Action |
 |----------|-------|-------------|-----------|---------|-------|----------------|
-| `{{provider_1}}` | {{model_or_star}} | {{tokens_or_null}} | {{usd_or_null}} | {{warn_pct}}% | `{{reset_policy}}` | {{block|warn|log}} |
-| `{{provider_2}}` | {{model_or_star}} | {{tokens_or_null}} | {{usd_or_null}} | {{warn_pct}}% | `{{reset_policy}}` | {{block|warn|log}} |
+| `{{provider_1}}` | `{{model_or_star}}` | `{{tokens_or_null}}` | `{{usd_or_null}}` | `{{warn_pct}}`% | `{{reset_policy}}` | {{block|warn|log}} |
+| `{{provider_2}}` | `{{model_or_star}}` | `{{tokens_or_null}}` | `{{usd_or_null}}` | `{{warn_pct}}`% | `{{reset_policy}}` | {{block|warn|log}} |
 ## Alert Policy
 | Threshold | Level | Channel | Action |
 |-----------|-------|---------|--------|

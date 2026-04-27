@@ -70,9 +70,9 @@ description: "{{what_task_this_serves_max_200ch}}"
 ## Context Slots
 | Slot Name | Type | Purpose | Example Value |
 |-----------|------|---------|--------------|
-| `{{slot_name_1}}` | {{type}} | {{what_this_slot_holds}} | `{{example}}` |
-| `{{slot_name_2}}` | {{type}} | {{what_this_slot_holds}} | `{{example}}` |
-| `{{slot_name_3}}` | {{type}} | {{what_this_slot_holds}} | `{{example}}` |
+| `{{slot_name_1}}` | `{{type}}` | `{{what_this_slot_holds}}` | `{{example}}` |
+| `{{slot_name_2}}` | `{{type}}` | `{{what_this_slot_holds}}` | `{{example}}` |
+| `{{slot_name_3}}` | `{{type}}` | `{{what_this_slot_holds}}` | `{{example}}` |
 
 ## Capacity and Expiry
 Capacity: `{{value}} {{unit}}`

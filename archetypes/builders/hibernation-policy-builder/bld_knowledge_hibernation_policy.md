@@ -63,7 +63,7 @@ python _tools/cex_retriever.py --query "{DOMAIN}"
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
 | [[hibernation-policy-builder]] | downstream | 0.24 |
-| [[hp_{{backend}}]] | downstream | 0.22 |
+| [[hp_`{{backend}}`]] | downstream | 0.22 |
 | [[bld_instruction_kind]] | downstream | 0.22 |
 | [[kc_hibernation_policy]] | sibling | 0.21 |
 | [[bld_architecture_hibernation_policy]] | downstream | 0.21 |

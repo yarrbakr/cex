@@ -55,6 +55,6 @@ def apply_prompt_technique(input_text):
 |----------|-------------|-------|
 | [[tpl_instruction]] | upstream | 0.26 |
 | [[p01_kc_prompt_engineering_best_practices]] | upstream | 0.26 |
-| [[p03_ch_{{PIPELINE_SLUG}}]] | upstream | 0.23 |
+| [[p03_ch_`{{PIPELINE_SLUG}}`]] | upstream | 0.23 |
 | [[bld_architecture_chain]] | downstream | 0.23 |
 | [[p12_wf_builder_8f_pipeline]] | downstream | 0.22 |

@@ -72,7 +72,7 @@ python _tools/cex_score.py --apply bld-output-template-quality-gate.md
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p11_qg_{{GATE_SLUG}}]] | downstream | 0.34 |
+| [[p11_qg_`{{GATE_SLUG}}`]] | downstream | 0.34 |
 | [[bld_knowledge_card_quality_gate]] | downstream | 0.26 |
 | [[bld_memory_quality_gate]] | downstream | 0.25 |
 | [[quality-gate-builder]] | downstream | 0.24 |

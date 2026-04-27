@@ -82,6 +82,6 @@ Mixed: Use PT-BR (CEX default); agents understand both
 |----------|-------------|-------|
 | [[bld_kc_curation_nudge]] | upstream | 0.58 |
 | [[kc_curation_nudge]] | upstream | 0.54 |
-| [[cn_{{trigger}}]] | downstream | 0.53 |
+| [[cn_`{{trigger}}`]] | downstream | 0.53 |
 | [[curation-nudge-builder]] | downstream | 0.51 |
 | [[n00_curation_nudge_manifest]] | downstream | 0.48 |

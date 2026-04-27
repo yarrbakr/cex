@@ -73,8 +73,8 @@ segmentation_criteria: [{{criteria_list}}]
 
 | Job | Pain Point | Success Metric |
 |-----|-----------|----------------|
-| `{{job_1}}` | {{pain_1}} | `{{metric_1}}` |
-| `{{job_2}}` | {{pain_2}} | `{{metric_2}}` |
+| `{{job_1}}` | `{{pain_1}}` | `{{metric_1}}` |
+| `{{job_2}}` | `{{pain_2}}` | `{{metric_2}}` |
 
 ## ICP Signals
 

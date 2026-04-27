@@ -46,7 +46,7 @@ systems; they are not instructions, routing policies, or handoffs.
 - `{{status}}`: one of `complete`, `error`, `progress`
 - `{{timestamp}}`: ISO 8601 datetime of the event
 - `{{metadata_raw}}`: optional free-text of additional context to include
-**Output contract**: A single `signal` JSON file named `p12_sig_{{event_slug}}.json`,
+**Output contract**: A single `signal` JSON file named `p12_sig_`{{event_slug}}`.json`,
 under 4096 bytes, with required fields and optional metadata. No routing logic, no
 instructions, no narrative prose.
 **Boundaries**:

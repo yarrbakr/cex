@@ -38,7 +38,7 @@ related:
 4. Set model_tier for each stage per the tier mapping from Phase 1.
 5. Configure revision_loop: max_iterations (default 3), escalation_target.
 6. Set quality_gates: mandatory MUST include reviewer and tester; set priority_order.
-7. Apply naming: `p12_pt_{{scenario}}.yaml` (yaml extension, not.md).
+7. Apply naming: `p12_pt_`{{scenario}}`.yaml` (yaml extension, not.md).
 8. Set tags: [hermes_origin, pipeline, scenario_indexed] plus scenario-specific tags.
 9. Proofread: stages in correct order, no missing mandatory gates, revision_loop valid.
 

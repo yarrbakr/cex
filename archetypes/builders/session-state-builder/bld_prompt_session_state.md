@@ -47,7 +47,7 @@ recovery checkpoints exist if the session is interrupted.
 - `{{session_status}}`: one of `active`, `paused`, `completed`, `aborted`
 - `{{started_at}}`: ISO 8601 timestamp of session start
 - `{{context_data}}`: optional free-text description of current tasks and state
-**Output contract**: A single `session_state` YAML file named `p10_ss_{{session_slug}}.yaml`,
+**Output contract**: A single `session_state` YAML file named `p10_ss_`{{session_slug}}`.yaml`,
 under 3072 bytes, with required frontmatter and three body sections: Active Context,
 Resource Usage, and Checkpoints.
 **Boundaries**:
@@ -142,7 +142,7 @@ INPUT: all outputs from Phase 1, agent_name, session_id, started_at
 
 OUTPUT: session_state YAML content (assembled, not yet validated)
 ```
-Verification: file is named `p10_ss_{{session_slug}}.yaml`. Estimated size <= 3072 bytes.
+Verification: file is named `p10_ss_`{{session_slug}}`.yaml`. Estimated size <= 3072 bytes.
 ### Phase 3: Validate
 **Primary action**: Run all quality gates against the assembled artifact and output the
 final file only if all HARD gates pass.

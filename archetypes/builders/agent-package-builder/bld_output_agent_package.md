@@ -88,7 +88,7 @@ density_score: {{0.80-1.00}}
 | upload_kit_whitelabel.md | P04 | whitelabel | {{present|absent}} |
 | branding_config.yaml | P09 | whitelabel | {{present|absent}} |
 ## Tier Compliance
-Declared: `{{tier}}`. Files present: {{files_count}}/`{{tier_expected}}`.
+Declared: `{{tier}}`. Files present: `{{files_count}}`/`{{tier_expected}}`.
 `{{gap_description_if_any}}`
 ## Portability Notes
 - Platform: {{platform_agnostic|platform_specific}}

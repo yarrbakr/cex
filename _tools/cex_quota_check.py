@@ -174,6 +174,10 @@ def save_cache(data: dict):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    # Positional verb (v1.2.0+ canonical form). Flag form preserved.
+    ap.add_argument("verb", nargs="?", default=None,
+                    choices=("check", "cache", "report"),
+                    help="Subcommand (check probes all CLIs; cache writes to quota_cache.json)")
     ap.add_argument("--cli", default="", help="Probe only this CLI")
     ap.add_argument("--all", action="store_true", help="Probe all known CLIs")
     ap.add_argument("--json", action="store_true", help="Emit JSON report")
@@ -183,8 +187,15 @@ def main():
                     help="Reuse cached results if newer than N seconds")
     args = ap.parse_args()
 
+    # Positional verb -> activate equivalent flag.
+    if args.verb == "check" or args.verb == "report":
+        args.all = True
+    elif args.verb == "cache":
+        args.all = True
+        args.cache = True
+
     if not args.cli and not args.all:
-        ap.error("--cli <name> OR --all required")
+        ap.error("--cli <name> OR --all required (or use positional `check` / `cache`)")
 
     targets = [args.cli] if args.cli else list(PROBES.keys())
 

@@ -58,9 +58,9 @@ extraction_method: "{{method}}"     # tree-sitter | ctags | hybrid
 
 | Rank | File | PageRank Score | Tokens | Reason |
 |------|------|---------------|--------|--------|
-| 1 | `{{file_1}}` | {{score_1}} | {{tok_1}} | `{{reason_1}}` |
-| 2 | `{{file_2}}` | {{score_2}} | {{tok_2}} | `{{reason_2}}` |
-| 3 | `{{file_3}}` | {{score_3}} | {{tok_3}} | `{{reason_3}}` |
+| 1 | `{{file_1}}` | `{{score_1}}` | `{{tok_1}}` | `{{reason_1}}` |
+| 2 | `{{file_2}}` | `{{score_2}}` | `{{tok_2}}` | `{{reason_2}}` |
+| 3 | `{{file_3}}` | `{{score_3}}` | `{{tok_3}}` | `{{reason_3}}` |
 | ... | ... | ... | ... | ... |
 
 **Personalization boosts applied:** `{{mentioned_files_list}}` (2x weight)
@@ -88,10 +88,10 @@ extraction_method: "{{method}}"     # tree-sitter | ctags | hybrid
 
 | File | In-degree | Out-degree | Top References |
 |------|-----------|------------|---------------|
-| `{{file_1}}` | {{in_1}} | {{out_1}} | `{{refs_1}}` |
-| `{{file_2}}` | {{in_2}} | {{out_2}} | `{{refs_2}}` |
+| `{{file_1}}` | `{{in_1}}` | `{{out_1}}` | `{{refs_1}}` |
+| `{{file_2}}` | `{{in_2}}` | `{{out_2}}` | `{{refs_2}}` |
 
-**Graph stats:** `{{node_count}}` nodes, {{edge_count}} edges, density `{{density}}`
+**Graph stats:** `{{node_count}}` nodes, `{{edge_count}}` edges, density `{{density}}`
 
 ## File Selection Heuristics Applied
 

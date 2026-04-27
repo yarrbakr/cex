@@ -24,12 +24,12 @@ related:
   - p02_nd_n05.md
 ---
 ## Naming Convention
-Pattern: `p02_nd_{{nucleus_id_lower}}.md`
+Pattern: `p02_nd_`{{nucleus_id_lower}}`.md`
 Examples: `p02_nd_n01.md`, `p02_nd_n05.md`, `p02_nd_n07.md`
 Regex: `^p02_nd_n0[0-7]\.md$`
 
 ## Paths
-Artifacts stored in: `P02_model/instances/p02_nd_{{nucleus_id_lower}}.md`
+Artifacts stored in: `P02_model/instances/p02_nd_`{{nucleus_id_lower}}`.md`
 Builder ISOs: `archetypes/builders/nucleus-def-builder/`
 Knowledge card: `P01_knowledge/library/kind/kc_nucleus_def.md`
 

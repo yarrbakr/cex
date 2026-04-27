@@ -74,4 +74,4 @@ When `cost_model.billing` is `per_second` or `per_task`:
 | [[terminal-backend-builder]] | related | 0.37 |
 | [[bld_collaboration_terminal_backend]] | downstream | 0.35 |
 | [[bld_schema_terminal_backend]] | upstream | 0.34 |
-| [[tb_{{backend}}]] | related | 0.33 |
+| [[tb_`{{backend}}`]] | related | 0.33 |

@@ -88,9 +88,9 @@ Export via `{{export_format}}` to `{{export_path}}`.
 ## Retention Policy
 | Tier | Days | Storage | Cleanup |
 |------|------|---------|---------|
-| Hot | `{{days}}` | {{storage_type}} | `{{cleanup_strategy}}` |
-| Warm | `{{days}}` | {{storage_type}} | `{{cleanup_strategy}}` |
-| Cold | `{{days}}` | {{storage_type}} | `{{cleanup_strategy}}` |
+| Hot | `{{days}}` | `{{storage_type}}` | `{{cleanup_strategy}}` |
+| Warm | `{{days}}` | `{{storage_type}}` | `{{cleanup_strategy}}` |
+| Cold | `{{days}}` | `{{storage_type}}` | `{{cleanup_strategy}}` |
 ## Privacy Controls
 `{{pii_redaction_rules}}`
 `{{prompt_capture_policy}}`

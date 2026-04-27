@@ -133,7 +133,7 @@ curation_nudge:
 - Target: 600-1400 bytes
 - Maximum: 2048 bytes
 - Density target: >= 0.85 (structured content preferred)
-- Naming: `p11_cn_{{trigger_type}}.yaml` (H02 enforces pattern match)
+- Naming: `p11_cn_`{{trigger_type}}`.yaml` (H02 enforces pattern match)
 - Required tag: `hermes_origin` (provenance marker for HERMES-derived artifacts)
 
 ## Related Artifacts

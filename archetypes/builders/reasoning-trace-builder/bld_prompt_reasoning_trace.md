@@ -47,7 +47,7 @@ by human auditors and feedback loops; they are not instructions, system prompts,
 - `{{evidence_sources}}`: available data, metrics, prior results, or file references
 - `{{timestamp}}`: ISO 8601 datetime of the reasoning session
 - `{{alternatives}}`: optional list of paths considered but not chosen
-**Output contract**: A single `reasoning_trace` YAML file named `p03_rt_{{agent}}_{{timestamp}}.yaml`,
+**Output contract**: A single `reasoning_trace` YAML file named `p03_rt_`{{agent}}`_`{{timestamp}}`.yaml`,
 under 8192 bytes, with required fields and step-evidence-confidence chains. No execution
 instructions, no tool calls, no workflow logic.
 **Boundaries**:

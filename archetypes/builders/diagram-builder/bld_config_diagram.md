@@ -76,7 +76,7 @@ related:
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p08_diag_{{SCOPE_SLUG}}]] | related | 0.48 |
+| [[p08_diag_`{{SCOPE_SLUG}}`]] | related | 0.48 |
 | [[diagram-builder]] | related | 0.48 |
 | [[bld_collaboration_diagram]] | related | 0.47 |
 | [[bld_instruction_diagram]] | related | 0.46 |

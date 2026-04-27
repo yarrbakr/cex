@@ -85,4 +85,4 @@ No agent code changes. This is the "no code changes required" guarantee .
 | [[n00_terminal_backend_manifest]] | downstream | 0.39 |
 | [[terminal-backend-builder]] | downstream | 0.36 |
 | [[kc_terminal_backend]] | upstream | 0.34 |
-| [[tb_{{backend}}]] | downstream | 0.34 |
+| [[tb_`{{backend}}`]] | downstream | 0.34 |

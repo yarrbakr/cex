@@ -78,8 +78,8 @@ Purpose: `{{purpose_restated_concisely}}`
 ## Input
 | Item | Type | Format | Required |
 |------|------|--------|----------|
-| `{{input_1}}` | {{type}} | `{{format}}` | YES |
-| `{{input_2}}` | {{type}} | `{{format}}` | {{YES/NO}} |
+| `{{input_1}}` | `{{type}}` | `{{format}}` | YES |
+| `{{input_2}}` | `{{type}}` | `{{format}}` | {{YES/NO}} |
 ## Execution
 1. `{{step_1_transform_input}}`
 2. `{{step_2_process}}`

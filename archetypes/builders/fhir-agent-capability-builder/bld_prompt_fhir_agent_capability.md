@@ -62,7 +62,7 @@ related:
 - [ ] agent_id follows pattern `p08_fhir_[capability_slug].md`
 - [ ] fhir_version is "R5" (or explicitly R4B with migration note)
 - [ ] capability_category is from HL7 taxonomy: CDS/summarization/coding/documentation/scheduling
-- [ ] smart_scopes follow SMART on FHIR v2 format: `{{system}}/{{resource}}.{{action}}`
+- [ ] smart_scopes follow SMART on FHIR v2 format: `{{system}}/`{{resource}}`.{{action}}`
 - [ ] PHI-handling declaration present if agent processes patient data
 - [ ] audit_log_resource references a valid FHIR AuditEvent extension
 - [ ] CDS Hooks declared if agent provides EHR-integrated decision support

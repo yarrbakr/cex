@@ -38,15 +38,15 @@ related:
 ## Naming Convention
 | Scope | Convention | Example |
 |-------|-----------|---------|
-| Artifact files | `p10_sb_{{backend}}.yaml` | `p10_sb_file_default.yaml` |
+| Artifact files | `p10_sb_`{{backend}}`.yaml` | `p10_sb_file_default.yaml` |
 | Builder directory | kebab-case | `session-backend-builder/` |
 | Frontmatter fields | snake_case | `ttl_hours`, `max_sessions` |
 | Backend names | lowercase, single word or snake_case | `file`, `sqlite`, `redis`, `postgres` |
 | Session key prefix | `{nucleus}:{scope}:{session_id}` | `n03:builder:sess_abc123` |
 Rule: id MUST equal filename stem. Hyphens in id = HARD FAIL.
 ## File Paths
-- Output: `cex/P10_memory/examples/p10_sb_{{backend}}.yaml`
-- Compiled: `cex/P10_memory/compiled/p10_sb_{{backend}}.yaml`
+- Output: `cex/P10_memory/examples/p10_sb_`{{backend}}`.yaml`
+- Compiled: `cex/P10_memory/compiled/p10_sb_`{{backend}}`.yaml`
 ## Size Limits (aligned with SCHEMA)
 - Body: max 4096 bytes
 - Total (frontmatter + body): ~5500 bytes

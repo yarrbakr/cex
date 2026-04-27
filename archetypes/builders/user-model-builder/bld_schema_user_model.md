@@ -83,7 +83,7 @@ Rule: id MUST equal filename stem.
 
 ## Constraints
 - max_bytes: 4096 (derived fact model, not a transcript)
-- naming: `p10_um_{{peer_id}}.md`
+- naming: `p10_um_`{{peer_id}}`.md`
 - machine_format: yaml (compiled artifact)
 - id == filename stem
 - collections list MUST be non-empty (>= 3 named collections)

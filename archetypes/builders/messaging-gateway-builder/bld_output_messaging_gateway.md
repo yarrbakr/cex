@@ -145,5 +145,5 @@ and run `messaging gateway setup && messaging gateway start`.
 | [[n00_messaging_gateway_manifest]] | upstream | 0.56 |
 | [[bld_architecture_messaging_gateway]] | downstream | 0.54 |
 | [[messaging-gateway-builder]] | upstream | 0.53 |
-| [[p04_mg_{{platform}}]] | upstream | 0.53 |
+| [[p04_mg_`{{platform}}`]] | upstream | 0.53 |
 | [[bld_instruction_messaging_gateway]] | upstream | 0.53 |

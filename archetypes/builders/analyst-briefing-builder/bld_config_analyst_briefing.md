@@ -25,11 +25,11 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p05_ab_{{vendor_slug}}_{{analyst_firm}}_{{year}}.md`
+Pattern: `p05_ab_`{{vendor_slug}}`_`{{analyst_firm}}`_`{{year}}`.md`
 Examples: `p05_ab_acme_gartner_2026.md`, `p05_ab_techco_forrester_2026.md`
 
 ## Paths
-Artifacts stored in: `/artifacts/p05/analyst_briefings/{{vendor_slug}}/`
+Artifacts stored in: `/artifacts/p05/analyst_briefings/`{{vendor_slug}}`/`
 
 ## Limits
 max_bytes: 6144

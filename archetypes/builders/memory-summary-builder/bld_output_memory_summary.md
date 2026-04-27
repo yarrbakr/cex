@@ -53,7 +53,7 @@ description: "{{what_this_summary_captures_max_200ch}}"
 `{{when_it_triggers_and_what_scope_it_covers}}`
 ## Compression
 Method: {{abstractive|extractive|hybrid|sliding_window}}
-Ratio: `{{input_tokens}}`:{{output_tokens}} (approx `{{compression_ratio}}`x)
+Ratio: `{{input_tokens}}`:`{{output_tokens}}` (approx `{{compression_ratio}}`x)
 Preserved: `{{list_what_is_kept}}`
 Dropped: `{{list_what_is_discarded}}`
 ## Trigger

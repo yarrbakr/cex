@@ -645,7 +645,13 @@ if __name__ == "__main__":
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
+    # Positional verb (v1.2.0+ canonical form): check (default, read-only),
+    # summary (alias for check), fix (sets --fix). Flag --fix preserved.
+    parser.add_argument("verb", nargs="?", default="check",
+                        choices=("check", "summary", "fix"),
+                        help="Subcommand (default: check)")
     parser.add_argument("--fix", action="store_true", help="Diagnose and auto-fix naming issues.")
     args, _ = parser.parse_known_args()
-    FIX_MODE = args.fix
+    # Positional verb -> set fix mode if needed.
+    FIX_MODE = args.fix or (args.verb == "fix")
     main()

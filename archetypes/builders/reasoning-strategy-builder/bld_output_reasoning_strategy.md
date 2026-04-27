@@ -66,7 +66,7 @@ This ISO selects a reasoning strategy (e.g. chain-of-thought) and the conditions
      Include decision points and branching conditions. -->
 | Step | Operation | Input | Output |
 |------|-----------|-------|--------|
-| 1 | `{{operation}}` | {{input_type}} | `{{output_type}}` |
+| 1 | `{{operation}}` | `{{input_type}}` | `{{output_type}}` |
 
 ## Validation Criteria
 <!-- Measurable checks that confirm the strategy worked correctly.

@@ -77,12 +77,12 @@ density_score: {{0.80_to_1.00}}
 ## Fields
 | # | Name | Type | Required | Default | Description |
 |---|------|------|----------|---------|-------------|
-| 1 | {{name}} | `{{type}}` | {{Y/N}} | {{default}} | `{{desc}}` |
-| 2 | {{name}} | `{{type}}` | {{Y/N}} | {{default}} | `{{desc}}` |
+| 1 | {{name}} | `{{type}}` | {{Y/N}} | `{{default}}` | `{{desc}}` |
+| 2 | {{name}} | `{{type}}` | {{Y/N}} | `{{default}}` | `{{desc}}` |
 ## Coercion Rules
 | From | To | Rule |
 |------|----|------|
-| `{{source}}` | {{target}} | `{{conversion}}` |
+| `{{source}}` | `{{target}}` | `{{conversion}}` |
 ## Examples
 ```json
 {{valid_example_payload}}

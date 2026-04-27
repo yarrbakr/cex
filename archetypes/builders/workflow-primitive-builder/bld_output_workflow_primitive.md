@@ -26,7 +26,7 @@ related:
 ---
 # Output Template: workflow_primitive
 Naming pattern: `p12_wp_{type}.yaml`
-Filename: `p12_wp_{{type}}.yaml` or `p12_wp_{{type}}_{{name}}.yaml`
+Filename: `p12_wp_`{{type}}`.yaml` or `p12_wp_`{{type}}`_{{name}}.yaml`
 ```yaml
 ---
 id: p12_wp_{{type}}

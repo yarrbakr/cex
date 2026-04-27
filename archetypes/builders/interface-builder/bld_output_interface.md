@@ -83,8 +83,8 @@ density_score: {{0.80_to_1.00}}
 ## Methods
 | # | Name | Input | Output | Description |
 |---|------|-------|--------|-------------|
-| 1 | `{{method}}` | {{input}} | {{output}} | `{{desc}}` |
-| 2 | `{{method}}` | {{input}} | {{output}} | `{{desc}}` |
+| 1 | `{{method}}` | `{{input}}` | `{{output}}` | `{{desc}}` |
+| 2 | `{{method}}` | `{{input}}` | `{{output}}` | `{{desc}}` |
 ## Versioning
 1. **Version**: `{{current_version}}`
 2. **Backward compatible**: `{{yes_no}}`

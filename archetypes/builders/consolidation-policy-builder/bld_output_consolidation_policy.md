@@ -57,7 +57,7 @@ audit_trail: {{true_or_false}}
 
 ## Overview
 
-`{{agent_name}}` memory consolidation policy for {{agent_domain}}. Tier: `{{tier}}`.
+`{{agent_name}}` memory consolidation policy for `{{agent_domain}}`. Tier: `{{tier}}`.
 Strategy: `{{strategy}}`. Reference: MemGPT/Letta pipeline with importance scoring.
 
 ## Promotion Rules
@@ -75,7 +75,7 @@ Strategy: `{{strategy}}`. Reference: MemGPT/Letta pipeline with importance scori
 | Layer | Strategy | Trigger | Action |
 |-------|----------|---------|--------|
 | Working | FIFO + summarize | Token budget > 80% | Summarize oldest 20% out of context |
-| Episodic | TTL + importance | Age > `{{retention_days}}`d OR importance < {{importance_floor}} | Archive to cold storage, then delete after `{{archive_hold_days}}`d |
+| Episodic | TTL + importance | Age > `{{retention_days}}`d OR importance < `{{importance_floor}}` | Archive to cold storage, then delete after `{{archive_hold_days}}`d |
 | Semantic | LRU + staleness | Last accessed > 180d AND no entity links | Soft-delete + audit log entry |
 
 <!-- Remove rows for layers not active in this tier. -->
@@ -93,7 +93,7 @@ importance_score = (
 - `recency_score`: 1.0 for today, decays by Ebbinghaus forgetting curve over `{{decay_days}}` days
 - `access_frequency`: normalized count of retrievals in last 30 days
 - `explicit_feedback`: 1.0 if user explicitly referenced, 0.0 if never accessed
-- Weights: recency=`{{recency_weight}}`, frequency={{frequency_weight}}, signal=`{{user_signal_weight}}`
+- Weights: recency=`{{recency_weight}}`, frequency=`{{frequency_weight}}`, signal=`{{user_signal_weight}}`
 
 ## Consolidation Job
 

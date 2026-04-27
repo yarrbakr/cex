@@ -25,11 +25,11 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p08_fhir_{{capability_slug}}.md`
+Pattern: `p08_fhir_`{{capability_slug}}`.md`
 Examples: `p08_fhir_cds_sepsis_alert.md`, `p08_fhir_summarization_discharge.md`, `p08_fhir_coding_icd10_auto.md`
 
 ## Paths
-Artifacts stored in: `P08_architecture/fhir_capabilities/{{capability_category}}/{{id}}.md`
+Artifacts stored in: `P08_architecture/fhir_capabilities/`{{capability_category}}`/`{{id}}`.md`
 
 ## Limits
 max_bytes: 5120

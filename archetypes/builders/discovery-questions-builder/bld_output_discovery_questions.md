@@ -52,8 +52,8 @@ target_audience: "{{target_audience}}"
 
 | Persona | Role | Pain Points | Decision Criteria |
 |---------|------|-------------|-------------------|
-| `{{persona_1}}` | {{role_1}} | {{pain_1}} | `{{criteria_1}}` |
-| `{{persona_2}}` | {{role_2}} | {{pain_2}} | `{{criteria_2}}` |
+| `{{persona_1}}` | `{{role_1}}` | `{{pain_1}}` | `{{criteria_1}}` |
+| `{{persona_2}}` | `{{role_2}}` | `{{pain_2}}` | `{{criteria_2}}` |
 
 ## Discovery Questions by Stage
 

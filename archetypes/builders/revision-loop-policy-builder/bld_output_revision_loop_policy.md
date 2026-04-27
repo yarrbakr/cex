@@ -115,7 +115,7 @@ revision_loop:
 - Naming: `p11_rlp_{{name}}.yaml` (H02 enforces pattern match)
 - Required tag: `hermes_origin` (provenance marker for OpenCode-Hermes-derived policies)
 - `per_scenario_overrides` block is required; minimum keys: security_critical, documentation
-- `escalation_message_template` must use both {{max_iterations}} and `{{failing_gates}}` tokens
+- `escalation_message_template` must use both `{{max_iterations}}` and `{{failing_gates}}` tokens
 - `priority_order` field is non-negotiable: always [security, quality, implementation] in that exact order
 - Artifacts using `freeze` escalation must include rationale comment in the body usage block
 

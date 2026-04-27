@@ -27,7 +27,7 @@ related:
 # Output Template: agent_profile
 
 Every `{{var}}` below MUST be replaced. Remove this header block before saving.
-Target filename: `p02_ap_{{slug}}.md` (slug: lowercase_snake_case, matches `^[a-z][a-z0-9_]+$`).
+Target filename: `p02_ap_`{{slug}}`.md` (slug: lowercase_snake_case, matches `^[a-z][a-z0-9_]+$`).
 
 ## Frontmatter (required — do not drop fields)
 ```yaml
@@ -67,7 +67,7 @@ tldr: "{{one_line_persona_summary}}"
 ## Constraints (ALWAYS / NEVER / IF-THEN — minimum 3)
 - ALWAYS `{{constraint_1}}`. Source: `{{policy_or_regulation}}`.
 - NEVER `{{constraint_2}}`. Source: `{{policy_or_regulation}}`.
-- IF `{{condition}}` THEN {{action}}. Source: `{{policy_or_regulation}}`.
+- IF `{{condition}}` THEN `{{action}}`. Source: `{{policy_or_regulation}}`.
 
 ## Collaborators (reference sibling agent_profile ids, not roles)
 | Profile ID | Relationship | Hand-off artifact |
@@ -81,7 +81,7 @@ tldr: "{{one_line_persona_summary}}"
 - Reviewer: `{{role_or_nucleus}}`
 
 ---
-Validation: run `python _tools/cex_score.py --apply p02_ap_{{slug}}.md`
+Validation: run `python _tools/cex_score.py --apply p02_ap_`{{slug}}`.md`
 Schema reference: `bld_schema_agent_profile.md`
 Quality gate: `bld_quality_gate_agent_profile.md`
 

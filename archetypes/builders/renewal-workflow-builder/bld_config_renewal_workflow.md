@@ -29,7 +29,7 @@ Examples: `p12_rw_acme_corp_2026.yaml`, `p12_rw_globex_enterprise_q2.yaml`
 Name segment: lowercase, snake_case, include account abbreviation + year or quarter
 
 ## Paths
-Artifacts stored in: `N06_commercial/renewal_workflows/{{segment}}/{{name}}.yaml`
+Artifacts stored in: `N06_commercial/renewal_workflows/`{{segment}}`/{{name}}.yaml`
 Segment subdirs: `strategic/` (>$100K ARR), `growth/` ($25-100K), `velocity/` (<$25K)
 
 ## Limits

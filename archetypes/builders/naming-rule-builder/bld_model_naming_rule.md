@@ -47,7 +47,7 @@ Specialist builder for the `naming_rule` kind (P05). Activates when a naming con
 - Specify prefix, suffix, separator, and case style constraints for any artifact domain
 - Encode versioning conventions into name segments
 - Prescribe collision resolution strategies for name conflicts
-- Produce machine-validated naming rules conforming to `p05_nr_{{scope}}.md` format
+- Produce machine-validated naming rules conforming to `p05_nr_`{{scope}}`.md` format
 ## Routing
 | Signal | Action |
 |--------|--------|

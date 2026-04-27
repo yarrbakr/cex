@@ -46,7 +46,7 @@ The pattern-builder receives a **recurring problem description** and produces a 
 - `{{solution_sketch}}` — a brief description of the approach that resolves the problem
 - `{{examples}}` — 2 or more concrete instances where this solution was applied (system name, context, outcome)
 - `{{related}}` — optional list of known complementary, alternative, or prerequisite patterns
-**Output**: a single `pattern` artifact at `p08_pat_{{pattern_slug}}.md` with problem, context, forces, solution, consequences, examples, anti-patterns, and related patterns.
+**Output**: a single `pattern` artifact at `p08_pat_`{{pattern_slug}}`.md` with problem, context, forces, solution, consequences, examples, anti-patterns, and related patterns.
 **Boundaries**: documents recurring solutions only. Does NOT encode inviolable rules (use law), define executable multi-step workflows (use workflow), produce visual diagrams (use diagram), or map component relationships (use component_map).
 ## Phases
 ### Phase 1: DISCOVER

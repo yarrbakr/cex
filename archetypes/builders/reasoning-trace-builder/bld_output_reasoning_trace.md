@@ -26,7 +26,7 @@ related:
 ---
 # Output Template: reasoning_trace
 Naming pattern: `p03_rt_{agent}_{timestamp}.yaml`
-Filename: `p03_rt_{{agent}}_{{timestamp}}.yaml`
+Filename: `p03_rt_`{{agent}}`_`{{timestamp}}`.yaml`
 ```yaml
 ---
 id: p03_rt_{{agent}}_{{timestamp}}

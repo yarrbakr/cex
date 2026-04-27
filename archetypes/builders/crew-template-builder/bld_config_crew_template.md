@@ -25,12 +25,12 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p12_ct_{{crew_name}}.md`
+Pattern: `p12_ct_`{{crew_name}}`.md`
 Examples: `p12_ct_research_brief.md`, `p12_ct_brand_launch.md`, `p12_ct_incident_triage.md`
 
 ## Paths
-Artifacts stored in: `P12_orchestration/crews/{{crew_name}}.md`
-Compiled YAML: `P12_orchestration/crews/compiled/{{crew_name}}.yaml`
+Artifacts stored in: `P12_orchestration/crews/`{{crew_name}}`.md`
+Compiled YAML: `P12_orchestration/crews/compiled/`{{crew_name}}`.yaml`
 Index entry: `.cex/indices/crews.json`
 
 ## Limits

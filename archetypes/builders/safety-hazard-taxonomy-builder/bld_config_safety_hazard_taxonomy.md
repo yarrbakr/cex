@@ -25,7 +25,7 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p11_sht_{{scope}}.md`
+Pattern: `p11_sht_`{{scope}}`.md`
 Examples: `p11_sht_ailuminate_v1_full.md`, `p11_sht_consumer_api_restricted.md`
 
 ## Paths

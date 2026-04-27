@@ -77,9 +77,9 @@ outcome: "{{primary_kpi_result}}"
 
 | Metric | Before | After | Change |
 |--------|--------|-------|--------|
-| `{{kpi_1_name}}` | {{kpi_1_before}} | {{kpi_1_after}} | `{{kpi_1_delta}}` |
-| `{{kpi_2_name}}` | {{kpi_2_before}} | {{kpi_2_after}} | `{{kpi_2_delta}}` |
-| `{{kpi_3_name}}` | {{kpi_3_before}} | {{kpi_3_after}} | `{{kpi_3_delta}}` |
+| `{{kpi_1_name}}` | `{{kpi_1_before}}` | `{{kpi_1_after}}` | `{{kpi_1_delta}}` |
+| `{{kpi_2_name}}` | `{{kpi_2_before}}` | `{{kpi_2_after}}` | `{{kpi_2_delta}}` |
+| `{{kpi_3_name}}` | `{{kpi_3_before}}` | `{{kpi_3_after}}` | `{{kpi_3_delta}}` |
 
 ## ROI Call-Out
 > **`{{roi_headline_metric}}`** in `{{roi_timeframe}}`
@@ -88,7 +88,7 @@ outcome: "{{primary_kpi_result}}"
 ## Customer Pullquote
 > "`{{pullquote_text_50_80_words}}`"
 >
-> -- `{{champion_name}}`, {{champion_title}}, `{{customer_name}}`
+> -- `{{champion_name}}`, `{{champion_title}}`, `{{customer_name}}`
 
 ## Lessons Learned
 <!-- 50-100 words. Transferable insight for similar customers. -->

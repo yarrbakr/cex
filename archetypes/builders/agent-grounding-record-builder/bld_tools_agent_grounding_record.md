@@ -29,8 +29,8 @@ related:
 
 | Tool                   | Command                                                                 | 8F Stage | Purpose                                                  |
 |------------------------|-------------------------------------------------------------------------|----------|----------------------------------------------------------|
-| cex_compile.py         | `python _tools/cex_compile.py P10_memory/grounding/p10_gr_{{prefix}}.md` | F8     | Compile .md to .yaml, check frontmatter, validate size   |
-| cex_score.py           | `python _tools/cex_score.py --apply P10_memory/grounding/p10_gr_{{prefix}}.md` | F7 | Run 3-layer scoring (structural + rubric + semantic) |
+| cex_compile.py         | `python _tools/cex_compile.py P10_memory/grounding/p10_gr_`{{prefix}}`.md` | F8     | Compile .md to .yaml, check frontmatter, validate size   |
+| cex_score.py           | `python _tools/cex_score.py --apply P10_memory/grounding/p10_gr_`{{prefix}}`.md` | F7 | Run 3-layer scoring (structural + rubric + semantic) |
 | cex_retriever.py       | `python _tools/cex_retriever.py --query "grounding provenance OTel"` | F3      | Find similar grounding records for context injection     |
 | cex_doctor.py          | `python _tools/cex_doctor.py --pillar P10`                             | F8       | Health check on all P10 memory artifacts                 |
 | cex_compile.py --all   | `python _tools/cex_compile.py --all`                                   | F8       | Recompile entire artifact library after batch production |

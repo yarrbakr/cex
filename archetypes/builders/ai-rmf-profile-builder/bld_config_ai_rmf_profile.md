@@ -25,7 +25,7 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p11_rmf_{{profile}}.md`
+Pattern: `p11_rmf_`{{profile}}`.md`
 Examples: `p11_rmf_customer_support_llm_v1.md`, `p11_rmf_fraud_detection_system.md`
 
 ## Paths

@@ -84,5 +84,5 @@ Daemons are persistent background processes that run continuously or on schedule
 | [[bld_instruction_daemon]] | downstream | 0.51 |
 | [[daemon-builder]] | downstream | 0.46 |
 | [[p11_qg_daemon]] | downstream | 0.46 |
-| [[p04_daemon_{{NAME_SLUG}}]] | downstream | 0.40 |
+| [[p04_daemon_`{{NAME_SLUG}}`]] | downstream | 0.40 |
 | [[bld_collaboration_daemon]] | downstream | 0.38 |

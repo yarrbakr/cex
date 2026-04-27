@@ -35,7 +35,7 @@ related:
 1. Write frontmatter: id (p09_prs_*), kind, pillar=P09, version (semver), quality: null, emission enum.
 2. Define `baseline` block with neutral pitch/rate/volume.
 3. For each emotion, add a named entry under `emotions:` keyed by slug.
-4. If emission=ssml: emit `ssml:` multiline block wrapping {{text}} with `<prosody>`, `<break>`, `<emphasis>`.
+4. If emission=ssml: emit `ssml:` multiline block wrapping `{{text}}` with `<prosody>`, `<break>`, `<emphasis>`.
 5. If emission=elevenlabs: emit `voice_settings: {stability, similarity_boost, style, use_speaker_boost}`.
 6. If emission=playht: emit `emotion:` enum from [female_happy, male_happy, female_sad, ...] + `speed`.
 7. If emission=cartesia: emit `text_template` with inline `[emotion]` and `[pause:Nms]` directives.

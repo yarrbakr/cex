@@ -84,7 +84,7 @@ Output: `{{json_schema_or_field_description}}`
 Output: `{{json_schema_or_field_description}}`
 ## Output Format
 `{{primary_format_description_with_envelope_schema}}`
-`{capability: string, {{processing_field}}: {{type}}, results: {…capability_schema}}`
+`{capability: string, `{{processing_field}}`: `{{type}}`, results: {…capability_schema}}`
 
 ## Template Standards
 

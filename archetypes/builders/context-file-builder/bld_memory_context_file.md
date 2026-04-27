@@ -105,4 +105,4 @@ For reliable context_file production:
 | [[kc_context_file]] | upstream | 0.57 |
 | [[context-file-builder]] | upstream | 0.56 |
 | [[p11_qg_context_file]] | upstream | 0.52 |
-| [[ctx_{{scope}}]] | upstream | 0.51 |
+| [[ctx_`{{scope}}`]] | upstream | 0.51 |

@@ -24,12 +24,12 @@ related:
   - bld_config_ab_test_config
 ---
 ## Naming Convention
-Pattern: `p12_tc_{{mission_slug}}_v{{n}}.md`
+Pattern: `p12_tc_`{{mission_slug}}`_v`{{n}}`.md`
 Examples: `p12_tc_brand_launch_v1.md`, `p12_tc_rag_pipeline_v2.md`, `p12_tc_overnight_evolve_v1.md`
 
 ## Paths
-Artifacts stored in: `P12_orchestration/charters/{{mission_slug}}/`
-Archive path: `.cex/runtime/decisions/archive/tc_{{charter_id}}_{{date}}.md`
+Artifacts stored in: `P12_orchestration/charters/`{{mission_slug}}`/`
+Archive path: `.cex/runtime/decisions/archive/tc_`{{charter_id}}`_`{{date}}`.md`
 
 ## Limits
 max_bytes: 4096

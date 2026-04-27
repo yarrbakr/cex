@@ -61,13 +61,13 @@ description: "{{what_entity_this_tracks_max_200ch}}"
 ## Attributes
 | Key | Value | Type | Source |
 |-----|-------|------|--------|
-| `{{attribute_key_1}}` | {{attribute_value_1}} | {{string|date|url|enum}} | `{{source}}` |
-| `{{attribute_key_2}}` | {{attribute_value_2}} | {{string|date|url|enum}} | `{{source}}` |
-| `{{attribute_key_3}}` | {{attribute_value_3}} | {{string|date|url|enum}} | `{{source}}` |
+| `{{attribute_key_1}}` | `{{attribute_value_1}}` | {{string|date|url|enum}} | `{{source}}` |
+| `{{attribute_key_2}}` | `{{attribute_value_2}}` | {{string|date|url|enum}} | `{{source}}` |
+| `{{attribute_key_3}}` | `{{attribute_value_3}}` | {{string|date|url|enum}} | `{{source}}` |
 ## Relationships
 | Entity | Relation | Direction | Notes |
 |--------|----------|-----------|-------|
-| `{{related_entity}}` | {{relation_type}} | {{outbound|inbound|bidirectional}} | `{{context}}` |
+| `{{related_entity}}` | `{{relation_type}}` | {{outbound|inbound|bidirectional}} | `{{context}}` |
 ## Update Policy
 Policy: {{append|overwrite|merge|versioned}}
 `{{conflict_resolution_rule}}`

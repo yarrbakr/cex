@@ -118,4 +118,4 @@ Lives in nucleus P11 directories or shared `.cex/nudges/` for cross-nucleus use.
 | [[kc_curation_nudge]] | upstream | 0.52 |
 | [[curation-nudge-builder]] | related | 0.49 |
 | [[bld_kc_curation_nudge]] | upstream | 0.49 |
-| [[cn_{{trigger}}]] | related | 0.48 |
+| [[cn_`{{trigger}}`]] | related | 0.48 |

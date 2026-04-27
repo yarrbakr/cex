@@ -37,7 +37,7 @@ quality: null <!-- Must remain null -->
 
 | Test Name       | ID                  | Control Group | Treatment Group | Start Date   | End Date     |
 |-----------------|---------------------|---------------|------------------|--------------|--------------|
-| {{name}}        | `{{id}}`              | {{control_group}} | {{treatment_group}} | {{start_date}} | `{{end_date}}` |
+| {{name}}        | `{{id}}`              | `{{control_group}}` | `{{treatment_group}}` | `{{start_date}}` | `{{end_date}}` |
 
 ```yaml
 # Example config

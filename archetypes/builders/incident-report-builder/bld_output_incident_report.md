@@ -42,7 +42,7 @@ tldr: "{{one_sentence_summary_of_incident_and_resolution}}"
 ```
 ## 1. Executive Summary
 **Severity:** P{{1-5}} ({{Critical|High|Medium|Low|Informational}})
-**Duration:** `{{start_datetime}}` - {{end_datetime}} (`{{total_duration}}`)
+**Duration:** `{{start_datetime}}` - `{{end_datetime}}` (`{{total_duration}}`)
 **Incident Commander:** {{name}}
 **Affected Systems:** `{{comma_separated_systems}}`
 **Customer Impact:** `{{number_of_users_affected}}` users affected; `{{service_disruption_description}}`
@@ -50,11 +50,11 @@ tldr: "{{one_sentence_summary_of_incident_and_resolution}}"
 ## 2. Timeline (NIST SP 800-61 Phases)
 | Timestamp (UTC) | Phase | Event | Actor | Evidence |
 |-----------------|-------|-------|-------|----------|
-| `{{datetime}}` | Detection | {{event_description}} | {{system_or_person}} | Log: `{{log_ref}}` |
-| `{{datetime}}` | Analysis | {{event_description}} | {{person}} | Ticket: `{{ticket_id}}` |
-| `{{datetime}}` | Containment | {{event_description}} | {{person}} | Runbook: `{{runbook_ref}}` |
-| `{{datetime}}` | Eradication | {{event_description}} | {{person}} | Commit: `{{commit_sha}}` |
-| `{{datetime}}` | Recovery | {{event_description}} | {{person}} | Monitor: `{{dashboard_url}}` |
+| `{{datetime}}` | Detection | `{{event_description}}` | `{{system_or_person}}` | Log: `{{log_ref}}` |
+| `{{datetime}}` | Analysis | `{{event_description}}` | `{{person}}` | Ticket: `{{ticket_id}}` |
+| `{{datetime}}` | Containment | `{{event_description}}` | `{{person}}` | Runbook: `{{runbook_ref}}` |
+| `{{datetime}}` | Eradication | `{{event_description}}` | `{{person}}` | Commit: `{{commit_sha}}` |
+| `{{datetime}}` | Recovery | `{{event_description}}` | `{{person}}` | Monitor: `{{dashboard_url}}` |
 | `{{datetime}}` | Post-Incident | This report created | `{{author}}` | - |
 ## 3. Impact Assessment
 ### User Impact
@@ -101,7 +101,7 @@ Gap: `{{what_monitoring_or_process_should_have_caught_this_sooner}}`
 ### Containment Actions
 | Action | Taken By | Time | Effect |
 |--------|---------|------|--------|
-| `{{action}}` | {{person}} | {{datetime}} | `{{outcome}}` |
+| `{{action}}` | `{{person}}` | `{{datetime}}` | `{{outcome}}` |
 ### Eradication
 `{{description_of_permanent_fix_applied}}`
 ### Recovery Validation
@@ -111,8 +111,8 @@ Gap: `{{what_monitoring_or_process_should_have_caught_this_sooner}}`
 ## 7. Action Items (Corrective and Preventive)
 | ID | Action | Owner | Due Date | Priority | Status |
 |----|--------|-------|----------|----------|--------|
-| A01 | `{{action}}` | {{team}} | `{{date}}` | P1/P2/P3 | Open |
-| A02 | `{{action}}` | {{team}} | `{{date}}` | P1/P2/P3 | Open |
+| A01 | `{{action}}` | `{{team}}` | `{{date}}` | P1/P2/P3 | Open |
+| A02 | `{{action}}` | `{{team}}` | `{{date}}` | P1/P2/P3 | Open |
 ## 8. Lessons Learned
 **What went well:**
 - `{{positive_1}}`

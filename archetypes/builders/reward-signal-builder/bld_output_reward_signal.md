@@ -68,9 +68,9 @@ description: "{{what_signal_measures_max_200ch}}"
 ## Criteria
 | Dimension | Weight | Low Score | High Score |
 |-----------|--------|-----------|------------|
-| `{{dim_1}}` | {{w1}} | {{low_example_1}} | `{{high_example_1}}` |
-| `{{dim_2}}` | {{w2}} | {{low_example_2}} | `{{high_example_2}}` |
-| `{{dim_3}}` | {{w3}} | {{low_example_3}} | `{{high_example_3}}` |
+| `{{dim_1}}` | `{{w1}}` | `{{low_example_1}}` | `{{high_example_1}}` |
+| `{{dim_2}}` | `{{w2}}` | `{{low_example_2}}` | `{{high_example_2}}` |
+| `{{dim_3}}` | `{{w3}}` | `{{low_example_3}}` | `{{high_example_3}}` |
 Baseline: `{{baseline}}` — `{{what_happens_when_score_falls_below}}`
 ## Application
 1. Loop: {{rlhf|dpo|filtering|monitoring}} — `{{how_signal_feeds_improvement}}`

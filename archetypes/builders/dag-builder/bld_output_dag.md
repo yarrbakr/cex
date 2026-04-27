@@ -25,7 +25,7 @@ related:
 ---
 # Output Template: dag
 Naming pattern: `p12_dag_{pipeline}.yaml`
-Filename: `p12_dag_{{pipeline_slug}}.yaml`
+Filename: `p12_dag_`{{pipeline_slug}}`.yaml`
 ```yaml
 id: p12_dag_{{pipeline_slug}}
 kind: dag

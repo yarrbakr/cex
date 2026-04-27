@@ -79,6 +79,6 @@ linked_artifacts:
 |----------|-------------|-------|
 | [[p03_ins_permission]] | upstream | 0.41 |
 | [[permission-builder]] | downstream | 0.38 |
-| [[p09_perm_{{SCOPE_SLUG}}]] | downstream | 0.38 |
+| [[p09_perm_`{{SCOPE_SLUG}}`]] | downstream | 0.38 |
 | [[bld_schema_permission]] | downstream | 0.37 |
 | [[p11_qg_permission]] | downstream | 0.37 |

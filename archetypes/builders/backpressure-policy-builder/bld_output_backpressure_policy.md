@@ -56,7 +56,7 @@ Rationale: `{{why_this_strategy_fits_this_use_case}}`
 
 | Strategy | Behavior | Data loss risk |
 |----------|----------|---------------|
-| `{{overflow_strategy}}` | {{what_happens_when_applied}} | `{{loss_risk_level}}` |
+| `{{overflow_strategy}}` | `{{what_happens_when_applied}}` | `{{loss_risk_level}}` |
 
 ## Thresholds
 - Buffer capacity: `{{buffer_size}}` items

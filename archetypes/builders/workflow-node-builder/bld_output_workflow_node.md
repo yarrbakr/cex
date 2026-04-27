@@ -43,8 +43,8 @@ status: {{status}} <!-- "draft", "review", "production" -->
 **Inputs/Outputs**  
 | Name      | Type   | Description                  |
 |-----------|--------|------------------------------|
-| `{{input1}}` | {{type}} | `{{purpose}}`                |
-| `{{input2}}` | {{type}} | `{{purpose}}`                |
+| `{{input1}}` | `{{type}}` | `{{purpose}}`                |
+| `{{input2}}` | `{{type}}` | `{{purpose}}`                |
 
 **Configuration Example**  
 ```yaml
@@ -55,7 +55,7 @@ parameters:
 
 **Parameters**  
 - `{{param1}}`: `{{description}}` <!-- Configurable setting -->
-- `{{param2}}`: {{description}} <!-- Default: `{{default}}` -->
+- `{{param2}}`: `{{description}}` <!-- Default: `{{default}}` -->
 
 **Status**  
 `{{status}}` <!-- Current lifecycle stage -->

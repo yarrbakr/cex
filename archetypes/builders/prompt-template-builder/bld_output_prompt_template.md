@@ -55,8 +55,8 @@ density_score: `{{density_score}}`
 ## Variables Table
 | Name | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `{{var_name_1}}` | {{var_type_1}} | {{var_required_1}} | {{var_default_1}} | `{{var_description_1}}` |
-| `{{var_name_2}}` | {{var_type_2}} | {{var_required_2}} | {{var_default_2}} | `{{var_description_2}}` |
+| `{{var_name_1}}` | `{{var_type_1}}` | `{{var_required_1}}` | `{{var_default_1}}` | `{{var_description_1}}` |
+| `{{var_name_2}}` | `{{var_type_2}}` | `{{var_required_2}}` | `{{var_default_2}}` | `{{var_description_2}}` |
 ## Template Body
 ```
 {{template_body}}

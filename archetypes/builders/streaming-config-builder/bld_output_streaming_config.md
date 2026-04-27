@@ -74,8 +74,8 @@ description: "{{what_this_stream_does_max_200ch}}"
 | protocol | {{sse|websocket|chunked}} | `{{rationale}}` |
 | content_type | {{text/event-stream|application/octet-stream|text/plain}} | MIME for this protocol |
 | encoding | {{utf-8|binary}} | Frame encoding |
-| `{{protocol_param_1}}` | {{value}} | `{{notes}}` |
-| `{{protocol_param_2}}` | {{value}} | `{{notes}}` |
+| `{{protocol_param_1}}` | `{{value}}` | `{{notes}}` |
+| `{{protocol_param_2}}` | `{{value}}` | `{{notes}}` |
 
 ## Flow Control
 

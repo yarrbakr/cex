@@ -118,6 +118,6 @@ Minimum 5 sections. All tables populated. Frontmatter complete. Target density >
 |----------|-------------|-------|
 | [[bld_instruction_hibernation_policy]] | upstream | 0.35 |
 | [[n00_hibernation_policy_manifest]] | downstream | 0.33 |
-| [[hp_{{backend}}]] | downstream | 0.33 |
+| [[hp_`{{backend}}`]] | downstream | 0.33 |
 | [[bld_output_template_terminal_backend]] | sibling | 0.32 |
 | [[bld_schema_hibernation_policy]] | downstream | 0.31 |

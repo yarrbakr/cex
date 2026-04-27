@@ -76,13 +76,13 @@ tldr: "{{dense_summary_max_160ch}}"
 | Variant | Type | Description | Key Changes |
 |---------|------|-------------|-------------|
 | control | control | `{{baseline_description}}` | Baseline -- no changes |
-| `{{treatment_1}}` | treatment | {{treatment_description}} | `{{parameter_changes}}` |
-| `{{treatment_2_if_any}}` | treatment | {{treatment_description}} | `{{parameter_changes}}` |
+| `{{treatment_1}}` | treatment | `{{treatment_description}}` | `{{parameter_changes}}` |
+| `{{treatment_2_if_any}}` | treatment | `{{treatment_description}}` | `{{parameter_changes}}` |
 ## Traffic Split
 | Variant | Allocation | Segment |
 |---------|-----------|---------|
 | control | `{{pct}}`% | `{{segment}}` |
-| `{{treatment_1}}` | {{pct}}% | `{{segment}}` |
+| `{{treatment_1}}` | `{{pct}}`% | `{{segment}}` |
 Allocation total: 100%. `{{hold_out_rule_if_any}}`
 ## Metrics
 ### Primary Metric

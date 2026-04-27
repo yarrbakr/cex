@@ -25,7 +25,7 @@ related:
 ---
 # Output Template: session_state
 Naming pattern: `p10_ss_{session}.yaml`
-Filename: `p10_ss_{{session_slug}}.yaml`
+Filename: `p10_ss_`{{session_slug}}`.yaml`
 ```yaml
 id: p10_ss_{{session_slug}}
 kind: session_state

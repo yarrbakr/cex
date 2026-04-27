@@ -89,7 +89,7 @@ tldr: "{{EventName}} v{{major}}: {{list_required_fields}}. CloudEvents 1.0. Sour
 
 | Consumer | Context | Action |
 |----------|---------|--------|
-| `{{ConsumerService}}` | {{context}} | `{{what_consumer_does}}` |
+| `{{ConsumerService}}` | `{{context}}` | `{{what_consumer_does}}` |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

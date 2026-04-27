@@ -76,20 +76,20 @@ platforms: [{{linux|macos|windows}}]
 `{{who_runs_it_and_primary_use_case}}`
 ## Commands
 ### `{{command_name_1}}`
-`{{binary}} {{command}} {{args}} [{{flags}}]`
+`{{binary}} `{{command}}` `{{args}}` [`{{flags}}`]`
 `{{command_description}}`
 Flags:
 
-- `--`{{flag_1}} ({{type}}, {{default}}): `{{flag_description}}`
+- `--`{{flag_1}} (`{{type}}`, `{{default}}`): `{{flag_description}}`
 Args:
-- `{{arg_1}}` ({{type}}, {{required|optional}}): `{{arg_description}}`
+- `{{arg_1}}` (`{{type}}`, {{required|optional}}): `{{arg_description}}`
 Returns: `{{output_description}}`
 ### `{{command_name_2}}`
-`{{binary}} {{command}} [{{flags}}]`
+`{{binary}} `{{command}}` [`{{flags}}`]`
 `{{command_description}}`
 Flags:
 
-- `--`{{flag_1}} ({{type}}): `{{flag_description}}`
+- `--`{{flag_1}} (`{{type}}`): `{{flag_description}}`
 Returns: `{{output_description}}`
 ## Output
 1. stdout: `{{primary_output_format_and_structure}}`
@@ -120,4 +120,4 @@ Env vars: `{{env_var_list_with_purpose}}`
 | [[cli-tool-builder]] | upstream | 0.38 |
 | [[bld_schema_cli_tool]] | downstream | 0.36 |
 | [[p10_lr_cli_tool_builder]] | downstream | 0.34 |
-| [[p04_cli_{{TOOL_SLUG}}]] | upstream | 0.32 |
+| [[p04_cli_`{{TOOL_SLUG}}`]] | upstream | 0.32 |

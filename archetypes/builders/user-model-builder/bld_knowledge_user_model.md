@@ -42,7 +42,7 @@ Upstream sources: **plastic-labs/honcho** (Peer/Session/Collection API) + **mult
 | llm_function | INJECT |
 | ID pattern | `^um_[a-z][a-z0-9_]+$` |
 | Max bytes | 4096 |
-| Naming | `p10_um_{{peer_id}}.md` |
+| Naming | `p10_um_`{{peer_id}}`.md` |
 | Storage default | SQLite |
 | Collections minimum | 3 |
 | Compaction default | 50 turns |

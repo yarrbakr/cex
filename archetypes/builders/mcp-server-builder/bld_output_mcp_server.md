@@ -71,13 +71,13 @@ tldr: "{{dense_summary_max_160ch}}"
 ### `{{tool_name_1}}`
 `{{tool_description}}`
 Parameters:
-1. `{{param_1}}` ({{type}}, {{required|optional}}): `{{param_description}}`
-2. `{{param_2}}` ({{type}}, {{required|optional}}): `{{param_description}}`
+1. `{{param_1}}` (`{{type}}`, {{required|optional}}): `{{param_description}}`
+2. `{{param_2}}` (`{{type}}`, {{required|optional}}): `{{param_description}}`
 Returns: `{{return_description}}`
 ### `{{tool_name_2}}`
 `{{tool_description}}`
 Parameters:
-- `{{param_1}}` ({{type}}, {{required|optional}}): `{{param_description}}`
+- `{{param_1}}` (`{{type}}`, {{required|optional}}): `{{param_description}}`
 Returns: `{{return_description}}`
 ## Resources
 ### `{{uri_template_1}}`

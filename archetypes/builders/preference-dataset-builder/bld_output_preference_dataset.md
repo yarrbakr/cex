@@ -84,7 +84,7 @@ Edge cases: `{{how_to_handle_ties_and_ambiguous_cases}}`
 | agreement_rate | >= `{{threshold}}` | Exclude pairs below threshold |
 | confidence | >= `{{confidence_min}}` | Flag low-confidence pairs for review |
 | length_ratio | chosen/rejected != extreme ratio | Exclude length-biased pairs |
-| `{{custom_filter}}` | {{custom_threshold}} | `{{custom_action}}` |
+| `{{custom_filter}}` | `{{custom_threshold}}` | `{{custom_action}}` |
 
 ## Pairs
 ```yaml

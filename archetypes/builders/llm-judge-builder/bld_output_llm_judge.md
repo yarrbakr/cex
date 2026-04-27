@@ -95,9 +95,9 @@ Type: `{{scale_type}}`
 Range: `{{min_value}}` to `{{max_value}}`
 | Score | Label | Meaning |
 |-------|-------|---------|
-| `{{min_value}}` | {{anchor_low}} | `{{what_this_looks_like_concretely}}` |
-| `{{mid_value}}` | {{anchor_mid}} | `{{what_this_looks_like_concretely}}` |
-| `{{max_value}}` | {{anchor_high}} | `{{what_this_looks_like_concretely}}` |
+| `{{min_value}}` | `{{anchor_low}}` | `{{what_this_looks_like_concretely}}` |
+| `{{mid_value}}` | `{{anchor_mid}}` | `{{what_this_looks_like_concretely}}` |
+| `{{max_value}}` | `{{anchor_high}}` | `{{what_this_looks_like_concretely}}` |
 Assignment guidance: `{{how_to_choose_between_adjacent_scores}}`
 ## Few-Shot Examples
 ### Example 1 ({{high|low}} score)

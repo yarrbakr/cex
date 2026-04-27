@@ -54,7 +54,7 @@ author: "{{compliance_officer}}"
 | EU AI Act | 2024 | Applicable | High-risk AI system | Art. 9, 10, 13, 14, 15, 61 |
 | NIST AI RMF | 2023 | Applicable | Voluntary risk management | GOVERN, MAP, MEASURE, MANAGE |
 | ISO/IEC 42001 | 2023 | Applicable | AI management system | Clause 6, 8, 9, 10 |
-| `{{other_regulation}}` | {{year}} | Applicable/Not Applicable | {{reason}} | `{{articles}}` |
+| `{{other_regulation}}` | `{{year}}` | Applicable/Not Applicable | `{{reason}}` | `{{articles}}` |
 
 ## 3. Regulatory Mapping Table
 
@@ -70,7 +70,7 @@ author: "{{compliance_officer}}"
 
 | Requirement | Regulation/Article | Current State | Gap Description | Remediation Plan | Owner | Target Date |
 |------------|-------------------|--------------|----------------|-----------------|-------|-------------|
-| `{{requirement}}` | {{reg + article}} | Partial/Missing | {{gap}} | {{action}} | {{team}} | `{{date}}` |
+| `{{requirement}}` | {{reg + article}} | Partial/Missing | `{{gap}}` | `{{action}}` | `{{team}}` | `{{date}}` |
 
 **Summary:**
 - Total requirements mapped: `{{N}}`
@@ -109,7 +109,7 @@ _(Complete only if AI Act Art. 6 classification applies)_
 
 | Metric | Baseline | Threshold | Current Value | Method | Audited By |
 |--------|---------|-----------|---------------|--------|------------|
-| `{{fairness_metric}}` | {{value}} | {{acceptable_range}} | {{current}} | {{method}} | `{{auditor}}` |
+| `{{fairness_metric}}` | `{{value}}` | `{{acceptable_range}}` | `{{current}}` | `{{method}}` | `{{auditor}}` |
 
 **Bias Audit Report:** `{{doc_reference_or_pending}}`
 **Protected attributes monitored:** {{list: age, gender, race, etc.}}

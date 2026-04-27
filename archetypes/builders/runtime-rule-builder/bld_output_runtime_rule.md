@@ -60,8 +60,8 @@ severity: {{critical|high|medium|low}}
 `{{concrete_parameters_with_units}}`
 | Parameter | Value | Unit | Notes |
 |-----------|-------|------|-------|
-| `{{param_1}}` | {{value_1}} | {{unit_1}} | `{{notes_1}}` |
-| `{{param_2}}` | {{value_2}} | {{unit_2}} | `{{notes_2}}` |
+| `{{param_1}}` | `{{value_1}}` | `{{unit_1}}` | `{{notes_1}}` |
+| `{{param_2}}` | `{{value_2}}` | `{{unit_2}}` | `{{notes_2}}` |
 ## Trigger Behavior
 `{{what_happens_when_rule_activates}}`
 `{{fallback_behavior_details}}`

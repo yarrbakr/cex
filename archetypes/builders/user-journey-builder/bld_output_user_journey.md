@@ -36,8 +36,8 @@ quality: null
 
 | Step | User Action | System Response | Success Metric |
 |------|-------------|------------------|----------------|
-| 1    | `{{action_1}}` <!-- e.g., "Create account" --> | {{response_1}} <!-- e.g., "Send confirmation email" --> | `{{metric_1}}` <!-- e.g., "90% completion rate" --> |
-| 2    | `{{action_2}}` <!-- e.g., "Verify email" --> | {{response_2}} <!-- e.g., "Display dashboard" --> | `{{metric_2}}` <!-- e.g., "85% conversion rate" --> |
+| 1    | `{{action_1}}` <!-- e.g., "Create account" --> | `{{response_1}}` <!-- e.g., "Send confirmation email" --> | `{{metric_1}}` <!-- e.g., "90% completion rate" --> |
+| 2    | `{{action_2}}` <!-- e.g., "Verify email" --> | `{{response_2}}` <!-- e.g., "Display dashboard" --> | `{{metric_2}}` <!-- e.g., "85% conversion rate" --> |
 
 ```json
 {

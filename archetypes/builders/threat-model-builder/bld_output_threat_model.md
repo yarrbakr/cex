@@ -44,7 +44,7 @@ This ISO records a threat model: the assets worth protecting and the attacker pr
 **System:** `{{system_name}}`
 **Boundaries:** `{{what_is_in_scope}}`
 **Out of scope:** `{{what_is_excluded}}`
-**Stakeholders:** `{{security_team}}`, {{dev_team}}, `{{compliance_team}}`
+**Stakeholders:** `{{security_team}}`, `{{dev_team}}`, `{{compliance_team}}`
 **Framework:** STRIDE + MITRE ATT&CK for Enterprise/AI
 ## 2. Asset Inventory
 | Asset | Type | Sensitivity | Owner |
@@ -61,27 +61,27 @@ This ISO records a threat model: the assets worth protecting and the attacker pr
 ### 4.1 Spoofing (S)
 | ID | Threat | Asset | Likelihood | Impact | CVSS | MITRE Technique |
 |----|--------|-------|-----------|--------|------|-----------------|
-| S01 | `{{threat_desc}}` | {{asset}} | H/M/L | H/M/L | {{score}} | T`{{technique_id}}` |
+| S01 | `{{threat_desc}}` | `{{asset}}` | H/M/L | H/M/L | `{{score}}` | T`{{technique_id}}` |
 ### 4.2 Tampering (T)
 | ID | Threat | Asset | Likelihood | Impact | CVSS | MITRE Technique |
 |----|--------|-------|-----------|--------|------|-----------------|
-| T01 | `{{threat_desc}}` | {{asset}} | H/M/L | H/M/L | {{score}} | T`{{technique_id}}` |
+| T01 | `{{threat_desc}}` | `{{asset}}` | H/M/L | H/M/L | `{{score}}` | T`{{technique_id}}` |
 ### 4.3 Repudiation (R)
 | ID | Threat | Asset | Likelihood | Impact | CVSS | MITRE Technique |
 |----|--------|-------|-----------|--------|------|-----------------|
-| R01 | `{{threat_desc}}` | {{asset}} | H/M/L | H/M/L | {{score}} | T`{{technique_id}}` |
+| R01 | `{{threat_desc}}` | `{{asset}}` | H/M/L | H/M/L | `{{score}}` | T`{{technique_id}}` |
 ### 4.4 Information Disclosure (I)
 | ID | Threat | Asset | Likelihood | Impact | CVSS | MITRE Technique |
 |----|--------|-------|-----------|--------|------|-----------------|
-| I01 | `{{threat_desc}}` | {{asset}} | H/M/L | H/M/L | {{score}} | T`{{technique_id}}` |
+| I01 | `{{threat_desc}}` | `{{asset}}` | H/M/L | H/M/L | `{{score}}` | T`{{technique_id}}` |
 ### 4.5 Denial of Service (D)
 | ID | Threat | Asset | Likelihood | Impact | CVSS | MITRE Technique |
 |----|--------|-------|-----------|--------|------|-----------------|
-| D01 | `{{threat_desc}}` | {{asset}} | H/M/L | H/M/L | {{score}} | T`{{technique_id}}` |
+| D01 | `{{threat_desc}}` | `{{asset}}` | H/M/L | H/M/L | `{{score}}` | T`{{technique_id}}` |
 ### 4.6 Elevation of Privilege (E)
 | ID | Threat | Asset | Likelihood | Impact | CVSS | MITRE Technique |
 |----|--------|-------|-----------|--------|------|-----------------|
-| E01 | `{{threat_desc}}` | {{asset}} | H/M/L | H/M/L | {{score}} | T`{{technique_id}}` |
+| E01 | `{{threat_desc}}` | `{{asset}}` | H/M/L | H/M/L | `{{score}}` | T`{{technique_id}}` |
 ## 5. Risk Priority Matrix
 | Threat ID | Risk Score (Likelihood x Impact) | Priority | Status |
 |-----------|----------------------------------|----------|--------|
@@ -89,7 +89,7 @@ This ISO records a threat model: the assets worth protecting and the attacker pr
 ## 6. Mitigation Strategies
 | Threat ID | Control | Type | Framework Reference | Owner | Due Date |
 |-----------|---------|------|---------------------|-------|----------|
-| S01 | `{{control_name}}` | Technical/Process/Physical | NIST CSF PR.AC-1 / ISO27001 A.9 | {{team}} | `{{date}}` |
+| S01 | `{{control_name}}` | Technical/Process/Physical | NIST CSF PR.AC-1 / ISO27001 A.9 | `{{team}}` | `{{date}}` |
 ## 7. AI-Specific Threat Addendum
 _(Required when system includes ML models or AI pipelines)_
 | AI Threat | Description | MITRE ATLAS Technique | Mitigation |
@@ -104,7 +104,7 @@ _(Required when system includes ML models or AI pipelines)_
 ## 9. Open Issues
 | Issue | Owner | Due Date | Status |
 |-------|-------|----------|--------|
-| `{{issue}}` | {{team}} | `{{date}}` | Open |
+| `{{issue}}` | `{{team}}` | `{{date}}` | Open |
 ## 10. References
 - STRIDE: Microsoft SDL Threat Modeling
 - MITRE ATT&CK: https://attack.mitre.org

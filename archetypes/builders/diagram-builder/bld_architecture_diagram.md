@@ -79,6 +79,6 @@ connector (P04) --independent-- diagram (diagram visualizes, does not integrate)
 |----------|-------------|-------|
 | [[bld_collaboration_diagram]] | downstream | 0.71 |
 | [[n00_diagram_manifest]] | related | 0.63 |
-| [[p08_diag_{{SCOPE_SLUG}}]] | related | 0.60 |
+| [[p08_diag_`{{SCOPE_SLUG}}`]] | related | 0.60 |
 | [[diagram-builder]] | related | 0.57 |
 | [[p01_kc_diagram]] | related | 0.54 |

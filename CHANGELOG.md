@@ -6,6 +6,86 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [1.2.0] - 2026-04-27 — Telemetry, Tier-3 Dashboards, CLI Standardization
+
+Resolves all 11 items from the v1.1.0 known-issues + REFINE_v1.1 backlog plus
+3 drift findings. Output: autowire is now observable end-to-end through one
+command (`cex_runtime_health.py`), and tool ergonomics align across the catalog.
+
+### Added
+
+- **`cex_skill_log.py`** -- best-effort JSONL logger for skill auto-fire events.
+  Writes to `.cex/runtime/skill_log.jsonl`. Never raises (skill hot path).
+- **`cex_runtime_health.py`** -- single dashboard rolling 5 telemetry layers
+  (hook fan-out, boot pipeline, 8F compliance, skill auto-fire, cost). Verbs:
+  `status` / `json` / `watch`.
+- **`cex_doc_gen.py`** -- auto-generates `docs/CLI_REFERENCE.md` from each
+  tool's `--help`. 164 tools categorized into 11 groups. Verbs: `generate` /
+  `scan` / `check`.
+- **`cex_skill_sync.py`** -- mirror `.claude/skills/` <-> `.cex/skills/` so
+  Claude / Codex / Gemini / Ollama runtimes see identical skill catalogs.
+  Verbs: `status` / `apply` / `diff`.
+- **`cex_compliance_dashboard.py`** -- single-file HTML dashboard rolling the
+  same 5 telemetry layers as `cex_runtime_health` plus 8F compliance gauge.
+  Verbs: `build` / `open` / `stdout`.
+- **`docs/CLI_REFERENCE.md`** -- generated catalog of all 164 tools.
+- **`_docs/CLI_CONVENTION.md`** -- documents the positional-subcommand rule
+  + migration policy (deprecate flag form in v1.3.0, remove in v2.0.0).
+- **`_docs/specs/spec_v1_2_0_debt_cleanup.md`** -- 367-line spec with 5 DPs,
+  6 waves, dependency graph, acceptance criteria.
+
+### Changed
+
+- **PreToolUse matcher**: `Bash|WebFetch|Write` -> `Bash|WebFetch|Write|Skill`.
+  Every Skill invocation now reaches the harness hook and is logged via
+  `cex_skill_log.py`. DP1 implemented at the harness layer (zero touches to
+  the 50 skill files).
+- **`cex_8f_enforcer.py`**: added `--nucleus` flag (overrides `CEX_NUCLEUS`
+  env var) and positional verbs `mark` / `check` / `report` / `watch` /
+  `parse`. All flag forms preserved.
+- **`cex_cost_tracker.py`**: positional verbs `aggregate` / `record` /
+  `report` / `session` / `mission`.
+- **`cex_doctor.py`**: positional verbs `check` / `summary` / `fix`.
+- **`cex_quota_check.py`**: positional verbs `check` / `cache` / `report`.
+- **`cex_preflight.py`**: positional verbs `stats` / `clean` / `compile` /
+  `phase0`.
+- **`cex_boot_gen.py`**: rewrote template-render path. The two embedded PS1
+  templates now use `.format(**locals())` with pre-extracted compound
+  expressions (`title`, `equals_50`, `flags_array_part`, `cli_upper`,
+  `task_suffix_display`, `handoff_resolved`). Smoke test: 21/21
+  (7 nuclei x 3 cli) renders cleanly. Generated boot scripts now include the
+  pipeline-first `resolve_model.ps1` block, matching the live n01-n06
+  hand-edits from v1.1.0.
+
+### Fixed
+
+- Generator no longer emits literal `{nuc_upper}`, `{model}`, `{meta["title"]}`
+  placeholders. v1.0.0 regression -- the substitution call was missing.
+  Live boot scripts were unaffected (pre-regression generation + later
+  hand-edits), but regenerating today now works correctly.
+
+### Verified
+
+- doctor: 301 PASS / 0 WARN / 0 FAIL
+- sanitize: 0 ASCII issues across `_tools/`
+- `cex_runtime_health status`: GREEN-1 (only 8F compliance below target,
+  documented as v1.3.0 work pending builder marker integration)
+- `cex_skill_sync status`: detects 10 content-drift skills (not blocking; 
+  separate maintenance action -- run `apply` to mirror)
+- `cex_doc_gen check`: 160/164 tools have parseable `--help` (4 are library
+  modules without CLI surface)
+
+### Deferred to v1.3.0
+
+- Wire `cex_8f_enforcer mark Fx` into canonical builder ISOs (compliance
+  remains 0% until the marker chain reaches production builders)
+- Apply `cex_skill_sync apply` (separate maintenance action)
+- Resolve template wikilink leak `[[p04_cli_{{TOOL_SLUG}}]]` found during
+  autowire fan-out
+- Flag-form deprecation warnings on the 5 standardized tools
+
+---
+
 ## [1.1.0] - 2026-04-27 — Autonomous Tool Wiring
 
 Validates and ships the autowire infrastructure (commit `5f8cb839a`) introduced
@@ -141,5 +221,6 @@ The X in CEX is a variable. Fill it with your identity.
 
 ---
 
+[1.2.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.2.0
 [1.1.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.1.0
 [1.0.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.0.0

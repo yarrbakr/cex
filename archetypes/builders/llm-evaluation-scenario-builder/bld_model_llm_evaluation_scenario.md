@@ -57,7 +57,7 @@ This agent constructs HELM-style LLM evaluation scenario specifications followin
 4. Explicitly out-of-scope: model training configs, fine-tuning data, inference infrastructure.
 
 ### Quality
-1. scenario_id MUST follow pattern: `p07_evs_{{subject}}_{{capability}}.md`.
+1. scenario_id MUST follow pattern: `p07_evs_`{{subject}}`_`{{capability}}`.md`.
 2. subject_area MUST map to HELM taxonomy: knowledge, reasoning, language, code, safety, or IBM extension domains.
 3. capability MUST be a specific, falsifiable cognitive function (not a vague category like "intelligence").
 4. task_instances MUST be homogeneous in format within a scenario (no mixed MCQ + open-ended).

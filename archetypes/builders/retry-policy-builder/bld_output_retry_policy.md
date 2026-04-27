@@ -67,8 +67,8 @@ tldr: "{{operation}} retry: {{max_attempts}} attempts, {{backoff_strategy}} {{in
 | Attempt | Base Delay | With `{{jitter}}` Jitter | Notes |
 |---------|------------|----------------------|-------|
 | 1 | `{{initial_interval}}`ms | `{{jitter_range}}` | After first failure |
-| 2 | `{{attempt_2_delay}}`ms | {{jitter_range_2}} | `{{backoff_note}}` |
-| 3 | `{{attempt_3_delay}}`ms | {{jitter_range_3}} | `{{backoff_note}}` |
+| 2 | `{{attempt_2_delay}}`ms | `{{jitter_range_2}}` | `{{backoff_note}}` |
+| 3 | `{{attempt_3_delay}}`ms | `{{jitter_range_3}}` | `{{backoff_note}}` |
 
 ## Error Classification
 

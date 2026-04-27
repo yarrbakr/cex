@@ -64,8 +64,8 @@ tldr: "{{dense_summary_max_160ch}}"
 ## Reminders
 | ID | Trigger Type | Trigger Value | Action | Priority | Expiry |
 |----|-------------|--------------|--------|----------|--------|
-| `{{id_1}}` | {{trigger_type}} | {{trigger_value}} | {{action}} | {{priority}} | `{{expiry}}` |
-| `{{id_2}}` | {{trigger_type}} | {{trigger_value}} | {{action}} | {{priority}} | `{{expiry}}` |
+| `{{id_1}}` | `{{trigger_type}}` | `{{trigger_value}}` | `{{action}}` | `{{priority}}` | `{{expiry}}` |
+| `{{id_2}}` | `{{trigger_type}}` | `{{trigger_value}}` | `{{action}}` | `{{priority}}` | `{{expiry}}` |
 
 ## Execution
 Mechanism: `{{execution_mechanism}}`

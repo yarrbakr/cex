@@ -26,7 +26,7 @@ related:
 ---
 # Output Template: signal
 Naming pattern: `p12_sig_{event}.json`
-Filename: `p12_sig_{{event}}.json`
+Filename: `p12_sig_`{{event}}`.json`
 ```json
 {
   "agent_group": "{{agent_group_slug}}",

@@ -34,7 +34,7 @@ related:
 | H02 | `max_iterations` is a positive integer (>= 1) | block |
 | H03 | `priority_order == [security, quality, implementation]` (exact order, all 3) | block |
 | H04 | `escalation_target` in `{user, senior_nucleus, freeze}` | block |
-| H05 | `escalation_message_template` contains {{max_iterations}} AND `{{failing_gates}}` | block |
+| H05 | `escalation_message_template` contains `{{max_iterations}}` AND `{{failing_gates}}` | block |
 | H06 | `quality == null` (never self-score) | block |
 ## SOFT Gates (weighted, sum = 1.0)
 | ID | Criterion | Weight | Scoring Method |

@@ -60,8 +60,8 @@ tool_call_accuracy: {{precision_float}}
 ## Step Log
 | Step | Observation Summary | Reasoning Summary | Action | Outcome |
 |---|---|---|---|---|
-| 1 | `{{obs_1}}` | {{reasoning_1}} | `{{action_1}}` | {{pass/fail/partial}} |
-| 2 | `{{obs_2}}` | {{reasoning_2}} | `{{action_2}}` | {{pass/fail/partial}} |
+| 1 | `{{obs_1}}` | `{{reasoning_1}}` | `{{action_1}}` | {{pass/fail/partial}} |
+| 2 | `{{obs_2}}` | `{{reasoning_2}}` | `{{action_2}}` | {{pass/fail/partial}} |
 | ... | | | | |
 
 ## Evaluation Metrics

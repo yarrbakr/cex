@@ -95,4 +95,4 @@ I visualize architecture so stakeholders can understand system structure at a gl
 | [[bld_architecture_diagram]] | upstream | 0.47 |
 | [[diagram-builder]] | upstream | 0.47 |
 | [[n00_diagram_manifest]] | upstream | 0.41 |
-| [[p08_diag_{{SCOPE_SLUG}}]] | upstream | 0.40 |
+| [[p08_diag_`{{SCOPE_SLUG}}`]] | upstream | 0.40 |

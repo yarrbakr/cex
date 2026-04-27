@@ -55,8 +55,8 @@ density_score: {{0.80_to_1.00}}
 ## Extraction Rules
 | Name | Target | Method | Pattern | Required | Default |
 |------|--------|--------|---------|----------|---------|
-| `{{rule_name_1}}` | {{target_field_1}} | {{method_1}} | {{pattern_1}} | {{true|false}} | `{{default_or_dash}}` |
-| `{{rule_name_2}}` | {{target_field_2}} | {{method_2}} | {{pattern_2}} | {{true|false}} | `{{default_or_dash}}` |
+| `{{rule_name_1}}` | `{{target_field_1}}` | `{{method_1}}` | `{{pattern_1}}` | {{true|false}} | `{{default_or_dash}}` |
+| `{{rule_name_2}}` | `{{target_field_2}}` | `{{method_2}}` | `{{pattern_2}}` | {{true|false}} | `{{default_or_dash}}` |
 ## Input Specification
 Format: `{{input_format}}`
 Structure: `{{description_of_expected_input}}`

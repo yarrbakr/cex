@@ -69,4 +69,4 @@ The terminal_backend-builder agent is a specialized configuration generator for 
 | [[bld_instruction_terminal_backend]] | upstream | 0.59 |
 | [[kc_terminal_backend]] | upstream | 0.50 |
 | [[bld_schema_terminal_backend]] | upstream | 0.49 |
-| [[tb_{{backend}}]] | related | 0.49 |
+| [[tb_`{{backend}}`]] | related | 0.49 |

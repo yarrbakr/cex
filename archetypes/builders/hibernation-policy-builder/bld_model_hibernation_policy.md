@@ -74,7 +74,7 @@ Output format: YAML frontmatter + body with four tables (idle trigger, wake cond
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[hp_{{backend}}]] | related | 0.57 |
+| [[hp_`{{backend}}`]] | related | 0.57 |
 | [[n00_hibernation_policy_manifest]] | related | 0.56 |
 | [[kc_hibernation_policy]] | upstream | 0.55 |
 | [[hibernation_policy_n05]] | related | 0.47 |

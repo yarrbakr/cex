@@ -67,12 +67,12 @@ density_score: {{0.80_to_1.00}}
 ### `{{Pillar_Group}}` (`{{pillar_code}}`)
 | Kind | Nucleus | Patterns (EN) | Patterns (PT) | Verb | 8F | Boundary |
 |------|---------|---------------|---------------|------|----|----------|
-| {{kind}} | `{{N0x}}` | {{en_patterns}} | {{pt_patterns}} | {{verb}} | {{fn}} | `{{boundary}}` |
+| {{kind}} | `{{N0x}}` | `{{en_patterns}}` | `{{pt_patterns}}` | `{{verb}}` | `{{fn}}` | `{{boundary}}` |
 (repeat for all 300 kinds, grouped by pillar P01-P12)
 ## Verb Resolution Table
 | PT Verb | EN Verb | Canonical Action | Primary 8F Function |
 |---------|---------|-----------------|---------------------|
-| `{{pt_verb}}` | {{en_verb}} | `{{canonical}}` | {{F1-F8}} |
+| `{{pt_verb}}` | `{{en_verb}}` | `{{canonical}}` | {{F1-F8}} |
 (minimum 30 entries)
 ## Ambiguity Resolution
 `{{protocol_for_multi_kind_matches}}`

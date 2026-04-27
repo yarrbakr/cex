@@ -39,7 +39,7 @@ related:
 ## Naming Convention
 | Scope | Convention | Example |
 |-------|-----------|---------|
-| Config file | `social_publisher_config_{empresa_slug}.yaml` | `social_publisher_config_{{BRAND_NAME}}.yaml` |
+| Config file | `social_publisher_config_{empresa_slug}.yaml` | `social_publisher_config_`{{BRAND_NAME}}`.yaml` |
 | Template | `tpl_social_publisher.md` | P04_tools/templates/ |
 | Examples | `ex_social_publisher_{niche}.md` | `ex_social_publisher_pet_shop.md` |
 | Compiled | `social_publisher_{slug}.yaml` | P04_tools/compiled/ |

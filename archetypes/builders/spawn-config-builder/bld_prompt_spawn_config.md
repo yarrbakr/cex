@@ -101,9 +101,9 @@ Required fields in order:
 7. `model` — `{{model}}`
 8. `prompt_strategy` — `inline` or `handoff`
 9. `inline_prompt` — `{{inline_prompt}}`
-10. `handoff_path` — {{handoff_path}} or `null`
+10. `handoff_path` — `{{handoff_path}}` or `null`
 11. `cli_flags` — list from Phase 2
-12. `mcp_profile` — {{mcp_path}} or `null`
+12. `mcp_profile` — `{{mcp_path}}` or `null`
 13. `interactive` — boolean
 14. `timeout_ms` — integer
 15. `spawn_delay_ms` — `5000` (always; prevents terminal race conditions)

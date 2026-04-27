@@ -24,11 +24,11 @@ related:
   - bld_config_model_registry
 ---
 ## Naming Convention
-Pattern: `p07_evs_{{subject_area}}_{{capability_slug}}.md`
+Pattern: `p07_evs_`{{subject_area}}`_`{{capability_slug}}`.md`
 Examples: `p07_evs_medical_clinical_mcq.md`, `p07_evs_legal_contract_reasoning.md`, `p07_evs_code_python_generation.md`
 
 ## Paths
-Artifacts stored in: `P07_evaluation/scenarios/{{subject_area}}/{{id}}.md`
+Artifacts stored in: `P07_evaluation/scenarios/`{{subject_area}}`/`{{id}}`.md`
 
 ## Limits
 max_bytes: 4096

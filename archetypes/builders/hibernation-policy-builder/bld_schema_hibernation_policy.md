@@ -105,4 +105,4 @@ Examples:
 | [[bld_quality_gate_hibernation_policy]] | downstream | 0.50 |
 | [[n00_hibernation_policy_manifest]] | downstream | 0.48 |
 | [[kc_hibernation_policy]] | upstream | 0.43 |
-| [[hp_{{backend}}]] | downstream | 0.41 |
+| [[hp_`{{backend}}`]] | downstream | 0.41 |

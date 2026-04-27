@@ -78,7 +78,7 @@ A response_format is a template injected into the LLM prompt that specifies how 
 3. Write frontmatter: 12 required fields; `quality: null`; add `target_kind` and `sections` list
 4. Write `## Format Specification` — output structure, format_type rationale, compliance notes
 5. Write `## Variables Table` — every variable with type, constraints, required/optional, example
-6. Write `## Template Body` — actual template using {{REQUIRED}} and `[OPTIONAL]` placeholders
+6. Write `## Template Body` — actual template using `{{REQUIRED}}` and `[OPTIONAL]` placeholders
 7. Write `## Example Output` — fully filled; zero remaining placeholders
 8. Verify body <= 4096 bytes; sections count 4–7; `id` matches filename stem
 ## References

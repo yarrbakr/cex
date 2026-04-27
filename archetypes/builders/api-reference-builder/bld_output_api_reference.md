@@ -43,7 +43,7 @@ tags: [{{tags}}]
 
 | Path | Method | Description |
 |------|--------|-------------|
-| /`{{endpoint}}` | {{method}} | `{{endpoint_description}}` |
+| /`{{endpoint}}` | `{{method}}` | `{{endpoint_description}}` |
 
 ```http
 {{method}} /{{endpoint}} HTTP/1.1

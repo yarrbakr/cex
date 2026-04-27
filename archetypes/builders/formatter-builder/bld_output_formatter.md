@@ -56,8 +56,8 @@ density_score: {{0.80_to_1.00}}
 ## Formatting Rules
 | Name | Input Field | Transform | Pattern | Options |
 |------|-------------|-----------|---------|---------|
-| `{{rule_name_1}}` | {{input_field_1}} | {{transform_1}} | {{pattern_1}} | `{{options_1}}` |
-| `{{rule_name_2}}` | {{input_field_2}} | {{transform_2}} | {{pattern_2}} | `{{options_2}}` |
+| `{{rule_name_1}}` | `{{input_field_1}}` | `{{transform_1}}` | `{{pattern_1}}` | `{{options_1}}` |
+| `{{rule_name_2}}` | `{{input_field_2}}` | `{{transform_2}}` | `{{pattern_2}}` | `{{options_2}}` |
 ## Input Specification
 Type: `{{input_type}}`
 Structure: `{{description_of_expected_input}}`

@@ -25,7 +25,7 @@ related:
 ---
 
 ## Naming Convention
-Pattern: `p11_gpai_{{model}}.md`
+Pattern: `p11_gpai_`{{model}}`.md`
 Examples: `p11_gpai_acmellm_v2_1.md`, `p11_gpai_company_foundation_model_v1.md`
 
 ## Paths

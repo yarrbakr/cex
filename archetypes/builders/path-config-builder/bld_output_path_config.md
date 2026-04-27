@@ -66,9 +66,9 @@ file_count: {{N}}
 ## Path Catalog
 | Path | Type | Platform | Default | Required | Notes |
 |------|------|----------|---------|----------|-------|
-| `{{path_name_1}}` | {{dir|file}} | {{windows|unix|all}} | {{default_path}} | {{yes|no}} | `{{notes}}` |
-| `{{path_name_2}}` | {{type}} | {{platform}} | {{default}} | {{yes|no}} | `{{notes}}` |
-| `{{path_name_3}}` | {{type}} | {{platform}} | {{default}} | {{yes|no}} | `{{notes}}` |
+| `{{path_name_1}}` | {{dir|file}} | {{windows|unix|all}} | `{{default_path}}` | {{yes|no}} | `{{notes}}` |
+| `{{path_name_2}}` | `{{type}}` | `{{platform}}` | `{{default}}` | {{yes|no}} | `{{notes}}` |
+| `{{path_name_3}}` | `{{type}}` | `{{platform}}` | `{{default}}` | {{yes|no}} | `{{notes}}` |
 ## Directory Hierarchy
 ```text
 {{base_dir}}/

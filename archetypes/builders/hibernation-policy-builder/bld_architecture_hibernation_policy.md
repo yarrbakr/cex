@@ -111,4 +111,4 @@ hibernation_policy
 | [[bld_collaboration_hibernation_policy]] | downstream | 0.37 |
 | [[hibernation-policy-builder]] | downstream | 0.34 |
 | [[kc_hibernation_policy]] | upstream | 0.33 |
-| [[hp_{{backend}}]] | downstream | 0.32 |
+| [[hp_`{{backend}}`]] | downstream | 0.32 |

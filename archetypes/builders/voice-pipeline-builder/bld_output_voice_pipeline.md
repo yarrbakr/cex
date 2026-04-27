@@ -61,10 +61,10 @@ updated: {{updated_at}}
 <!-- MUST have at least one fallback per core stage -->
 | Stage | Primary | Fallback | Error Signal |
 |-------|---------|----------|--------------|
-| STT | `{{stt_primary}}` (e.g. Deepgram Nova-2) | {{stt_fallback}} (e.g. OpenAI Whisper v3) | `stt.failed` event + empty transcript |
-| NLU | `{{nlu_primary}}` (e.g. Dialogflow CX) | {{nlu_fallback}} (e.g. rule-based intent matcher) | `nlu.failed` event + default intent |
-| Dialogue Management | `{{dm_primary}}` | {{dm_fallback}} (e.g. static FAQ lookup) | `dm.failed` event + scripted response |
-| TTS | `{{tts_primary}}` (e.g. ElevenLabs) | {{tts_fallback}} (e.g. Google Cloud TTS) | `tts.failed` event + silent fallback or text display |
+| STT | `{{stt_primary}}` (e.g. Deepgram Nova-2) | `{{stt_fallback}}` (e.g. OpenAI Whisper v3) | `stt.failed` event + empty transcript |
+| NLU | `{{nlu_primary}}` (e.g. Dialogflow CX) | `{{nlu_fallback}}` (e.g. rule-based intent matcher) | `nlu.failed` event + default intent |
+| Dialogue Management | `{{dm_primary}}` | `{{dm_fallback}}` (e.g. static FAQ lookup) | `dm.failed` event + scripted response |
+| TTS | `{{tts_primary}}` (e.g. ElevenLabs) | `{{tts_fallback}}` (e.g. Google Cloud TTS) | `tts.failed` event + silent fallback or text display |
 ## Error Recovery
 <!-- What each stage does when upstream or downstream fails -->
 | Stage | Upstream Failure | Downstream Failure | Recovery Action |

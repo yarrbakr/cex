@@ -73,7 +73,7 @@ Example: `p08_fhir_cds_sepsis_alert.md`, `p08_fhir_summarization_discharge.md`
 - id MUST match the regex pattern exactly.
 - fhir_version MUST be "R5" or "R4B" (earlier versions not supported).
 - capability_category MUST be from HL7 AI Office taxonomy.
-- smart_scopes MUST follow format: `{{system}}/{{resource}}.{{action}}`.
+- smart_scopes MUST follow format: `{{system}}/`{{resource}}`.{{action}}`.
 - phi_handling MUST be "full-phi" when accessing Patient.id, Observation, or Condition resources.
 - audit_log_resource MUST be present when phi_handling = "full-phi".
 

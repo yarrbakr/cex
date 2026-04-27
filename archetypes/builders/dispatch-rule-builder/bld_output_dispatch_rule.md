@@ -25,7 +25,7 @@ related:
 ---
 # Output Template: dispatch_rule
 Naming pattern: `p12_dr_{scope}.yaml`
-Filename: `p12_dr_{{scope}}.yaml`
+Filename: `p12_dr_`{{scope}}`.yaml`
 ```yaml
 id: p12_dr_{{scope}}
 kind: dispatch_rule

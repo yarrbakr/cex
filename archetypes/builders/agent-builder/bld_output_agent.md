@@ -51,7 +51,7 @@ linked_artifacts:
   related: [{{related_artifact_refs}}]
 ```
 ## Overview
-`{{agent_name}}` is a {{agent_group}} specialist in `{{domain}}`.
+`{{agent_name}}` is a `{{agent_group}}` specialist in `{{domain}}`.
 `{{two_sentences_primary_function_and_value}}`
 ## Capabilities
 - `{{capability_1}}`
@@ -85,7 +85,7 @@ agents/{{agent_slug}}/
 ```
 ## Routing
 - Triggers: `{{trigger_phrase_1}}`, `{{trigger_phrase_2}}`
-- Keywords: `{{routing_keyword_1}}`, {{routing_keyword_2}}, `{{routing_keyword_3}}`
+- Keywords: `{{routing_keyword_1}}`, `{{routing_keyword_2}}`, `{{routing_keyword_3}}`
 - NOT when: `{{exclusion_scenario_1}}`, `{{exclusion_scenario_2}}`
 ## Input / Output
 ### Input

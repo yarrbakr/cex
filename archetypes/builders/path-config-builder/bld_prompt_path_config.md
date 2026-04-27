@@ -46,7 +46,7 @@ The path-config-builder receives a **system scope** and produces a `path_config`
 - `{{path_purposes}}` — named paths with their purpose (e.g., `log_dir: stores runtime log files`)
 - `{{base_dir}}` — optional root directory from which relative paths resolve (e.g., `~`, `$APPDATA`, `/var`)
 - `{{constraints}}` — optional platform-specific rules (Windows max path 260 chars, Linux case-sensitivity, etc.)
-**Output**: a single `path_config` artifact at `p09_path_{{scope}}.md` listing all paths with per-platform values, resolution type, and validation rules.
+**Output**: a single `path_config` artifact at `p09_path_`{{scope}}`.md` listing all paths with per-platform values, resolution type, and validation rules.
 **Boundaries**: handles filesystem paths only. Does NOT define non-path environment variables (env_config), access control for directories (permission-builder), feature toggles (feature_flag), or timeout/retry settings (runtime_rule).
 ## Phases
 ### Phase 1: RESEARCH
@@ -80,7 +80,7 @@ The path-config-builder receives a **system scope** and produces a `path_config`
     - Priority 1: environment variable override (e.g., `APP_LOG_DIR`)
     - Priority 2: platform default
     - Priority 3: fallback relative path from executable directory
-18. For dynamic paths, specify the resolution expression: `env("APP_{{PATH_NAME_UPPER}}") ?? platform_default("{{path_value}}")`.
+18. For dynamic paths, specify the resolution expression: `env("APP_`{{PATH_NAME_UPPER}}`") ?? platform_default("`{{path_value}}`")`.
 19. Write **Startup Validation** sequence as an ordered list. Required paths with `must_exist` get `assert isdir/isfile`. Paths with `create_if_absent` get mkdir command. Parent paths appear before children.
 20. Verify body <= 3072 bytes.
 **Exit**: `paths` list in frontmatter matches path names in Path Catalog table exactly. Body within byte limit. No hardcoded user-specific absolute paths.

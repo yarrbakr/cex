@@ -263,6 +263,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="CEX 8F Enforcer -- track F1-F8 compliance per session.",
     )
+    # Positional verb (v1.2.0+ canonical form). Flag form preserved below.
+    parser.add_argument("verb", nargs="?", default=None,
+                        choices=("mark", "check", "report", "watch", "parse"),
+                        help="Subcommand. Use with --session for mark/check, "
+                             "or alone for report/watch.")
     parser.add_argument("--session", default=None, help="Session id to check/mark")
     parser.add_argument("--check", action="store_true",
                         help="Validate session compliance")
@@ -290,6 +295,15 @@ def main() -> int:
     # Allows ad-hoc CLI use without exporting CEX_NUCLEUS.
     if args.nucleus:
         os.environ["CEX_NUCLEUS"] = args.nucleus.upper()
+
+    # Positional verb -> activate corresponding mode.
+    # `mark F1` requires --session OR --mark Fx; we can't infer Fx from positional alone.
+    if args.verb == "report":
+        args.report = True
+    elif args.verb == "watch":
+        args.watch = True
+    elif args.verb == "check":
+        args.check = True
 
     if args.watch:
         watch_loop(args.interval)

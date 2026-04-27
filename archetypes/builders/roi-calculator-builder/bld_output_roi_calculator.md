@@ -74,9 +74,9 @@ output_metrics: [{{output_metrics}}]
 
 | Scenario | Year 1 | Year 2 | Year 3 | ROI % |
 |----------|--------|--------|--------|-------|
-| Conservative | `{{y1_cons}}` | {{y2_cons}} | {{y3_cons}} | `{{roi_cons}}` |
-| Base Case | `{{y1_base}}` | {{y2_base}} | {{y3_base}} | `{{roi_base}}` |
-| Optimistic | `{{y1_opt}}` | {{y2_opt}} | {{y3_opt}} | `{{roi_opt}}` |
+| Conservative | `{{y1_cons}}` | `{{y2_cons}}` | `{{y3_cons}}` | `{{roi_cons}}` |
+| Base Case | `{{y1_base}}` | `{{y2_base}}` | `{{y3_base}}` | `{{roi_base}}` |
+| Optimistic | `{{y1_opt}}` | `{{y2_opt}}` | `{{y3_opt}}` | `{{roi_opt}}` |
 
 ## Assumptions
 

@@ -62,7 +62,7 @@ tldr: "{{one_sentence_summary_of_changes}}"
 - `{{fixed_entry_2}}`
 <!-- Fixed: bug fixes, regression patches -->
 ### Security
-- `{{security_entry_1}}` (CVE-{{cve_id}}, affects `{{versions_range}}`)
+- `{{security_entry_1}}` (CVE-`{{cve_id}}`, affects `{{versions_range}}`)
 <!-- Security: vulnerability patches; always include CVE ID if available -->
 ## Migration Guide (MAJOR versions only)
 **From `{{prev_major}}`.x to `{{semver}}`:**

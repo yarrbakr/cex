@@ -45,7 +45,7 @@ The naming-rule-builder receives a **scope definition** and produces a `naming_r
 - `{{examples}}` — 1–5 candidate or existing names that must conform to the rule
 - `{{platform}}` — constraining environment: `filesystem`, `python_identifier`, `url_slug`, `yaml_key`
 - `{{constraints}}` — optional known requirements: max length, required prefix, version segment
-**Output**: a single `naming_rule` artifact at `p05_nr_{{scope}}.md` with a testsble regex, valid/invalid examples, and a collision resolution strategy.
+**Output**: a single `naming_rule` artifact at `p05_nr_`{{scope}}`.md` with a testsble regex, valid/invalid examples, and a collision resolution strategy.
 **Boundaries**: defines conventions only. Does NOT validate existing names (validator), define entity semantics (type_def), or format output (formatter-builder).
 ## Phases
 ### Phase 1: CLASSIFY
@@ -84,7 +84,7 @@ constraints_map = {
 10. Generate 2 **invalid** names that violate the regex. For each, state the specific constraint it breaks.
 11. Test all input `{{examples}}` against the regex. If any fail, revise `constraints_map` in step 6 and rebuild the regex.
 12. Set `{{collision_strategy}}` to one of: `append_sequence`, `append_hash`, `append_date`, `reject`, `namespace_qualify`. Document: uniqueness scope, detection mechanism, automation level, and reserved name segments.
-13. Write `tldr` as one sentence: "Naming rule for {{scope}} artifacts following `{{pattern_summary}}`."
+13. Write `tldr` as one sentence: "Naming rule for `{{scope}}` artifacts following `{{pattern_summary}}`."
 14. Assign 5–8 `keywords` covering scope, kind, and pattern elements.
 15. Set `quality: null` and `density_score: REC`.
 **Exit**: regex matches all 3 valid examples, rejects all 2 invalid examples, and matches all input `{{examples}}`.
@@ -94,7 +94,7 @@ constraints_map = {
 17. Verify `pattern` field compiles as a valid regex without error.
 18. Confirm `quality: null` is set (never self-assign a score).
 19. Confirm `OUTPUT_TEMPLATE.md` and `SCHEMA.md` required fields are all populated.
-20. Confirm the filename will be `p05_nr_{{scope}}.md` with scope in kebab-case.
+20. Confirm the filename will be `p05_nr_`{{scope}}`.md` with scope in kebab-case.
 21. If any HARD gate fails, return to Phase 2 and correct. Do not output a failing artifact.
 22. Write the final artifact using the Output Contract template below.
 ## Output Contract
@@ -117,7 +117,7 @@ quality: null
 tags: [naming-rule, `{{scope}}`, convention]
 ## Pattern
 `{{regex_pattern}}`
-**Case style**: `{{case_style}}` | **Separator**: {{separator_char}} | **Max length**: `{{max_length}}`
+**Case style**: `{{case_style}}` | **Separator**: `{{separator_char}}` | **Max length**: `{{max_length}}`
 ## Constraints
 | Dimension | Rule |
 |-----------|------|
@@ -127,7 +127,7 @@ tags: [naming-rule, `{{scope}}`, convention]
 | Reserved words | `{{reserved_words_list}}` |
 | Platform | `{{platform}}` |
 ## Examples
-**Valid**: `{{example_valid_1}}`, {{example_valid_2}}, `{{example_valid_3}}`
+**Valid**: `{{example_valid_1}}`, `{{example_valid_2}}`, `{{example_valid_3}}`
 **Invalid**:
 
 ## Related Artifacts

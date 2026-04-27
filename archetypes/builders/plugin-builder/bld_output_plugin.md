@@ -72,8 +72,8 @@ Required methods:
 ## API Surface
 | Method | Input | Output | Description | Idempotent |
 |--------|-------|--------|-------------|------------|
-| `{{method_1}}` | {{input_1}} | {{output_1}} | `{{desc_1}}` | {{true|false}} |
-| `{{method_2}}` | {{input_2}} | {{output_2}} | `{{desc_2}}` | {{true|false}} |
+| `{{method_1}}` | `{{input_1}}` | `{{output_1}}` | `{{desc_1}}` | {{true|false}} |
+| `{{method_2}}` | `{{input_2}}` | `{{output_2}}` | `{{desc_2}}` | {{true|false}} |
 ## Configuration
 ```yaml
 {{config_field_1}}: {{default_value_1}}  # {{description_1}}
@@ -85,8 +85,8 @@ Required methods:
 3. **on_disable**: `{{on_disable_behavior}}`
 4. **on_unload**: `{{on_unload_behavior}}`
 ## Dependencies
-1. `{{dependency_1}}`: {{why_needed_1}} (`{{version_constraint_1}}`)
-2. `{{dependency_2}}`: {{why_needed_2}} (`{{version_constraint_2}}`)
+1. `{{dependency_1}}`: `{{why_needed_1}}` (`{{version_constraint_1}}`)
+2. `{{dependency_2}}`: `{{why_needed_2}}` (`{{version_constraint_2}}`)
 ## Testing
 1. Unit: `{{unit_test_strategy}}`
 2. Integration: `{{integration_test_strategy}}`

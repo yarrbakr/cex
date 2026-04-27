@@ -145,7 +145,7 @@ Where `name` is a lowercase slug identifying the policy scope (e.g., `standard`,
 | H02 | `max_iterations` is positive integer |
 | H03 | `priority_order` is exactly `[security, quality, implementation]` |
 | H04 | `escalation_target` in `{user, senior_nucleus, freeze}` |
-| H05 | `escalation_message_template` contains {{max_iterations}} AND `{{failing_gates}}` |
+| H05 | `escalation_message_template` contains `{{max_iterations}}` AND `{{failing_gates}}` |
 | H06 | `quality == null` |
 
 ## Body Sections (required)

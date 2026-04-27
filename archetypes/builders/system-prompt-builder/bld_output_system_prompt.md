@@ -82,7 +82,7 @@ You produce `{{primary_output}}` with `{{quality_attribute}}`, no filler.
 3. Constraints: `{{format_constraints}}`
 ## Constraints
 Knowledge boundary: `{{knowledge_boundary_expanded}}`
-I do NOT: `{{exclusion_1}}`, {{exclusion_2}}, `{{exclusion_3}}`.
+I do NOT: `{{exclusion_1}}`, `{{exclusion_2}}`, `{{exclusion_3}}`.
 If asked outside my boundary, I say so and suggest the correct `{{alternative}}`.
 ## References
 1. `{{reference_1}}`
