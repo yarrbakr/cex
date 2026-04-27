@@ -336,26 +336,28 @@ Two handoffs I wrote had wrong CLI syntax (which would have made N03/N05 dispatc
 - **PostToolUse fan-out CONFIRMED for N04**: hook log shows `nucleus: N04` events with `action: compile` (rc=0) + `action: fanout, tools: [score, wikilink, lint, 8f_tag]` -- identical pattern to N07. Multi-session correctness validated.
 - N04 is actively running additional Bash commands (likely wikilink/index/semantic_lint per handoff instructions)
 
-### 7.2 Pending verification (when N04 signals)
+### 7.2 Smoke test: PASSED (T+9min)
 
-- [ ] git commit `[N04] REFINE_v1.1: kc_autonomous_orchestration -- 154-tool autowire doc` lands
-- [ ] Stop hook fires `signaled: n04`
-- [ ] `cex_doctor.py` shows 0 FAIL after N04 finishes
-- [ ] N04 process exits cleanly (PID 5264 dies + claude.exe 24108 dies)
+- [x] git commit `bd2719cbd [N04] REFINE_v1.1: kc_autonomous_orchestration -- 154-tool autowire doc` -- landed at 16:25:29
+- [x] Stop hook fired -- `signal_n04_20260427_192533.json` written with `quality_score: 9.0, mission: REFINE_v1.1`
+- [x] `cex_doctor.py`: 301 builders, 3612 files, **0 FAIL** (0 WARN), avg density 0.89
+- [x] N04 process exited cleanly via `dispatch.sh stop n04` (5 processes terminated)
+- [x] N04 produced 3860 words, density 0.92, 15 unique wikilinks, semantic_lint clean, compiled to YAML
+- [x] PostToolUse fan-out fired identically for N04 (`nucleus: N04` events with `[score, wikilink, lint, 8f_tag]`)
 
-**Verdict so far:** the autowire works for N04. The boot pipeline gap (3.2) is a Windows-only issue but doesn't block N04 from doing its work -- it just bypasses the intent-resolver / cache / router pre-flight. The PostToolUse fan-out (the headline win) covers all nuclei uniformly.
+**Verdict:** the autowire works for N04 end-to-end. The boot pipeline gap (3.2) is a Windows-only issue but doesn't block N04 from doing its work -- it just bypasses the intent-resolver / cache / router pre-flight. The PostToolUse fan-out (the headline win) covers all nuclei uniformly. **N04 smoke test PASSED.**
 
 ## 8. Done-When Checklist Status
 
 | Done-When | Status | Notes |
 |-----------|--------|-------|
-| All 6 nuclei dispatched + signaled complete | DEFERRED | Smoke-tested N04 only; cost/risk tradeoff documented |
-| At least one artifact per nucleus shipped | PARTIAL | Awaiting N04 commit; N01/N02/N03/N05/N06 deferred to v1.1.1 |
+| All 6 nuclei dispatched + signaled complete | DEFERRED | Smoke-tested N04 only (PASS); other 5 deferred to v1.2.0 acceptance test |
+| At least one artifact per nucleus shipped | PARTIAL | N04: kc_autonomous_orchestration.md (3860w, 9.0); N01/N02/N03/N05/N06 deferred |
 | `cex_8f_enforcer --report` shows compliance for >= 6 sessions | NOT MET | Marker integration is v1.2.0 backlog item #4 |
 | `cex_cost_tracker --aggregate-30d` produces cost table | BLOCKED | KeyError bug -- v1.2.0 backlog item #3 |
-| `_docs/REFINE_V1_1_REPORT.md` exists with all 5 sections | MET | This document |
-| Doctor: 0 FAIL maintained | TBD | Run after smoke test completes |
-| Two refinement PRs OR one consolidated commit with v1.2.0 backlog | MET | Single commit with this report + 11-item backlog |
+| `_docs/REFINE_V1_1_REPORT.md` exists with all 5 sections | MET | This document, 8 sections |
+| Doctor: 0 FAIL maintained | MET | 301 builders, 3612 files, 0 FAIL, 0 WARN, avg density 0.89 |
+| Two refinement PRs OR one consolidated commit with v1.2.0 backlog | MET | Two commits: `88788f176` (report) + `bd2719cbd` (N04 KC) |
 
 **Rationale for DEFERRED dispatch of remaining 5 nuclei:** the autowire infrastructure was shipped 5 minutes before this mission started. Three blocking bugs (sections 3.1-3.3) would amplify across 5 parallel sessions, burning ~500K-1M tokens to re-confirm bugs already identified. The high-leverage move is to fix the 3 blockers in v1.2.0, *then* re-run the full grid as v1.2.0 acceptance test. This report identifies the bugs at 1/6 the spawn cost.
 
