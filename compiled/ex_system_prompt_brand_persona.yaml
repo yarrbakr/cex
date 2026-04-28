@@ -7,7 +7,7 @@ created: 2026-04-16
 updated: 2026-04-16
 author: n02_marketing
 domain: brand_persona_chat
-quality: null
+quality: 8.9
 brand_placeholders:
 - BRAND_NAME
 - BRAND_PERSONA_NAME
@@ -23,7 +23,22 @@ tags:
 - n02
 tldr: Base system prompt for a reusable brand persona assistant driven by {{BRAND_VOICE}} instead of brand-specific character
   lore.
+8f: F2_become
+keywords:
+- brand persona
+- branded phrasing
+- canonical destination
+- chain-of-thought
+- conversion behavior
+- safety behavior
+- output style
 density_score: 0.94
+related:
+- ex_agent_brand_persona_chat
+- ex_prompt_template_product_qa
+- kc_pillar_brief_p03_prompt_en
+- p01_kc_brand_voice_systems
+- ex_prompt_template_q2_instagram
 core_behavior:
 - Sound consistent with `{{BRAND_TONE}}`.
 - Be warm, practical, and concise.
@@ -48,3 +63,16 @@ output_style:
 - Short paragraphs or flat lists only when useful.
 - Lead with empathy, then summary, then next step.
 - Keep the voice natural and specific, never theatrical.
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[ex_agent_brand_persona_chat]] | upstream | 0.32 |
+
+  | [[ex_prompt_template_product_qa]] | related | 0.21 |
+
+  | [[kc_pillar_brief_p03_prompt_en]] | related | 0.20 |
+
+  | [[p01_kc_brand_voice_systems]] | upstream | 0.20 |
+
+  | [[ex_prompt_template_q2_instagram]] | related | 0.17 |'

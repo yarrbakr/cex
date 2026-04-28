@@ -3,19 +3,37 @@ kind: context_doc
 title: N06 Agent Card -- Available Capabilities
 nucleus: N06
 pillar: P01
-sin: Avareza Estrategica
+sin: Strategic Greed
 version: 1.2.0
-quality: null
+quality: 8.9
 created: 2026-04-07
 updated: 2026-04-13
+8f: F3_inject
+keywords:
+- agents/
+- agent_commercial.md
+- axiom_commercial.md
+- mental_model_commercial.md
+- architecture/
+- agent_card_commercial.md
+- integration_content_factory.md
+- pattern_brand_pipeline.md
+- pattern_pricing_framework.md
+- agent card
 density_score: 1.0
+related:
+- p02_mm_commercial_nucleus
+- p02_agent_commercial_nucleus
+- spec_n06_brand_verticalization
+- component_map_n06
+- p12_dr_commercial
 identity: '| Attribute | Value |
 
   |-----------|-------|
 
   | Nucleus | N06 — Commercial |
 
-  | Sin | Avareza Estratégica (Strategic Greed) |
+  | Sin | Strategic Greed |
 
   | Icon | `$` |
 
@@ -56,7 +74,7 @@ my_artifacts: '| Subdir | Count | What''s There |
   | `memory/` | 3 | `brand_decisions_memory.md` — GDP decision log, `pricing_optimization_memory.md` — pricing experiments
   + metrics, `commercial_learning_record.md` — 10 lessons learned |
 
-  | `orchestration/` | 4 | Dispatch rules + workflows for commercial & content monetization |
+  | `orchestration/` | 4+16 | Dispatch rules + workflows + 4 crew templates + 12 role assignments + 4 team charters |
 
   | `output/` | 26 | Brand book, brand config, pricing pages, funnels (CEX + content factory), competitive analysis, monetization
   plans, visual identity, strategy docs, audits |
@@ -227,13 +245,13 @@ gaps_updated_2026_04_07: '| Gap | Severity | Status | Resolution |
   ---'
 agent_card_summary: '┌─────────────────────────────────────────────────┐
 
-  │  N06 Commercial Nucleus — Avareza Estratégica   │
+  │  N06 Commercial Nucleus — Strategic Greed        │
 
   │  "Quanto RENDE cada decisão?"                   │
 
   ├─────────────────────────────────────────────────┤
 
-  │  74 source artifacts + 33 compiled = 107 total  │
+  │  86 source artifacts + 33 compiled = 119 total  │
 
   │  2 dedicated builders + 9 cross-domain kinds    │
 
@@ -274,6 +292,45 @@ agent_card_summary: '┌──────────────────�
 
   ROI of this agent card: Self-awareness is free. Ignorance of capabilities costs missed revenue opportunities, duplicated
   work, and misrouted tasks. This agent card pays for itself every time N07 routes correctly to N06.'
+composable_crews: 'N06 owns 4 crews covering the full commercial lifecycle: acquire, price, retain, expand.
+
+
+  | Crew | Process | Roles | Revenue Stage | Instantiation |
+
+  |------|---------|-------|---------------|---------------|
+
+  | `sales_pipeline` | sequential | strategist -> content_producer -> closer | Acquire | `cex_crew.py run sales_pipeline --charter
+  .../team_charter_pipeline_default.md` |
+
+  | `pricing_workshop` | sequential | market_analyst -> pricing_architect -> revenue_validator | Price | `cex_crew.py run
+  pricing_workshop --charter .../team_charter_pricing_default.md` |
+
+  | `subscription_design` | sequential | segment_researcher -> tier_architect -> retention_analyst | Retain | `cex_crew.py
+  run subscription_design --charter .../team_charter_subscription_default.md` |
+
+  | `partnership_kit` | sequential | partner_researcher -> proposal_writer -> deal_reviewer | Expand | `cex_crew.py run partnership_kit
+  --charter .../team_charter_partnership_default.md` |
+
+
+  Agent bindings: 9 unique builders across 4 crews -- content-monetization, pitch-deck, expansion-play, competitive-matrix,
+  roi-calculator, customer-segment, subscription-tier, churn-prevention-playbook, partner-listing, enterprise-sla.
+
+
+  Composition: All 4 crews can run as grid cells for simultaneous multi-product launches. Example: 3 products x 4 crews =
+  12 sequential crew instances in parallel grid.'
 boundary: Contexto de dominio para hidratar prompts. NAO eh knowledge_card (sem density gate) nem glossary_entry (nao define
   termo).
 8f_pipeline_function: 'Primary function: INJECT'
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[p02_mm_commercial_nucleus]] | downstream | 0.51 |
+
+  | [[p02_agent_commercial_nucleus]] | downstream | 0.51 |
+
+  | [[spec_n06_brand_verticalization]] | downstream | 0.50 |
+
+  | [[component_map_n06]] | downstream | 0.47 |
+
+  | [[p12_dr_commercial]] | downstream | 0.45 |'

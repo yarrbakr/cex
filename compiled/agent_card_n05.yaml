@@ -2,19 +2,37 @@ id: agent_card_n05
 kind: context_doc
 title: N05 Agent Card -- Available Capabilities
 nucleus: N05
-sin: Ira Construtiva
+sin: Gating Wrath
 version: 1.0.0
 pillar: P01
 quality: 9.0
 created: 2026-04-07
+8f: F3_inject
+keywords:
+- gating wrath
+- my artifacts
+- domain relevance
+- review testing
+- testing debugging
+- infrastructure monitoring
+- middleware railway
+- deploy
+- railway
+- testing
 density_score: 1.0
+related:
+- p02_agent_deploy_ops
+- kind_tool_dependency_matrix
+- p02_agent_test_ops
+- p02_agent_railway_superintendent
+- p03_sp_deploy_ops
 identity: '| Field | Value |
 
   |-------|-------|
 
   | Nucleus | N05 Operations |
 
-  | Sin | Ira Construtiva (Constructive Wrath) |
+  | Sin | Gating Wrath |
 
   | Domain | Code review, testing, debugging, deployment, CI/CD, infrastructure, monitoring |
 
@@ -124,7 +142,7 @@ tools_i_use: '| Tool | Purpose |
 
   | `cex_compile.py` | Compile .md artifacts to .yaml |
 
-  | `cex_doctor.py` | Builder health check -- validates all 118 builders |
+  | `cex_doctor.py` | Builder health check -- validates all 301 builders |
 
   | `cex_hooks.py` | Pre/post validation hooks + git pre-commit |
 
@@ -205,3 +223,16 @@ cards_in_my_agent_card: '| Category | Count |
   | Domain KCs (shared library) | 17 |
 
   | Total cards | ~181 |'
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[p02_agent_deploy_ops]] | downstream | 0.36 |
+
+  | [[kind_tool_dependency_matrix]] | related | 0.35 |
+
+  | [[p02_agent_test_ops]] | downstream | 0.32 |
+
+  | [[p02_agent_railway_superintendent]] | downstream | 0.32 |
+
+  | [[p03_sp_deploy_ops]] | downstream | 0.32 |'

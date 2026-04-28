@@ -165,6 +165,7 @@ def _resolve_from_yaml(nucleus: str, yaml_data: dict) -> dict:
         "context": block.get("context", 200000),
         "domain": block.get("domain", ""),
         "settings": block.get("settings", ""),
+        "tier": block.get("tier", "full_8f"),
     }
 
 
@@ -241,6 +242,7 @@ def resolve_boot(
         "mcps": base["mcps"],
         "settings": base["settings"],
         "context": base["context"],
+        "tier": base.get("tier", "full_8f"),
         "intent": intent,
         "preflight_used": preflight is not None,
         "router_used": router is not None,
@@ -292,6 +294,7 @@ def main() -> int:
             "env": {"CEX_NUCLEUS": args.nucleus.upper(), "CEX_ROOT": str(ROOT)},
             "domain": base["domain"], "mcps": base["mcps"],
             "settings": base["settings"], "context": base["context"],
+            "tier": base.get("tier", "full_8f"),
             "source": "yaml_fallback",
         }
         print(json.dumps(fallback))

@@ -7,7 +7,27 @@ sin: Orchestrating Sloth
 version: 1.0.0
 quality: 9.0
 created: 2026-04-07
+8f: F3_inject
+keywords:
+- orchestrator -- capability manifest
+- 'orchestrator
+
+  you'
+- orchestrating sloth
+- available nuclei
+- analytical envy
+- creative lust
+- python tools
+- bash spawn
+- spawn dispatch
+- tools
 density_score: 1.0
+related:
+- p03_sp_admin_orchestrator
+- p01_kc_cex_project_overview
+- p02_agent_admin_orchestrator
+- ctx_cex_new_dev_guide
+- kc_orchestration_vocabulary
 identity: '| Field | Value |
 
   |-------|-------|
@@ -147,3 +167,16 @@ before_every_action:
 - Include artifact references in handoffs
 - Structured output (tables > prose)
 - Universal terms (zero jargon)
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[p03_sp_admin_orchestrator]] | downstream | 0.54 |
+
+  | [[p01_kc_cex_project_overview]] | related | 0.48 |
+
+  | [[p02_agent_admin_orchestrator]] | downstream | 0.44 |
+
+  | [[ctx_cex_new_dev_guide]] | sibling | 0.43 |
+
+  | [[kc_orchestration_vocabulary]] | related | 0.42 |'

@@ -7,7 +7,7 @@ created: 2026-04-16
 updated: 2026-04-16
 author: n02_marketing
 domain: q2_content_pipeline
-quality: null
+quality: 8.8
 brand_placeholders:
 - BRAND_NAME
 - BRAND_VOICE
@@ -22,6 +22,35 @@ tags:
 - q2
 - n02
 tldr: Reusable long-form prompt for weekly Q2 blog production with strong brand adaptation.
+8f: F6_produce
+keywords:
+- brand voice
+- editorial goal
+- seo title
+- meta description
+- slug
+- cta
+- conversion objective
+- education objective
 density_score: 0.91
+related:
+- ex_prompt_template_q2_instagram
+- ex_prompt_template_product_qa
+- p03_sp_brand_nucleus
+- ex_agent_brand_persona_chat
+- ex_prompt_template_media_kit_copy
 new_brand_variables:
 - '`EDITORIAL_GOAL`: the conversion or education objective for the article.'
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[ex_prompt_template_q2_instagram]] | sibling | 0.23 |
+
+  | [[ex_prompt_template_product_qa]] | sibling | 0.21 |
+
+  | [[p03_sp_brand_nucleus]] | related | 0.20 |
+
+  | [[ex_agent_brand_persona_chat]] | upstream | 0.19 |
+
+  | [[ex_prompt_template_media_kit_copy]] | sibling | 0.18 |'

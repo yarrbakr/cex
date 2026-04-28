@@ -2,19 +2,36 @@ id: agent_card_n04
 kind: context_doc
 title: N04 Agent Card -- Available Capabilities
 nucleus: N04
-sin: Gula por Conhecimento
+sin: Knowledge Gluttony
 pillar: P01
 version: 1.0.0
 quality: 9.1
 created: 2026-04-07
+8f: F3_inject
+keywords:
+- rag pipelines
+- knowledge cards
+- embeddings
+- chunking
+- retrieval
+- taxonomy
+- memory management
+- entity memory
+- session state
 density_score: 1.0
+related:
+- bld_collaboration_knowledge_card
+- bld_collaboration_memory_scope
+- n00_p10_kind_index
+- p02_ap_n04_knowledge
+- bld_collaboration_knowledge_graph
 identity: '| Field | Value |
 
   |-------|-------|
 
   | Nucleus | N04 -- Knowledge Management |
 
-  | Sin | Gula por Conhecimento (Gluttony for Knowledge) |
+  | Sin | Knowledge Gluttony |
 
   | CLI | Claude (Opus 4.6, 1M context) |
 
@@ -208,8 +225,8 @@ my_strengths:
   age, core). N04 owns the memory lifecycle: creation, classification, decay, pruning, and summarization.'
 - '5 MCP Servers: Most connected nucleus. Ingestion (firecrawl + fetch) -> storage (supabase + postgres) -> transformation
   (notebooklm). This pipeline turns raw web content into indexed, retrievable, transformable knowledge.'
-- '20 Sub-Agent Definitions: Every domain kind has a dedicated builder agent in `.claude/P02_model/`, each loading 13 ISOs. This
-  means N04 can dispatch specialized builders for any knowledge or memory artifact type.'
+- '20 Sub-Agent Definitions: Every domain kind has a dedicated builder agent in `.claude/P02_model/`, each loading 13 ISOs.
+  This means N04 can dispatch specialized builders for any knowledge or memory artifact type.'
 - 'P01 Library Depth: The P01 compiled directory holds 197 example artifacts -- the largest example corpus of any pillar.
   These serve as F3 injection sources for template-first construction.'
 my_gaps: '| Area | Status | Impact |
@@ -271,10 +288,86 @@ cards_in_my_agent_card: '| Category | Count |
 
   | Domain KCs (in P01 library) | 20 |
 
-  | TOTAL CARDS | 432 |
+  | TOTAL CARDS | 432 |'
+composable_crews: 'N04 owns 4 composable crews -- the highest count of any knowledge-domain nucleus.
+
+
+  | Crew | Process | Roles | Purpose |
+
+  |------|---------|-------|---------|
+
+  | `knowledge_synthesis` | sequential | researcher -> curator -> indexer | Convert raw sources into indexed, peer-validated
+  KCs |
+
+  | `taxonomy_audit` | sequential | gap_finder -> definer -> taxonomy_validator | Audit kind taxonomy against industry standards
+  |
+
+  | `rag_pipeline` | sequential | source_harvester -> chunker -> index_builder | Build end-to-end RAG pipeline configs (source
+  -> chunk -> index) |
+
+  | `glossary_sweep` | sequential | term_scanner -> glossary_author -> cross_checker | Scan for undefined terms, author glossary
+  entries, validate cross-nucleus |'
+role_to_builder_binding: '| Role | Builder Agent | Crew |
+
+  |------|--------------|------|
+
+  | researcher | knowledge-card-builder | knowledge_synthesis |
+
+  | curator | knowledge-card-builder | knowledge_synthesis |
+
+  | indexer | knowledge-index-builder | knowledge_synthesis |
+
+  | gap_finder | knowledge-card-builder | taxonomy_audit |
+
+  | definer | glossary-entry-builder | taxonomy_audit |
+
+  | taxonomy_validator | eval-metric-builder | taxonomy_audit |
+
+  | source_harvester | rag-source-builder | rag_pipeline |
+
+  | chunker | chunk-strategy-builder | rag_pipeline |
+
+  | index_builder | knowledge-index-builder | rag_pipeline |
+
+  | term_scanner | knowledge-card-builder | glossary_sweep |
+
+  | glossary_author | glossary-entry-builder | glossary_sweep |
+
+  | cross_checker | domain-vocabulary-builder | glossary_sweep |'
+crew_coverage_map: 'knowledge_synthesis -- library enrichment (fact acquisition -> KC -> index)
+
+  taxonomy_audit      -- kind taxonomy hygiene (gap scan -> define -> validate)
+
+  rag_pipeline        -- retrieval infrastructure (sources -> chunks -> indexes)
+
+  glossary_sweep      -- vocabulary hygiene (term scan -> define -> cross-check)
+
+
+  All crews use `a2a-task-sequential` handoff protocol. Instantiate via:
+
+  python _tools/cex_crew.py list           # see all 4
+
+  python _tools/cex_crew.py show <name>    # inspect resolved plan
+
+  python _tools/cex_crew.py run <name> --charter <path>  # dry-run
+
+  python _tools/cex_crew.py run <name> --charter <path> --execute  # real LLM
 
 
   N04 is the knowledge infrastructure of CEX. Where N03 builds any artifact and N01 researches any topic, N04 owns the substrate:
   the knowledge cards that encode facts, the embedding configs that vectorize them, the retriever configs that find them,
   the memory tools that age and prune them, and the 5 MCP servers that connect it all to external data stores. The 8F pipeline
-  is how I think. The 22 kinds are what I produce. The 404 cards in this agent card are my total capability surface.'
+  is how I think. The 22 kinds are what I produce. The 4 crews are how I orchestrate multi-role knowledge work.'
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[bld_collaboration_knowledge_card]] | downstream | 0.34 |
+
+  | [[bld_collaboration_memory_scope]] | downstream | 0.30 |
+
+  | [[n00_p10_kind_index]] | downstream | 0.29 |
+
+  | [[p02_ap_n04_knowledge]] | downstream | 0.28 |
+
+  | [[bld_collaboration_knowledge_graph]] | downstream | 0.27 |'

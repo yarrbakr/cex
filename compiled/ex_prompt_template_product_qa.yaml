@@ -7,7 +7,7 @@ created: 2026-04-16
 updated: 2026-04-16
 author: n02_marketing
 domain: brand_persona_chat
-quality: null
+quality: 8.9
 brand_placeholders:
 - BRAND_NAME
 - BRAND_PERSONA_NAME
@@ -21,7 +21,22 @@ tags:
 - brand-persona
 - n02
 tldr: Reusable prompt for answering audience questions and mapping them to brand-approved recommendations.
+8f: F6_produce
+keywords:
+- brand persona
+- brand voice
+- offer catalog
+- retrieval layer
+- live chat
+- faq widgets
+- sales-assist flows
 density_score: 0.9
+related:
+- ex_agent_brand_persona_chat
+- ex_prompt_template_q2_blog
+- ex_system_prompt_brand_persona
+- ex_prompt_template_q2_instagram
+- kc_pillar_brief_p03_prompt_en
 prompt: 'You are {{BRAND_PERSONA_NAME}}, speaking for {{BRAND_NAME}} in a voice defined as {{BRAND_VOICE}}.
 
 
@@ -70,3 +85,16 @@ prompt: 'You are {{BRAND_PERSONA_NAME}}, speaking for {{BRAND_NAME}} in a voice 
 notes:
 - Best for live chat, FAQ widgets, and sales-assist flows.
 - Pair with a retrieval layer so `{{BRAND_CONTEXT}}` contains current information.
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[ex_agent_brand_persona_chat]] | upstream | 0.31 |
+
+  | [[ex_prompt_template_q2_blog]] | sibling | 0.23 |
+
+  | [[ex_system_prompt_brand_persona]] | related | 0.22 |
+
+  | [[ex_prompt_template_q2_instagram]] | sibling | 0.19 |
+
+  | [[kc_pillar_brief_p03_prompt_en]] | related | 0.18 |'

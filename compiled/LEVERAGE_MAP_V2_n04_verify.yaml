@@ -3,14 +3,30 @@ kind: verification_report
 pillar: P01
 title: 'LEVERAGE_MAP_V2: N04 Verify Cycle'
 version: 1.0.0
-quality: null
+quality: 8.9
 created: 2026-04-15
 mission: LEVERAGE_MAP_V2
 nucleus: n04
 model: llama3.1:8b
 cycle: verify
 timestamp: 2026-04-15 15:05:29-03:00
+8f: F3_inject
+keywords:
+- bm25
+- reranker
+- vector store
+- tf-idf
+- rag chunking
+- retrieval stack
+- knowledge gluttony
+- integration points
 density_score: 1.0
+related:
+- self_audit_n04_codex_2026_04_15
+- cex_doctor_command
+- bld_tools_context_map
+- p01_kc_bm25_search
+- n04_rag_pipeline_memory
 f1_constrain:
 - 'Kind: verification_report'
 - 'Pillar: P01'
@@ -18,7 +34,7 @@ f1_constrain:
 - 'Handoff: `.cex/runtime/handoffs/n04_task_codex.md`'
 - 'Output: `N04_knowledge/LEVERAGE_MAP_V2_n04_verify.md`'
 f2_become: 'N04 role: knowledge nucleus verification. Focus on "what is wired vs what is missing" in the retrieval stack.
-  Sin lens: Gula por Conhecimento (hungry for missing leverage).'
+  Sin lens: Knowledge Gluttony (hungry for missing leverage).'
 f3_inject: 'Sources used (direct reads + command evidence):
 
   - `_tools/cex_reranker.py`
@@ -116,3 +132,16 @@ f8_collaborate: 'Steps to close the cycle:
 
 
   done()'
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[self_audit_n04_codex_2026_04_15]] | downstream | 0.38 |
+
+  | [[cex_doctor_command]] | downstream | 0.27 |
+
+  | [[bld_tools_context_map]] | downstream | 0.23 |
+
+  | [[p01_kc_bm25_search]] | related | 0.23 |
+
+  | [[n04_rag_pipeline_memory]] | downstream | 0.23 |'

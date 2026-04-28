@@ -46,6 +46,7 @@ function Resolve-NucleusModel {
             flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
             mcps    = ""
             settings = ""
+            tier    = "full_8f"
         }
     }
 
@@ -67,6 +68,7 @@ function Resolve-NucleusModel {
                         flags    = if ($p.flags)    { $p.flags }    else { "--dangerously-skip-permissions --permission-mode bypassPermissions" }
                         mcps     = if ($p.mcps)     { $p.mcps }     else { "" }
                         settings = if ($p.settings) { $p.settings } else { "" }
+                        tier     = if ($p.tier)     { $p.tier }     else { "full_8f" }
                     }
                 }
             }
@@ -86,6 +88,7 @@ function Resolve-NucleusModel {
             flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
             mcps    = ""
             settings = ""
+            tier    = "full_8f"
         }
     }
 
@@ -106,6 +109,7 @@ function Resolve-NucleusModel {
             flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
             mcps    = ""
             settings = ""
+            tier    = "full_8f"
         }
     }
     $block = $Matches[1]

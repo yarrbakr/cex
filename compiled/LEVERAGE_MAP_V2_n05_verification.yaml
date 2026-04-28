@@ -5,7 +5,7 @@ title: 'LEVERAGE_MAP_V2: N05 Operations Tooling Audit'
 mission: LEVERAGE_MAP_V2
 nucleus: N05
 version: 2.0
-quality: null
+quality: 9.1
 status: complete
 tags:
 - operations
@@ -13,7 +13,25 @@ tags:
 - tooling
 - audit
 created: 2026-04-15 13:25:00-03:00
+8f: F8_collaborate
+keywords:
+- operations tooling audit
+- cex_coverage.py
+- .cex/runtime/handoffs/n05_task.md
+- ls -la _tools/cex_*.py
+- python _tools/cex_coverage.py
+- _tools/cex_*.py
+- leverage map
+- verification cycle
+- executive summary
+- ops nucleus
 density_score: 1.0
+related:
+- self_audit_n05_codex_2026_04_15
+- spec_full_coverage_plan
+- p10_out_taxonomy_map
+- bld_architecture_default
+- n00_p07_kind_index
 executive_summary: 'N05 received handoff to verify artifact coverage tool and assess operations tooling sufficiency. Verified:
   `cex_coverage.py` deployed, functional, and ready for gap detection. Identified: 7 critical tools still missing from N05
   ops stack. Recommendation: Prioritize regression suite + CI gate + deploy validator next. ---'
@@ -24,7 +42,7 @@ f2_become: 'N05 is the Operations & DevOps Nucleus. Domain: code review, testing
 f3_inject: ''
 context_sources:
 - 'Task handoff: `.cex/runtime/handoffs/n05_task.md`'
-- 'Tool inventory: `ls -la tools/cex*.py` (105 tools)'
+- 'Tool inventory: `ls -la tools/cex*.py` (153 tools)'
 - 'Coverage run: `python _tools/cex_coverage.py` output'
 - 'CLAUDE.md rules: N05 operations rules'
 memory_injected: '- N05 feedback memories (polling intervals, orchestration hygiene)
@@ -410,3 +428,16 @@ quality_metrics: 'Artifact Coverage Baseline (V2):
 
   ---'
 signal: N05 verification cycle complete. Recommend prioritizing CI gate next (highest ROI). Ready to proceed to next wave.
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[self_audit_n05_codex_2026_04_15]] | upstream | 0.30 |
+
+  | [[spec_full_coverage_plan]] | upstream | 0.27 |
+
+  | [[p10_out_taxonomy_map]] | upstream | 0.26 |
+
+  | [[bld_architecture_default]] | upstream | 0.26 |
+
+  | [[n00_p07_kind_index]] | upstream | 0.26 |'

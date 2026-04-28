@@ -5,13 +5,31 @@ pillar: P01_knowledge
 nucleus: N01
 created: 2026-04-15
 version: 2.0.1
-quality: null
+quality: 9.1
 tags:
 - leverage
 - tools
 - gap-analysis
 - n01-intel
+8f: F3_inject
+keywords:
+- http get
+- charset auto-detection
+- html plaintext conversion
+- arxiv url shortcut
+- size limiting
+- timeout handling
+- citation extraction
+- metadata parsing
+- citation validation
+- broken link detection
 density_score: 1.0
+related:
+- leverage_map_v2_n01_tool_verification
+- bld_output_template_citation
+- citation-builder
+- kno_citation_n01
+- p04_tool_scraping_config
 verification: ''
 was_the_expected_tool_added_yes_no_evidence: 'YES. `_tools/cex_web_fetch.py` is present and functional.
 
@@ -197,12 +215,25 @@ next_iteration_prioritized: ''
 integration_points: "Once built, these tools should wire into:\n\n1. N01 Research Pipeline\n   - `cex_research.py` output\
   \ (src_*.md) → auto-extract citations → store in `N01_intelligence/research/citations/`\n\n2. N04 Knowledge Base\n   - Citation\
   \ validator flags new entities → suggest new KCs\n   - Citation formatter generates formatted references for KC outputs\n\
-  \n3. Continuous Monitoring\n   - Nightly job: re-validate all citations in `.cex/P09_config/taxonomy_sources.yaml`\n   - Report\
-  \ broken links + suggest archival (Wayback Machine) or removal\n\n4. Memory & Learning\n   - Track citation patterns per\
-  \ domain (ML papers cite arXiv, management cite LinkedIn, etc.)\n   - Learn domain-specific citation formats for future\
+  \n3. Continuous Monitoring\n   - Nightly job: re-validate all citations in `.cex/P09_config/taxonomy_sources.yaml`\n   -\
+  \ Report broken links + suggest archival (Wayback Machine) or removal\n\n4. Memory & Learning\n   - Track citation patterns\
+  \ per domain (ML papers cite arXiv, management cite LinkedIn, etc.)\n   - Learn domain-specific citation formats for future\
   \ generation\n\n---"
 conclusion: 'cex_web_fetch.py is 50% of the solution. It handles data ingestion. The missing 50% is data validation and formatting
   — transforming raw fetched content into trustworthy, reusable research artifacts. The 3-tool sequence (parser → validator
   → formatter) is a high-ROI pattern that will dramatically increase N01''s research output reliability and N04''s citation
   hygiene across the repo. Recommendation: Implement in order (1 → 2 → 3) with tests against real data (arXiv, DOI, GitHub)
   before wiring into research pipeline.'
+related_artifacts: '| Artifact | Relationship | Score |
+
+  |----------|-------------|-------|
+
+  | [[leverage_map_v2_n01_tool_verification]] | sibling | 0.51 |
+
+  | [[bld_output_template_citation]] | related | 0.25 |
+
+  | [[citation-builder]] | related | 0.25 |
+
+  | [[kno_citation_n01]] | related | 0.25 |
+
+  | [[p04_tool_scraping_config]] | related | 0.25 |'
