@@ -235,11 +235,11 @@ Parallel batch sits BETWEEN solo and grid:
 | 0.2 | Fix `&&` in rules/commands/skills `.md` (4 files) | N07 | 10 min | DONE |
 | 0.3 | Fix phantom `n03-8f-enforcement.md` path (3 files) | N07 | 5 min | DONE |
 | 0.4 | Fix `&&` in test script handoffs (2 files) | N07 | 5 min | DONE |
-| 0.5 | Sweep `&&` in HIGH builder ISOs (~15 files) | N05 | 1 hour | PENDING |
-| 0.6 | Sweep `&&` in HIGH pipeline/eval templates (~8 files) | N05 | 30 min | PENDING |
-| 0.7 | Fix informational phantom paths in N01-N06 boot scripts | N05 | 30 min | PENDING |
-| 0.8 | Clean stale worktree `.cex/worktrees/wt_1777401952/` | N07 | 5 min | PENDING |
-| 0.9 | Clean stale runtime tmp files `.cex/runtime/tmp/` | N07 | 5 min | PENDING |
+| 0.5 | Sweep `&&` in HIGH builder ISOs (10 files) | N07 | 20 min | DONE |
+| 0.6 | Sweep `&&` in HIGH genesis templates/examples (5 files) | N07 | 15 min | DONE |
+| 0.7 | Fix phantom paths in 13 boot scripts (codex/gemini/sh) | N07 | 15 min | DONE |
+| 0.8 | Clean stale worktree `.cex/worktrees/wt_1777401952/` | N07 | -- | SKIP (active) |
+| 0.9 | Clean stale runtime tmp (8 files) + empty dirs + PID | N07 | 5 min | DONE |
 
 ### Wave 1: Core Pipeline (N05 + N07 co-build)
 
@@ -280,7 +280,7 @@ Parallel batch sits BETWEEN solo and grid:
 
 | Wave | Duration | Parallelizable? | Status |
 |------|----------|-----------------|--------|
-| W0: Infra debt | 2.5 hours | 0.5-0.9 parallel | 0.1-0.4 DONE, 0.5-0.9 PENDING |
+| W0: Infra debt | 2.5 hours | complete | ALL DONE (0.8 SKIP: active worktree) |
 | W1: Core pipeline | 6 hours | W1.1 first, then 1.2-1.3 parallel | PENDING |
 | W2: Validation | 3 hours | All parallel (no deps) | PENDING |
 | W3: Batch processor | 4.5 hours | 3.1 first, then 3.2-3.3 | PENDING |
@@ -340,8 +340,8 @@ python _tools/cex_8f_runner.py "create knowledge_card about git hooks" --execute
 | qwen3 thinking mode consumes generation budget | HIGH | MEDIUM | Pass `think: false` in Ollama options for Mode B. Model should follow prompt, not reason. |
 | Prompt package cache grows unbounded | LOW | LOW | `.cex/runtime/packages/` cleaned on `/consolidate`. TTL = 1 session. |
 | Grid + batch concurrent git conflicts | MEDIUM | HIGH | Batch runner uses single commit at end, not per-task. Grid keeps existing lock retry. |
-| `&&` in builder ISOs causes non-Claude CLIs to fail git | CONFIRMED | HIGH | Wave 0.5-0.6 sweep. Root cause proven + fix verified on 3 runtimes. |
-| Phantom paths in boot scripts crash Codex startup | CONFIRMED | MEDIUM | Wave 0.7. N03 fixed, N01-N06 informational refs remain. |
+| `&&` in builder ISOs causes non-Claude CLIs to fail git | RESOLVED | HIGH | W0.5-0.6: 15 HIGH files fixed. Only SKIP (docs/Docker/JS) remain. |
+| Phantom paths in boot scripts crash Codex startup | RESOLVED | MEDIUM | W0.7: 13 boot scripts fixed (12 codex/gemini + 1 shell). |
 
 ## 9. Success Criteria
 
