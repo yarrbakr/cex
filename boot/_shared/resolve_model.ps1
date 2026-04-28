@@ -28,6 +28,27 @@ function Resolve-NucleusModel {
         [string]$CexRoot
     )
 
+    # --- Orchestrator override (highest priority) ---
+    # N07 sets CEX_MODEL_OVERRIDE via spawn_grid.ps1 to force a model
+    # (e.g. grid-haiku, grid with -Model flag). Must be checked FIRST,
+    # before boot pipeline or YAML, so the override always wins.
+    if ($env:CEX_MODEL_OVERRIDE) {
+        Write-Host "  [i] Model override active: $($env:CEX_MODEL_OVERRIDE)" -ForegroundColor Cyan
+        $overrideModel = $env:CEX_MODEL_OVERRIDE
+        $overrideCli = "claude"
+        if ($overrideModel -match "^gemini") { $overrideCli = "gemini" }
+        if ($overrideModel -match "^gpt")    { $overrideCli = "codex" }
+        if ($overrideModel -match "^llama|^qwen|^gemma") { $overrideCli = "ollama" }
+        return @{
+            cli     = $overrideCli
+            model   = $overrideModel
+            context = 1000000
+            flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
+            mcps    = ""
+            settings = ""
+        }
+    }
+
     # --- Boot pipeline (primary) ---
     # Tries cex_boot_pipeline.py for full resolution chain (intent resolver,
     # router_v2, preflight cache, boot_log audit). On any failure, falls
@@ -61,25 +82,6 @@ function Resolve-NucleusModel {
         return @{
             cli     = "claude"
             model   = "claude-opus-4-6"
-            context = 1000000
-            flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
-            mcps    = ""
-            settings = ""
-        }
-    }
-
-    # Check for orchestrator override (N07 can force a model per dispatch)
-    if ($env:CEX_MODEL_OVERRIDE) {
-        Write-Host "  [i] Model override active: $($env:CEX_MODEL_OVERRIDE)" -ForegroundColor Cyan
-        $overrideModel = $env:CEX_MODEL_OVERRIDE
-        # Infer CLI from model name
-        $overrideCli = "claude"
-        if ($overrideModel -match "^gemini") { $overrideCli = "gemini" }
-        if ($overrideModel -match "^gpt")    { $overrideCli = "codex" }
-        if ($overrideModel -match "^llama|^qwen|^gemma") { $overrideCli = "ollama" }
-        return @{
-            cli     = $overrideCli
-            model   = $overrideModel
             context = 1000000
             flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
             mcps    = ""

@@ -16,11 +16,11 @@ param(
     [string]$Model = ""
 )
 
-# -Model overrides hardcoded model in boot/n0X.ps1 via CEX_CLAUDE_MODEL env.
-# Used by grid-haiku to run Haiku instead of default Sonnet/Opus mix.
+# -Model overrides model in boot/n0X.ps1 via CEX_MODEL_OVERRIDE env.
+# Used by grid-haiku to run Haiku instead of default Opus.
 if ($Model) {
-    $env:CEX_CLAUDE_MODEL = $Model
-    Write-Output "[GRID] Model override active: CEX_CLAUDE_MODEL=$Model"
+    $env:CEX_MODEL_OVERRIDE = $Model
+    Write-Output "[GRID] Model override active: CEX_MODEL_OVERRIDE=$Model"
 }
 
 # Multi-CLI config (3 routing levels):
@@ -238,9 +238,20 @@ function Launch-Nucleus($handoff) {
 
     Write-Output "[$upper] Boot via $effectiveCli ($chainStep)"
 
-    # Write per-nucleus + per-CLI handoff pointer so boot script picks it up
+    # Write per-nucleus + per-CLI handoff pointer so boot script picks it up.
+    # Race fix: remove stale file first (may be locked by dying process from
+    # previous wave), then copy with verification. Without this, fast models
+    # (Haiku) boot before the filesystem syncs the new content.
     $nucleusHandoff = "$handoffDir\${nucleus}_task${effectiveSuffix}.md"
+    if (Test-Path $nucleusHandoff) { Remove-Item $nucleusHandoff -Force -EA SilentlyContinue }
     Copy-Item $handoff.FullName -Destination $nucleusHandoff -Force
+    if (-not (Test-Path $nucleusHandoff)) {
+        Write-Output "[$upper] WARN: handoff copy failed, retrying..."
+        Start-Sleep -Milliseconds 500
+        Copy-Item $handoff.FullName -Destination $nucleusHandoff -Force
+    }
+    # Flush: NTFS lazy-write can delay visibility to child processes on fast boot
+    [System.IO.File]::ReadAllBytes($nucleusHandoff) | Out-Null
 
     # Set env var so boot scripts skip their own WindowSize override
     $env:CEX_GRID = "1"
