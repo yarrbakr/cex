@@ -48,12 +48,14 @@ try:
     BACKEND_OLLAMA_STUDENT = "ollama/" + _ollama_cfg["models"].get("student", "cex-student")
     BACKEND_CLAUDE_SONNET = _resolve_tool("cex_router_v2", "standard")["model"]
     BACKEND_CLAUDE_OPUS = _resolve_tool("cex_router_v2", "heavy")["model"]
+    BACKEND_CLAUDE_HAIKU = "claude-haiku-4-5"
 except Exception:
     BACKEND_OLLAMA_SMALL = "ollama/qwen3:8b"
     BACKEND_OLLAMA_LARGE = "ollama/qwen3:14b"
     BACKEND_OLLAMA_STUDENT = "ollama/cex-student"
     BACKEND_CLAUDE_SONNET = "claude-sonnet-4-6"
     BACKEND_CLAUDE_OPUS = "claude-opus-4-6"
+    BACKEND_CLAUDE_HAIKU = "claude-haiku-4-5"
 
 
 def anthropic_credit_ok() -> bool:
@@ -259,9 +261,15 @@ def pick_backend(signature: str, grid_size: int = 1, require_accuracy: bool = Fa
             "fallback": BACKEND_OLLAMA_SMALL,
         }
 
+    if credit:
+        return {
+            "backend": BACKEND_CLAUDE_HAIKU,
+            "reason": "default paid tier; Haiku 9/9 Mode A per STRESS_TEST_DECOMPOSE",
+            "fallback": BACKEND_OLLAMA_LARGE,
+        }
     return {
         "backend": BACKEND_OLLAMA_LARGE,
-        "reason": "default free tier; upgrade signature for better routing",
+        "reason": "default free tier; no Anthropic credit",
         "fallback": BACKEND_OLLAMA_SMALL,
     }
 
