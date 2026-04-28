@@ -125,7 +125,10 @@ function Resolve-NucleusModel {
         flags    = Get-YamlField $block "flags" ""
         mcps     = Get-YamlField $block "mcps" ""
         settings = Get-YamlField $block "settings" ""
+        tier     = Get-YamlField $block "tier" "full_8f"
     }
+
+    Write-Host "  [i] Tier: $($result.tier)" -ForegroundColor DarkGray
 
     # Safety: if model is still empty after parsing, hardcode fallback
     if (-not $result.model -or $result.model -eq "" -or $result.model -eq '""') {

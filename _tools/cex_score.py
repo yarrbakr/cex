@@ -118,11 +118,12 @@ def score_structural(path: str) -> tuple[float, list[str]]:
 # Spec: _docs/specs/spec_8f_decompose.md Section 5
 # ================================================================
 
-def compute_structural_score(path: str) -> dict:
+def compute_structural_score(path: str, skip_compile: bool = False) -> dict:
     """Compute 10-point binary structural score (Structural Score v2).
 
     Each check is pass/fail (1 or 0). Total = sum of passes.
     Zero LLM cost. Deterministic. Same file always scores the same.
+    skip_compile: True when called from cex_compile.py (avoids recursion).
     Spec: _docs/specs/spec_8f_decompose.md Section 5.
     """
     import subprocess
@@ -165,15 +166,19 @@ def compute_structural_score(path: str) -> dict:
     result['checks']['wikilinks_resolve'] = wikilinks_ok
 
     # Check 4: compile_clean
-    try:
-        cp = subprocess.run(
-            ['python', '_tools/cex_compile.py', path],
-            capture_output=True, text=True, timeout=30,
-            cwd=str(ROOT)
-        )
-        compile_ok = cp.returncode == 0
-    except Exception:
-        compile_ok = False
+    # skip_compile=True when called from cex_compile.py (avoids recursion)
+    if skip_compile:
+        compile_ok = True
+    else:
+        try:
+            cp = subprocess.run(
+                ['python', '_tools/cex_compile.py', path],
+                capture_output=True, timeout=30,
+                cwd=str(ROOT)
+            )
+            compile_ok = cp.returncode == 0
+        except Exception:
+            compile_ok = False
     result['checks']['compile_clean'] = compile_ok
 
     # Check 5: ascii_clean (for code files only)

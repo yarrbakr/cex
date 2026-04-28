@@ -301,6 +301,25 @@ def compile_file(md_path: Path) -> bool:
         print(f"  ERROR: Invalid {ext} output for {out_path}: {e}")
         return False
 
+    # Inject structural_score into compiled YAML (8F_DECOMPOSE integration)
+    try:
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location(
+            "cex_score", Path(__file__).parent / "cex_score.py")
+        _mod = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        ss = _mod.compute_structural_score(str(md_path), skip_compile=True)
+        existing = open(out_path, 'r', encoding='utf-8').read()
+        cleaned = "\n".join(
+            l for l in existing.split("\n")
+            if not l.startswith("structural_score:")
+        )
+        with open(out_path, 'w', encoding='utf-8') as f:
+            f.write(cleaned.rstrip("\n") + "\n")
+            f.write("structural_score: %d\n" % ss['total'])
+    except Exception:
+        pass  # scoring is advisory, never blocks compile
+
     print(f"  OK: {md_path.name} -> compiled/{out_name}")
     return True
 

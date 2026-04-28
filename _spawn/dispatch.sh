@@ -207,6 +207,15 @@ except Exception:
         ;;
     status)
         powershell -NoProfile -ExecutionPolicy Bypass -File _spawn/spawn_monitor.ps1
+        # Signal-without-deliverable gate (8F_DECOMPOSE integration)
+        if command -v python &>/dev/null; then
+            SIGNAL_CHECK=$(python _tools/cex_doctor.py --signals 2>/dev/null)
+            if [ $? -ne 0 ] || echo "$SIGNAL_CHECK" | grep -q "FAIL"; then
+                echo ""
+                echo "  [WARN] Signal-without-deliverable detected:"
+                echo "$SIGNAL_CHECK" | grep "FAIL" | sed 's/^/    /'
+            fi
+        fi
         ;;
     stop)
         # Parse stop arguments
