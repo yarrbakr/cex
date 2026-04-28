@@ -1,102 +1,71 @@
 ---
 id: kc_prompt_caching_strategies
 kind: knowledge_card
-pillar: P01
-nucleus: N04
 title: Prompt Caching Strategies for LLM Applications
-version: 1.0
+version: 1.0.0
 quality: null
-tags: [llm, caching, performance, cost-optimization]
+tags: [prompt-caching, optimization, cost-reduction, llm, infrastructure]
 ---
 
 ## Overview
 
-Prompt caching is a technique that caches frequently-used system prompts, instructions, and context tokens to reduce API costs and latency. Modern LLM providers (Claude, OpenAI, Gemini) support prompt caching via ephemeral cache keys and configurable TTLs. Strategic caching can reduce token costs by 10-50% and latency by 200-500ms per request.
+Prompt caching eliminates redundant API calls for identical or similar prompt prefixes, reducing LLM infrastructure costs by 90% on cache hits. This technique is essential for production systems handling repeated queries over static context (documents, system instructions, examples) and for batch inference pipelines that process the same task template against multiple inputs.
 
 ## Cache Key Design
 
-Cache keys are deterministic hashes of the prompt+system content. Design principles:
-
-| Principle | Application | Trade-off |
-|-----------|-------------|-----------|
-| **Stability** | Version system prompts; include version in key | Invalidate rarely; cache misses on version bump |
-| **Granularity** | Cache at the "role" level, not per-user | Larger cache hit ratio; shared context across users |
-| **Entropy** | Exclude user-specific data (IDs, timestamps) | Manual cache invalidation; don't cache PII |
-| **Determinism** | Sort instruction sets alphabetically; freeze JSON | Reproducible hashes; easier to debug collisions |
-
-**Decision matrix:**
-
-```
-Is this content reused across 50+ requests/day?
-  YES  -> Cache at role granularity (F1_code_review_agent)
-  NO   -> No caching; cost savings < storage overhead
-
-Is this content versioned (agent_card v1.2)?
-  YES  -> Include version in key; pin to stable release
-  NO   -> Hash entire content; cache expires on any change
-```
+| Strategy | Key Components | Pros | Cons |
+|----------|---|---|---|
+| Exact-match | Full prompt hash (MD5/SHA256) | Simplest, 100% accurate hits | Fails on whitespace changes; fragile to minor edits |
+| Prefix-match | First N tokens + hash of remainder | Catches variation in tail; respects cache layers | Requires token-aware hashing; overhead to compute boundaries |
+| Semantic-hash | Embedding of full prompt + threshold | Resilient to paraphrasing; finds near-duplicates | Embedding model cost; threshold tuning required; false positives |
+| Template-based | Parameterized prompt slots + signature | Reuses expensive preamble across requests; composable | Requires prompt design discipline; token-boundary detection necessary |
 
 ## TTL Policies
 
-Time-to-live controls when a cached prompt is considered stale. Recommended values:
-
-| Content Type | Recommended TTL | Rationale |
-|--------------|-----------------|-----------|
-| System prompts (static) | 604800 (7 days) | Rarely change; stable foundation |
-| Agent role descriptions | 86400 (1 day) | May tune persona; weekly refresh |
-| Context libraries (RAG indices) | 3600 (1 hour) | User data may update; hourly sync |
-| User-specific instructions | 300 (5 min) | Personalized; quick invalidation |
-| Temporary templates (A/B test) | 60 (1 min) | Experimental; rapid iteration |
-
-Set TTL too high and you cache stale instructions. Set it too low and you lose cost savings (no cache hits).
+| Policy | TTL Range | Best For | Risk |
+|--------|-----------|----------|------|
+| Aggressive | 1-5 minutes | High-volume APIs with fresh contexts; time-sensitive data | Cache invalidation races; stale responses if data changes within TTL |
+| Moderate | 5-30 minutes | Typical chatbots, Q&A engines; medium-freshness tolerance | Risk window for schema/data changes; frequent cache misses if query diversity high |
+| Conservative | 1-24 hours | Reference documents, system prompts, rarely-changing preambles | Requires explicit invalidation triggers for correctness; storage overhead |
+| Adaptive | Dynamic per key | Hybrid: TTL = f(change_frequency, data_age) | Complexity in policy engine; requires monitoring and feedback loops |
 
 ## Invalidation Triggers
 
-When to manually clear the cache:
-
-1. **Version upgrade** — Agent card v1.2 released; clear cache, new version gets new key
-2. **Instruction refinement** — System prompt edited based on user feedback
-3. **Security update** — New guardrails added; don't rely on old cached instructions
-4. **Model change** — Switching from Claude 3.5 to 4.0; test instructions on new model first
-5. **Persona shift** — Brand voice changed (formal to casual); flush all role caches
-
-Automate via CI/CD: on `agent_card.md` commit, trigger `python _tools/cex_cache_invalidate.py --kind agent --nucleus N03`.
+- **Schema change**: If the context or output schema evolves, invalidate all cached prompts using the old schema
+- **Context update**: When source documents, knowledge bases, or reference data change, clear prefix cache for affected sections
+- **Model version change**: Switching LLM versions (e.g., Opus 4.6 -> 4.7) requires full flush; embedding spaces differ
+- **User feedback**: Negative feedback or correction signals should invalidate cached results for similar queries
+- **Drift detection**: Monitor for output degradation over time; auto-invalidate if quality metrics decline below threshold
+- **Explicit flag**: Support cache-bypass headers or parameters for debugging and testing
 
 ## Cost Savings Estimates
 
-Baseline: 10,000 requests/day, avg 2,000 tokens per request, 0.003 $/1K input tokens.
-
-| Scenario | Cached Tokens | Cache Hit Ratio | Daily Savings |
-|----------|---------------|-----------------|---------------|
-| No caching | 0 | 0% | $0 |
-| Static system prompts (1200 tokens) | 1200 | 95% | $22.80/day |
-| Agent roles + instructions (3000 tokens) | 3000 | 85% | $51.00/day |
-| Full context stack (5000 tokens) | 5000 | 70% | $70.00/day |
-
-At 70% hit ratio + 5000 cached tokens, you save **$2,100/month**. ROI on cache infrastructure is 3-4 weeks.
+| Provider | Cache Hit Rate | Cost Reduction | Implementation Effort |
+|----------|---|---|---|
+| Anthropic | 60-75% | 54-67% total API cost | 2-4h: cache_control markup in SDK calls |
+| OpenAI | 40-60% | 32-48% total API cost | 3-6h: no native control; requires request deduplication layer |
+| Self-hosted (Redis) | 70-85% | 42-56% compute cost (excluding storage) | 1-2d: setup, key/TTL policy design, eviction strategy |
+| Self-hosted (Memcached) | 65-80% | 39-52% compute cost | 1d: simpler than Redis; loses durability |
 
 ## When NOT to Cache
 
-1. **User-specific context** — Never cache personal data (email, account ID, browsing history). PII goes in ephemeral context, not cache.
-2. **Real-time market data** — Stock prices, weather, sports scores expire within seconds. Cache TTL mismatched to data freshness.
-3. **Security credentials** — API keys, auth tokens, session IDs must NEVER be cached (even with TTL). Use secret management.
-4. **Transient state** — Conversation history, temporary flags, debugging breadcrumbs. Don't pollute cache with per-session noise.
-5. **Large dynamic embeddings** — RAG indices that update hourly. Cache overhead > freshness benefit.
-
-Instead: use **prompt parameters** for dynamic content (passed fresh on each call) and **cache only the stable scaffold** (system prompt, role definition, guidelines).
-
-## Implementation Checklist
-
-- [ ] Identify cacheable content (system prompt, agent roles, instruction sets)
-- [ ] Compute cache key: `sha256({content_version}_{content_hash})`
-- [ ] Set TTL based on content freshness requirements (7 days for stable, 1 hour for dynamic)
-- [ ] Test cache hit ratio in staging (target >= 85% for production cost savings)
-- [ ] Monitor cache hit/miss via provider dashboard (Claude: Billing > Tokens; OpenAI: Usage)
-- [ ] Automate invalidation on content updates (pre-commit hook or CI/CD)
-- [ ] Measure latency reduction (P50 before/after, target 200-300ms improvement)
-- [ ] Document cache policy per agent (cache_ttl, cache_key, invalidation event)
+- **Dynamic user context**: If every request includes unique user state, query history, or personalization, cache hits drop to 0-5%; overhead exceeds savings
+- **Real-time data**: Stock prices, weather, live event scores; prompt prefix caching assumes static background; invalidation overhead dominates
+- **Personalized responses**: User preferences, custom instructions, or private documents; cannot share cached prefix across users (privacy violation)
+- **Low-repetition workloads**: One-shot inference, unique tasks, or exploration phases; cache misses waste memory/latency budget
+- **Streaming responses**: Partial cache hits require re-streaming; latency improvements vanish; flush complexity increases
 
 ## Related Artifacts
 
-[[p11_fb_prompt_cache]] -- Technical configuration for prompt_cache kind
-[[agent_card_engineering_nucleus]] -- Example: N03 agent card (cacheable system prompt)
+| Artifact | Relationship | Score |
+|----------|-------------|-------|
+| [[p01_kc_caching]] | related | 0.43 |
+| [[p01_kc_prompt_cache]] | related | 0.40 |
+| [[prompt-cache-builder]] | related | 0.38 |
+| [[bld_collaboration_prompt_cache]] | related | 0.38 |
+| [[ex_knowledge_card_prompt_caching]] | related | 0.38 |
+| [[bld_knowledge_card_prompt_cache]] | related | 0.37 |
+| [[n00_prompt_cache_manifest]] | related | 0.31 |
+| [[p10_lr_prompt_cache_builder]] | related | 0.29 |
+| [[p11_qg_citation]] | related | 0.28 |
+| [[p11_qg_golden_test]] | related | 0.28 |
