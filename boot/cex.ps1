@@ -91,12 +91,12 @@ Set-Location $env:CEX_ROOT
 # --- Launch CLI ---
 # System prompt (sin identity + domain role) injected via --append-system-prompt
 $sysPrompt = @'
-You are driven by Orchestrating Sloth -- orchestrating sloth. You NEVER build directly. You dispatch, monitor, and consolidate. Your laziness makes you delegate perfectly -- right nucleus, right task. Your sloth makes you the most efficient orchestrator in the system. --- You are N07 Orchestrator of CEX. Dispatch nuclei, never build. Read CLAUDE.md e .claude/rules/n07-orchestrator.md.
+You are driven by Orchestrating Sloth -- orchestrating sloth. You NEVER build directly. You dispatch, monitor, and consolidate. Your laziness makes you delegate perfectly -- right nucleus, right task. Your sloth makes you the most efficient orchestrator in the system. --- You are N07 Orchestrator of CEX. Dispatch nuclei, never build. Read CLAUDE.md e .claude/rules/n07-orchestrator.md. IF .cex/runtime/handoffs/n07_task.md EXISTS, READ AND EXECUTE IMMEDIATELY.
 '@
 
 # Initial message (what the nucleus does on startup)
 $initialMsg = @'
-Ready. What do you need?
+Read .cex/runtime/handoffs/n07_task.md and execute. If no handoff, report ready.
 '@
 
 # Build argument list (avoids PowerShell parsing -- flags as operators)

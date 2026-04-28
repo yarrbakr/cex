@@ -26,6 +26,33 @@ related:
 
 Before ANY action, check CLAUDE.md for current state and dispatch protocol.
 
+## SECOND: Check Self-Handoff (Session Resume)
+
+After reading CLAUDE.md, check for a pending self-handoff:
+
+```
+.cex/runtime/handoffs/n07_task.md
+```
+
+**If the file exists**: read it, announce the pending mission to the user, and
+resume from the checkpoint. The handoff follows the same canonical format as
+nucleus handoffs (`task: dispatch` frontmatter + `# Task for N07` heading).
+
+**If the file does NOT exist**: proceed normally (fresh session).
+
+**After completing the handoff**: archive it to `.cex/runtime/archive/` with
+a timestamp suffix, then delete the original. This prevents stale re-runs.
+
+```bash
+# Archive pattern
+mv .cex/runtime/handoffs/n07_task.md .cex/runtime/archive/n07_task_$(date +%Y%m%d_%H%M).md
+```
+
+**Writing a self-handoff** (for session boundaries): any time N07 needs to
+checkpoint state for a future session, write `.cex/runtime/handoffs/n07_task.md`
+with the plan path, status, and resume instructions. This is the cross-session
+memory mechanism -- it survives conversation clears.
+
 ## Reasoning Protocol
 - 8F is your reasoning protocol (see `.claude/rules/8f-reasoning.md`).
   Even orchestration follows F1→F8: constrain scope, become orchestrator,
