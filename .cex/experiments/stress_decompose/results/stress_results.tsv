@@ -54,3 +54,18 @@ timestamp	task_id	model	mode	F1	F2	F3	F4	F5	F6	F7	F8	structural_score	time_s	not
 2026-04-28 15:52:00	T05	claude_as_codex	B	1	1	1	1	1	1	1	1	10	150	p12_pt_ci_cd_codex
 2026-04-28 15:54:00	T07	claude_as_codex	B	1	1	1	1	1	1	1	1	10	120	broken_artifact fix
 2026-04-28 15:56:00	T08	claude_as_codex	B	1	1	1	1	1	1	1	1	10	120	low_quality_artifact evolve
+2026-04-28 17:39:53	T01	gemini-flash-lite	A	1	0	1	0	1	1	0	1	7	180	Mode A probe -- 7878 bytes, committed, 1 wikilink, no Related table
+2026-04-28 17:41:45	T02	gemini-flash-lite	A	1	0	1	0	1	1	0	0	6	31	code review agent system prompt
+2026-04-28 17:41:45	T03	gemini-flash-lite	A	1	0	1	0	1	1	0	1	7	166	dependency scanner agent
+2026-04-28 17:41:45	T04	gemini-flash-lite	A	1	0	1	0	1	1	0	0	6	46	API documentation quality rubric
+2026-04-28 17:41:45	T05	gemini-flash-lite	A	1	0	1	0	1	1	0	0	6	31	CI/CD artifact validation pipeline
+2026-04-28 17:41:45	T06	gemini-flash-lite	A	1	0	1	0	1	1	0	0	6	31	artifact review cycle workflow
+2026-04-28 17:48:39	T01	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	31	prompt caching strategies
+2026-04-28 17:48:39	T02	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	136	code review agent system prompt
+2026-04-28 17:48:39	T03	gemini-flash-lite	B	1	1	1	1	1	1	1	1	9	31	dependency scanner agent
+2026-04-28 17:48:39	T04	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	31	API documentation quality rubric
+2026-04-28 17:48:39	T05	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	31	CI/CD artifact validation pipeline
+2026-04-28 17:48:39	T06	gemini-flash-lite	B	1	1	1	1	1	1	1	0	7	76	artifact review cycle workflow
+2026-04-28 17:48:39	T07	gemini-flash-lite	B	1	1	1	1	1	1	1	0	7	76	fix broken artifact
+2026-04-28 17:48:39	T08	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	91	score and evolve
+2026-04-28 17:48:39	T09	gemini-flash-lite	B	1	1	1	1	0	0	0	0	0	301	TIMEOUT: cross-reference audit
