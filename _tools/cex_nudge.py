@@ -434,6 +434,22 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = _build_parser()
+
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "check": "Evaluate which nudge policies are ready to fire.",
+        "fire":  "Execute a specific nudge policy by ID.",
+        "tick":  "Run one scheduler tick (check + auto-fire all ready).",
+        "stats": "Show per-session nudge counts.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        _argv = argv if argv is not None else sys.argv[1:]
+        if maybe_print_verb_help(_argv, VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args(argv)
 
     if args.command == "check":

@@ -283,6 +283,19 @@ def main() -> None:
     search_p.add_argument("--top-k", type=int, default=5)
     search_p.add_argument("--threshold", type=float, default=0.3)
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "stats":  "Show vector count, dimensions, and index metadata.",
+        "index":  "Build or rebuild the vector index from artifacts.",
+        "search": "Search artifacts by text query (cosine similarity).",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
     vs = VectorStore()
 

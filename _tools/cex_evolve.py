@@ -1258,6 +1258,22 @@ def main():
 
     subparsers.add_parser("report", help="Show experiment history.")
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "agent":   "SDK-driven evolution loop (Python controls, LLM thinks).",
+        "auto":    "Full auto-research: scan -> rank -> evolve top targets.",
+        "single":  "Evolve one artifact (heuristic or LLM rewrite).",
+        "sweep":   "Batch-evolve all artifacts below --target score.",
+        "cluster": "Evolve related artifacts together (atomic cluster).",
+        "report":  "Show experiment history.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     parsed, _ = parser.parse_known_args()
     if not parsed.mode:
         print(__doc__)
@@ -1347,4 +1363,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            main()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_evolve"))
+    except ImportError:
+        main()

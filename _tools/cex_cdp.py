@@ -387,6 +387,27 @@ DISPATCH = {
 
 def main():
     parser = build_parser()
+
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "status":     "Show CDP connection state and browser info.",
+        "tabs":       "List open browser tabs.",
+        "navigate":   "Navigate active tab to a URL.",
+        "click":      "Click an element by CSS/text/aria selector.",
+        "type":       "Type text into an element.",
+        "read":       "Read page content (text or HTML).",
+        "elements":   "List interactive elements on the page.",
+        "eval":       "Evaluate JavaScript in the page context.",
+        "new-tab":    "Open a new browser tab.",
+        "screenshot": "Capture a screenshot of the active tab.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
     if not args.command:
         parser.print_help()

@@ -403,6 +403,21 @@ def main() -> None:
     sub.add_parser("invalidate", help="Remove stale cache entries")
     sub.add_parser("clean", help="Wipe entire cache")
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "build":      "Pre-compile builder prompts into cache.",
+        "get":        "Load a cached builder prompt by kind name.",
+        "stats":      "Show cache hit/miss statistics.",
+        "invalidate": "Remove stale or outdated cache entries.",
+        "clean":      "Wipe the entire prompt cache.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
 
     if not args.command:

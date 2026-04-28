@@ -1157,6 +1157,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     parser = build_parser()
+
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "scan":            "Audit artifacts for hygiene issues. Read-only.",
+        "clean":           "Fix detected hygiene issues (rename, dedupe, etc.).",
+        "prune-reports":   "Delete stale report files from .cex/reports/.",
+        "prune-compiled":  "Delete stale compiled/ directories.",
+        "stats":           "Show artifact counts and hygiene summary.",
+        "delete-kind":     "Remove all artifacts of a specific kind.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
 
     if not args.command:
@@ -1182,4 +1199,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            main()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_hygiene"))
+    except ImportError:
+        main()

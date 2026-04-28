@@ -870,6 +870,22 @@ def main():
     subparsers.add_parser("validate-all", help="Validate all nucleus artifacts.")
     subparsers.add_parser("install", help="Install the git pre-commit hook.")
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "pre-save":     "Validate artifact(s) before writing to disk.",
+        "post-save":    "Compile + index artifact(s) after save.",
+        "pre-commit":   "Validate all staged files (git hook).",
+        "validate":     "Run validation checks on specified paths.",
+        "validate-all": "Validate every nucleus artifact in the repo.",
+        "install":      "Install the git pre-commit hook.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     parsed, _ = parser.parse_known_args()
     if not parsed.cmd:
         print(__doc__)
@@ -906,4 +922,14 @@ def main():
         sys.exit(install_git_hook())
 
 if __name__ == "__main__":
-    main()
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            main()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_hooks"))
+    except ImportError:
+        main()

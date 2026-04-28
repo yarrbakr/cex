@@ -1176,6 +1176,22 @@ def main():
         help="New status: %s" % ", ".join(VALID_STATUSES),
     )
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "generate":  "Generate outreach messages for CRM contacts.",
+        "today":     "Show today's scheduled outreach tasks.",
+        "send":      "Send a prepared outreach message.",
+        "followups": "List contacts due for follow-up.",
+        "stats":     "Show outreach pipeline statistics.",
+        "status":    "Update a contact's outreach status.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
 
     if not args.command:
@@ -1199,4 +1215,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            main()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_outreach"))
+    except ImportError:
+        main()

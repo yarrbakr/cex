@@ -192,6 +192,19 @@ def main() -> int:
     )
     sp_run.set_defaults(func=cmd_run)
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "list": "List all available crew templates.",
+        "show": "Inspect a crew template (roles, process, handoffs).",
+        "run":  "Execute a crew (dry-run unless --execute).",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = ap.parse_args()
     return args.func(args)
 

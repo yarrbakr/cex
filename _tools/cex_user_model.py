@@ -614,6 +614,23 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     parser = build_parser()
+
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "init":        "Initialize a new user model store.",
+        "add-message": "Record a user message for preference learning.",
+        "insight":     "Extract insights from accumulated messages.",
+        "context":     "Generate user context for prompt injection.",
+        "compact":     "Compress message history into summary.",
+        "search":      "Search user model by query.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
     dispatch: Dict[str, Any] = {
         "init": cmd_init,

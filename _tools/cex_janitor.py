@@ -261,6 +261,19 @@ def main() -> int:
     r.add_argument("--days", type=int, default=DEFAULT_STALE_DAYS)
     r.set_defaults(fn=cmd_rm)
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "scan":    "Detect stale runtime files across all categories.",
+        "inspect": "Show details for one category (pids, signals, etc.).",
+        "rm":      "Delete stale items in a category (or 'all').",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = p.parse_args()
     return args.fn(args)
 

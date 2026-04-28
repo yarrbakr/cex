@@ -442,6 +442,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     parser = build_parser()
+
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "index": "Build or rebuild the FTS5 full-text search index.",
+        "query": "Search artifacts by text query.",
+        "stats": "Show FTS5 index statistics.",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
     dispatch = {
         "index": cmd_index,

@@ -234,6 +234,19 @@ def main() -> None:
     clear_p.add_argument("--ttl", type=int, default=DEFAULT_TTL,
                          help="TTL in seconds (default: %d)" % DEFAULT_TTL)
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "stats": "Show cache entry counts, sizes, and ages.",
+        "get":   "Retrieve a cached value by hash prefix.",
+        "clear": "Purge expired entries (or --all for everything).",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
 
     if args.command == "stats":

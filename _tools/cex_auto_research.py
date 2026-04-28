@@ -612,6 +612,20 @@ def main() -> None:
     sub.add_parser("status", help="Show current state")
     sub.add_parser("history", help="Show past cycles")
 
+    # Per-verb help (article Sec 2.1).
+    VERB_HELP = {
+        "scan":    "Find improvement targets across the codebase. Read-only.",
+        "run":     "Execute improvement cycle(s). Modes: yolo|interactive|preflight.",
+        "status":  "Show current auto-research state (cycle count, last run).",
+        "history": "Show past cycle results (last 20).",
+    }
+    try:
+        from cex_agent_io import maybe_print_verb_help
+        if maybe_print_verb_help(sys.argv[1:], VERB_HELP):
+            sys.exit(0)
+    except ImportError:
+        pass
+
     args = parser.parse_args()
 
     if args.command == "scan":
