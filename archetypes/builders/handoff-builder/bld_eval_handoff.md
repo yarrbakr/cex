@@ -97,15 +97,18 @@ Read _builder-builder/BUILDER_NORMS.md, signal-builder/, and workflow-builder/.
 ### Step 2: Build session-state-builder
 Create 13 builder spec files in archetypes/builders/session-state-builder/.
 ### Step 3: Commit session-state-builder
-Run: git add archetypes/builders/session-state-builder/ && git commit
+Run: git add archetypes/builders/session-state-builder/
+Run: git commit -m "[N03] session-state-builder"
 ### Step 4: Build dag-builder
 Create 13 builder spec files in archetypes/builders/dag-builder/.
 ### Step 5: Commit dag-builder
-Run: git add archetypes/builders/dag-builder/ && git commit
+Run: git add archetypes/builders/dag-builder/
+Run: git commit -m "[N03] dag-builder"
 ### Step 6: Build handoff-builder
 Create 13 builder spec files in archetypes/builders/handoff-builder/.
 ### Step 7: Commit handoff-builder
-Run: git add archetypes/builders/handoff-builder/ && git commit
+Run: git add archetypes/builders/handoff-builder/
+Run: git commit -m "[N03] handoff-builder"
 ## Scope Fence
 - SOMENTE: archetypes/builders/session-state-builder/, archetypes/builders/dag-builder/, archetypes/builders/handoff-builder/
 - NAO TOQUE: archetypes/builders/_builder-builder/, archetypes/builders/signal-builder/, P12_orchestration/_schema.yaml

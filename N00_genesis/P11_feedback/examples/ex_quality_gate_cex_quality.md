@@ -101,7 +101,7 @@ Each dimension scored 0-10. Final score = weighted sum.
 ```bash
 # Pre-commit (run doctor + score)
 cd /path/to/cex
-python _tools/cex_doctor.py && \
+python _tools/cex_doctor.py
 python _tools/cex_score.py --apply <artifact.md>
 
 # Compile after save

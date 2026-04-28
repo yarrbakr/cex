@@ -97,7 +97,8 @@ python N01_research/P05_output/data/merge_batches.py --all --dry-run
 python N01_research/P05_output/data/merge_batches.py --all
 
 # 3. Commit
-git add N01_research/P05_output/data/ && git commit -m "[N07] merge batches → {N} contacts"
+git add N01_research/P05_output/data/
+git commit -m "[N07] merge batches -- {N} contacts"
 ```
 
 ---

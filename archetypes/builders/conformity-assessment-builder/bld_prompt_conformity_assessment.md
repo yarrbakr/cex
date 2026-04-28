@@ -175,7 +175,8 @@ If FAIL: return to Phase 2, address failing gates, re-validate.
 ```
 python _tools/cex_compile.py {path}
 python -c "from _tools.signal_writer import write_signal; write_signal('n03', 'complete', 9.0)"
-git add {path} && git commit -m "[N03] conformity_assessment: {system_name}"
+git add {path}
+git commit -m "[N03] conformity_assessment: {system_name}"
 ```
 
 ## Related Artifacts

@@ -106,7 +106,7 @@ Platform message (Telegram/Discord/Slack/...)
 
 ## Stub Notice (DP5)
 This architecture document describes the INTERFACE. The process that
-implements it is started with `messaging gateway setup && messaging gateway start`.
+implements it is started with `messaging gateway setup` then `messaging gateway start`.
 CEX artifacts specify WHAT; the runtime CLI does HOW.
 
 ## Related Artifacts

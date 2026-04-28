@@ -71,7 +71,7 @@ Read the handoff at .cex/runtime/handoffs/n01_task_gemini.md and execute.
 Read GEMINI.md (Gemini runtime entry) for system-wide configuration.
 Rules loaded from:
   - .claude/rules/n07-orchestrator.md
-  - .claude/rules/n01-*.md
+  - N01_intelligence/rules/n01-intelligence.md
   - .claude/rules/8f-reasoning.md
   - .claude/rules/ascii-code-rule.md
 Your agent card: N01_intelligence/agent_card_n01.md

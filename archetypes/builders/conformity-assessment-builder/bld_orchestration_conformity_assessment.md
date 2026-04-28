@@ -81,7 +81,8 @@ Produce a conformity_assessment artifact for [SYSTEM_NAME] v[VERSION].
 2. Kind: conformity_assessment
 3. Quality gate: H01-H08 all pass, score >= 9.0
 4. Signal: write_signal('n03', 'complete', score)
-5. Commit: git add P11_govern/p11_ca_[system_slug].md && git commit -m "[N03] conformity_assessment: [system_name]"
+5. Stage: git add P11_govern/p11_ca_[system_slug].md
+6. Commit: git commit -m "[N03] conformity_assessment: [system_name]"
 
 ## Aug-2026 context
 Flag all mandatory items with [AUG-2026-DEADLINE].

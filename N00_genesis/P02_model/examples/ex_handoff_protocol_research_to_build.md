@@ -125,7 +125,8 @@ Testar artifact contra quality gates do tipo.
 - NAO TOQUE: {forbidden_paths}
 
 ## COMMIT
-git add {artifact_paths} && git commit -m "builder_agent[{MISSION}]: {desc}"
+git add {artifact_paths}
+git commit -m "builder_agent[{MISSION}]: {desc}"
 
 ## SIGNAL
 python -c "from records.core.python.signal_writer import write_signal; write_signal('edison', 'complete', {score})"

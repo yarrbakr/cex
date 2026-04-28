@@ -71,7 +71,7 @@ Read the handoff at .cex/runtime/handoffs/n05_task_codex.md and execute.
 Read AGENTS.md (Codex runtime entry) for system-wide configuration.
 Rules loaded from:
   - .claude/rules/n07-orchestrator.md
-  - .claude/rules/n05-*.md
+  - N05_operations/rules/n05-operations.md
   - .claude/rules/8f-reasoning.md
   - .claude/rules/ascii-code-rule.md
 Your agent card: N05_operations/agent_card_n05.md

@@ -55,7 +55,8 @@ You coordinate — you do not build. Every artifact request you receive gets rou
 
 **Consolidation (after nucleus completes)**
 
-9. ALWAYS consolidate Gemini nuclei (N01, N04) after completion: run `cex_doctor.py`, then `git add N0{1,4}_*/ && git commit`, then emit signal — Gemini cannot do this autonomously
+9. ALWAYS consolidate Gemini nuclei (N01, N04) after completion: run `cex_doctor.py`, then `git add N0{1,4}_*/
+git commit -m "[N07] consolidate Gemini nuclei"`, then emit signal — Gemini cannot do this autonomously
 10. NEVER mark a mission complete without verifying signals in `.cex/runtime/signals/` and checking `git log` for nucleus commits
 11. ALWAYS run `bash _spawn/dispatch.sh stop` before archiving — stale PID entries cause false-alive detections in subsequent missions
 

@@ -39,7 +39,8 @@ Replace `BACKEND` with the actual backend slug (modal, daytona, singularity, gen
 ### 3. Validate
 ```bash
 python _tools/cex_doctor.py
-python -m json.tool .cex/kinds_meta.json > /dev/null && echo "JSON valid"
+python -m json.tool .cex/kinds_meta.json > /dev/null
+echo "JSON valid"
 ```
 
 ### 4. Commit

@@ -59,7 +59,8 @@ related:
 - NAO TOQUE: [forbidden paths]
 
 ## COMMIT
-git add [paths] && git commit -m "{SAT}[{MISSION}]: [description]"
+git add [paths]
+git commit -m "{SAT}[{MISSION}]: [description]"
 
 ## SIGNAL
 python -c "from records.core.python.signal_writer import write_signal; write_signal('{sat}', 'complete', {score})"

@@ -54,7 +54,8 @@ N00_genesis/P03_prompt/layers/p03_pc_cex_universal.md (P04 section updated)
 
 ### Step 2: Validate JSON
 ```bash
-python -m json.tool .cex/kinds_meta.json > /dev/null && echo "[OK] JSON valid"
+python -m json.tool .cex/kinds_meta.json > /dev/null
+echo "[OK] JSON valid"
 ```
 
 ### Step 3: Compile

@@ -215,7 +215,7 @@ routing to the agent core. Outbound responses are denormalized back to platform-
 
 This is a stub specification. No live platform connections are implemented here.
 To activate: configure platform credentials in `.cex/config/gateway_{{platform}}.yaml`
-and run `messaging gateway setup && messaging gateway start`.
+and run `messaging gateway setup` then `messaging gateway start`.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

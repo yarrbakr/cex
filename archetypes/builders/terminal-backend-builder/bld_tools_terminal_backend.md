@@ -45,7 +45,8 @@ python _tools/cex_compile.py N00_genesis/P09_config/kind_terminal_backend/
 python _tools/cex_doctor.py --quick
 
 # Validate schema patch
-python -m json.tool .cex/kinds_meta.json > /dev/null && echo "JSON valid"
+python -m json.tool .cex/kinds_meta.json > /dev/null
+echo "JSON valid"
 ```
 
 ## Secret Config Integration

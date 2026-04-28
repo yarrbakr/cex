@@ -123,7 +123,8 @@ Produce a single markdown document with the following structure:
 - SOMENTE: [explicit permitted path list]
 - NAO TOQUE: [explicit prohibited path list]
 ## Commit
-git add {paths} && git commit -m "{message}"
+git add {paths}
+git commit -m "{message}"
 ## Signal
 [Signal emission command or confirmation statement]
 ```

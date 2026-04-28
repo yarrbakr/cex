@@ -123,7 +123,7 @@ Part of a unified gateway routing all platforms to the same agent and memory lay
 ## Stub Notice
 This is a stub specification. No live platform connections are implemented here.
 To activate: configure platform credentials in `.cex/config/gateway_{{PLATFORM_SLUG}}.yaml`
-and run `messaging gateway setup && messaging gateway start`.
+and run `messaging gateway setup` then `messaging gateway start`.
 ```
 
 ## Variable Reference
