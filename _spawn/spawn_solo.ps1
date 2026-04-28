@@ -1,9 +1,11 @@
-﻿# CEX Spawn Solo v4.0 -- reads nucleus_models.yaml (single source of truth)
+﻿# CEX Spawn Solo v4.1 -- reads nucleus_models.yaml (single source of truth)
+# v4.1: added -Model param for orchestrator override (sets CEX_MODEL_OVERRIDE)
 param(
     [Parameter(Mandatory=$true)]
     [ValidateSet('n01','n02','n03','n04','n05','n06','n07')]
     [string]$nucleus,
     [string]$task = "",
+    [string]$Model = "",    # Model override -- sets CEX_MODEL_OVERRIDE env var
     [switch]$interactive,
     [ValidateSet('claude','gemini','codex','ollama','litellm','auto')]
     [string]$cli = ""   # if empty, read from nucleus_models.yaml
@@ -134,6 +136,11 @@ $cliSuffix = if ($cli -eq "claude") { "" } else { "_$cli" }
 $bootPs1 = "$root\boot\${nucleus}${cliSuffix}.ps1"
 
 if (Test-Path $bootPs1) {
+    # Model override: set env var that resolve_model.ps1 checks (highest priority)
+    if ($Model) {
+        $env:CEX_MODEL_OVERRIDE = $Model
+        Write-Output "[$upper] Model override: $Model (via CEX_MODEL_OVERRIDE)"
+    }
     Write-Output "[$upper] Boot: PowerShell (sin-aware UX)"
     $proc = Start-Process powershell -ArgumentList @(
         "-NoProfile", "-NoExit", "-ExecutionPolicy", "Bypass",

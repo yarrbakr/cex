@@ -2,16 +2,19 @@
 # CEX Dispatch -- bash wrapper for claude/N07
 #
 # Usage:
-#   bash _spawn/dispatch.sh solo n03 "task"    # dispatch 1 nucleus
-#   bash _spawn/dispatch.sh grid MISSION       # dispatch up to 6 parallel
-#   bash _spawn/dispatch.sh status             # monitor running nuclei
-#   bash _spawn/dispatch.sh stop               # stop MY session's nuclei only
-#   bash _spawn/dispatch.sh stop n03           # stop only N03
-#   bash _spawn/dispatch.sh stop --all         # stop ALL CEX nuclei (DANGEROUS)
-#   bash _spawn/dispatch.sh stop --dry-run     # preview what would be killed
-#   bash _spawn/dispatch.sh swarm <kind> <N> "<task>"   # N parallel worktrees
-#   bash _spawn/dispatch.sh solo n03 "task" -w <id>     # run in isolated worktree
-#   bash _spawn/dispatch.sh grid MISSION -w             # grid with worktree per cell
+#   bash _spawn/dispatch.sh solo n03 "task"              # dispatch 1 nucleus (default model)
+#   bash _spawn/dispatch.sh solo n03 -m claude-sonnet-4-6  # dispatch with model override
+#   bash _spawn/dispatch.sh solo n03 "task" -m sonnet    # task + model override
+#   bash _spawn/dispatch.sh grid MISSION                 # dispatch up to 6 parallel
+#   bash _spawn/dispatch.sh grid-haiku MISSION           # grid with haiku model
+#   bash _spawn/dispatch.sh status                       # monitor running nuclei
+#   bash _spawn/dispatch.sh stop                         # stop MY session's nuclei only
+#   bash _spawn/dispatch.sh stop n03                     # stop only N03
+#   bash _spawn/dispatch.sh stop --all                   # stop ALL CEX nuclei (DANGEROUS)
+#   bash _spawn/dispatch.sh stop --dry-run               # preview what would be killed
+#   bash _spawn/dispatch.sh swarm <kind> <N> "<task>"    # N parallel worktrees
+#   bash _spawn/dispatch.sh solo n03 "task" -w <id>      # run in isolated worktree
+#   bash _spawn/dispatch.sh grid MISSION -w              # grid with worktree per cell
 
 # --- Session ID: stable identifier for this orchestrator ---
 # Each claude/N07 session sets CEX_SESSION_ID once. All dispatch calls inherit it.
@@ -105,15 +108,26 @@ print(m.group(1) if m else '')
 case "$MODE" in
     solo)
         NUCLEUS="${1:-n03}"
-        TASK="$2"
-        echo "[DISPATCH] Solo: $NUCLEUS -> $TASK"
+        shift || true
+        # Parse optional flags: -m MODEL (remaining positional = TASK)
+        MODEL=""
+        TASK=""
+        while [ $# -gt 0 ]; do
+            case "$1" in
+                -m|--model) shift; MODEL="${1:-}"; shift || true ;;
+                *) TASK="$1"; shift ;;
+            esac
+        done
+        echo "[DISPATCH] Solo: $NUCLEUS -> $TASK${MODEL:+ (model=$MODEL)}"
         # --- T09: Agent spawn pre-flight validation ---
         if command -v python &>/dev/null; then
             if ! python _tools/cex_agent_spawn.py --validate --nucleus "$NUCLEUS" 2>/dev/null; then
                 echo "[DISPATCH] WARN: Agent validation failed for $NUCLEUS (proceeding anyway)"
             fi
         fi
-        powershell -NoProfile -ExecutionPolicy Bypass -File _spawn/spawn_solo.ps1 -nucleus "$NUCLEUS" -task "$TASK" -interactive
+        _MODEL_ARG=""
+        if [ -n "$MODEL" ]; then _MODEL_ARG="-Model $MODEL"; fi
+        powershell -NoProfile -ExecutionPolicy Bypass -File _spawn/spawn_solo.ps1 -nucleus "$NUCLEUS" -task "$TASK" $_MODEL_ARG -interactive
         ;;
     swarm)
         KIND="${1:-agent}"
