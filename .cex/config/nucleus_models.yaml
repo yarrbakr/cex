@@ -31,14 +31,15 @@ n07:
   mcps: ".mcp-n07.json"
   context: 1000000
   domain: orchestration
+  tier: full_8f
   # fallback_chain: ordered list consumed by cex_cli_resolver.py.
   # Primary fails (quota/offline/missing) -> next entry is tried.
   # Rule: never hardcode the CLI -- this YAML IS the config surface.
   fallback_chain:
-    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo"}
-    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox"}
-    - {cli: ollama, model: gemma4:26b,        flags: ""}
-    - {cli: ollama, model: qwen3:8b,         flags: ""}
+    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo", tier: f6_generation}
+    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox", tier: preflight_aux}
+    - {cli: ollama, model: gemma4:26b,        flags: "", tier: unsupported}
+    - {cli: ollama, model: qwen3:8b,         flags: "", tier: unsupported}
   # Legacy single-fallback field -- kept for backward compat with older tools.
   fallback:
     cli: ollama
@@ -55,13 +56,14 @@ n01:
   flags: "--dangerously-skip-permissions --permission-mode bypassPermissions --no-chrome"
   context: 1000000
   domain: research
+  tier: full_8f
   mcps: ""
   settings: ".claude/nucleus-settings/n01.json"
   fallback_chain:
-    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo"}
-    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox"}
-    - {cli: ollama, model: gemma4:26b,        flags: ""}
-    - {cli: ollama, model: qwen3:8b,         flags: ""}
+    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo", tier: f6_generation}
+    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox", tier: preflight_aux}
+    - {cli: ollama, model: gemma4:26b,        flags: "", tier: unsupported}
+    - {cli: ollama, model: qwen3:8b,         flags: "", tier: unsupported}
   fallback:
     cli: gemini
     model: gemini-2.5-flash-lite
@@ -78,13 +80,14 @@ n02:
   flags: "--dangerously-skip-permissions --permission-mode bypassPermissions --no-chrome"
   context: 1000000
   domain: marketing
+  tier: full_8f
   mcps: ".mcp-n02.json"
   settings: ".claude/nucleus-settings/n02.json"
   fallback_chain:
-    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo"}
-    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox"}
-    - {cli: ollama, model: gemma4:26b,        flags: ""}
-    - {cli: ollama, model: qwen3:8b,         flags: ""}
+    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo", tier: f6_generation}
+    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox", tier: preflight_aux}
+    - {cli: ollama, model: gemma4:26b,        flags: "", tier: unsupported}
+    - {cli: ollama, model: qwen3:8b,         flags: "", tier: unsupported}
   fallback:
     cli: gemini
     model: gemini-2.5-flash-lite
@@ -101,13 +104,14 @@ n03:
   flags: "--dangerously-skip-permissions --permission-mode bypassPermissions --no-chrome"
   context: 1000000
   domain: engineering
+  tier: full_8f
   mcps: ".mcp-n03.json"
   settings: ".claude/nucleus-settings/n03.json"
   fallback_chain:
-    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox"}
-    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo"}
-    - {cli: ollama, model: gemma4:26b,        flags: ""}
-    - {cli: ollama, model: qwen3:14b,         flags: ""}
+    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox", tier: preflight_aux}
+    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo", tier: f6_generation}
+    - {cli: ollama, model: gemma4:26b,        flags: "", tier: unsupported}
+    - {cli: ollama, model: qwen3:14b,         flags: "", tier: unsupported}
   fallback:
     cli: codex
     model: gpt-5
@@ -124,13 +128,14 @@ n04:
   flags: "--dangerously-skip-permissions --permission-mode bypassPermissions --no-chrome"
   context: 1000000
   domain: knowledge
+  tier: full_8f
   mcps: ".mcp-n04.json"
   settings: ".claude/nucleus-settings/n04.json"
   fallback_chain:
-    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo"}
-    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox"}
-    - {cli: ollama, model: gemma4:26b,        flags: ""}
-    - {cli: ollama, model: qwen3:8b,         flags: ""}
+    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo", tier: f6_generation}
+    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox", tier: preflight_aux}
+    - {cli: ollama, model: gemma4:26b,        flags: "", tier: unsupported}
+    - {cli: ollama, model: qwen3:8b,         flags: "", tier: unsupported}
   fallback:
     cli: gemini
     model: gemini-2.5-flash-lite
@@ -147,13 +152,14 @@ n05:
   flags: "--dangerously-skip-permissions --permission-mode bypassPermissions"
   context: 1000000
   domain: operations
+  tier: full_8f
   mcps: ".mcp-n05.json"
   settings: ".claude/nucleus-settings/n05.json"
   # chrome: enabled -- no --no-chrome flag; claude-in-chrome extension handles browser_tool + computer_use
   fallback_chain:
-    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox"}
-    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo"}
-    - {cli: ollama, model: qwen3:8b,         flags: ""}
+    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox", tier: preflight_aux}
+    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo", tier: f6_generation}
+    - {cli: ollama, model: qwen3:8b,         flags: "", tier: unsupported}
   fallback:
     cli: codex
     model: gpt-5
@@ -170,13 +176,14 @@ n06:
   flags: "--dangerously-skip-permissions --permission-mode bypassPermissions --no-chrome"
   context: 1000000
   domain: commercial
+  tier: full_8f
   mcps: ".mcp-n06.json"
   settings: ".claude/nucleus-settings/n06.json"
   fallback_chain:
-    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo"}
-    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox"}
-    - {cli: ollama, model: gemma4:26b,        flags: ""}
-    - {cli: ollama, model: qwen3:8b,         flags: ""}
+    - {cli: gemini, model: gemini-2.5-flash-lite, flags: "--yolo", tier: f6_generation}
+    - {cli: codex,  model: gpt-5,             flags: "--dangerously-bypass-approvals-and-sandbox", tier: preflight_aux}
+    - {cli: ollama, model: gemma4:26b,        flags: "", tier: unsupported}
+    - {cli: ollama, model: qwen3:8b,         flags: "", tier: unsupported}
   fallback:
     cli: gemini
     model: gemini-2.5-flash-lite
@@ -338,4 +345,19 @@ secretariat:
     max_isos_per_build: 5
     max_kcs_per_build: 3
     max_context_tokens: 15000
+
+# --- 8F Decomposition Tiers (MISSION_8F_DECOMPOSE) ---
+# Tier determines which 8F stages a model can execute:
+#   full_8f:       F1-F8 autonomous (Opus, Sonnet)
+#   f6_generation: F6 only, needs prompt package (Haiku, Gemini Flash)
+#   preflight_aux: read-only aux tasks (Gemini Pro, Codex)
+#   local_f6:      F6 template filling (fine-tuned Ollama -- DEFERRED)
+#   unsupported:   BLOCKED per STRESS_TEST evidence
+#
+# Each nucleus's `tier:` field determines routing behavior:
+#   full_8f -> monolithic F1-F8 pipeline (current default)
+#   f6_generation -> receives pre-compiled prompt package from Stage 1
+#
+# Spec: _docs/specs/spec_8f_decompose.md
+# Decision: STRESS_TEST 2026-04-28
 

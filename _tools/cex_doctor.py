@@ -8,7 +8,10 @@ Usage:
 """
 
 import argparse
+import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -518,6 +521,63 @@ def check_shared_defaults() -> list[str]:
     return issues
 
 
+# -- Signal-Without-Deliverable Gate ------------------------------------------
+
+
+def check_signal_deliverables(signals_dir: str = None) -> list:
+    """Check that every 'complete' signal has a corresponding artifact on disk.
+
+    Returns list of violations: {'nucleus': ..., 'signal': ..., 'verdict': 'FAIL'}.
+    This catches the 'signal without deliverable' pattern observed in
+    STRESS_TEST (Haiku 4/6 signaled complete but wrote nothing).
+    """
+    if signals_dir is None:
+        signals_dir = str(ROOT / ".cex" / "runtime" / "signals")
+
+    violations = []
+    signals_path = Path(signals_dir)
+    if not signals_path.exists():
+        return violations
+
+    for sig_file in signals_path.glob("signal_*.json"):
+        try:
+            data = json.loads(sig_file.read_text(encoding='utf-8'))
+        except Exception:
+            continue
+
+        if data.get('status') != 'complete':
+            continue
+
+        nucleus = data.get('nucleus', '')
+        mission = data.get('mission', '')
+
+        # Check git log for commits by this nucleus since signal
+        try:
+            nuc_upper = nucleus.upper()
+            result = subprocess.run(
+                ['git', 'log', '--oneline', '--since=30 minutes ago', '--all'],
+                capture_output=True, text=True, timeout=10,
+                cwd=str(ROOT)
+            )
+            commits = [l for l in result.stdout.strip().split('\n')
+                       if f'[{nuc_upper}]' in l]
+            has_commit = len(commits) > 0
+        except Exception:
+            has_commit = False
+
+        if not has_commit:
+            violations.append({
+                'nucleus': nucleus,
+                'signal': sig_file.name,
+                'quality_score': data.get('quality_score', 'n/a'),
+                'mission': mission,
+                'verdict': 'FAIL',
+                'reason': 'Signal complete but no git commit found',
+            })
+
+    return violations
+
+
 # -- Main ---------------------------------------------------------------------
 
 
@@ -671,10 +731,27 @@ def _doctor_cli():
                         choices=("check", "summary", "fix"),
                         help="Subcommand (default: check). Try `tool <verb> --help`.")
     parser.add_argument("--fix", action="store_true", help="Diagnose and auto-fix naming issues.")
+    parser.add_argument("--signals", action="store_true",
+                        help="Check that every 'complete' signal has a matching deliverable. "
+                             "Catches signal-without-deliverable pattern (Haiku failure mode).")
     parser.add_argument("--agent-io", action="store_true",
                         help="Capture output, truncate to 200 lines / 50 KiB, "
                              "append [exit:N | Xms] metadata. v1.3.0+ agent-friendly mode.")
     args, _ = parser.parse_known_args()
+
+    # --signals: standalone check, does not run full doctor
+    if args.signals:
+        violations = check_signal_deliverables()
+        if not violations:
+            print("[OK] No signal-without-deliverable violations found.")
+            sys.exit(0)
+        else:
+            print("[FAIL] %d signal(s) without deliverable:" % len(violations))
+            for v in violations:
+                print("  %s: %s (%s) -- %s" % (
+                    v['nucleus'], v['signal'], v['quality_score'], v['reason']))
+            sys.exit(1)
+
     # Positional verb -> set fix mode if needed.
     global FIX_MODE
     FIX_MODE = args.fix or (args.verb == "fix")

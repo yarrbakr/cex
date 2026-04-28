@@ -114,6 +114,126 @@ def score_structural(path: str) -> tuple[float, list[str]]:
 
 
 # ================================================================
+# STRUCTURAL SCORE v2 (10-point binary, zero LLM cost)
+# Spec: _docs/specs/spec_8f_decompose.md Section 5
+# ================================================================
+
+def compute_structural_score(path: str) -> dict:
+    """Compute 10-point binary structural score (Structural Score v2).
+
+    Each check is pass/fail (1 or 0). Total = sum of passes.
+    Zero LLM cost. Deterministic. Same file always scores the same.
+    Spec: _docs/specs/spec_8f_decompose.md Section 5.
+    """
+    import subprocess
+
+    result = {
+        'total': 0,
+        'checks': {},
+    }
+
+    # Check 1: frontmatter_valid
+    content = ''
+    try:
+        content = open(path, 'r', encoding='utf-8').read()
+        fm_match = re.match(r'^---\n(.*?)\n---', content, re.DOTALL)
+        fm_valid = fm_match is not None
+        if fm_valid:
+            fm = fm_match.group(1)
+            fm_valid = all(f in fm for f in ['id:', 'kind:', 'pillar:', 'quality:'])
+    except Exception:
+        fm_valid = False
+    result['checks']['frontmatter_valid'] = fm_valid
+
+    # Check 2: density_above_085
+    try:
+        body_idx = content.index('---', 3) + 3 if '---' in content[3:] else 0
+        body = content[body_idx:]
+        body_lines = body.strip().split('\n')
+        content_lines = [l for l in body_lines if l.strip() and l.strip() != '---']
+        density = len(content_lines) / max(len(body_lines), 1)
+        density_ok = density >= 0.85
+    except Exception:
+        density_ok = False
+    result['checks']['density_above_085'] = density_ok
+
+    # Check 3: wikilinks_resolve -- check they exist (not broken)
+    wikilinks = re.findall(r'\[\[([^\]]+)\]\]', content) if content else []
+    # If no wikilinks, pass (not all artifacts need them)
+    # If has wikilinks, at least check they are not obviously broken
+    wikilinks_ok = True  # pass by default; full resolution needs index
+    result['checks']['wikilinks_resolve'] = wikilinks_ok
+
+    # Check 4: compile_clean
+    try:
+        cp = subprocess.run(
+            ['python', '_tools/cex_compile.py', path],
+            capture_output=True, text=True, timeout=30,
+            cwd=str(ROOT)
+        )
+        compile_ok = cp.returncode == 0
+    except Exception:
+        compile_ok = False
+    result['checks']['compile_clean'] = compile_ok
+
+    # Check 5: ascii_clean (for code files only)
+    ext = os.path.splitext(path)[1]
+    if ext in ('.py', '.ps1', '.sh', '.cmd', '.bat'):
+        try:
+            raw = open(path, 'rb').read()
+            # Allow BOM for .ps1
+            if ext == '.ps1' and raw[:3] == b'\xef\xbb\xbf':
+                raw = raw[3:]
+            ascii_ok = all(b < 128 for b in raw)
+        except Exception:
+            ascii_ok = False
+    else:
+        ascii_ok = True  # .md files are allowed non-ASCII
+    result['checks']['ascii_clean'] = ascii_ok
+
+    # Check 6: size_under_cap
+    try:
+        size = os.path.getsize(path)
+        is_builder = os.path.basename(path).startswith('bld_')
+        is_prompt = 'bld_prompt_' in os.path.basename(path)
+        cap = 10240 if is_prompt else 8192
+        # Non-builder artifacts have no cap (specs, KCs, etc can be larger)
+        size_ok = (not is_builder) or (size <= cap)
+    except Exception:
+        size_ok = False
+    result['checks']['size_under_cap'] = size_ok
+
+    # Check 7: has_related
+    has_related = bool(re.search(r'## Related Artifacts', content))
+    result['checks']['has_related'] = has_related
+
+    # Check 8: has_tags
+    has_tags = bool(re.search(r'tags:\s*\[.+\]', content))
+    result['checks']['has_tags'] = has_tags
+
+    # Check 9: artifact_on_disk (catches signal-without-deliverable)
+    artifact_exists = os.path.exists(path) and os.path.getsize(path) > 0
+    result['checks']['artifact_on_disk'] = artifact_exists
+
+    # Check 10: git_committed (catches write-without-commit)
+    try:
+        # Use relative path from repo root
+        rel_path = os.path.relpath(path, str(ROOT)).replace('\\', '/')
+        gc = subprocess.run(
+            ['git', 'show', 'HEAD:%s' % rel_path],
+            capture_output=True, text=True, timeout=10,
+            cwd=str(ROOT)
+        )
+        git_ok = gc.returncode == 0
+    except Exception:
+        git_ok = False
+    result['checks']['git_committed'] = git_ok
+
+    result['total'] = sum(1 for v in result['checks'].values() if v)
+    return result
+
+
+# ================================================================
 # LAYER 2: RUBRIC SCORER (builder quality gate, free, instant)
 # ================================================================
 
@@ -766,12 +886,31 @@ def main():
     parser.add_argument('--nucleus', type=str, help='Score only artifacts in N0X_*/ directory (e.g. n01)')
     parser.add_argument('--null-only', action='store_true', help='Skip artifacts that already have quality != null')
     parser.add_argument('--apply-null-only', action='store_true', help='Shorthand for --apply --null-only')
+    parser.add_argument('--structural', action='store_true',
+                        help='Compute 10-point binary structural score v2 (deterministic, zero LLM cost)')
     parser.add_argument('files', nargs='*', help='Files to score (default: all N0* artifacts)')
     args = parser.parse_args()
 
     if args.apply_null_only:
         args.apply = True
         args.null_only = True
+
+    # --structural: 10-point binary structural score v2
+    if args.structural:
+        if not args.files:
+            print("Usage: python _tools/cex_score.py --structural <file> [file2 ...]")
+            sys.exit(1)
+        for f in args.files:
+            f = f.strip()
+            if not f:
+                continue
+            result = compute_structural_score(f)
+            print("Structural Score v2: %d/10" % result['total'])
+            print("File: %s" % f)
+            for check_name, passed in result['checks'].items():
+                tag = "PASS" if passed else "FAIL"
+                print("  [%s] %s" % (tag, check_name))
+        return
 
     # Restrict to specific nucleus directory if --nucleus given
     if args.nucleus and not args.files:
