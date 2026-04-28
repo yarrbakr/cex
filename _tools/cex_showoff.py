@@ -275,7 +275,7 @@ def between_wave_consolidate(wave_n: int, found_signals: set[str]) -> dict[str, 
     print(f"  [archive] moved {archived} signals to signals_archive/")
     # 3. Verify no stray processes (best-effort)
     try:
-        result = subprocess.run(["bash", "_spawn/dispatch.sh", "stop"],
+        result = subprocess.run([_BASH, "_spawn/dispatch.sh", "stop"],
                                 cwd=ROOT, capture_output=True, timeout=30)
         print("  [stop] session processes terminated")
     except Exception as e:
