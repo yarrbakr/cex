@@ -353,6 +353,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import sys
     try:
         from cex_agent_io import wrap_main
 
