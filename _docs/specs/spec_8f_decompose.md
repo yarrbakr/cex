@@ -2,10 +2,11 @@
 id: spec_8f_decompose
 kind: decision_record
 title: "8F Decomposition: Multi-Tier Pipeline Architecture"
-version: 1.0.0
-status: draft
+version: 2.0.0
+status: stable
 author: n07
 created: 2026-04-28
+updated: 2026-04-28
 mission: 8F_DECOMPOSE
 evidence: STRESS_TEST 2026-04-28 (6 runtimes, 36 tasks, 4 waves)
 deferred:
