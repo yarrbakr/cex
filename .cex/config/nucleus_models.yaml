@@ -21,6 +21,15 @@
 #   declared below are aspirational, used only if a contributor creates them.
 #
 # Decision: 2026-04-02 — /guide session, user-confirmed
+# Updated: 2026-04-28 — STRESS_TEST_DECOMPOSE evidence:
+#   Opus:   9/9 Mode A, 10/10 structural (gold)
+#   Sonnet: 9/9 Mode A, 10/10 structural (silver, ~same as gold)
+#   Haiku:  9/9 Mode A, 9/10 structural  (production-viable! was 2/6 due to format bug)
+#   Ollama: Mode B 7/10, Mode C 6/10 (3.2 tok/s CPU-only, ~10min/task)
+#   Gemini: SKIPPED (free tier hangs)
+#   Codex:  PENDING
+# Routing insight: Haiku handles full 8F. Use it for cost savings (~10x cheaper).
+# Override per-dispatch: bash _spawn/dispatch.sh solo n03 -m claude-haiku-4-5
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 # --- N07: Orchestrator (this session — claude) ---
