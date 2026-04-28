@@ -196,14 +196,34 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-    parser.add_argument(
-        "--fix",
-        action="store_true",
-        help="Accepted for backward compatibility; behavior remains unchanged.",
-    )
-    parser.parse_known_args()
-    main()
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            parser = argparse.ArgumentParser(
+                description=__doc__,
+                formatter_class=argparse.RawDescriptionHelpFormatter,
+            )
+            parser.add_argument(
+                "--fix",
+                action="store_true",
+                help="Accepted for backward compatibility; behavior remains unchanged.",
+            )
+            parser.parse_known_args()
+            main()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_release_check"))
+    except ImportError:
+        parser = argparse.ArgumentParser(
+            description=__doc__,
+            formatter_class=argparse.RawDescriptionHelpFormatter,
+        )
+        parser.add_argument(
+            "--fix",
+            action="store_true",
+            help="Accepted for backward compatibility; behavior remains unchanged.",
+        )
+        parser.parse_known_args()
+        main()

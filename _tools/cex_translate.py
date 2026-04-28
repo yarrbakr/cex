@@ -486,4 +486,13 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            return main()
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_translate"))
+    except ImportError:
+        sys.exit(main())

@@ -198,4 +198,15 @@ def main() -> None:
         pd = PILLAR_DIRS[args.pillar]
         print(f"Next: tpl({pd}/templates/tpl_{args.kind}.md) + builder + KC + doctor")
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            main()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_kind_register"))
+    except ImportError:
+        main()

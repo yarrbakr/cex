@@ -640,7 +640,8 @@ def main() -> None:
     sys.exit(1 if fail_count > 0 else 0)
 
 
-if __name__ == "__main__":
+def _doctor_cli():
+    """CLI entry point with verb help and agent-io support."""
     # Article Sec 2.1: per-verb help.
     VERB_HELP = {
         "check":   "Read-only diagnostic across all builders. Verifies naming, "
@@ -675,6 +676,7 @@ if __name__ == "__main__":
                              "append [exit:N | Xms] metadata. v1.3.0+ agent-friendly mode.")
     args, _ = parser.parse_known_args()
     # Positional verb -> set fix mode if needed.
+    global FIX_MODE
     FIX_MODE = args.fix or (args.verb == "fix")
 
     # `summary` verb implies --agent-io (read-only short-form output).
@@ -706,3 +708,17 @@ if __name__ == "__main__":
             sys.exit(rc)
 
     main()
+
+
+if __name__ == "__main__":
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            _doctor_cli()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_doctor"))
+    except ImportError:
+        _doctor_cli()

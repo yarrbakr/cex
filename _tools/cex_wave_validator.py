@@ -742,4 +742,12 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            return main(argv)
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_wave_validator"))
+    except ImportError:
+        sys.exit(main())
