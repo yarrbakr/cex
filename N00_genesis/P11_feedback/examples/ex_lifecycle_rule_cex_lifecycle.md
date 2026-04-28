@@ -97,6 +97,5 @@ Regras de ciclo de vida para artefatos CEX — garantem freshness, promovem qual
 |----------|-------------|-------|
 | [[p11_qg_cex_quality]] | related | 0.29 |
 | [[p04_ct_cex_feedback]] | upstream | 0.21 |
-| [[p11_lc_{{RULE_SLUG}}]] | sibling | 0.21 |
 | [[bld_collaboration_validator]] | upstream | 0.19 |
 | [[bld_collaboration_golden_test]] | downstream | 0.19 |

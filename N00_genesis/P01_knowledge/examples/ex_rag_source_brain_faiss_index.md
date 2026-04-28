@@ -87,6 +87,5 @@ and semantic (40%). All artifacts target quality >= 9.0.
 |----------|-------------|-------|
 | [[index]] | downstream | 0.36 |
 | [[p10_bi_organization_brain]] | downstream | 0.34 |
-| [[p03_ap_{{ACTION_SLUG}}]] | downstream | 0.34 |
 | [[p03_up_dispatch_agent_group]] | downstream | 0.33 |
 | [[status]] | downstream | 0.33 |

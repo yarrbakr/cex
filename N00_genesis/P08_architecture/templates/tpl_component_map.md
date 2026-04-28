@@ -71,5 +71,4 @@ and semantic (40%). All artifacts target quality >= 9.0.
 | [[status]] | related | 0.40 |
 | [[validate]] | related | 0.38 |
 | [[build]] | related | 0.34 |
-| [[p03_ap_{{ACTION_SLUG}}]] | upstream | 0.34 |
 | [[index]] | related | 0.33 |

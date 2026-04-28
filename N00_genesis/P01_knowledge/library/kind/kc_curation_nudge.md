@@ -110,5 +110,4 @@ F8 COLLABORATE (post-build):
 | [[curation-nudge-builder]] | downstream | 0.68 |
 | [[n00_curation_nudge_manifest]] | sibling | 0.65 |
 | [[bld_kc_curation_nudge]] | sibling | 0.61 |
-| [[cn_{{trigger}}]] | downstream | 0.59 |
 | [[p11_arch_curation_nudge]] | downstream | 0.56 |

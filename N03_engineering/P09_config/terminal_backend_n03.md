@@ -85,6 +85,5 @@ sandbox_config_ref: sandbox_config_n03
 |----------|-------------|-------|
 | [[terminal-backend-builder]] | related | 0.36 |
 | [[n00_terminal_backend_manifest]] | related | 0.36 |
-| [[tb_{{backend}}]] | sibling | 0.35 |
 | [[bld_instruction_terminal_backend]] | upstream | 0.29 |
 | [[kc_terminal_backend]] | upstream | 0.29 |

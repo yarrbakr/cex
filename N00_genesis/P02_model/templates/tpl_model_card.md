@@ -78,7 +78,6 @@ and semantic (40%). All artifacts target quality >= 9.0.
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p03_ap_{{ACTION_SLUG}}]] | downstream | 0.29 |
 | [[p01_rs_brain_faiss_index]] | upstream | 0.28 |
 | [[status]] | downstream | 0.28 |
 | [[p03_up_dispatch_agent_group]] | downstream | 0.27 |

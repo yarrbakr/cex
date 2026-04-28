@@ -105,7 +105,6 @@ Nudge fires -> N01 evaluates priority
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[cn_{{trigger}}]] | sibling | 0.41 |
 | [[n01_intelligence]] | upstream | 0.39 |
 | [[kc_curation_nudge]] | upstream | 0.34 |
 | [[curation-nudge-builder]] | related | 0.32 |

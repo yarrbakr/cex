@@ -86,5 +86,4 @@ requires explicit `overage_action: warn` in a signed manifest entry.
 | [[p11_qg_cost_budget]] | downstream | 0.39 |
 | [[bld_output_template_cost_budget]] | upstream | 0.30 |
 | [[bld_instruction_cost_budget]] | upstream | 0.30 |
-| [[p09_cb_{{BUDGET_SLUG}}]] | sibling | 0.29 |
 | [[p10_lr_cost_budget_builder]] | downstream | 0.29 |

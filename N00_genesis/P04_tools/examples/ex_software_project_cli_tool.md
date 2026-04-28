@@ -87,4 +87,3 @@ tests/
 | [[bld_sp_knowledge_card_software_project]] | upstream | 0.36 |
 | [[p04_ex_software_project_pipeline_runner]] | sibling | 0.34 |
 | [[bld_sp_schema_software_project]] | upstream | 0.32 |
-| [[p04_cli_{{TOOL_SLUG}}]] | related | 0.32 |

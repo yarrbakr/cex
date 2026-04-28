@@ -150,7 +150,6 @@ Both share the `{{backend}}` slug in their IDs. The `terminal_backend` artifact 
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
 | [[n00_hibernation_policy_manifest]] | sibling | 0.69 |
-| [[hp_{{backend}}]] | downstream | 0.64 |
 | [[hibernation-policy-builder]] | downstream | 0.64 |
 | [[bld_instruction_hibernation_policy]] | downstream | 0.54 |
 | [[bld_schema_hibernation_policy]] | downstream | 0.52 |

@@ -80,7 +80,6 @@ revision_loop:
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[rlp_{{name}}]] | sibling | 0.33 |
 | [[revision_loop_policy_n07]] | sibling | 0.32 |
 | [[p11_out_tpl_revision_loop_policy]] | upstream | 0.31 |
 | [[revision-loop-policy-builder]] | related | 0.29 |

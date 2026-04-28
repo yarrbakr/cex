@@ -100,4 +100,3 @@ A daemon is a persistent background process that runs continuously — monitorin
 | [[bld_collaboration_daemon]] | downstream | 0.49 |
 | [[bld_architecture_daemon]] | downstream | 0.47 |
 | [[n00_daemon_manifest]] | sibling | 0.44 |
-| [[p04_daemon_{{NAME_SLUG}}]] | related | 0.42 |

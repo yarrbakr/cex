@@ -25,6 +25,16 @@ related:
 ---
 # P12 Orchestration — Standard F8 Protocol
 
+## 8F Compliance Marking
+
+At each pipeline stage, emit the marker so the enforcer tracks compliance:
+```bash
+python _tools/cex_8f_enforcer.py --session $CEX_SESSION --mark F1 --kind {kind}
+```
+Replace F1 with the current stage (F1-F8). If `$CEX_SESSION` is unset, use
+`{nucleus}_{kind}_{unix_timestamp}`. The enforcer is non-blocking and
+degrades gracefully if missing.
+
 ## F8 COLLABORATE Steps (in order)
 
 ### 1. Save

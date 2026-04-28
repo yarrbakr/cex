@@ -111,7 +111,6 @@ readonly:
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
 | [[con_path_config_n07]] | sibling | 0.54 |
-| [[p09_path_{{SCOPE_SLUG}}]] | sibling | 0.45 |
 | [[con_permission_n04]] | related | 0.34 |
 | [[con_path_config_n03]] | sibling | 0.31 |
 | [[p02_bc_builder_nucleus]] | upstream | 0.28 |

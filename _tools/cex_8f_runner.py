@@ -154,6 +154,12 @@ try:
 except ImportError:
     _SECRETARIAT_AVAILABLE = False
 
+try:
+    from cex_8f_enforcer import mark_stage as _enforcer_mark
+    _ENFORCER_AVAILABLE = True
+except ImportError:
+    _ENFORCER_AVAILABLE = False
+
 # Load .env for API keys
 for _ep in [CEX_ROOT / ".env", CEX_ROOT.parent / "organization-core" / ".env"]:
     if _ep.exists():
@@ -296,6 +302,9 @@ class EightFRunner:
         self.force_rewrite = force_rewrite  # --force: allow >60% rewrite
         self.state = RunState(intent=intent, context=context)
 
+        nuc = os.environ.get("CEX_NUCLEUS", "n07")
+        self.session_id = "%s_%s_%d" % (nuc, (kind or "auto"), int(time.time()))
+
         # Motor parse + classify
         self.parsed = parse_intent(intent)
         if kind:
@@ -356,13 +365,21 @@ class EightFRunner:
     def _timed(self, fn_name: str, func):
         """Run a function and record its timing."""
         t0 = time.perf_counter()
+        ok = True
         try:
             func()
         except Exception as e:
+            ok = False
             self.state.errors.append(f"{fn_name}: {e}")
             self._log(fn_name, f"ERROR: {e}")
         elapsed = (time.perf_counter() - t0) * 1000
         self.state.timings[fn_name] = round(elapsed, 1)
+        if ok and _ENFORCER_AVAILABLE:
+            stage = fn_name.split(".")[0]
+            try:
+                _enforcer_mark(self.session_id, stage, self.state.kind)
+            except Exception:
+                pass
         # Verbose timing line: [F1 CONSTRAIN] 12ms | summary
         base = fn_name.split(".")[0]  # strip .retryN suffix
         label = F_LABELS.get(base, "")
@@ -1905,4 +1922,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        from cex_agent_io import wrap_main
+
+        def _main_wrapper(argv):
+            sys.argv = [sys.argv[0]] + argv
+            main()
+            return 0
+
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_8f_runner"))
+    except ImportError:
+        main()

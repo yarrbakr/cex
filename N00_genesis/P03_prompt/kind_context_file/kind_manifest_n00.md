@@ -109,6 +109,5 @@ priority, and injection-point control.
 |----------|-------------|-------|
 | [[kc_context_file]] | sibling | 0.66 |
 | [[context-file-builder]] | related | 0.61 |
-| [[ctx_{{scope}}]] | related | 0.56 |
 | [[bld_knowledge_card_context_file]] | sibling | 0.54 |
 | [[bld_schema_context_file]] | downstream | 0.54 |

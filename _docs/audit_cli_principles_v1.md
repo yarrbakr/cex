@@ -134,7 +134,6 @@ Net: v1.3.0 is a small commit-count change but a high-leverage UX upgrade.
 | [[bld_collaboration_cli_tool]] | related | 0.34 |
 | [[bld_knowledge_card_cli_tool]] | upstream | 0.32 |
 | [[kc_pillar_brief_p04_tools_en]] | upstream | 0.25 |
-| [[p04_cli_{{TOOL_SLUG}}]] | upstream | 0.25 |
 | [[cli-tool-builder]] | upstream | 0.24 |
 | [[p01_kc_cli_tool]] | upstream | 0.23 |
 | [[p01_kc_agent]] | upstream | 0.22 |

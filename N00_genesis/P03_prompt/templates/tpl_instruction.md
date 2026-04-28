@@ -93,4 +93,3 @@ related:
 | [[bld_instruction_chain]] | sibling | 0.35 |
 | [[p10_lr_chain_builder]] | downstream | 0.34 |
 | [[bld_architecture_chain]] | downstream | 0.32 |
-| [[p03_ch_{{PIPELINE_SLUG}}]] | related | 0.32 |

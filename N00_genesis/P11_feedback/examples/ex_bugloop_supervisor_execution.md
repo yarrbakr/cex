@@ -81,7 +81,6 @@ related:
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p11_bl_{{SCOPE_SLUG}}]] | sibling | 0.32 |
 | [[p12_wf_auto_debug]] | downstream | 0.28 |
 | [[p12_wf_stella_dispatch]] | downstream | 0.27 |
 | [[p01_kc_handoff]] | downstream | 0.25 |

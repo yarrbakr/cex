@@ -151,6 +151,5 @@ control, and priority ordering.
 |----------|-------------|-------|
 | [[bld_knowledge_card_context_file]] | sibling | 0.65 |
 | [[n00_context_file_manifest]] | sibling | 0.58 |
-| [[ctx_{{scope}}]] | downstream | 0.58 |
 | [[bld_schema_context_file]] | downstream | 0.55 |
 | [[context-file-builder]] | downstream | 0.54 |

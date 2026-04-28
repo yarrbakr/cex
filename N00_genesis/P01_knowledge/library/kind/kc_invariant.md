@@ -101,4 +101,3 @@ decision_record, pattern --> [law] --> agent_card, workflow, permission
 | [[bld_architecture_invariant]] | related | 0.49 |
 | [[p03_ins_law]] | upstream | 0.45 |
 | [[bld_knowledge_card_invariant]] | sibling | 0.42 |
-| [[p08_law_{{NUMBER}}]] | related | 0.41 |

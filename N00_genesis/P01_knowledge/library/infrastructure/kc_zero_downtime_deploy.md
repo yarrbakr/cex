@@ -64,4 +64,3 @@ Kill -9 on deploy = dropped requests. Always handle SIGTERM gracefully.
 | [[p03_sp_deploy_ops]] | downstream | 0.20 |
 | [[kc_canary_config]] | sibling | 0.20 |
 | [[p02_agent_deploy_ops]] | downstream | 0.20 |
-| [[p04_daemon_{{NAME_SLUG}}]] | downstream | 0.18 |

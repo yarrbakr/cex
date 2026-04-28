@@ -103,6 +103,5 @@ tags: [hermes_origin, hibernation, serverless, cost]
 |----------|-------------|-------|
 | [[kc_hibernation_policy]] | sibling | 0.64 |
 | [[hibernation-policy-builder]] | related | 0.58 |
-| [[hp_{{backend}}]] | related | 0.54 |
 | [[bld_schema_hibernation_policy]] | upstream | 0.52 |
 | [[bld_instruction_hibernation_policy]] | upstream | 0.49 |

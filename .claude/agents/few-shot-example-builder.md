@@ -70,6 +70,5 @@ F8 COLLABORATE: compiled to YAML
 |----------|-------------|-------|
 | [[few-shot-example-builder]] | related | 0.42 |
 | [[bld_collaboration_few_shot_example]] | related | 0.37 |
-| [[p01_fse_{{TOPIC_SLUG}}]] | related | 0.33 |
 | [[n00_few_shot_example_manifest]] | related | 0.33 |
 | [[p01_kc_few_shot_example]] | related | 0.32 |

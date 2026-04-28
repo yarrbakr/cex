@@ -64,6 +64,5 @@ python _tools/cex_score.py --apply tpl-validation-schema.md
 |----------|-------------|-------|
 | [[bld_config_tagline]] | related | 0.34 |
 | [[bld_tools_memory_type]] | upstream | 0.32 |
-| [[p08_ac_{{slug}}]] | downstream | 0.31 |
 | [[p06_td_quality_score]] | related | 0.31 |
 | [[p04_ct_fix_frontmatter]] | upstream | 0.30 |

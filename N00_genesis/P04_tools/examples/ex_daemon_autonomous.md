@@ -74,7 +74,6 @@ python _tools/cex_score.py --apply p04-daemon-autonomous.md
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p04_daemon_{{NAME_SLUG}}]] | sibling | 0.47 |
 | [[bld_architecture_daemon]] | downstream | 0.42 |
 | [[bld_collaboration_daemon]] | downstream | 0.40 |
 | [[n00_daemon_manifest]] | related | 0.40 |

@@ -109,5 +109,4 @@ normalizes platform-specific command syntax to the shared interface before passi
 | [[messaging-gateway-builder]] | downstream | 0.66 |
 | [[bld_architecture_messaging_gateway]] | downstream | 0.62 |
 | [[n00_messaging_gateway_manifest]] | sibling | 0.61 |
-| [[p04_mg_{{platform}}]] | downstream | 0.60 |
 | [[bld_kc_messaging_gateway]] | sibling | 0.60 |

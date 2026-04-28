@@ -68,7 +68,6 @@ F8 COLLABORATE: compiled to YAML
 
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p09_perm_{{SCOPE_SLUG}}]] | related | 0.37 |
 | [[n00_permission_manifest]] | related | 0.35 |
 | [[bld_architecture_permission]] | related | 0.34 |
 | [[p11_qg_permission]] | related | 0.34 |

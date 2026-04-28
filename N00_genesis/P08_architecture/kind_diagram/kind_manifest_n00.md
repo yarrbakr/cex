@@ -89,4 +89,3 @@ body: |
 | [[bld_schema_diagram]] | related | 0.47 |
 | [[bld_architecture_diagram]] | related | 0.46 |
 | [[bld_collaboration_diagram]] | downstream | 0.45 |
-| [[p08_diag_{{SCOPE_SLUG}}]] | related | 0.43 |

@@ -97,7 +97,6 @@ component_map, agent_card --> [diagram] --> decision_record, pattern
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p08_diag_{{SCOPE_SLUG}}]] | related | 0.54 |
 | [[n00_diagram_manifest]] | sibling | 0.51 |
 | [[bld_collaboration_diagram]] | downstream | 0.50 |
 | [[diagram-builder]] | related | 0.50 |

@@ -65,7 +65,6 @@ NEVER include in generated code or committed files:
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
 | [[p11_qg_security]] | related | 0.27 |
-| [[p11_gr_{{SCOPE_SLUG}}]] | sibling | 0.25 |
 | [[p12_wf_auto_security]] | downstream | 0.22 |
 | [[p03_brand_config_extractor]] | upstream | 0.22 |
 | [[p03_brand_book_generator]] | upstream | 0.21 |

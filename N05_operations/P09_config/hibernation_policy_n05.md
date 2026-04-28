@@ -107,7 +107,6 @@ and hibernation-capable backends. IRA lens: idle resources are wasted money.
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[hp_{{backend}}]] | sibling | 0.54 |
 | [[hibernation-policy-builder]] | related | 0.45 |
 | [[kc_hibernation_policy]] | upstream | 0.42 |
 | [[n00_hibernation_policy_manifest]] | related | 0.41 |

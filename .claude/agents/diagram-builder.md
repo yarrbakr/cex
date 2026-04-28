@@ -71,5 +71,4 @@ F8 COLLABORATE: compiled to YAML
 | [[n00_diagram_manifest]] | related | 0.40 |
 | [[bld_architecture_diagram]] | related | 0.40 |
 | [[bld_config_diagram]] | related | 0.39 |
-| [[p08_diag_{{SCOPE_SLUG}}]] | related | 0.36 |
 | [[diagram-builder]] | related | 0.35 |

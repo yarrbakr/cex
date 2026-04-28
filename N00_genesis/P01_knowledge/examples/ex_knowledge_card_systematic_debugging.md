@@ -124,7 +124,6 @@ echo "DEBUG: input=$input cwd=$(pwd)" >> /tmp/debug.log
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p11_bl_{{SCOPE_SLUG}}]] | downstream | 0.34 |
 | [[p12_wf_auto_diagnose]] | downstream | 0.27 |
 | [[p03_sp_debug_ops]] | downstream | 0.27 |
 | [[p01_kc_feedback_loops]] | sibling | 0.26 |

@@ -72,7 +72,6 @@ After a fallback triggers:
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p03_ch_{{PIPELINE_SLUG}}]] | downstream | 0.44 |
 | [[p10_lr_chain_builder]] | downstream | 0.39 |
 | [[p10_lr_fallback_chain_builder]] | downstream | 0.38 |
 | [[p01_kc_chain]] | downstream | 0.38 |

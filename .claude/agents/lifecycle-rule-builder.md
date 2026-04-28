@@ -72,4 +72,3 @@ F8 COLLABORATE: compiled to YAML
 | [[p03_sp_builder_nucleus]] | related | 0.30 |
 | [[kind-builder]] | related | 0.30 |
 | [[system-prompt-builder]] | related | 0.27 |
-| [[p11_lc_{{RULE_SLUG}}]] | related | 0.26 |

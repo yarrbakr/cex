@@ -174,4 +174,3 @@ Between 8.0 and 9.0, the evolve pipeline applies targeted improvements.
 | [[status]] | downstream | 0.31 |
 | [[build]] | downstream | 0.31 |
 | [[validate]] | downstream | 0.30 |
-| [[p03_ap_{{ACTION_SLUG}}]] | related | 0.29 |

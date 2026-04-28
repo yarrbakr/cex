@@ -89,5 +89,4 @@ and semantic (40%). All artifacts target quality >= 9.0.
 | [[build]] | sibling | 0.48 |
 | [[status]] | sibling | 0.46 |
 | [[p03_up_dispatch_agent_group]] | upstream | 0.33 |
-| [[p03_ap_{{ACTION_SLUG}}]] | upstream | 0.32 |
 | [[p01_rs_brain_faiss_index]] | upstream | 0.29 |

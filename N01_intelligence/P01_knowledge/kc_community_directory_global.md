@@ -191,5 +191,4 @@ and practitioners congregate. Primary use: CEX open-source launch seeding target
 | [[kc_influencer_directory_global]] | sibling | 0.48 |
 | [[kc_influencer_crm_unified]] | sibling | 0.36 |
 | [[kc_seeding_playbook]] | sibling | 0.35 |
-| [[p04_mg_{{platform}}]] | downstream | 0.24 |
 | [[messaging_gateway_n02]] | downstream | 0.21 |

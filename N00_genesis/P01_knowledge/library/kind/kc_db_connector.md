@@ -100,4 +100,3 @@ A db_connector wraps structured data access (SQL, GraphQL, REST-to-DB) behind a 
 | [[n00_db_connector_manifest]] | sibling | 0.27 |
 | [[p01_kc_retriever]] | sibling | 0.27 |
 | [[p01_kc_function_def]] | sibling | 0.26 |
-| [[p04_conn_{{SERVICE_SLUG}}]] | downstream | 0.25 |

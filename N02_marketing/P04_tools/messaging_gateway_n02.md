@@ -81,5 +81,4 @@ CTA button label: {{action_verb}} (max 20 chars)
 | [[handoff_n02]] | downstream | 0.34 |
 | [[knowledge_card_marketing]] | upstream | 0.29 |
 | [[schedule_n02]] | downstream | 0.27 |
-| [[p04_mg_{{platform}}]] | sibling | 0.25 |
 | [[agent_n02]] | upstream | 0.25 |

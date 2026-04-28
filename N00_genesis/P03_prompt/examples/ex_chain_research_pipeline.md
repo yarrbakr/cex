@@ -86,5 +86,4 @@ SEARCH → FILTER → SYNTHESIZE → CITE
 | [[chain_research_pipeline_n01]] | sibling | 0.30 |
 | [[p11_qg_chain]] | downstream | 0.29 |
 | [[p12_wf_intelligence]] | downstream | 0.28 |
-| [[p03_ch_{{PIPELINE_SLUG}}]] | sibling | 0.26 |
 | [[search_strategy_n01]] | downstream | 0.25 |

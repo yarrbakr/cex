@@ -88,4 +88,3 @@ Logging: structured JSON, .cex/runtime/logs/n05_daemon.jsonl, 7d.
 | [[p11_qg_daemon]] | downstream | 0.28 |
 | [[bld_instruction_daemon]] | upstream | 0.28 |
 | [[p10_lr_daemon_builder]] | downstream | 0.28 |
-| [[p04_daemon_{{NAME_SLUG}}]] | sibling | 0.28 |

@@ -94,7 +94,6 @@ credentials in `.cex/config/gateway_{platform}.yaml`, validate via
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p04_mg_{{platform}}]] | sibling | 0.40 |
 | [[kc_messaging_gateway]] | upstream | 0.32 |
 | [[bld_output_template_messaging_gateway]] | downstream | 0.29 |
 | [[messaging-gateway-builder]] | related | 0.28 |

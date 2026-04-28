@@ -101,7 +101,6 @@ When `max_iterations` is reached without all gates passing:
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[rlp_{{name}}]] | sibling | 0.47 |
 | [[revision-loop-policy-builder]] | related | 0.33 |
 | [[revision_loop_policy_n07]] | sibling | 0.32 |
 | [[revision_loop_policy_n03]] | sibling | 0.31 |

@@ -105,5 +105,4 @@ Primary function: **BECOME**
 | [[p01_kc_systematic_debugging]] | upstream | 0.28 |
 | [[p03_sp_code_review]] | sibling | 0.27 |
 | [[p02_agent_code_review]] | upstream | 0.26 |
-| [[p11_bl_{{SCOPE_SLUG}}]] | downstream | 0.24 |
 | [[p12_wf_auto_debug]] | downstream | 0.23 |

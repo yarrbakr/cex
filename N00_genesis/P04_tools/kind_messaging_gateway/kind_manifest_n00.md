@@ -113,4 +113,3 @@ tags: [messaging_gateway, telegram, hermes_origin, stub, p04]
 | [[messaging-gateway-builder]] | related | 0.61 |
 | [[kc_messaging_gateway]] | sibling | 0.58 |
 | [[bld_architecture_messaging_gateway]] | downstream | 0.56 |
-| [[p04_mg_{{platform}}]] | related | 0.53 |

@@ -134,6 +134,5 @@ CMD ["python3", "serve.py", "--model-path", "/models"]
 |----------|-------------|-------|
 | [[p01_kc_docker_patterns]] | sibling | 0.31 |
 | [[kc_ollama_deployment_guide]] | sibling | 0.26 |
-| [[tb_{{backend}}]] | downstream | 0.23 |
 | [[bld_knowledge_card_model_registry]] | sibling | 0.22 |
 | [[bld_orchestration_inference_config]] | downstream | 0.18 |

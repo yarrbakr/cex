@@ -144,7 +144,6 @@ Already-positional (no v1.2.0 work needed):
 | [[p11_tools_revision_loop_policy]] | upstream | 0.20 |
 | [[spec_full_coverage_plan]] | upstream | 0.20 |
 | [[p06_ar_infra_apis]] | upstream | 0.18 |
-| [[p04_cli_{{TOOL_SLUG}}]] | upstream | 0.18 |
 | [[bld_tools_personality]] | upstream | 0.17 |
 | [[p03_ins_prompt_compiler]] | upstream | 0.17 |
 | [[p11_sil_n05_ops_reliability]] | upstream | 0.17 |
