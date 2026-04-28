@@ -35,7 +35,7 @@ All required. Defaults are live (verify: `python _tools/cex_stats.py`).
 |------|------|---------|
 | `kinds` | integer | `300` |
 | `tools` | integer | `166` |
-| `builders` | integer | `305` |
+| `builders` | integer | `302` |
 | `isos` | integer | `3646` |
 | `pillars` | integer | `12` |
 | `nuclei` | integer | `8` |
