@@ -1,5 +1,13 @@
 # CEX Setup -- run once after cloning, then 'cex' works from any terminal
-# Usage: .\setup.ps1
+#
+# First time:
+#   git clone https://github.com/anthropics/cex.git
+#   cd cex
+#   .\setup.ps1
+#   # restart terminal
+#   cex
+#
+# Flags:
 #   --uninstall   Remove cex from profile and env var
 #
 # After setup, these commands are available from any directory:
@@ -95,17 +103,23 @@ Write-Host "[OK] CEX commands added to profile." -ForegroundColor Green
 
 # 5. Summary
 Write-Host ""
+Write-Host "  [OK] Setup complete." -ForegroundColor Green
+Write-Host ""
 Write-Host "  CEX_HOME = $cexHome" -ForegroundColor Cyan
 Write-Host ""
-Write-Host "  Commands available after restart:" -ForegroundColor White
-Write-Host "    cex          N07 Orchestrator (main)" -ForegroundColor Cyan
-Write-Host "    cex-n01      N01 Intelligence" -ForegroundColor DarkCyan
-Write-Host "    cex-n02      N02 Marketing" -ForegroundColor DarkCyan
-Write-Host "    cex-n03      N03 Engineering" -ForegroundColor DarkCyan
-Write-Host "    cex-n04      N04 Knowledge" -ForegroundColor DarkCyan
-Write-Host "    cex-n05      N05 Operations" -ForegroundColor DarkCyan
-Write-Host "    cex-n06      N06 Commercial" -ForegroundColor DarkCyan
+Write-Host "  Next steps:" -ForegroundColor White
+Write-Host "    1. Close this terminal" -ForegroundColor White
+Write-Host "    2. Open a new PowerShell" -ForegroundColor White
+Write-Host "    3. Type: cex" -ForegroundColor White
 Write-Host ""
-Write-Host "  Restart your terminal, then type 'cex' from anywhere." -ForegroundColor White
-Write-Host "  Run nuclei in parallel: open separate terminals." -ForegroundColor DarkGray
-Write-Host "  To remove: cd `"$cexHome`"; .\setup.ps1 -Uninstall" -ForegroundColor DarkGray
+Write-Host "  All commands (work from any directory):" -ForegroundColor White
+Write-Host "    cex          N07 Orchestrator (start here)" -ForegroundColor Cyan
+Write-Host "    cex-n01      N01 Intelligence (research, analysis)" -ForegroundColor DarkCyan
+Write-Host "    cex-n02      N02 Marketing (copy, brand, campaigns)" -ForegroundColor DarkCyan
+Write-Host "    cex-n03      N03 Engineering (build artifacts)" -ForegroundColor DarkCyan
+Write-Host "    cex-n04      N04 Knowledge (docs, RAG, indexing)" -ForegroundColor DarkCyan
+Write-Host "    cex-n05      N05 Operations (test, deploy, CI/CD)" -ForegroundColor DarkCyan
+Write-Host "    cex-n06      N06 Commercial (pricing, sales)" -ForegroundColor DarkCyan
+Write-Host ""
+Write-Host "  Parallel mode: open multiple terminals, run different nuclei." -ForegroundColor DarkGray
+Write-Host "  Uninstall:     cd `"$cexHome`"; .\setup.ps1 -Uninstall" -ForegroundColor DarkGray
