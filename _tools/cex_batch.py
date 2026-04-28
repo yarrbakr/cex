@@ -62,7 +62,13 @@ def parse_intents(source: str) -> list[dict]:
     return intents
 
 
-def run_8f(intent: str, kind: str = None, dry_run: bool = False) -> dict:
+def run_8f(
+    intent: str,
+    kind: str = None,
+    dry_run: bool = False,
+    mode: str = "auto",
+    model: str = "",
+) -> dict:
     """Run 8F Runner for a single intent. Returns result dict."""
     cmd = [sys.executable, str(CEX_ROOT / "_tools" / "cex_8f_runner.py"), intent]
     if kind:
@@ -71,6 +77,10 @@ def run_8f(intent: str, kind: str = None, dry_run: bool = False) -> dict:
         cmd.append("--dry-run")
     else:
         cmd.append("--execute")
+    if mode and mode != "auto":
+        cmd.extend(["--mode", mode])
+    if model:
+        cmd.extend(["--model", model])
     cmd.append("--verbose")
 
     t0 = time.time()
@@ -117,12 +127,32 @@ def run_8f(intent: str, kind: str = None, dry_run: bool = False) -> dict:
         }
 
 
+def _run_one(args_tuple):
+    """Worker function for parallel execution."""
+    idx, total, intent, dry_run, mode, model = args_tuple
+    label = "[%d/%d]" % (idx, total)
+    result = run_8f(intent["text"], intent["kind"], dry_run, mode=mode, model=model)
+    status = "[OK]" if result["passed"] else "[FAIL]"
+    print("%s %s %s (%.1fs) -> %s" % (
+        label, status, intent["text"][:50],
+        result["elapsed_s"], result.get("path", "N/A")))
+    return result
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="CEX Batch Runner")
     parser.add_argument("source", help="Intents file (or - for stdin)")
     parser.add_argument("--dry-run", action="store_true", help="Preview only")
     parser.add_argument("--max", type=int, default=50, help="Max intents to process")
+    parser.add_argument("--workers", type=int, default=1,
+                        help="Parallel workers (default 1=sequential, 3 for Ollama, 6 for cloud)")
+    parser.add_argument("--mode", choices=["auto", "A", "B"], default="auto",
+                        help="8F pipeline mode (auto detects from model tier)")
+    parser.add_argument("--model", default="",
+                        help="Model override for all intents (e.g. ollama/llama3.1:8b)")
+    parser.add_argument("--timeout", type=int, default=180,
+                        help="Per-task timeout in seconds (default 180)")
     args = parser.parse_args()
 
     intents = parse_intents(args.source)
@@ -131,28 +161,29 @@ def main():
         return
 
     intents = intents[:args.max]
-    mode = "DRY-RUN" if args.dry_run else "EXECUTE"
-    print(f"\n{'='*60}")
-    print(f"  CEX BATCH RUNNER -- {mode}")
-    print(f"  Intents: {len(intents)}")
-    print(f"{'='*60}\n")
+    run_mode = "DRY-RUN" if args.dry_run else "EXECUTE"
+    workers = max(1, min(args.workers, 10))
+    print("\n" + "=" * 60)
+    print("  CEX BATCH RUNNER -- %s" % run_mode)
+    print("  Intents: %d | Workers: %d | Mode: %s" % (len(intents), workers, args.mode))
+    if args.model:
+        print("  Model: %s" % args.model)
+    print("=" * 60 + "\n")
 
-    results = []
-    passed = 0
-    failed = 0
+    work_items = [
+        (i + 1, len(intents), intent, args.dry_run, args.mode, args.model)
+        for i, intent in enumerate(intents)
+    ]
 
-    for i, intent in enumerate(intents, 1):
-        print(f"[{i}/{len(intents)}] {intent['text'][:70]}...")
-        result = run_8f(intent["text"], intent["kind"], args.dry_run)
-        results.append(result)
+    if workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(_run_one, work_items))
+    else:
+        results = [_run_one(item) for item in work_items]
 
-        if result["passed"]:
-            passed += 1
-            print(f"  [OK] PASS ({result['elapsed_s']}s) -> {result.get('path', 'N/A')}")
-        else:
-            failed += 1
-            err = result.get("error", "gates failed")
-            print(f"  [FAIL] FAIL ({result['elapsed_s']}s) -- {err}")
+    passed = sum(1 for r in results if r["passed"])
+    failed = len(results) - passed
 
     # Summary
     print(f"\n{'='*60}")

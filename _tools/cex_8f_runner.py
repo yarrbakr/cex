@@ -293,6 +293,8 @@ class EightFRunner:
         model: str = "",
         update_path: str = "",
         force_rewrite: bool = False,
+        mode: str = "auto",
+        prompt_package_path: str = "",
     ):
         self.dry_run = dry_run
         self.verbose = verbose
@@ -300,7 +302,18 @@ class EightFRunner:
         self.model = model  # e.g. "ollama/qwen3:8b" or "claude-sonnet-4-6"
         self.update_path = update_path  # --update: path to existing artifact
         self.force_rewrite = force_rewrite  # --force: allow >60% rewrite
+        self.prompt_package_path = prompt_package_path
         self.state = RunState(intent=intent, context=context)
+
+        # Resolve mode: auto detects from model tier via cex_router_v2
+        if mode == "auto" and model:
+            try:
+                from cex_router_v2 import get_mode
+                self.mode = get_mode(model)
+            except Exception:
+                self.mode = "A"
+        else:
+            self.mode = mode if mode in ("A", "B") else "A"
 
         nuc = os.environ.get("CEX_NUCLEUS", "n07")
         self.session_id = "%s_%s_%d" % (nuc, (kind or "auto"), int(time.time()))
@@ -1711,10 +1724,155 @@ class EightFRunner:
                 "mode": "execute",
             }
 
+    # -- Mode B: prompt package write/read ------------------------------------
+
+    def _write_prompt_package(self) -> Path:
+        """Stage 1 output: write F1-F4 state as a prompt_package .md file."""
+        pkg_dir = CEX_ROOT / ".cex" / "runtime" / "packages"
+        pkg_dir.mkdir(parents=True, exist_ok=True)
+
+        c = self.state.constraints
+        k = self.state.knowledge
+        identity = self.state.identity
+
+        fm_lines = [
+            "---",
+            "package_type: f6_prompt_package",
+            "task_id: %s" % self.session_id,
+            "target_kind: %s" % self.state.kind,
+            "target_pillar: %s" % self.state.pillar,
+            "target_nucleus: %s" % os.environ.get("CEX_NUCLEUS", "n07"),
+        ]
+        pillar_dir = PILLAR_DIRS.get(self.state.pillar, "N00_genesis/P01_knowledge")
+        slug = re.sub(r"[^a-z0-9]+", "_", self.state.intent.lower()).strip("_")[:40]
+        target_path = "%s/%s_%s.md" % (pillar_dir, self.state.pillar.lower(), slug)
+        fm_lines.append("target_path: %s" % target_path)
+
+        iso_count = sum(1 for v in k.values() if v and isinstance(v, str))
+        fm_lines.append("builder_isos_loaded: %d" % iso_count)
+        fm_lines.append("context_sources: %d" % len(k.get("kc_domains", [])))
+        fm_lines.append("density_target: 0.85")
+        fm_lines.append("max_bytes: %s" % c.get("max_bytes", 8192))
+        fm_lines.append("mode: B")
+        fm_lines.append("---")
+
+        body_parts = []
+
+        sp = identity.get("system_prompt", "")
+        if sp:
+            body_parts.append("## IDENTITY (from F2 BECOME)\n\n%s" % sp[:2000])
+
+        constraint_lines = []
+        if c.get("max_bytes"):
+            constraint_lines.append("- Max body size: %s bytes" % c["max_bytes"])
+        if c.get("id_pattern"):
+            constraint_lines.append("- ID pattern: `%s`" % c["id_pattern"])
+        if c.get("frontmatter_required"):
+            constraint_lines.append(
+                "- Required frontmatter: %s" % ", ".join(c["frontmatter_required"])
+            )
+        if c.get("boundary"):
+            constraint_lines.append("- Boundary: %s" % c["boundary"])
+        constraint_lines.append("- quality: null (NEVER self-score)")
+        if constraint_lines:
+            body_parts.append("## CONSTRAINTS (from F1)\n\n" + "\n".join(constraint_lines))
+
+        ctx_parts = []
+        if k.get("kc_builder"):
+            ctx_parts.append("### Builder knowledge:\n%s" % k["kc_builder"][:1500])
+        for kc_d in k.get("kc_domains", [])[:3]:
+            ctx_parts.append("### Domain knowledge:\n%s" % str(kc_d)[:1000])
+        if k.get("domain_context"):
+            ctx_parts.append("### Injected context:\n%s" % k["domain_context"][:1500])
+        if ctx_parts:
+            body_parts.append("## CONTEXT (from F3 INJECT)\n\n" + "\n\n".join(ctx_parts))
+
+        plan = self.state.reasoning.get("plan", "")
+        if plan:
+            body_parts.append("## PLAN (from F4 REASON)\n\n%s" % plan[:2000])
+
+        bdir = self.state.builder_dir
+        if bdir:
+            tpl_text = load_iso(bdir, "bld_output", self.kind_slug)
+            if tpl_text:
+                body_parts.append(
+                    "## TEMPLATE (generate this artifact)\n\n%s"
+                    % strip_frontmatter(tpl_text)[:3000]
+                )
+
+        task_lines = [
+            "**Intent**: %s" % self.state.intent,
+            "**Kind**: %s" % self.state.kind,
+            "**Pillar**: %s" % self.state.pillar,
+            "**Quality**: set quality: null (NEVER self-score)",
+            "",
+            "## CRITICAL OUTPUT RULES",
+            "1. Output ONLY the artifact. NO preamble, NO explanation.",
+            "2. Start with exactly `---` on the first line.",
+            "3. Then YAML frontmatter (id, kind, pillar, title, version, quality: null, tags).",
+            "4. Then `---` to close frontmatter.",
+            "5. Then Markdown body with ## sections.",
+            "6. Do NOT wrap in code fences.",
+        ]
+        body_parts.append("## TASK\n\n" + "\n".join(task_lines))
+
+        content = "\n".join(fm_lines) + "\n\n" + "\n\n".join(body_parts) + "\n"
+        pkg_filename = "pp_%s_%s.md" % (self.state.kind, self.session_id)
+        pkg_path = pkg_dir / pkg_filename
+        pkg_path.write_text(content, encoding="utf-8")
+        self._log("pkg", "prompt_package written: %s (%d bytes)" % (pkg_path.name, len(content)))
+        return pkg_path
+
+    def _run_mode_b_generate(self, pkg_path: Path) -> None:
+        """Stage 2: read prompt_package, call cheap model for F6 only."""
+        pkg_content = pkg_path.read_text(encoding="utf-8")
+
+        target_path = ""
+        tp_match = re.search(r"^target_path:\s*(.+)$", pkg_content, re.MULTILINE)
+        if tp_match:
+            target_path = tp_match.group(1).strip()
+
+        body_start = pkg_content.find("---", 3)
+        if body_start > 0:
+            prompt = pkg_content[body_start + 3:].strip()
+        else:
+            prompt = pkg_content
+
+        self._log("F6.B", "Mode B generate: sending package to %s" % (self.model or "default"))
+
+        if self.dry_run:
+            self.state.artifact = prompt
+            self.state.result = {
+                "mode": "dry-run",
+                "pipeline_mode": "B",
+                "prompt_package": str(pkg_path),
+                "prompt_words": len(prompt.split()),
+            }
+        else:
+            response = execute_prompt(prompt, model_override=self.model)
+            self.state.artifact = response
+            self._log("F6.B", "response received (%d chars)" % len(response))
+
+            if target_path and not self.output_dir:
+                tp = CEX_ROOT / target_path
+                self.output_dir = str(tp.parent)
+
     # -- run() pipeline -----------------------------------------------------
 
     def run(self, stop_at: int | None = None) -> RunState:
-        """Execute F1->F2->F3->F4->F5->F6->F7->F8 pipeline (wave 3: full)."""
+        """Execute pipeline based on mode.
+
+        Mode A (monolithic): F1->F2->F3->F4->F5->F6->F7->F8
+        Mode B (decomposed):
+          Stage 1 (first pass): F1->F2->F3->F4 -> write prompt_package
+          Stage 2 (--execute):  read package -> F6 -> F7 -> F8
+        """
+        if self.mode == "B":
+            return self._run_mode_b(stop_at)
+        return self._run_mode_a(stop_at)
+
+    def _run_mode_a(self, stop_at: int | None = None) -> RunState:
+        """Mode A: monolithic F1-F8 (unchanged behavior)."""
         steps = [
             ("F1", self.f1_constrain),
             ("F2", self.f2_become),
@@ -1729,8 +1887,52 @@ class EightFRunner:
         for step_num, (name, func) in enumerate(steps, 1):
             self._timed(name, func)
             if stop_at and step_num >= stop_at:
-                self._log("run", f"stopped at step {step_num} (--step {stop_at})")
+                self._log("run", "stopped at step %d (--step %d)" % (step_num, stop_at))
                 break
+
+        return self.state
+
+    def _run_mode_b(self, stop_at: int | None = None) -> RunState:
+        """Mode B: decomposed pipeline."""
+        if self.prompt_package_path:
+            pkg = Path(self.prompt_package_path)
+            if not pkg.exists():
+                self.state.errors.append("prompt_package not found: %s" % pkg)
+                return self.state
+
+            self._log("run.B", "Stage 2: generating from package %s" % pkg.name)
+            self._timed("F6.B", lambda: self._run_mode_b_generate(pkg))
+
+            if not self.dry_run:
+                self._timed("F7", self.f7_govern)
+                self._timed("F8", self.f8_collaborate)
+        else:
+            stage1_steps = [
+                ("F1", self.f1_constrain),
+                ("F2", self.f2_become),
+                ("F3", self.f3_inject),
+                ("F4", self.f4_reason),
+            ]
+            for step_num, (name, func) in enumerate(stage1_steps, 1):
+                self._timed(name, func)
+                if stop_at and step_num >= stop_at:
+                    self._log("run.B", "stopped at step %d" % step_num)
+                    return self.state
+
+            pkg_path = self._write_prompt_package()
+            self.state.result = {
+                "mode": "stage1",
+                "pipeline_mode": "B",
+                "prompt_package": str(pkg_path),
+                "prompt_words": len(pkg_path.read_text(encoding="utf-8").split()),
+            }
+            self._log("run.B", "Stage 1 complete. Package: %s" % pkg_path)
+
+            if not self.dry_run:
+                self._log("run.B", "Stage 2: auto-generating from package")
+                self._timed("F6.B", lambda: self._run_mode_b_generate(pkg_path))
+                self._timed("F7", self.f7_govern)
+                self._timed("F8", self.f8_collaborate)
 
         return self.state
 
@@ -1872,6 +2074,8 @@ def main() -> None:
                         help="Allow >60%% rewrite in --update mode (bypass rewrite guard)")
     parser.add_argument("--mode", choices=["auto", "A", "B"], default="auto",
                         help="8F pipeline mode: A=monolithic F1-F8, B=decomposed (F6 only from prompt package), auto=detect from model tier")
+    parser.add_argument("--prompt-package", metavar="FILE",
+                        help="Path to pre-compiled prompt_package for Mode B Stage 2 (skip F1-F4)")
     args = parser.parse_args()
 
     if args.list_kinds:
@@ -1910,6 +2114,8 @@ def main() -> None:
             model=getattr(args, "model", "") or "",
             update_path=getattr(args, "update", "") or "",
             force_rewrite=getattr(args, "force", False),
+            mode=args.mode,
+            prompt_package_path=getattr(args, "prompt_package", "") or "",
         )
         t0 = time.perf_counter()
         state = runner.run(stop_at=args.step)

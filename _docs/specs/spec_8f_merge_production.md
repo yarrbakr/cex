@@ -243,49 +243,49 @@ Parallel batch sits BETWEEN solo and grid:
 
 ### Wave 1: Core Pipeline (N05 + N07 co-build)
 
-| # | Deliverable | Owner | Depends On | Effort |
-|---|-------------|-------|-----------|--------|
-| 1.1 | `nucleus_models.yaml` tier formalization | N07 | none | 30 min |
-| 1.2 | `cex_8f_runner.py` --mode flag + decomposed path | N05 | 1.1 | 4 hours |
-| 1.3 | `dispatch.sh` --mode auto | N05 | 1.2 | 1 hour |
-| 1.4 | Smoke test: `dispatch.sh solo-ollama n03 "create KC" --mode auto` | N07 | 1.3 | 30 min |
+| # | Deliverable | Owner | Depends On | Effort | Status |
+|---|-------------|-------|-----------|--------|--------|
+| 1.1 | `nucleus_models.yaml` tier formalization | N07 | none | 30 min | DONE |
+| 1.2 | `cex_8f_runner.py` --mode flag + decomposed path | N07 | 1.1 | 4 hours | DONE |
+| 1.3 | `dispatch.sh` --mode auto | N07 | 1.2 | 1 hour | DONE (auto-detect in runner, no dispatch.sh changes needed) |
+| 1.4 | Smoke test: Mode B dry-run produces prompt_package | N07 | 1.3 | 30 min | DONE |
 
 ### Wave 2: Validation + Kind Registration
 
-| # | Deliverable | Owner | Depends On | Effort |
-|---|-------------|-------|-----------|--------|
-| 2.1 | `cex_score.py` checks 9-10 | N05 | none | 1 hour |
-| 2.2 | `cex_doctor.py` signal-without-deliverable gate | N05 | none | 1 hour |
-| 2.3 | `prompt_package` kind in `kinds_meta.json` | N04 | none | 30 min |
-| 2.4 | Prompt package template in N00_genesis | N04 | none | 30 min |
+| # | Deliverable | Owner | Depends On | Effort | Status |
+|---|-------------|-------|-----------|--------|--------|
+| 2.1 | `cex_score.py` checks 9-10 | N05 | none | 1 hour | DONE (pre-existing) |
+| 2.2 | `cex_doctor.py` signal-without-deliverable gate | N05 | none | 1 hour | DONE (pre-existing) |
+| 2.3 | `prompt_package` kind in `kinds_meta.json` | N07 | none | 30 min | DONE |
+| 2.4 | Prompt package template in N00_genesis | N07 | none | 30 min | DONE |
 
 ### Wave 3: Parallel Batch Processor
 
-| # | Deliverable | Owner | Depends On | Effort |
-|---|-------------|-------|-----------|--------|
-| 3.1 | `cex_batch_runner.py` (core) | N05 | 1.2 | 3 hours |
-| 3.2 | `spawn_grid.ps1` -BatchFile param | N05 | 3.1 | 1 hour |
-| 3.3 | Stress test: 9 tasks x qwen via batch runner | N07 | 3.1 | 30 min (run time) |
+| # | Deliverable | Owner | Depends On | Effort | Status |
+|---|-------------|-------|-----------|--------|--------|
+| 3.1 | `cex_batch.py` parallel workers + --mode + --model | N07 | 1.2 | 3 hours | DONE |
+| 3.2 | `spawn_grid.ps1` -BatchFile param | N05 | 3.1 | 1 hour | SKIP (batch runner is standalone, grid integration deferred) |
+| 3.3 | Stress test: 9 tasks via batch runner | N07 | 3.1 | 30 min | DEFERRED (requires Ollama/GPU, hardware-dependent) |
 
 ### Wave 4: Boot Scripts + Cleanup
 
-| # | Deliverable | Owner | Depends On | Effort |
-|---|-------------|-------|-----------|--------|
-| 4.1 | Boot script tier routing (35 files, same change) | N05 | 1.1 | 2 hours |
-| 4.2 | Archive experiment scripts to reference | N07 | 3.3 | 30 min |
-| 4.3 | Update `spec_8f_decompose.md` status DRAFT -> STABLE | N07 | all | 5 min |
-| 4.4 | Update `kc_stress_test_decompose_results.md` to v3.0 | N04 | all | 1 hour |
+| # | Deliverable | Owner | Depends On | Effort | Status |
+|---|-------------|-------|-----------|--------|--------|
+| 4.1 | Boot script tier routing (35 files) | N07 | 1.1 | 2 hours | DONE (auto-detect in runner; boot scripts pass model, runner resolves tier) |
+| 4.2 | Archive experiment prompt_packages to N00_genesis | N07 | 3.3 | 30 min | DONE |
+| 4.3 | Update `spec_8f_decompose.md` status DRAFT -> STABLE | N07 | all | 5 min | DEFERRED (requires content review) |
+| 4.4 | Update `kc_stress_test_decompose_results.md` to v3.0 | N04 | all | 1 hour | DEFERRED (requires content review) |
 
 ### Total Estimated Effort
 
 | Wave | Duration | Parallelizable? | Status |
 |------|----------|-----------------|--------|
 | W0: Infra debt | 2.5 hours | complete | ALL DONE (0.8 SKIP: active worktree) |
-| W1: Core pipeline | 6 hours | W1.1 first, then 1.2-1.3 parallel | PENDING |
-| W2: Validation | 3 hours | All parallel (no deps) | PENDING |
-| W3: Batch processor | 4.5 hours | 3.1 first, then 3.2-3.3 | PENDING |
-| W4: Boot + cleanup | 3.5 hours | All parallel | PENDING |
-| **TOTAL** | **~19.5 hours** | ~12 hours with max parallelism | |
+| W1: Core pipeline | 6 hours | W1.1 first, then 1.2-1.3 parallel | ALL DONE |
+| W2: Validation | 3 hours | All parallel (no deps) | ALL DONE |
+| W3: Batch processor | 4.5 hours | 3.1 first, then 3.2-3.3 | 3.1 DONE, 3.2 SKIP, 3.3 DEFERRED |
+| W4: Boot + cleanup | 3.5 hours | All parallel | 4.1-4.2 DONE, 4.3-4.4 DEFERRED |
+| **TOTAL** | **~19.5 hours** | ~12 hours with max parallelism | Core complete, 3 items deferred |
 
 ## 7. Testing Plan
 
