@@ -69,3 +69,7 @@ timestamp	task_id	model	mode	F1	F2	F3	F4	F5	F6	F7	F8	structural_score	time_s	not
 2026-04-28 17:48:39	T07	gemini-flash-lite	B	1	1	1	1	1	1	1	0	7	76	fix broken artifact
 2026-04-28 17:48:39	T08	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	91	score and evolve
 2026-04-28 17:48:39	T09	gemini-flash-lite	B	1	1	1	1	0	0	0	0	0	301	TIMEOUT: cross-reference audit
+2026-04-28 18:08:35	T01	codex-gpt41	B	1	1	1	1	1	1	1	1	8	76	prompt caching strategies
+2026-04-28 18:08:35	T05	codex-gpt41	B	1	1	1	1	1	1	1	1	10	136	CI/CD artifact validation pipeline
+2026-04-28 18:08:35	T07	codex-gpt41	B	1	1	1	1	1	1	1	1	10	166	fix broken artifact
+2026-04-28 18:08:35	T08	codex-gpt41	B	1	1	1	1	1	1	1	1	10	136	score and evolve
