@@ -21,10 +21,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import time
 from pathlib import Path
 from typing import Any
+
+_BASH = shutil.which("bash") or "bash"
 
 ROOT = Path(__file__).resolve().parent.parent
 HANDOFF_DIR = ROOT / ".cex" / "runtime" / "handoffs"
@@ -182,7 +185,7 @@ def poll_signals(
 
 def stop_all() -> None:
     """Kill this session's nuclei."""
-    subprocess.run(["bash", "_spawn/dispatch.sh", "stop"], cwd=ROOT, timeout=60)
+    subprocess.run([_BASH, "_spawn/dispatch.sh", "stop"], cwd=ROOT, timeout=60)
 
 
 def spawn_mixed(wave: dict[str, Any]) -> None:
@@ -300,7 +303,9 @@ def run_wave(wave: dict[str, Any], dry: bool = False) -> bool:
         spawn_mixed(wave)
     else:
         print(f"[W{wave_n}] dispatch: {' '.join(wave['dispatch'])}")
-        subprocess.Popen(wave["dispatch"], cwd=ROOT)
+        cmd = list(wave["dispatch"])
+        cmd[0] = _BASH
+        subprocess.Popen(cmd, cwd=ROOT)
     # 3. Poll
     print(f"[W{wave_n}] polling signals (timeout {POLL_TIMEOUT_SEC}s)...")
     found, elapsed = poll_signals(wave_n, NUCLEI)
