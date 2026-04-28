@@ -419,7 +419,7 @@ def get_skill_loader() -> SkillLoader:
 # CLI
 # ---------------------------------------------------------------------------
 
-if __name__ == "__main__":
+def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="CEX Skill Loader -- Builder ISO registry")
@@ -459,3 +459,16 @@ if __name__ == "__main__":
 
     else:
         parser.print_help()
+
+
+if __name__ == "__main__":
+    def _main_wrapper(argv=None):
+        import sys
+        if argv:
+            sys.argv = [sys.argv[0]] + argv
+        main()
+    try:
+        from cex_agent_io import wrap_main
+        wrap_main(_main_wrapper)
+    except ImportError:
+        main()

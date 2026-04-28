@@ -586,7 +586,7 @@ def print_report():
 # Main
 # -----------------------------------------------------------------------
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="CEX Ollama Benchmark")
     parser.add_argument("--models", default="qwen3:8b",
                         help="Comma-separated model list (default: qwen3:8b)")
@@ -611,3 +611,16 @@ if __name__ == "__main__":
             include_claude=not args.no_claude,
         )
         print_report()
+
+
+if __name__ == "__main__":
+    def _main_wrapper(argv=None):
+        import sys
+        if argv:
+            sys.argv = [sys.argv[0]] + argv
+        main()
+    try:
+        from cex_agent_io import wrap_main
+        wrap_main(_main_wrapper)
+    except ImportError:
+        main()

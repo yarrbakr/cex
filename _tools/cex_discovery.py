@@ -201,7 +201,7 @@ def cmd_next(n: int = 6) -> None:
         print(f"         score={t['score']} actions=[{actions_str}]")
 
 
-if __name__ == '__main__':
+def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'stats'
     if cmd == 'stats':
         cmd_stats()
@@ -210,3 +210,16 @@ if __name__ == '__main__':
         cmd_next(n)
     else:
         print("Usage: python _tools/cex_discovery.py {stats|next [N]}")
+
+
+if __name__ == '__main__':
+    def _main_wrapper(argv=None):
+        import sys as _sys
+        if argv:
+            _sys.argv = [_sys.argv[0]] + argv
+        main()
+    try:
+        from cex_agent_io import wrap_main
+        wrap_main(_main_wrapper)
+    except ImportError:
+        main()

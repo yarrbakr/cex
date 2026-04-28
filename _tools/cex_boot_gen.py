@@ -614,7 +614,7 @@ def show_table(config: dict):
     print()
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -634,3 +634,16 @@ if __name__ == "__main__":
         generate(config, only=args.nucleus, dry_run=True, cli_override=cli_override)
     else:
         generate(config, only=args.nucleus, cli_override=cli_override)
+
+
+if __name__ == "__main__":
+    def _main_wrapper(argv=None):
+        import sys
+        if argv:
+            sys.argv = [sys.argv[0]] + argv
+        main()
+    try:
+        from cex_agent_io import wrap_main
+        wrap_main(_main_wrapper)
+    except ImportError:
+        main()

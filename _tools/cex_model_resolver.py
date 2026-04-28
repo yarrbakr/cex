@@ -467,5 +467,18 @@ def _print_table():
     print("=" * 72)
 
 
-if __name__ == "__main__":
+def main():
     _print_table()
+
+
+if __name__ == "__main__":
+    def _main_wrapper(argv=None):
+        import sys
+        if argv:
+            sys.argv = [sys.argv[0]] + argv
+        main()
+    try:
+        from cex_agent_io import wrap_main
+        wrap_main(_main_wrapper)
+    except ImportError:
+        main()

@@ -236,7 +236,7 @@ def get_layers() -> PromptLayers:
 # CLI
 # ---------------------------------------------------------------------------
 
-if __name__ == "__main__":
+def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="CEX Prompt Layers -- artifact loader")
@@ -282,3 +282,16 @@ if __name__ == "__main__":
 
     else:
         parser.print_help()
+
+
+if __name__ == "__main__":
+    def _main_wrapper(argv=None):
+        import sys as _sys
+        if argv:
+            _sys.argv = [_sys.argv[0]] + argv
+        main()
+    try:
+        from cex_agent_io import wrap_main
+        wrap_main(_main_wrapper)
+    except ImportError:
+        main()
