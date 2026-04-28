@@ -41,6 +41,7 @@ n07:
   context: 1000000
   domain: orchestration
   tier: full_8f
+  default_mode: A
   # fallback_chain: ordered list consumed by cex_cli_resolver.py.
   # Primary fails (quota/offline/missing) -> next entry is tried.
   # Rule: never hardcode the CLI -- this YAML IS the config surface.
@@ -66,6 +67,7 @@ n01:
   context: 1000000
   domain: research
   tier: full_8f
+  default_mode: A
   mcps: ""
   settings: ".claude/nucleus-settings/n01.json"
   fallback_chain:
@@ -90,6 +92,7 @@ n02:
   context: 1000000
   domain: marketing
   tier: full_8f
+  default_mode: A
   mcps: ".mcp-n02.json"
   settings: ".claude/nucleus-settings/n02.json"
   fallback_chain:
@@ -114,6 +117,7 @@ n03:
   context: 1000000
   domain: engineering
   tier: full_8f
+  default_mode: A
   mcps: ".mcp-n03.json"
   settings: ".claude/nucleus-settings/n03.json"
   fallback_chain:
@@ -138,6 +142,7 @@ n04:
   context: 1000000
   domain: knowledge
   tier: full_8f
+  default_mode: A
   mcps: ".mcp-n04.json"
   settings: ".claude/nucleus-settings/n04.json"
   fallback_chain:
@@ -162,6 +167,7 @@ n05:
   context: 1000000
   domain: operations
   tier: full_8f
+  default_mode: A
   mcps: ".mcp-n05.json"
   settings: ".claude/nucleus-settings/n05.json"
   # chrome: enabled -- no --no-chrome flag; claude-in-chrome extension handles browser_tool + computer_use
@@ -186,6 +192,7 @@ n06:
   context: 1000000
   domain: commercial
   tier: full_8f
+  default_mode: A
   mcps: ".mcp-n06.json"
   settings: ".claude/nucleus-settings/n06.json"
   fallback_chain:
@@ -356,17 +363,38 @@ secretariat:
     max_context_tokens: 15000
 
 # --- 8F Decomposition Tiers (MISSION_8F_DECOMPOSE) ---
-# Tier determines which 8F stages a model can execute:
-#   full_8f:       F1-F8 autonomous (Opus, Sonnet)
-#   f6_generation: F6 only, needs prompt package (Haiku, Gemini Flash)
-#   preflight_aux: read-only aux tasks (Gemini Pro, Codex)
-#   local_f6:      F6 template filling (fine-tuned Ollama -- DEFERRED)
-#   unsupported:   BLOCKED per STRESS_TEST evidence
-#
-# Each nucleus's `tier:` field determines routing behavior:
-#   full_8f -> monolithic F1-F8 pipeline (current default)
-#   f6_generation -> receives pre-compiled prompt package from Stage 1
-#
-# Spec: _docs/specs/spec_8f_decompose.md
-# Decision: STRESS_TEST 2026-04-28
+# Machine-readable tier definitions consumed by cex_8f_runner.py and cex_router_v2.py.
+# Spec: _docs/specs/spec_8f_decompose.md | Evidence: STRESS_TEST 2026-04-28 (77 runs)
+tiers:
+  full_8f:
+    stages: [F1, F2, F3, F4, F5, F6, F7, F8]
+    mode: A
+    description: "Full autonomous 8F pipeline. Model handles all reasoning + generation."
+    min_score: 9.0
+    models: [claude-opus-4-6, claude-sonnet-4-6, claude-haiku-4-5-20251001]
+  f6_generation:
+    stages: [F6]
+    mode: B
+    description: "F6 generation only. Opus pre-compiles F1-F4 into prompt_package. Tools handle F7-F8."
+    min_score: 7.0
+    models: [gemini-2.5-flash-lite, gemini-2.5-flash, gpt-4.1, gpt-5]
+    prompt_package_dir: ".cex/runtime/packages"
+  preflight_aux:
+    stages: []
+    mode: B
+    description: "Read-only auxiliary tasks. No artifact production. Context gathering only."
+    min_score: null
+    models: [gpt-5, gpt-4.1]
+  local_f6:
+    stages: [F6]
+    mode: B
+    description: "F6 via fine-tuned local model (DEFERRED -- requires MISSION_OLLAMA_F6_FINETUNE)."
+    min_score: 7.0
+    models: [cex-student, llama3.1:8b]
+    status: deferred
+  unsupported:
+    stages: []
+    mode: null
+    description: "BLOCKED per STRESS_TEST evidence. Do not dispatch."
+    models: [qwen3:14b, gemma4:26b, qwen3:8b]
 

@@ -1870,6 +1870,8 @@ def main() -> None:
                              "preserving human edits and scores")
     parser.add_argument("--force", action="store_true",
                         help="Allow >60%% rewrite in --update mode (bypass rewrite guard)")
+    parser.add_argument("--mode", choices=["auto", "A", "B"], default="auto",
+                        help="8F pipeline mode: A=monolithic F1-F8, B=decomposed (F6 only from prompt package), auto=detect from model tier")
     args = parser.parse_args()
 
     if args.list_kinds:

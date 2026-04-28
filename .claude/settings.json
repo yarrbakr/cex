@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python _tools/cex_hooks_native.py pre-tool-use",
+            "command": "cd C:/Users/CEX/Documents/GitHub/cex && python _tools/cex_hooks_native.py pre-tool-use",
             "timeout": 15
           }
         ]
@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python _tools/cex_hooks_native.py post-tool-use",
+            "command": "cd C:/Users/CEX/Documents/GitHub/cex && python _tools/cex_hooks_native.py post-tool-use",
             "timeout": 60
           }
         ]
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python _tools/cex_hooks_native.py post-tool-use",
+            "command": "cd C:/Users/CEX/Documents/GitHub/cex && python _tools/cex_hooks_native.py post-tool-use",
             "timeout": 60
           }
         ]
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python _tools/cex_hooks_native.py post-compact",
+            "command": "cd C:/Users/CEX/Documents/GitHub/cex && python _tools/cex_hooks_native.py post-compact",
             "timeout": 30
           }
         ]
@@ -51,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python _tools/cex_hooks_native.py session-start",
+            "command": "cd C:/Users/CEX/Documents/GitHub/cex && python _tools/cex_hooks_native.py session-start",
             "timeout": 60
           }
         ]
@@ -62,7 +62,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python _tools/cex_hooks_native.py stop",
+            "command": "cd C:/Users/CEX/Documents/GitHub/cex && python _tools/cex_hooks_native.py stop",
             "timeout": 30
           }
         ]

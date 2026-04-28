@@ -337,6 +337,51 @@ def route_task(
     return decision
 
 
+def get_mode(model_name: str) -> str:
+    """Return 8F mode for a model: 'A' (full_8f) or 'B' (decomposed).
+
+    Reads tiers from nucleus_models.yaml. If the model appears in a tier's
+    model list, returns that tier's mode. Falls back to 'A' if not found
+    (safe default: monolithic pipeline).
+    """
+    cfg_path = ROOT / ".cex" / "config" / "nucleus_models.yaml"
+    if not cfg_path.exists():
+        return "A"
+    try:
+        import yaml
+        with open(cfg_path, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f)
+        tiers = cfg.get("tiers", {})
+        for tier_name, tier_def in tiers.items():
+            models = tier_def.get("models", [])
+            for m in models:
+                if m in model_name or model_name in m:
+                    return tier_def.get("mode", "A") or "A"
+    except Exception:
+        pass
+    return "A"
+
+
+def get_tier(model_name: str) -> str:
+    """Return tier name for a model (full_8f, f6_generation, etc.)."""
+    cfg_path = ROOT / ".cex" / "config" / "nucleus_models.yaml"
+    if not cfg_path.exists():
+        return "full_8f"
+    try:
+        import yaml
+        with open(cfg_path, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f)
+        tiers = cfg.get("tiers", {})
+        for tier_name, tier_def in tiers.items():
+            models = tier_def.get("models", [])
+            for m in models:
+                if m in model_name or model_name in m:
+                    return tier_name
+    except Exception:
+        pass
+    return "full_8f"
+
+
 def main() -> int:
     p = argparse.ArgumentParser(
         description="CEX Router v2: kind-based + signature-based backend routing"

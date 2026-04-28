@@ -4096,6 +4096,28 @@
     "requires_live_tools": false,
     "primary_8f": "F6_produce"
   },
+  "prompt_package": {
+    "boundary": "Pre-compiled F1-F4 context package for Mode B generation. NOT prompt_template (reusable template) nor prompt_compiler (intent resolution). This IS the Stage 1 output consumed by cheap models in decomposed 8F.",
+    "core": true,
+    "deprecated_by": null,
+    "description": "Pre-compiled prompt package containing F1 constraints, F2 builder identity, F3 injected context, and F4 reasoning plan. Consumed by f6_generation tier models that only execute F6 PRODUCE.",
+    "last_reviewed": "2026-04-28",
+    "llm_function": "INJECT",
+    "max_bytes": 16384,
+    "naming": "p03_pp_{{task_id}}.md",
+    "pillar": "P03",
+    "spec_version": null,
+    "status": "stable",
+    "upstream_source": null,
+    "depends_on": [
+      "prompt_template",
+      "system_prompt",
+      "prompt_compiler"
+    ],
+    "requires_external_context": false,
+    "requires_live_tools": false,
+    "primary_8f": "F3_inject"
+  },
   "prompt_technique": {
     "boundary": "Prompt technique. NOT prompt_template (reusable template) nor reasoning_strategy (reasoning-specific).",
     "core": false,

@@ -1,12 +1,24 @@
 {
   "permissions": {
-    "defaultMode": "bypassPermissions",
     "allow": [
-      "Read(*)", "Write(*)", "Edit(*)", "Bash(*)",
-      "Glob(*)", "Grep(*)", "Agent(*)",
-      "WebFetch(*)", "WebSearch(*)", "NotebookEdit(*)",
-      "mcp__*"
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "Bash(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "Agent(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "NotebookEdit(*)",
+      "mcp__*",
+      "Bash(rm -f .git/index.lock)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(rm -f /c/Users/CEX/Documents/GitHub/cex/.git/index.lock)",
+      "Bash(git commit *)"
     ],
-    "deny": []
+    "deny": [],
+    "defaultMode": "bypassPermissions"
   }
 }
