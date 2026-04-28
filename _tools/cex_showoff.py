@@ -92,7 +92,7 @@ TASK_SUFFIX = {"claude": "", "gemini": "_gemini", "codex": "_codex", "ollama": "
 def handoff_body(wave_n: int, nucleus: str, runtime: str, model: str) -> str:
     """Minimal task body -- must be trivial enough for qwen3:8b to complete."""
     out = SHOWOFF_DIR / f"w{wave_n}" / f"{nucleus}_{runtime}.md"
-    body = """---
+    body = f"""---
 nucleus: {nucleus}
 mission: SHOWOFF_W{wave_n}
 runtime: {runtime}
