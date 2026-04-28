@@ -44,3 +44,9 @@ timestamp	task_id	model	mode	F1	F2	F3	F4	F5	F6	F7	F8	structural_score	time_s	not
 2026-04-28 15:17:09	T05	llama3_1_8b	C	1	1	1	1	0	0	0	0	0	10	FAIL: CI/CD artifact validation
 2026-04-28 15:06:35	T03	llama3_1_8b	B	1	1	1	1	1	1	1	1	7	22	dependency scanner
 2026-04-28 15:17:09	T06	llama3_1_8b	C	1	1	1	1	0	0	0	0	0	11	FAIL: artifact review cycle
+2026-04-28 15:06:35	T04	llama3_1_8b	B	1	1	1	1	1	1	1	1	7	9	API documentation quality
+2026-04-28 15:06:35	T05	llama3_1_8b	B	1	1	1	1	1	1	1	1	7	11	CI/CD artifact validation
+2026-04-28 15:06:35	T06	llama3_1_8b	B	1	1	1	1	1	1	1	1	7	14	artifact review cycle
+2026-04-28 15:06:35	T07	llama3_1_8b	B	1	1	1	1	1	1	1	1	7	10	fix broken artifact
+2026-04-28 15:06:35	T08	llama3_1_8b	B	1	1	1	1	1	1	1	1	7	10	score and evolve
+2026-04-28 15:06:35	T09	llama3_1_8b	B	1	1	1	1	1	1	1	1	7	13	cross-reference audit
