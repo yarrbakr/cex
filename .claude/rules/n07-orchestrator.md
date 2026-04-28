@@ -125,7 +125,7 @@ Security: GitHub MCP read-only. Policy: _docs/specs/spec_mcp_security_policy.md
 1. DETECT: Check git log, .cex/runtime/signals/, process alive?
 2. VERIFY: python _tools/cex_doctor.py
 3. STOP: bash _spawn/dispatch.sh stop (MY session only)
-4. COMMIT (if Gemini): git add N0x_*/ && git commit
+4. COMMIT (if Gemini): git add N0x_*/ ; git commit
 5. REPORT: Output consolidation summary
 
 ## Boot Architecture

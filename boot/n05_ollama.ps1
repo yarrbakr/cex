@@ -77,7 +77,7 @@ IMPORTANT RULES:
 2. Execute the task fully and autonomously
 3. All artifacts need YAML frontmatter with quality: null
 4. After saving files, run: python _tools/cex_compile.py <path>
-5. Commit with: git add <files> && git commit -m "[N05] <description>"
+5. Commit with: git add <files> ; git commit -m "[N05] <description>"
 6. Signal complete: python -c "from _tools.signal_writer import write_signal; write_signal('n05', 'complete', 9.0)"
 '@
 

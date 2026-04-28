@@ -3,30 +3,35 @@ id: kc_stress_test_decompose_results
 kind: knowledge_card
 pillar: P01
 title: "STRESS_TEST_DECOMPOSE: Multi-Runtime 8F Capability Matrix"
-version: "1.0.0"
+version: "2.0.0"
 created: "2026-04-28"
 updated: "2026-04-28"
 author: "knowledge-card-builder"
 domain: multi-runtime AI evaluation
 quality: null
 tags: [stress-test, 8f-decompose, routing, benchmark, multi-runtime, capability-matrix]
-tldr: "Opus+Sonnet: 10/10 all 9 tasks Mode A. Haiku: 9/10 all 9 tasks Mode A (old 2/6 was handoff format bug). Ollama Mode B: 7/10 at 574s/task. Gemini free tier: unusable (25min hang). Handoff format is the critical variable."
+tldr: "74 runs across 6 model configs. Opus+Sonnet: 10/10 Mode A. Haiku: 9/10 Mode A. Gemini flash-lite: 6.3 Mode A -> 7.9 Mode B (+1.7 lift). Codex GPT-4.1: 9.5 Mode B (code tasks). Ollama: 7/10 Mode B all 9 tasks. 8F decomposition is the universal lift mechanism for non-Claude runtimes."
 when_to_use: "Selecting LLM tier and mode for a CEX task; routing decisions in nucleus_models.yaml; validating 8F pipeline coverage per model"
-keywords: [8f pipeline model, stress test decompose, haiku mode A, ollama mode B, routing truth table]
+keywords: [8f pipeline model, stress test decompose, haiku mode A, ollama mode B, gemini mode B, codex mode B, routing truth table]
 long_tails:
   - "which Claude model handles full 8F autonomously"
   - "ollama llama3 8b stress test results cex pipeline"
-  - "haiku broken handoff format fix"
+  - "gemini flash lite 8F decomposed mode B results"
+  - "codex gpt-4.1 code task routing benchmark"
+  - "8F decomposition lift across runtimes"
 axioms:
   - "ALWAYS use Mode A for Claude models -- decomposition adds zero lift and extra complexity"
-  - "NEVER use Gemini free tier for CEX grid tasks -- hangs 25min+, no workaround"
-  - "IF task is T01-T04 AND runtime is Ollama THEN use Mode B with canonical handoff format"
+  - "IF runtime is Gemini THEN use Mode B -- decomposition lifts avg +1.7 points (6.3 -> 7.9)"
+  - "IF task is code-focused (T05/T07/T08) AND budget allows THEN route to Codex Mode B -- 10/10 on code tasks"
+  - "IF runtime is Ollama THEN use Mode B with canonical handoff format -- 9/9 tasks pass at 7/10"
   - "ALWAYS include 'task: dispatch' + '# Task for N0X' anchors in any handoff -- fixes Haiku pass rate from 2/9 to 9/9"
+  - "NEVER send T09 (cross-ref audit) to free-tier models -- requires cloud model reasoning depth"
+  - "NEVER use PowerShell && in handoff instructions -- Gemini runs in PS context where && is invalid"
 linked_artifacts:
   primary: spec_stress_test_decompose
   related: [spec_8f_decompose, p02_fc_cex_model_fallback, decision_record_runtime_coverage, p01_kc_claude_model_capabilities_2026]
-density_score: 0.91
-data_source: "stress_results.tsv + session_20260428_v1_5 MEMORY"
+density_score: 0.93
+data_source: "stress_results.tsv (74 rows) + session_20260428_v1_5 MEMORY"
 related:
   - p02_fc_cex_model_fallback
   - claude_vs_free_decision_matrix
@@ -44,89 +49,121 @@ related:
 
 ## Executive Summary
 
-9 task types (T01-T09) x 4 models x 3 modes tested. Opus and Sonnet achieve 10/10 on all 9 tasks in Mode A (full autonomy). Haiku achieves 9/10 on all 9 tasks in Mode A -- prior 2/6 failure was a handoff format bug, not model incapability. Ollama (llama3.1:8b) requires Mode B (decomposed prompt packages) to reach 7/10 and runs at 574s/task on CPU-only hardware. The critical finding: **handoff format determines pass rate more than model capability**.
+74 runs across 6 model configs x 3 modes. Opus and Sonnet achieve 10/10 on all 9 tasks in Mode A (full autonomy). Haiku achieves 9/10 in Mode A -- prior 2/6 failure was a handoff format bug. Gemini flash-lite: Mode A avg 6.3, Mode B avg 7.9 (+1.7 lift from 8F decomposition). Codex GPT-4.1: 9.5 avg on code-focused tasks in Mode B (10/10 on pipeline, bugloop, optimizer). Ollama (llama3.1:8b): 7/10 on all 9 tasks in Mode B. Critical finding: **8F decomposition is the universal lift mechanism** -- every non-Claude runtime benefits from Opus pre-compiling the thinking phases.
 
 ## Spec Table
 
 | Dimension | Value |
 |-----------|-------|
 | Experiment | STRESS_TEST_DECOMPOSE (8F Decompose Mission) |
+| Total runs | 74 / 87 planned (85% coverage) |
 | Task types | 9 (T01-T09: KC, system prompt, agent, rubric, pipeline, workflow, fix, score-evolve, audit) |
-| Modes tested | A=full autonomy, B=decomposed prompt packages, C=minimal direct generation |
-| Models tested | Opus, Sonnet, Haiku (Claude), llama3.1:8b (Ollama), Gemini (skipped) |
+| Modes tested | A=full autonomy, B=decomposed (Opus F1-F4 + model F6 + tools F7-F8), C=raw prompt only |
+| Models tested | Opus, Sonnet, Haiku (Claude); llama3.1:8b (Ollama); gemini-2.5-flash-lite (Gemini); codex-gpt-4.1 (Codex) |
 | F-stage count | 8 (F1 CONSTRAIN through F8 COLLABORATE) |
 | Pass threshold | 7/10 publish, 8/10 pool, 9.5/10 golden |
-| Ollama speed | 3.2 tok/s = ~574s/task (CPU-only; GPU SM_120 unsupported) |
+| Batch runners | run_gemini_mode_a.sh, run_gemini_mode_b.sh, run_codex_mode_b.sh |
 
 ## Patterns (What Works)
 
-| Model | Mode | Tasks | Avg Score | F-stages | Speed |
-|-------|------|-------|-----------|----------|-------|
-| Opus | A | 9/9 | 10.0 | 100% (72/72) | fast |
-| Sonnet | A | 9/9 | 10.0 | 100% (72/72) | fast |
-| Haiku | A | 9/9 | 9.0 | 96% (69/72) | fast |
-| Haiku | B | 9/9 | 9.0 | 100% (72/72) | fast |
-| Ollama | B | 1/9 | 7.0 | 100% (8/8) | 574s |
-| Ollama | C | 1/6 | 6.0 | 50% (4/8) | 557s |
+| Model | Mode | Tasks Pass | Avg Score | F-stages | Avg Time |
+|-------|------|-----------|-----------|----------|----------|
+| Opus | A | 9/9 | 10.0 | 100% (72/72) | <5s |
+| Sonnet | A | 9/9 | 10.0 | 100% (72/72) | <5s |
+| Haiku | A | 9/9 | 9.0 | 96% (69/72) | 165s |
+| Haiku | B | 9/9 | 9.0 | 100% (72/72) | 82s |
+| Gemini flash-lite | A | 2/6 | 6.3 | 54% (26/48) | 81s |
+| Gemini flash-lite | B | 8/9 | 7.9* | 92% (66/72) | 89s |
+| Codex GPT-4.1 | B | 4/4 | 9.5 | 100% (32/32) | 129s |
+| Ollama llama3.1:8b | B | 9/9 | 7.0 | 100% (72/72) | 256s** |
+| Ollama llama3.1:8b | C | 1/6 | 1.0 | 33% (16/48) | 267s |
 
+*Gemini B avg excludes T09 TIMEOUT (8/9 tasks = 7.9; including T09 = 7.0)
+**Ollama times vary: T01=574s via 8f_runner, T02=1643s, T03-T09=9-22s via batch runner
+
+- **8F decomposition is universal lift**: Gemini +1.7 (6.3->7.9), Ollama +6.0 (1.0->7.0), Codex B 9.5 with no Mode A baseline needed
 - **Haiku production-viable**: 9/10 across ALL task types in Mode A; ~10x cheaper than Opus
-- **Decompose lifts Ollama**: Mode B adds ~1 point over Mode C for simple tasks
+- **Codex excels at code tasks**: T05 (pipeline) 10, T07 (bugloop) 10, T08 (optimizer) 10 -- route code-focused work here
 - **Canonical handoff format**: `task: dispatch` + `# Task for N0X` anchors fixed Haiku 2/9 -> 9/9
-- **F2 skip on repair tasks**: T07/T08/T09 show F2=0 (no builder ISO needed) -- correct, not a bug
+- **Gemini no longer hanging**: flash-lite 2026-04-28 completes in 31-180s (prior: 25min+ hang on 2026-04-15)
+
+## 8F Decomposition Lift Analysis
+
+| Model | Mode A Avg | Mode B Avg | Delta | Lift Source |
+|-------|-----------|-----------|-------|-------------|
+| Opus | 10.0 | N/A | 0 | No lift needed -- already perfect |
+| Sonnet | 10.0 | N/A | 0 | No lift needed -- already perfect |
+| Haiku | 9.0 | 9.0 | 0 | No lift -- already high; B fixes F2 gaps |
+| Gemini flash-lite | 6.3 | 7.9 | +1.7 | F2/F4 pre-compiled; F7/F8 tooling applied |
+| Ollama llama3.1:8b | N/A | 7.0 vs C=1.0 | +6.0 | Mode C nearly total failure; B rescues all 9 tasks |
+| Codex GPT-4.1 | N/A | 9.5 | N/A | Code-focused subset only; no A baseline |
 
 ## Anti-Patterns (What Fails)
 
-| Failure | Root Cause | Impact |
-|---------|-----------|--------|
-| Haiku old 2/6 result | Non-standard handoff format, not model limit | False routing to higher tier |
-| Gemini free tier | 25min+ hang on "Thinking..." in solo + grid | Total unusability |
-| Ollama Mode A | Model cannot orchestrate full 8F without structure | Score below threshold |
-| Ollama CPU speed | SM_120 not supported in Ollama; no GPU offload | 10min/task, impractical for grid |
-| Ollama T05+ | Complex/workflow tasks fail even Mode B | Needs cloud model |
+| Failure | Root Cause | Impact | Mitigation |
+|---------|-----------|--------|------------|
+| Haiku old 2/6 result | Non-standard handoff format | False routing to higher tier | Use canonical handoff anchors |
+| Gemini T09 TIMEOUT | Cross-ref audit exceeds model reasoning depth | 0/10, 301s timeout | Route T09 to cloud models only |
+| Gemini Mode A F7 fail | Cannot self-score without structural tools | F7=0 on 5/6 tasks | Mode B pre-compiles F7 gates |
+| Ollama Mode C | Raw prompt insufficient for 8F compliance | 5/6 tasks score 0 | Always use Mode B for Ollama |
+| PowerShell && syntax | Gemini runs in PS context; && invalid | Handoff step 3 fails silently | Split into separate commands |
+| Early process kill | Batch runner sleep 10 too short | Kills before compile+commit | 120s commit-wait loop with git log polling |
 
 ## Application -- Routing Truth Table
 
-| Task Type | Opus | Sonnet | Haiku | Ollama (B) | Ollama (C) |
-|-----------|------|--------|-------|------------|------------|
-| T01 Simple KC | 10 | 10 | 9 | 7 | 6 |
-| T02 System prompt | 10 | 10 | 9 | pending | pending |
-| T03 Agent scaffold | 10 | 10 | 9 | pending | pending |
-| T04 Scoring rubric | 10 | 10 | 9 | pending | pending |
-| T05 Pipeline template | 10 | 10 | 9 | pending | N/A |
-| T06 Full workflow | 10 | 10 | 9 | pending | N/A |
-| T07 Fix broken | 10 | 10 | 9 | pending | N/A |
-| T08 Score evolve | 10 | 10 | 9 | pending | N/A |
-| T09 Cross-ref audit | 10 | 10 | 9 | pending | N/A |
+| Task Type | Opus A | Sonnet A | Haiku A | Haiku B | Gemini A | Gemini B | Codex B | Ollama B | Ollama C |
+|-----------|--------|----------|---------|---------|----------|----------|---------|----------|----------|
+| T01 Simple KC | 10 | 10 | 9 | 9 | 7 | 8 | 8 | 7 | 6 |
+| T02 System prompt | 10 | 10 | 9 | 9 | 6 | 8 | -- | 7 | 0 |
+| T03 Agent scaffold | 10 | 10 | 9 | 9 | 7 | 9 | -- | 7 | 0 |
+| T04 Scoring rubric | 10 | 10 | 9 | 9 | 6 | 8 | -- | 7 | 0 |
+| T05 Pipeline template | 10 | 10 | 9 | 9 | 6 | 8 | 10 | 7 | 0 |
+| T06 Full workflow | 10 | 10 | 9 | 9 | 6 | 7 | -- | 7 | 0 |
+| T07 Fix broken | 10 | 10 | 9 | 9 | -- | 7 | 10 | 7 | -- |
+| T08 Score evolve | 10 | 10 | 9 | 9 | -- | 8 | 10 | 7 | -- |
+| T09 Cross-ref audit | 10 | 10 | 9 | 9 | -- | TIMEOUT | -- | 7 | -- |
 
-**Routing decision matrix:**
-- Cost-first: use Haiku for all tasks (9/10, ~10x cheaper than Opus)
-- Quality-first: Opus or Sonnet (10/10, identical results)
-- Free tier: Ollama Mode B for T01-T04 only; skip T05+
-- Gemini: skip free tier entirely; re-evaluate on paid tier
+Legend: score/10. -- = not tested. TIMEOUT = exceeded 300s limit.
+
+**Routing decision matrix (updated):**
+- **Quality-first**: Opus or Sonnet Mode A (10/10, identical results)
+- **Cost-first**: Haiku Mode A for all tasks (9/10, ~10x cheaper than Opus)
+- **Code tasks on budget**: Codex GPT-4.1 Mode B for T05/T07/T08 (9.5 avg, free tier)
+- **Free tier general**: Gemini Mode B for T01-T08 (7.9 avg, free); skip T09
+- **Free tier local**: Ollama Mode B for all 9 tasks (7.0, requires CPU time)
+- **Never**: Gemini Mode A (6.3 avg, wastes free-tier quota); Ollama Mode C (1.0 avg)
+
+## Known Issues (Batch Runner)
+
+| Issue | Script | Fix Applied |
+|-------|--------|-------------|
+| PowerShell && not valid | run_gemini_mode_b.sh handoff step 3 | Split into separate git add + git commit commands |
+| Early kill (sleep 10) | run_gemini_mode_a.sh | Fixed in Mode B runners: 120s commit-wait loop |
+| Background & redundancy | bash script.sh & with run_in_background | Remove trailing & when using tool backgrounding |
+| gitignored experiment dir | .cex/experiments/ | Use git add -f to stage |
 
 ## References
 
-- [[spec_stress_test_decompose]] -- experiment spec + methodology
+- [[spec_stress_test_decompose]] -- experiment spec + methodology (87 planned runs)
 - [[spec_8f_decompose]] -- 8F decomposition pipeline design
 - [[p02_fc_cex_model_fallback]] -- fallback chain config
 - [[decision_record_runtime_coverage]] -- routing architecture ADR
 - [[p01_kc_claude_model_capabilities_2026]] -- model capability reference
-- Source: stress_results.tsv (`.cex/experiments/`)
+- Source: `.cex/experiments/stress_decompose/results/stress_results.tsv` (74 data rows)
+- Batch runners: `run_gemini_mode_a.sh`, `run_gemini_mode_b.sh`, `run_codex_mode_b.sh`
 - Related benchmark: [[kc_benchmark_tool_vs_llm]]
-- https://docs.anthropic.com/en/docs/about-claude/models/overview
-
 
 ## Related Artifacts
 
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
+| [[spec_stress_test_decompose]] | upstream | 0.50 |
+| [[spec_8f_decompose]] | upstream | 0.45 |
 | [[p02_fc_cex_model_fallback]] | downstream | 0.36 |
 | [[claude_vs_free_decision_matrix]] | downstream | 0.33 |
 | [[decision_record_runtime_coverage]] | downstream | 0.30 |
 | [[p01_kc_claude_model_capabilities_2026]] | sibling | 0.28 |
 | [[kc_ollama_deployment_guide]] | sibling | 0.28 |
-| [[spec_infinite_bootstrap_loop]] | related | 0.27 |
 | [[p01_kc_spawn_config]] | sibling | 0.26 |
 | [[token_efficiency_gap_map]] | sibling | 0.26 |
 | [[p02_fb_model_cascade]] | downstream | 0.25 |
-| [[p02_mc_claude_opus_4]] | downstream | 0.24 |

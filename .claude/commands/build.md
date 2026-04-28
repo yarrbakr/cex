@@ -35,7 +35,7 @@ Execute the full 8F pipeline to produce a new artifact.
 3. If the runner produces a valid artifact (PASS verdict):
    - Compile: `python _tools/cex_compile.py {output_path}`
    - Validate: `python _tools/cex_hooks.py post-save {output_path}`
-   - Commit: `git add {output_path} && git commit -m "[N03] build {kind} via 8F"`
+   - Commit: `git add {output_path} ; git commit -m "[N03] build {kind} via 8F"`
 4. If FAIL after retries:
    - Show the issues from F7
    - Suggest manual fixes

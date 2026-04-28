@@ -236,7 +236,7 @@ python _tools/cex_evolve.py sweep --target 8.5 --max-rounds 2
 python _tools/cex_doctor.py
 
 # 6. Commit consolidation
-git add -A && git commit -m "[N07] consolidate: mission complete"
+git add -A ; git commit -m "[N07] consolidate: mission complete"
 ```
 
 The evolve sweep runs **automatically** -- user doesn't need to know about it.

@@ -38,7 +38,7 @@ related:
 4. For Ollama-backed work, also free GPU memory: `ollama stop <model>` per the consolidate-gpu-memory feedback rule. /consolidate is incomplete without VRAM release.
 5. Run `python _tools/cex_score.py --apply --since-last-archive` to propagate per-artifact scores into frontmatter.
 6. Archive signals to `.cex/runtime/archive/<mission>_<ts>/` and remove them from the active runtime dir.
-7. Commit Gemini and Codex outputs (those CLIs do not auto-commit) with `git add <nucleus_dir>/ && git commit -m "[Nxx] <wave>: <summary>"`.
+7. Commit Gemini and Codex outputs (those CLIs do not auto-commit) with `git add <nucleus_dir>/ ; git commit -m "[Nxx] <wave>: <summary>"`.
 8. Emit a one-line consolidation report: `wave=<n> nuclei=<n> artifacts=<n> avg_score=<x.x> elapsed=<m>min`.
 
 ## Example

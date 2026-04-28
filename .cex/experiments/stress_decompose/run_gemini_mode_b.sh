@@ -66,7 +66,8 @@ ${PP_CONTENT}
 
 1. Save the file to the exact path above
 2. Run: \`python _tools/cex_compile.py ${OUTPUT_PATH}\`
-3. Commit: \`git add $(dirname "$OUTPUT_PATH")/ && git commit -m "[TEST-GEMINI-B] ${TASK_ID} ${KIND}: ${DESC}"\`
+3. Run: \`git add $(dirname "$OUTPUT_PATH")/\`
+4. Run: \`git commit -m "[TEST-GEMINI-B] ${TASK_ID} ${KIND}: ${DESC}"\`
 HANDOFF_EOF
 
   # Dispatch gemini

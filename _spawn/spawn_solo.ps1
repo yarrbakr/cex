@@ -101,7 +101,7 @@ $task
 $manifestBlock
 
 ## ON COMPLETION
-1. Commit your work: git add -A && git commit -m "[$upper] <description>"
+1. Commit your work: git add -A ; git commit -m "[$upper] <description>"
 2. Signal complete:
 
 ## SIGNAL

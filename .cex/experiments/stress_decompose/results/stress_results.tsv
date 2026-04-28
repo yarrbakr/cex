@@ -73,3 +73,17 @@ timestamp	task_id	model	mode	F1	F2	F3	F4	F5	F6	F7	F8	structural_score	time_s	not
 2026-04-28 18:08:35	T05	codex-gpt41	B	1	1	1	1	1	1	1	1	10	136	CI/CD artifact validation pipeline
 2026-04-28 18:08:35	T07	codex-gpt41	B	1	1	1	1	1	1	1	1	10	166	fix broken artifact
 2026-04-28 18:08:35	T08	codex-gpt41	B	1	1	1	1	1	1	1	1	10	136	score and evolve
+2026-04-28 18:35:47	T01	qwen3_14b	B	1	1	1	1	0	0	0	0	0	600	FAIL: prompt caching strategies
+2026-04-28 18:35:47	T02	qwen3_14b	B	1	1	1	1	0	0	0	0	0	601	FAIL: code review agent system prompt
+2026-04-28 18:54:06	T01	cex_student	B	1	1	1	1	0	0	0	0	0	601	FAIL: cex-student
+2026-04-28 18:35:47	T03	qwen3_14b	B	1	1	1	1	0	0	0	0	0	600	FAIL: dependency scanner agent
+2026-04-28 18:54:06	T01	gemma2_9b	B	1	1	1	1	0	0	0	0	0	600	FAIL: gemma2:9b
+2026-04-28 18:35:47	T04	qwen3_14b	B	1	1	1	1	0	0	0	0	0	601	FAIL: API documentation quality rubric
+2026-04-28 18:54:06	T01	llama3.1_8b	B	1	1	1	1	1	1	1	1	7	497	OSS bench: llama3.1:8b
+2026-04-28 18:35:47	T05	qwen3_14b	B	1	1	1	1	0	0	0	0	0	600	FAIL: CI/CD artifact validation pipeline
+2026-04-28 18:35:47	T06	qwen3_14b	B	1	1	1	1	0	0	0	0	0	601	FAIL: artifact review cycle workflow
+2026-04-28 18:35:47	T07	qwen3_14b	B	1	1	1	1	1	1	1	1	7	481	fix broken artifact
+2026-04-28 19:45:13	VERIFY-A	gemini-flash-lite	A	1	1	1	1	1	1	1	1	7	137	COMMIT VERIFIED Mode A
+2026-04-28 19:45:13	VERIFY-B	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	31	COMMIT VERIFIED Mode B
+2026-04-28 19:50:31	VERIFY-CODEX-B	codex	B	1	1	1	1	1	1	1	1	8	107	COMMIT VERIFIED Codex Mode B
+2026-04-28 18:35:47	T08	qwen3_14b	B	1	1	1	1	1	1	0	1	4	579	score and evolve
