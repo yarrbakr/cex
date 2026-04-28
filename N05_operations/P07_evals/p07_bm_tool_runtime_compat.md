@@ -58,23 +58,25 @@ Tested 15 representative CEX tools across three execution contexts:
 
 | # | Tool Name | Tier | Import | Help | Dry-run | Help Time (ms) | Status |
 |---|-----------|------|--------|------|---------|----------------|--------|
-| 1 | cex_compile | Core | PASS | PASS | N/A | 86 | [OK] |
-| 2 | cex_doctor | Core | PASS | PASS | N/A | 84 | [OK] |
-| 3 | cex_8f_runner | Core | PASS | PASS | N/A | 221 | [OK] |
-| 4 | cex_evolve | Core | PASS | PASS | N/A | 93 | [OK] |
-| 5 | cex_run | Core | PASS | PASS | N/A | 184 | [OK] |
-| 6 | cex_retriever | Builder | PASS | PASS | PASS | 92 | [OK] |
-| 7 | cex_index | Builder | PASS | PASS | N/A | 104 | [OK] |
-| 8 | cex_score | Builder | PASS | PASS | N/A | 104 | [OK] |
-| 9 | cex_sanitize | Builder | PASS | PASS | PASS | 77 | [OK] |
-| 10 | cex_wikilink | Builder | PASS | PASS | N/A | 89 | [OK] |
-| 11 | cex_crew | Specialized | PASS | PASS | PASS | 155 | [OK] |
-| 12 | cex_showoff | Specialized | PASS | PASS | N/A | 104 | [OK] |
-| 13 | cex_benchmark_ollama | Specialized | PASS | FAIL | N/A | 94 | [WARN] |
-| 14 | cex_stats_inject | Specialized | PASS | PASS | N/A | 79 | [OK] |
-| 15 | cex_hygiene | Specialized | PASS | PASS | N/A | 125 | [OK] |
+| 1 | cex_compile | Core | PASS | PASS | PASS (soft) | 85 | [OK] |
+| 2 | cex_doctor | Core | PASS | PASS | PASS | 78 | [OK] |
+| 3 | cex_8f_runner | Core | PASS | PASS | PASS (soft) | 316 | [OK] |
+| 4 | cex_evolve | Core | PASS | PASS | PASS | 73 | [OK] |
+| 5 | cex_run | Core | PASS | PASS | PASS (soft) | 239 | [OK] |
+| 6 | cex_retriever | Builder | PASS | PASS | PASS (soft) | 78 | [OK] |
+| 7 | cex_index | Builder | PASS | PASS | PASS (soft) | 81 | [OK] |
+| 8 | cex_score | Builder | PASS | PASS | PASS | 67 | [OK] |
+| 9 | cex_sanitize | Builder | PASS | PASS | PASS (soft) | 70 | [OK] |
+| 10 | cex_wikilink | Builder | PASS | PASS | PASS (soft) | 78 | [OK] |
+| 11 | cex_crew | Specialized | PASS | PASS | PASS (soft) | 238 | [OK] |
+| 12 | cex_showoff | Specialized | PASS | PASS | PASS | 104 | [OK] |
+| 13 | cex_benchmark_ollama | Specialized | PASS | FAIL | FAIL | n/a | [WARN] |
+| 14 | cex_stats_inject | Specialized | PASS | PASS | PASS (soft) | 73 | [OK] |
+| 15 | cex_hygiene | Specialized | PASS | PASS | PASS (soft) | 111 | [OK] |
 
-**Summary:** Import: 15/15 (100%) · Help: 14/15 (93.3%) · Overall: 14/15 (93.3%)
+**Summary:** Import: 15/15 (100%) · Help: 14/15 (93.3%) · Dry-run: 14/15 (93.3%) · Overall gate: PASS
+
+**Legend**: PASS = exit 0 -- PASS (soft) = output contains usage/help/dry/check keyword -- FAIL = non-zero exit -- n/a = crashes before flag parsing
 
 ---
 
@@ -114,21 +116,21 @@ Tools sorted by help CLI response time (p50 latency):
 
 | Rank | Tool | Help Time (ms) | Tier | Category |
 |------|------|----------------|------|----------|
-| 1 | cex_sanitize | 77 | Builder | Fastest |
-| 2 | cex_stats_inject | 79 | Specialized |  |
-| 3 | cex_doctor | 84 | Core |  |
-| 4 | cex_compile | 86 | Core |  |
-| 5 | cex_wikilink | 89 | Builder |  |
-| 6 | cex_benchmark_ollama | 94 | Specialized | (import-only) |
-| 7 | cex_retriever | 92 | Builder |  |
-| 8 | cex_evolve | 93 | Core |  |
-| 9 | cex_index | 104 | Builder |  |
-| 10 | cex_score | 104 | Builder |  |
-| 11 | cex_showoff | 104 | Specialized |  |
-| 12 | cex_hygiene | 125 | Specialized |  |
-| 13 | cex_crew | 155 | Specialized | Moderately Slow |
-| 14 | cex_run | 184 | Core |  |
-| 15 | cex_8f_runner | 221 | Core | Slowest (8F pipeline init) |
+| 1 | cex_score | 67 | Builder | Fastest |
+| 2 | cex_sanitize | 70 | Builder |  |
+| 3 | cex_evolve | 73 | Core |  |
+| 4 | cex_stats_inject | 73 | Specialized |  |
+| 5 | cex_doctor | 78 | Core |  |
+| 6 | cex_retriever | 78 | Builder |  |
+| 7 | cex_wikilink | 78 | Builder |  |
+| 8 | cex_index | 81 | Builder |  |
+| 9 | cex_compile | 85 | Core |  |
+| 10 | cex_showoff | 104 | Specialized |  |
+| 11 | cex_hygiene | 111 | Specialized |  |
+| 12 | cex_crew | 238 | Specialized | Heavy imports |
+| 13 | cex_run | 239 | Core | Heavy imports |
+| 14 | cex_8f_runner | 316 | Core | Slowest (LLM pipeline init) |
+| -- | cex_benchmark_ollama | n/a | Specialized | FAIL before argparse |
 
 **Observations:**
 - Core tools (8F pipeline) slower due to initialization overhead
