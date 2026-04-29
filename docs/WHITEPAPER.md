@@ -32,7 +32,9 @@ CEXAI does not compete with orchestration frameworks. It governs what they
 produce. It sits one layer above any LLM: the typed knowledge layer where
 intelligence compounds instead of evaporating. The X in CEXAI is Exchange --
 every artifact that enters the system makes every future artifact more
-valuable. CEXAI does not replace developers -- it depends on them. The typed
+valuable -- a proprietary digital asset that appreciates with every commit,
+not a chat thread that evaporates at session end. CEXAI does not replace
+developers -- it depends on them. The typed
 infrastructure needs engineers to extend, harden, and validate. The
 return is a system that makes governed AI intelligence accessible to
 users of all technical backgrounds. This paper explains the engineering,
@@ -257,7 +259,16 @@ integrates immediately because the type system is shared.
 
 This is the compounding mechanism. Every artifact that enters the system
 enriches the context available to every future artifact. Knowledge does not
-decay -- it accumulates, cross-references, and strengthens the whole.
+decay -- it accumulates, cross-references, and strengthens the whole. Git
+primitives become intelligence operations: `commit` persists institutional
+memory, `push` shares it across teams, `pull` absorbs discoveries from the
+community. A private repository becomes a proprietary AI brain -- the
+enterprise equivalent of Stark's JARVIS, trained on your brand, your domain,
+your accumulated decisions. An open-source fork becomes a decentralized
+intelligence asset, governed by the same type system but enriched by a
+different context. Both scale through CLI + runtimes, not vendor-locked chat
+windows. The investment model shifts: every hour spent with CEXAI deposits
+into a compounding knowledge account, not a disposable conversation.
 
 ---
 
@@ -841,6 +852,17 @@ every multiplied artifact lowers the bar for the next user -- developers
 build the infrastructure, and non-developers reap the governed output. This
 is a project in active development; it needs both audiences to succeed.
 
+The compounding thesis raises a valuation question most organizations have
+not yet asked: how much is an AI brain worth after years of accumulating
+typed knowledge about your brand, your customers, your operational
+patterns? A recorded consultation becomes a reusable agent. A sales
+playbook becomes a governed workflow. Institutional memory stops living in
+people's heads and starts living in version-controlled, queryable,
+transferable artifacts. When the business is sold, the AI brain -- trained,
+governed, and appreciating -- transfers with it. CEXAI turns AI spending
+into AI investing: every commit is a deposit, every artifact is equity,
+and the repository is the balance sheet.
+
 ### 7.8 Getting Started
 
 Three commands. Five minutes. First governed artifact:
@@ -1085,6 +1107,9 @@ community norms, link placement) while preserving technical accuracy.
 > properties: **Composable** (8F x 12P x 300+K), **Sovereign** (Claude /
 > Codex / Gemini / Ollama -- knowledge in your repo), **Self-assimilating**
 > (every conversation compiles into typed, governed assets).
+>
+> Build your own JARVIS. Every commit trains it. Every push shares it.
+> Your repo is the brain -- typed, governed, and yours.
 
 ### Reddit r/LocalLLaMA (excerpt)
 
@@ -1630,7 +1655,19 @@ gates, audit trail via `lineage_record` kind, SSO/data residency/SLA.
 
 CEXAI is MIT-licensed. The business model is infoproduct + services, not seat
 licensing. Competitors sell orchestration; CEXAI sells typed governance one
-layer above whatever orchestrator runs.
+layer above whatever orchestrator runs. The positioning reframes AI budgets:
+organizations invest in a compounding intelligence asset, not a recurring
+SaaS expense. A recorded consultation becomes a reusable agent. A domain
+expert's playbook becomes a governed workflow any team member can invoke.
+Typed knowledge is LLM-agnostic -- it survives provider switches, model
+upgrades, and team turnover. The repository is the asset; the AI brain
+appreciates on the balance sheet.
+
+**The Exchange vision.** Entrepreneurs and organizations accumulate
+domain-specific intelligence in governed repositories. That intelligence
+becomes tradeable -- a collective cognition marketplace where specialized
+AI brains (healthcare compliance, fintech risk, legal due diligence) can
+be exchanged, forked, and composed. The X in CEXAI is not metaphorical.
 
 | Tier | Monthly | Target LTV | Conversion |
 |------|---------|------------|------------|
