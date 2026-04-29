@@ -252,7 +252,7 @@ def build_user_prompt(filepath: Path, content: str, quality: float) -> str:
 
     needs_str = "\n".join(f"- {n}" for n in needs)
 
-    return """Artifact: {filepath.name}
+    return f"""Artifact: {filepath.name}
 Kind: {kind}
 Current quality: {quality}
 Lines: {lines} | Tables: {tables}

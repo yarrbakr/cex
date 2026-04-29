@@ -79,7 +79,7 @@ class Provider:
         strategy: 'latency' | 'cost' | 'balanced'
         """
         if not self.healthy or not self.is_configured:
-            return float("in")
+            return float("inf")
 
         latency = self.avg_latency_ms / 1000.0
         cost = self.cost_per_1k * 100

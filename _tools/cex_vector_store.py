@@ -102,6 +102,7 @@ class VectorStore:
 
         if self.vectors is None:
             self.vectors = vec
+            self.ids.append(doc_id)
         else:
             # Check dimension match
             if vec.shape[1] != self.vectors.shape[1]:

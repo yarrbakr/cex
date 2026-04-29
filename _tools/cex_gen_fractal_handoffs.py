@@ -121,7 +121,7 @@ def render_handoff(wave: str, nuc: str, kinds: list[str]) -> str:
         "W5": "schemas, config, knowledge, memory, agents, prompts, tools, output",
         "W6": "all prior waves (schemas, config, knowledge, memory, agents, prompts, tools, output, architecture, evals)",
     }[wave]
-    body = """---
+    body = f"""---
 mission: FRACTAL_FILL_{wave}
 nucleus: {nuc}
 wave: {wave_name}

@@ -187,7 +187,7 @@ def memo_stats() -> dict[str, int | float | None]:
     expired = 0
     active = 0
     total_bytes = 0
-    oldest = float("in")
+    oldest = float("inf")
     newest = 0
 
     for f in CACHE_DIR.glob("*.json"):
@@ -211,7 +211,7 @@ def memo_stats() -> dict[str, int | float | None]:
         "expired": expired,
         "active": active,
         "total_bytes": total_bytes,
-        "oldest": oldest if oldest != float("in") else None,
+        "oldest": oldest if oldest != float("inf") else None,
         "newest": newest if newest > 0 else None,
     }
 
