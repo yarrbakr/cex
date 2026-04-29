@@ -430,6 +430,77 @@ Compile after save. Signal on complete.
     log(f"  Handoff written: {handoff_path.name}")
 
 
+def pre_compile_mode_b(mission: str, nuclei: list[dict[str, Any]], dry_run: bool = False) -> list[str]:
+    """Pre-compile prompt_packages for nuclei assigned to f6_generation tier models.
+
+    Reads nucleus_models.yaml tiers, detects cheap models, appends mode directive
+    to handoff content so the nucleus boots into Mode B.
+    Returns list of nuclei that were tagged for Mode B.
+    """
+    tagged = []
+    try:
+        import yaml
+        config_path = ROOT / ".cex" / "config" / "nucleus_models.yaml"
+        if not config_path.exists():
+            return tagged
+        config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+        tiers = config.get("tiers", {})
+        f6_models = {m for m, t in tiers.items() if t == "f6_generation"}
+        if not f6_models:
+            return tagged
+
+        for ninfo in nuclei:
+            nuc = ninfo["nucleus"]
+            nuc_model = config.get(nuc, {}).get("model", "")
+            if nuc_model not in f6_models:
+                continue
+
+            task_path = HANDOFF_DIR / f"{nuc}_task.md"
+            if not task_path.exists():
+                continue
+
+            if dry_run:
+                log(f"  [DRY-RUN] Would tag {nuc.upper()} for Mode B (model={nuc_model})")
+                tagged.append(nuc)
+                continue
+
+            content = task_path.read_text(encoding="utf-8")
+            if "mode: B" not in content:
+                content += "\n\n## Mode Override\nmode: B\n"
+                task_path.write_text(content, encoding="utf-8")
+            log(f"  {nuc.upper()}: tagged Mode B (model={nuc_model})")
+            tagged.append(nuc)
+    except Exception as e:
+        log(f"Pre-compile check skipped: {e}", "WARN")
+    return tagged
+
+
+def redispatch_with_feedback(
+    nucleus: str, mission: str, quality: float, floor: float, dry_run: bool = False
+) -> None:
+    """Re-dispatch a failed nucleus with quality feedback appended to handoff."""
+    task_path = HANDOFF_DIR / f"{nucleus}_task.md"
+    if not task_path.exists():
+        log(f"  {nucleus.upper()}: no handoff to retry", "WARN")
+        return
+
+    content = task_path.read_text(encoding="utf-8")
+    feedback = (
+        f"\n\n## RETRY FEEDBACK\n"
+        f"Previous attempt scored {quality:.1f}, below gate {floor}.\n"
+        f"Improve quality and density. Target >= {floor}.\n"
+    )
+    if "## RETRY FEEDBACK" not in content:
+        task_path.write_text(content + feedback, encoding="utf-8")
+
+    if dry_run:
+        log(f"  [DRY-RUN] Would re-dispatch {nucleus.upper()}")
+        return
+
+    dispatch_solo(nucleus, mission, dry_run=False)
+    log(f"  {nucleus.upper()}: re-dispatched with feedback")
+
+
 def dispatch_solo(nucleus: str, mission: str, dry_run: bool = False) -> None:
     """Dispatch a single nucleus via dispatch.sh solo."""
     if dry_run:
@@ -679,6 +750,7 @@ def run_mission(args: argparse.Namespace) -> None:
 
     # Execute each wave
     results = []
+    wave_result_retries = {}
     overall_start = time.time()
 
     for wave in waves:
@@ -711,6 +783,11 @@ def run_mission(args: argparse.Namespace) -> None:
             log("Hygiene scanner not available -- skipping", "WARN")
         except Exception as e:
             log(f"Hygiene scan error: {e}", "WARN")
+
+        # Step 2.7: Pre-compile Mode B for cheap-model nuclei
+        tagged = pre_compile_mode_b(mission, nuclei, args.dry_run)
+        if tagged:
+            log(f"Mode B pre-tagged: {', '.join(t.upper() for t in tagged)}")
 
         # Step 3: Dispatch grid
         log("Dispatching grid...")
@@ -763,7 +840,23 @@ def run_mission(args: argparse.Namespace) -> None:
         failures = [n for n, g in gate.items() if not g["passed"]]
         if failures:
             log(f"Quality gate FAILED for: {', '.join(failures)}", "WARN")
-            # TODO: re-dispatch with feedback (G3 advanced)
+            retry_budget = getattr(args, "max_retries", 1)
+            retried = []
+            for nuc in failures:
+                nuc_quality = gate[nuc].get("quality", 0)
+                retry_key = f"{wave_num}_{nuc}"
+                retry_count = wave_result_retries.get(retry_key, 0)
+                if retry_count < retry_budget:
+                    wave_result_retries[retry_key] = retry_count + 1
+                    redispatch_with_feedback(nuc, mission, nuc_quality,
+                                            args.quality_floor, args.dry_run)
+                    retried.append(nuc)
+                else:
+                    log(f"  {nuc.upper()}: max retries ({retry_budget}) reached", "WARN")
+            if retried:
+                log(f"Waiting for retried nuclei: {', '.join(r.upper() for r in retried)}")
+                retry_nuclei = [n for n in nuclei if n["nucleus"] in retried]
+                watch_signals(retry_nuclei, args.timeout, args.poll, args.dry_run)
         else:
             log("Quality gate PASSED for all nuclei")
 

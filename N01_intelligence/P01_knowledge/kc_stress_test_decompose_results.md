@@ -3,14 +3,14 @@ id: kc_stress_test_decompose_results
 kind: knowledge_card
 pillar: P01
 title: "STRESS_TEST_DECOMPOSE: Multi-Runtime 8F Capability Matrix"
-version: "2.0.0"
+version: "3.0.0"
 created: "2026-04-28"
-updated: "2026-04-28"
+updated: "2026-04-29"
 author: "knowledge-card-builder"
 domain: multi-runtime AI evaluation
 quality: null
 tags: [stress-test, 8f-decompose, routing, benchmark, multi-runtime, capability-matrix]
-tldr: "74 runs across 6 model configs. Opus+Sonnet: 10/10 Mode A. Haiku: 9/10 Mode A. Gemini flash-lite: 6.3 Mode A -> 7.9 Mode B (+1.7 lift). Codex GPT-4.1: 9.5 Mode B (code tasks). Ollama: 7/10 Mode B all 9 tasks. 8F decomposition is the universal lift mechanism for non-Claude runtimes."
+tldr: "78 runs across 8 model configs. Opus+Sonnet: 10/10 Mode A. Haiku: 9/10 Mode A/B. Gemini flash-lite: 6.3 Mode A -> 7.9 Mode B (+1.7 lift). Codex GPT-4.1: 9.5 Mode B (code tasks). Ollama: 7/10 Mode B all 9 tasks. qwen3:14b and cex-student: 0/10 Mode B (FAIL). 8F decomposition is the universal lift mechanism for non-Claude runtimes."
 when_to_use: "Selecting LLM tier and mode for a CEX task; routing decisions in nucleus_models.yaml; validating 8F pipeline coverage per model"
 keywords: [8f pipeline model, stress test decompose, haiku mode A, ollama mode B, gemini mode B, codex mode B, routing truth table]
 long_tails:
@@ -31,7 +31,7 @@ linked_artifacts:
   primary: spec_stress_test_decompose
   related: [spec_8f_decompose, p02_fc_cex_model_fallback, decision_record_runtime_coverage, p01_kc_claude_model_capabilities_2026]
 density_score: 0.93
-data_source: "stress_results.tsv (74 rows) + session_20260428_v1_5 MEMORY"
+data_source: "stress_results.tsv (78 rows) + session_20260428_v1_5 MEMORY"
 related:
   - p02_fc_cex_model_fallback
   - claude_vs_free_decision_matrix
@@ -49,17 +49,17 @@ related:
 
 ## Executive Summary
 
-74 runs across 6 model configs x 3 modes. Opus and Sonnet achieve 10/10 on all 9 tasks in Mode A (full autonomy). Haiku achieves 9/10 in Mode A -- prior 2/6 failure was a handoff format bug. Gemini flash-lite: Mode A avg 6.3, Mode B avg 7.9 (+1.7 lift from 8F decomposition). Codex GPT-4.1: 9.5 avg on code-focused tasks in Mode B (10/10 on pipeline, bugloop, optimizer). Ollama (llama3.1:8b): 7/10 on all 9 tasks in Mode B. Critical finding: **8F decomposition is the universal lift mechanism** -- every non-Claude runtime benefits from Opus pre-compiling the thinking phases.
+78 runs across 8 model configs x 3 modes. Opus and Sonnet achieve 10/10 on all 9 tasks in Mode A (full autonomy). Haiku achieves 9/10 in Mode A -- prior 2/6 failure was a handoff format bug. Gemini flash-lite: Mode A avg 6.3, Mode B avg 7.9 (+1.7 lift from 8F decomposition). Codex GPT-4.1: 9.5 avg on code-focused tasks in Mode B (10/10 on pipeline, bugloop, optimizer). Ollama (llama3.1:8b): 7/10 on all 9 tasks in Mode B. qwen3:14b: 0/10 on 3 tasks Mode B (600s timeouts). cex-student (fine-tuned): 0/10 on T01 Mode B (not yet viable). Critical finding: **8F decomposition is the universal lift mechanism** -- every non-Claude runtime benefits from Opus pre-compiling the thinking phases, but model quality sets a hard floor.
 
 ## Spec Table
 
 | Dimension | Value |
 |-----------|-------|
 | Experiment | STRESS_TEST_DECOMPOSE (8F Decompose Mission) |
-| Total runs | 74 / 87 planned (85% coverage) |
+| Total runs | 78 / 87 planned (90% coverage) |
 | Task types | 9 (T01-T09: KC, system prompt, agent, rubric, pipeline, workflow, fix, score-evolve, audit) |
 | Modes tested | A=full autonomy, B=decomposed (Opus F1-F4 + model F6 + tools F7-F8), C=raw prompt only |
-| Models tested | Opus, Sonnet, Haiku (Claude); llama3.1:8b (Ollama); gemini-2.5-flash-lite (Gemini); codex-gpt-4.1 (Codex) |
+| Models tested | Opus, Sonnet, Haiku (Claude); llama3.1:8b (Ollama); gemini-2.5-flash-lite (Gemini); codex-gpt-4.1 (Codex); qwen3:14b (Ollama); cex-student (fine-tuned) |
 | F-stage count | 8 (F1 CONSTRAIN through F8 COLLABORATE) |
 | Pass threshold | 7/10 publish, 8/10 pool, 9.5/10 golden |
 | Batch runners | run_gemini_mode_a.sh, run_gemini_mode_b.sh, run_codex_mode_b.sh |
@@ -77,9 +77,12 @@ related:
 | Codex GPT-4.1 | B | 4/4 | 9.5 | 100% (32/32) | 129s |
 | Ollama llama3.1:8b | B | 9/9 | 7.0 | 100% (72/72) | 256s** |
 | Ollama llama3.1:8b | C | 1/6 | 1.0 | 33% (16/48) | 267s |
+| qwen3:14b | B | 0/3 | 0.0 | 50% (12/24) | 600s |
+| cex-student (FT) | B | 0/1 | 0.0 | 50% (4/8) | 601s |
 
 *Gemini B avg excludes T09 TIMEOUT (8/9 tasks = 7.9; including T09 = 7.0)
 **Ollama times vary: T01=574s via 8f_runner, T02=1643s, T03-T09=9-22s via batch runner
+***qwen3:14b and cex-student hit 600s timeout on all attempted tasks (F5+ stages never reached)
 
 - **8F decomposition is universal lift**: Gemini +1.7 (6.3->7.9), Ollama +6.0 (1.0->7.0), Codex B 9.5 with no Mode A baseline needed
 - **Haiku production-viable**: 9/10 across ALL task types in Mode A; ~10x cheaper than Opus
@@ -97,6 +100,8 @@ related:
 | Gemini flash-lite | 6.3 | 7.9 | +1.7 | F2/F4 pre-compiled; F7/F8 tooling applied |
 | Ollama llama3.1:8b | N/A | 7.0 vs C=1.0 | +6.0 | Mode C nearly total failure; B rescues all 9 tasks |
 | Codex GPT-4.1 | N/A | 9.5 | N/A | Code-focused subset only; no A baseline |
+| qwen3:14b | N/A | 0.0 | N/A | 600s timeout; thinking-budget exhaustion prevents F5+ |
+| cex-student (FT) | N/A | 0.0 | N/A | Fine-tuned model not yet viable for 8F tasks |
 
 ## Anti-Patterns (What Fails)
 
@@ -108,6 +113,8 @@ related:
 | Ollama Mode C | Raw prompt insufficient for 8F compliance | 5/6 tasks score 0 | Always use Mode B for Ollama |
 | PowerShell && syntax | Gemini runs in PS context; && invalid | Handoff step 3 fails silently | Split into separate commands |
 | Early process kill | Batch runner sleep 10 too short | Kills before compile+commit | 120s commit-wait loop with git log polling |
+| qwen3:14b timeout | Thinking-budget loop exhausts 600s | F5+ never reached; 0/3 tasks | BLOCKED: qwen3 unsuitable for 8F |
+| cex-student timeout | Fine-tuned model lacks reasoning depth | F5+ never reached; 0/1 tasks | DEFERRED: needs better base model or training data |
 
 ## Application -- Routing Truth Table
 
@@ -131,7 +138,7 @@ Legend: score/10. -- = not tested. TIMEOUT = exceeded 300s limit.
 - **Code tasks on budget**: Codex GPT-4.1 Mode B for T05/T07/T08 (9.5 avg, free tier)
 - **Free tier general**: Gemini Mode B for T01-T08 (7.9 avg, free); skip T09
 - **Free tier local**: Ollama Mode B for all 9 tasks (7.0, requires CPU time)
-- **Never**: Gemini Mode A (6.3 avg, wastes free-tier quota); Ollama Mode C (1.0 avg)
+- **Never**: Gemini Mode A (6.3 avg, wastes free-tier quota); Ollama Mode C (1.0 avg); qwen3:14b (timeout); cex-student (not viable)
 
 ## Known Issues (Batch Runner)
 
@@ -149,7 +156,7 @@ Legend: score/10. -- = not tested. TIMEOUT = exceeded 300s limit.
 - [[p02_fc_cex_model_fallback]] -- fallback chain config
 - [[decision_record_runtime_coverage]] -- routing architecture ADR
 - [[p01_kc_claude_model_capabilities_2026]] -- model capability reference
-- Source: `.cex/experiments/stress_decompose/results/stress_results.tsv` (74 data rows)
+- Source: `.cex/experiments/stress_decompose/results/stress_results.tsv` (78 data rows)
 - Batch runners: `run_gemini_mode_a.sh`, `run_gemini_mode_b.sh`, `run_codex_mode_b.sh`
 - Related benchmark: [[kc_benchmark_tool_vs_llm]]
 

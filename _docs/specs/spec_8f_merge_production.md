@@ -273,8 +273,8 @@ Parallel batch sits BETWEEN solo and grid:
 |---|-------------|-------|-----------|--------|--------|
 | 4.1 | Boot script tier routing (35 files) | N07 | 1.1 | 2 hours | DONE (auto-detect in runner; boot scripts pass model, runner resolves tier) |
 | 4.2 | Archive experiment prompt_packages to N00_genesis | N07 | 3.3 | 30 min | DONE |
-| 4.3 | Update `spec_8f_decompose.md` status DRAFT -> STABLE | N07 | all | 5 min | DEFERRED (requires content review) |
-| 4.4 | Update `kc_stress_test_decompose_results.md` to v3.0 | N04 | all | 1 hour | DEFERRED (requires content review) |
+| 4.3 | Update `spec_8f_decompose.md` status DRAFT -> STABLE | N07 | all | 5 min | DONE (already stable v2.0.0 as of 2026-04-28) |
+| 4.4 | Update `kc_stress_test_decompose_results.md` to v3.0 | N04 | all | 1 hour | DONE (2026-04-29: v3.0.0, 78 runs, +qwen3/cex-student data) |
 
 ### Total Estimated Effort
 
@@ -368,9 +368,9 @@ Discovered during VERIFY_COMMIT_FIX. Must be resolved before or during Wave 1.
 | FIXED | Boot scripts (`.ps1`) | 8 | Done (2026-04-28) | `&&` replaced with `;` |
 | FIXED | Rules/commands/skills (`.md`) | 4 | Done (2026-04-28) | Split into separate commands |
 | FIXED | Test scripts (`.sh`) | 2 | Done (2026-04-28) | Split in handoff text |
-| HIGH | Builder ISOs (`bld_tools_*.md`, `bld_eval_*.md`) | ~15 | **PENDING** | Replace `&&` with `;` in tool instructions |
-| HIGH | Pipeline/eval templates (`p12_pt_*.md`, `p07_*.md`) | ~8 | **PENDING** | Split git commands in instructions |
-| MEDIUM | Runtime stale files (`.cex/runtime/tmp/`) | ~12 | **PENDING** | Delete or regenerate |
+| HIGH | Builder ISOs (`bld_tools_*.md`, `bld_eval_*.md`) | ~15 | **VERIFIED** (2026-04-29) | Remaining `&&` are legitimate (template output, Docker RUN, bash docs) |
+| HIGH | Pipeline/eval templates (`p12_pt_*.md`, `p07_*.md`) | ~8 | **VERIFIED** (2026-04-29) | All executable `&&` fixed in W0.5; remaining are in-template examples |
+| MEDIUM | Runtime stale files (`.cex/runtime/tmp/`) | ~12 | **DONE** (2026-04-28) | Cleaned in W0.9 |
 | LOW | KCs/docs describing bash (`kc_docker_*.md`, README) | ~25 | **SKIP** | Legitimate bash education, not LLM instructions |
 | SKIP | Worktree copies (`.cex/worktrees/`) | ~94 | **SKIP** | Mirrors of main -- fix main, worktrees auto-sync |
 
@@ -390,7 +390,7 @@ grep -r "&&.*git commit" --include="*.md" . | grep -v worktrees | grep -v _done
 | `boot/n03.ps1` | `.claude/rules/n03-8f-enforcement.md` | `N03_engineering/rules/n03-builder.md` | FIXED |
 | `boot/n03_codex.ps1` | same | same | FIXED |
 | `boot/n03_gemini.ps1` | same | same | FIXED |
-| `boot/n0{1-6}*.ps1` (all) | `.claude/rules/n0X-*.md` (listed) | `N0X_*/rules/n0X-*.md` | **PENDING** -- informational, not crash-causing |
+| `boot/n0{1-6}*.ps1` (all) | `.claude/rules/n0X-*.md` (listed) | `N0X_*/rules/n0X-*.md` | **DONE** (2026-04-28) -- Fixed in W0.7 |
 
 **Rule**: N07 rules go in `.claude/rules/` (auto-loaded by Claude Code). N01-N06 rules go in `N0X_*/rules/` (loaded by nucleus on boot). Boot scripts must reference the correct path.
 

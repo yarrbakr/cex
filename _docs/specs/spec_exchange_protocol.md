@@ -319,7 +319,9 @@ Importers pin to an N00 schema version. Upgrades are opt-in with migration tooli
 
 ## 7. FUTURE: EXCHANGE REGISTRY (TODO)
 
-> **Status: Vision. Not built. Marked for post-launch implementation.**
+> **Status: Vision. Not built. Blocked by: open-source launch completion + 100 live installs.**
+> **Prerequisites:** MIT license (DONE), README accuracy (DONE), brand cleanup (DONE).
+> **Timeline:** earliest Q3 2026, after community feedback validates the exchange protocol.
 
 A community index where contributors register their nuclei, builders, and KCs for
 discovery. Analogous to npm/PyPI but for typed cognition.

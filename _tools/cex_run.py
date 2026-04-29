@@ -20,6 +20,7 @@ Usage:
   python _tools/cex_run.py "cria agente de vendas" --quality 9.5
   python _tools/cex_run.py "build webhook handler" --dry-run
   python _tools/cex_run.py "create a workflow for code review" --execute
+  python _tools/cex_run.py "build agent" --mode B --model haiku --execute
   python _tools/cex_run.py --status
 
 See also:
@@ -601,6 +602,11 @@ Examples:
                        help="Output as JSON")
     parser.add_argument("--bare", action="store_true",
                        help="Skip config search + heavy context load (10x startup). Use for hot-loop dispatch.")
+    parser.add_argument("--mode", choices=["A", "B", "auto"],
+                       default="auto",
+                       help="8F execution mode (A=monolithic, B=decomposed, auto=detect from model)")
+    parser.add_argument("--model", metavar="MODEL",
+                       help="Model override (e.g., haiku, gemini-flash). Mode B auto-detects from tier.")
 
     args = parser.parse_args()
 
@@ -628,6 +634,31 @@ Examples:
         result = plan(args.plan, args.quality)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
+
+    # Mode B delegation: route to cex_8f_runner.py for decomposed pipeline
+    _delegate_b = False
+    if args.intent and args.mode == "B":
+        _delegate_b = True
+    elif args.intent and args.mode == "auto" and args.model:
+        try:
+            from _tools.cex_router_v2 import get_tier
+            if get_tier(args.model) == "f6_generation":
+                _delegate_b = True
+        except ImportError:
+            pass
+
+    if _delegate_b:
+        runner_cmd = [sys.executable, str(ROOT / "_tools" / "cex_8f_runner.py"),
+                      args.intent, "--mode", "B"]
+        if args.execute:
+            runner_cmd.append("--execute")
+        if args.model:
+            runner_cmd.extend(["--model", args.model])
+        if args.verbose:
+            runner_cmd.append("--verbose")
+        if args.dry_run:
+            runner_cmd.append("--dry-run")
+        sys.exit(subprocess.call(runner_cmd))
 
     if not args.intent:
         parser.error("intent is required (or use --status, --discover, --plan)")
