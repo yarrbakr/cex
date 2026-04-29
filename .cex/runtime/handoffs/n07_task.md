@@ -96,16 +96,17 @@ Commit: 26a1df3
 | 9 | Ep 09 architect | architect/ep09_runtime_sovereignty.md | 274 | DONE |
 | 10 | Ep 10 architect | architect/ep10_enterprise_deployment.md | 366 | DONE |
 
-## Wave 6: Media Pipeline (PARTIAL -- slides + text done, audio needs auth)
+## Wave 6: Media Pipeline (PARTIAL -- slides compiled, audio needs auth)
 
 Marp slides + text sources generated for 12 concepts via cex_media_produce.py.
+Marp HTML compilation complete: 12 slide decks -> 12 HTML files (~116-124KB each).
 NotebookLM upload for podcast audio requires manual authentication (`! setup_auth`).
-Output: `_output/mentor/{concept}/en/{slides.md,content.md}` (24 files).
+Output: `_output/mentor/{concept}/en/{slides.md,slides.html,content.md}` (36 files).
 
 ### Remaining W6 Tasks
-1. NotebookLM auth: user runs `! setup_auth` in Chrome
-2. Upload interview scripts (int_ep01-10) + Lex style guide -> generate 10 podcast episodes
-3. Compile Marp slides to PDF/HTML via `npx @marp-team/marp-cli`
+1. ~~Compile Marp slides to HTML~~ DONE (12/12 compiled)
+2. NotebookLM auth: user runs `! setup_auth` in Chrome
+3. Upload interview scripts (int_ep01-10) + Lex style guide -> generate 10 podcast episodes
 
 ## Mission: INTELLIGENCE_AS_ASSET (CONSOLIDATED)
 

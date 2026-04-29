@@ -82,7 +82,7 @@ _courses/video_series/
 | W3b | Podcast interview scripts + style guide | 11 | ~1,030 | DONE |
 | W4 | Mechanic tier roteiros | 10 | ~2,930 | DONE |
 | W5 | Architect tier roteiros | 10 | ~3,070 | DONE |
-| W6 | Media pipeline: 12 concept slides + text sources | 24 | -- | PARTIAL (NotebookLM needs auth) |
+| W6 | Media pipeline: slides (compiled to HTML) + text sources | 36 | -- | PARTIAL (slides done, podcast audio needs NotebookLM auth) |
 
 ## Related Nucleus Artifacts
 
