@@ -2,7 +2,7 @@
 task: dispatch
 mission: STRESS_TEST_TOOLCHAIN
 wave: W3+W4
-status: W1_W2_W4_CODEX_COMPLETE
+status: W1_W2_W4_CODEX_GEMINI_COMPLETE
 created: 2026-04-29
 related:
   - p12_ct_four_runtime_showoff.md
@@ -30,6 +30,13 @@ related:
   - api_client: 1100B, PASS/PASS, 2 wikilinks (N07 post-fixed title+tags)
   - landing_page: 156648B, PASS/PASS, 141 wikilinks (full HTML)
   CLI: codex exec - reads prompt_package from stdin; model gpt-5.4; approval: never
+- W4 Gemini parity: 5/5 artifacts produced via Mode B (gemini --prompt)
+  - knowledge_card: 4963B, PASS/PASS, score=8.4, id=p01_kc_cexai_stress_gemini
+  - agent: 3954B, PASS/PASS, score=8.9, id=p02_agent_cexai_stress_gemini
+  - system_prompt: 4808B, PASS/PASS, score=8.8, id=p03_sp_cexai_stress_gemini
+  - workflow: 4710B, PASS/PASS, score=8.3, id=workflow_mode_b_stress_gemini
+  - scoring_rubric: 11176B, PASS/PASS, score=8.4, id=p07_sr_mode_b_gemini_artifacts
+  CLI: gemini --prompt "$(cat pp_file.md)"; 429 rate-limit backoff recovered on kc run
 
 ## Remaining
 
