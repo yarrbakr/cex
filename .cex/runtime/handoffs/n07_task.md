@@ -1,8 +1,8 @@
 ---
 task: dispatch
 mission: CEXAI_INFOPRODUCT
-wave: 4
-status: WAVE_3_COMPLETE
+wave: 5
+status: WAVE_4_COMPLETE
 created: 2026-04-29
 updated: 2026-04-29
 related:
@@ -22,7 +22,7 @@ related:
 **Spec:** _docs/specs/spec_cexai_infoproduct_video_series.md (97 artifacts, 6 waves)
 **Curriculum:** _courses/video_series/curriculum_video_series.md (30 roteiros, Bloom progression)
 **Template:** _courses/video_series/driver/ep01_what_is_cexai.md (231 lines, all 29 others follow)
-**Resume:** Dispatch Wave 4 -- Mechanic tier roteiros (developer depth, CLI demos).
+**Resume:** Dispatch Wave 5 -- Architect tier roteiros (enterprise depth, ROI angles).
 
 ## Wave 0: Infrastructure + Hydration (COMPLETE -- 5 artifacts, 1,822 lines)
 
@@ -62,21 +62,24 @@ Commits: a5dfea3 (W0), 6c17f8f (W1 ep02-05 + KCs), da73ca2 (W2 ep06-10), 9b58ff0
 
 Commits: 90ede66 (W3 storyboards+youtube), 00ea7c8 (W3b interviews)
 
-## Wave 4: Mechanic Tier Ep 01-10 (NEXT -- 20 artifacts)
+## Wave 4: Mechanic Tier Ep 01-10 (COMPLETE -- 10 artifacts, ~2,930 lines)
 
-| # | Deliverable | Nucleus | Kind | Seed |
-|---|-------------|---------|------|------|
-| 1-10 | Ep 01-10 storyboards | N02 | diagram | roteiro [VISUAL:] cues |
-| 11-20 | Ep 01-10 YouTube copy | N02 | prompt_template | episode hooks + titles |
+Commit: e915871
 
-## Wave 4: Mechanic Tier Ep 01-10 (20 artifacts)
+| # | Deliverable | Path | Lines | Status |
+|---|-------------|------|------:|--------|
+| 1 | Ep 01 mechanic | mechanic/ep01_typed_knowledge_layer.md | 256 | DONE |
+| 2 | Ep 02 mechanic | mechanic/ep02_8f_every_time.md | 229 | DONE |
+| 3 | Ep 03 mechanic | mechanic/ep03_twelve_pillar_model.md | 262 | DONE |
+| 4 | Ep 04 mechanic | mechanic/ep04_typed_artifacts.md | 423 | DONE |
+| 5 | Ep 05 mechanic | mechanic/ep05_multi_agent_sin_lenses.md | 385 | DONE |
+| 6 | Ep 06 mechanic | mechanic/ep06_cli_commands.md | 351 | DONE |
+| 7 | Ep 07 mechanic | mechanic/ep07_commit_persist.md | 273 | DONE |
+| 8 | Ep 08 mechanic | mechanic/ep08_marketplace.md | 272 | DONE |
+| 9 | Ep 09 mechanic | mechanic/ep09_multi_runtime.md | 312 | DONE |
+| 10 | Ep 10 mechanic | mechanic/ep10_zero_to_brain.md | 497 | DONE |
 
-| # | Deliverable | Nucleus | Kind | Seed |
-|---|-------------|---------|------|------|
-| 1-10 | Ep 01-10 mechanic roteiros | N04 | course_module (video_10min) | driver roteiros + CLI examples |
-| 11-20 | Ep 01-10 CLI demo scripts | N03 | diagram | real terminal transcripts |
-
-## Wave 5: Architect Tier Ep 01-10 (20 artifacts)
+## Wave 5: Architect Tier Ep 01-10 (NEXT -- 20 artifacts)
 
 | # | Deliverable | Nucleus | Kind | Seed |
 |---|-------------|---------|------|------|
