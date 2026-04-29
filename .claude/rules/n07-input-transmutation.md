@@ -47,7 +47,7 @@ CEX calls this "transmutation" internally (industry: **intent resolution**). The
 All three are active in every 8F run. This rule primarily covers **intent resolution** (F1).
 
 **Canonical mapping artifact (CEX `prompt_compiler` kind):** `P03_prompt/layers/p03_pc_cex_universal.md`
-holds the multilingual pattern table for all 300 kinds + verb resolution + ambiguity rules (EN-first,
+holds the multilingual pattern table for all 301 kinds + verb resolution + ambiguity rules (EN-first,
 community languages extensible -- PT-BR seeded as first community contribution). The tables below
 in this rule are an N07-curated **summary** -- when a kind is missing here, defer to the prompt_compiler
 artifact (it is the source of truth, version-controlled, peer-scored). The legacy

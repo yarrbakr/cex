@@ -34,7 +34,7 @@ AI agents forget between sessions. Teams duplicate work across tools. Knowledge 
 
 ## The Proof
 
-305 builders. 12 ISOs per builder. 300 typed kinds. 7 specialized nuclei. 4 runtimes. 153 CLI tools. 109 flywheel checks at 100% wired.
+302 builders. 12 ISOs per builder. 301 typed kinds. 7 specialized nuclei. 4 runtimes. 156 CLI tools. 109 flywheel checks at 100% wired.
 
 This document was produced by the system it describes -- `spec_repo_clarity_and_runtime_parity.md` dispatched N02 (Creative Lust) to write it via the 8F pipeline.
 

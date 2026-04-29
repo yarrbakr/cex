@@ -1,12 +1,12 @@
 # CEXAI -- Cognitive Exchange AI . Typed Knowledge System for LLM Agents
 
-> 300 kinds . 305 builders . 12 pillars . 8 nuclei (N00-N07) . 8F pipeline . 153 tools . 4 runtimes
+> 301 kinds . 302 builders . 12 pillars . 8 nuclei (N00-N07) . 8F pipeline . 156 tools . 4 runtimes
 
 ## Positioning
 
 **CEXAI is not an agent. It is an AI brain -- and the X stands for Exchange.**
 
-- **Composable** -- 8F x 12 pillars x 300 kinds = the factory floor.
+- **Composable** -- 8F x 12 pillars x 301 kinds = the factory floor.
 - **Sovereign** -- runs on Claude, GPT, Gemini, or Ollama. Knowledge lives in *your* repo.
 - **Self-assimilating** -- every conversation compiles into typed, governed, searchable knowledge assets.
 
@@ -40,7 +40,7 @@ Nucleus self-load: read `N{0X}_*/rules/n{0X}-*.md` (N07: `.claude/rules/n07-*.md
 | **Orchestrator rules** | `.claude/rules/n07-orchestrator.md` (dispatch + routing + full pointers) |
 | **Nucleus rules** | `N0{1-6}_*/rules/n0{1-6}-*.md` (1 per nucleus, lazy-loaded) |
 | **Builders** | `archetypes/builders/{kind}-builder/` (12 ISOs each) |
-| **Kind registry** | `.cex/kinds_meta.json` (300 kinds) |
+| **Kind registry** | `.cex/kinds_meta.json` (301 kinds) |
 
 ## 4 Rules
 

@@ -230,7 +230,7 @@ python _tools/cex_score_python.py . --below 7.0   # find low-quality artifacts (
 ## See Also
 
 - [Concepts](concepts.md) -- 8F, 12P, GDP, kinds, nuclei in depth
-- [CLI Reference](cli-reference.md) -- All 153 tools with flags and examples
+- [CLI Reference](cli-reference.md) -- All 156 tools with flags and examples
 - [SDK Reference](sdk-reference.md) -- Python API for programmatic use
 - [FAQ](faq.md) -- Common questions
 - [Contributing](Contributing.md) -- How to add kinds, builders, and nuclei

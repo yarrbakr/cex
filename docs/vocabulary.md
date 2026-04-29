@@ -136,7 +136,7 @@ to understand CEXAI (Cognitive Exchange AI) without prior exposure to the system
 | `compile` | build / transpile | yaml serialization | Converts .md artifact to .yaml for machine consumption. Tool: `cex_compile.py`. |
 | `sanitize` | lint / ASCII enforcement | output normalization | Ensures all executable code is ASCII-only (no emoji, no em-dash, no accented chars in .py/.ps1). Tool: `cex_sanitize.py`. |
 | `intent resolver` | router / dispatcher | NLU classifier | Maps user's words to {kind, pillar, nucleus, verb}. Tool: `cex_intent_resolver.py` (Python-first, 0 tokens). |
-| `prompt compiler` | template engine | prompt optimizer | Bilingual (EN+PT) pattern table mapping 300 kinds to dispatch targets. Kind: `prompt_compiler`. |
+| `prompt compiler` | template engine | prompt optimizer | Bilingual (EN+PT) pattern table mapping 301 kinds to dispatch targets. Kind: `prompt_compiler`. |
 
 ---
 

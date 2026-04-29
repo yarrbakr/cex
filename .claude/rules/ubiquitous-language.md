@@ -103,7 +103,7 @@ User input (any language, any metaphor)
 cex_intent_resolver.py           -- Python-first, 0 tokens, maps phrase -> {kind, pillar, nucleus, verb}
     |
     v
-p03_pc_cex_universal.md          -- 300 kinds x PT+EN bilingual pattern table (the prompt compiler)
+p03_pc_cex_universal.md          -- 301 kinds x PT+EN bilingual pattern table (the prompt compiler)
 N00_genesis/P03_prompt/layers/   -- loaded by EVERY nucleus at F1 CONSTRAIN
     |
     v
@@ -118,7 +118,7 @@ Artifact generated in ubiquitous language (the user sees the output, not the voc
 
 This is the correct architecture:
 - Layer 0: `cex_intent_resolver.py` -- deterministic, token-free pre-filter
-- Layer 1: `p03_pc_cex_universal.md` -- universal vocabulary (300 kinds, N00_genesis)
+- Layer 1: `p03_pc_cex_universal.md` -- universal vocabulary (301 kinds, N00_genesis)
 - Layer 2: `kc_{domain}_vocabulary.md` -- per-nucleus domain overlay
 
 The prompt_compiler (kind=`prompt_compiler`) IS the ubiquitous language enforcement mechanism.
@@ -132,7 +132,7 @@ as a mandatory context source alongside their domain vocabulary KC.
 ## Source of Truth Hierarchy
 
 When a term conflict occurs:
-1. `p03_pc_cex_universal.md` (prompt_compiler kind) -- HIGHEST authority (300 kinds, PT+EN)
+1. `p03_pc_cex_universal.md` (prompt_compiler kind) -- HIGHEST authority (301 kinds, PT+EN)
 2. `spec_metaphor_dictionary.md` (Industry term column) -- human-readable reference
 3. `N00_genesis/P01_knowledge/kc_*.md` -- canonical definitions
 4. `N0X_{domain}/P01_knowledge/kc_{domain}_vocabulary.md` -- domain extensions

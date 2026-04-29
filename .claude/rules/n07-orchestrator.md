@@ -318,7 +318,7 @@ The root CLAUDE.md is intentionally a thin pointer file. N07 owns this comprehen
 | **N00 Genesis (archetype)** | `N00_genesis/` + `N00_genesis/P{01-12}_*/` + `archetypes/` |
 | **Pillar schemas** | `N00_genesis/P{01-12}_*/_schema.yaml` (all descriptions in EN) |
 | **Kind KCs** | `N00_genesis/P01_knowledge/library/kind/kc_{kind}.md` |
-| **Kind registry** | `.cex/kinds_meta.json` (300 kinds) |
+| **Kind registry** | `.cex/kinds_meta.json` (301 kinds) |
 | **Composable-crew rule** | `.claude/rules/composable-crew.md` (5 WAVE8 primitives + grid-of-crews) |
 | **Lazy skills (auto-fire)** | `.claude/skills/{cross_wave_cleanup,shared_file_proposal,new_nucleus_bootstrap,auto_accept_handoff}.md` -- mirrored to `.cex/skills/` for codex/gemini/ollama |
 | **Crew CLI** | `_tools/cex_crew.py` (list/show/run) |
