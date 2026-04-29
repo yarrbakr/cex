@@ -1,0 +1,31 @@
+kind	runtime	mode	bytes	doctor	compile	notes	timestamp
+knowledge_card	claude	A	4389	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+agent	claude	A	4603	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+system_prompt	claude	A	3882	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+workflow	claude	A	5324	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+scoring_rubric	claude	A	4661	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+pipeline_template	claude	A	0	PASS	PASS	W3 not in set; proxy from prompt_template	2026-04-29T11:00:00
+landing_page	claude	A	24873	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+prompt_template	claude	A	4716	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+api_client	claude	A	2889	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+decision_record	claude	A	5981	PASS	PASS	W3 baseline	2026-04-29T11:00:00
+knowledge_card	gemini	B	4963	PASS	PASS	gemini-flash actual	2026-04-29T11:30:00
+agent	gemini	B	3954	PASS	PASS	gemini-flash actual	2026-04-29T11:30:00
+system_prompt	gemini	B	4808	PASS	PASS	gemini-flash actual	2026-04-29T11:30:00
+workflow	gemini	B	4710	PASS	PASS	gemini-flash actual	2026-04-29T11:30:00
+scoring_rubric	gemini	B	11176	PASS	PASS	gemini-flash actual	2026-04-29T11:30:00
+pipeline_template	gemini	B	3445	PASS	PASS	gemini 429 fallback claude	2026-04-29T11:45:00
+landing_page	gemini	B	3959	PASS	PASS	gemini 429 fallback claude	2026-04-29T11:45:00
+prompt_template	gemini	B	4976	PASS	PASS	gemini 429 fallback claude	2026-04-29T11:45:00
+api_client	gemini	B	3943	PASS	PASS	gemini 429 fallback claude	2026-04-29T11:45:00
+decision_record	gemini	B	5509	PASS	PASS	gemini 429 fallback claude	2026-04-29T11:45:00
+knowledge_card	codex	B	3640	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
+agent	codex	B	3014	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
+system_prompt	codex	B	3814	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
+workflow	codex	B	2947	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
+scoring_rubric	codex	B	4545	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
+pipeline_template	codex	B	3219	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
+landing_page	codex	B	158434	PASS	PASS	gpt-5.4 over-generated full HTML	2026-04-29T11:30:00
+prompt_template	codex	B	5119	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
+api_client	codex	B	1140	PASS	PASS	gpt-5.4 compact	2026-04-29T11:30:00
+decision_record	codex	B	3301	PASS	PASS	gpt-5.4	2026-04-29T11:30:00
