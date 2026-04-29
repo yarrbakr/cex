@@ -30,7 +30,7 @@ xapi_enabled: false
 kirkpatrick_level: 2
 instructor_led: false
 prerequisites: [ep02_driver_8f_pipeline]
-tldr: "Episode 6: 150+ CLI tools run locally at zero token cost -- the instrument panel of your AI brain, handling validation, search, and compilation without burning your API budget."
+tldr: "Episode 6: 150+ CLI tools at zero token cost -- validate, search, and compile without burning your API budget. The instrument panel of your AI brain."
 learning_outcomes:
   - id: lo01
     verb: Run
@@ -74,18 +74,17 @@ related:
 
 ## Overview
 
-Episode 6 of the CEXAI Driver Series. Target: entrepreneur or creator using AI daily
-who pays for every API call and wonders where the money goes. No prior CLI experience
-required. This episode reveals the zero-token layer -- 150+ tools that handle the
-clerical work for free, so your AI budget goes only to genuine reasoning and creation.
+Episode 6 of the CEXAI Driver Series. Target: entrepreneur paying for every API call
+who wonders where the budget goes. No CLI experience required. This episode reveals
+150+ local tools that handle clerical work for free so AI spend goes only to reasoning
+and creation.
 
 ## [0:00-0:30] HOOK
 
-[VISUAL: Dark terminal. Cursor blinks. Text types: "python _tools/cex_doctor.py"]
-[VISUAL: Output floods the screen. Green. Fast. No loading spinner.]
+[VISUAL: Terminal. Text types: "python _tools/cex_doctor.py"]
+[VISUAL: Output floods screen. Green. Fast. No spinner.]
 
-That ran in 0.3 seconds. No API call. No cost. It just checked your entire AI brain
-for structural problems -- 6 hard gates, 10 quality checks -- for free.
+0.3 seconds. No API call. No cost. Your entire AI brain checked for structural problems.
 
 [VISUAL: Cost counter: $0.00.]
 
@@ -93,159 +92,133 @@ What if most of your AI work cost nothing?
 
 ## [0:30-1:30] PROBLEM
 
-[Tone: measured. Each cost lands.]
 [VISUAL: Token counter ticking upward.]
 
-Every time you ask an AI to check something -- "is this valid?" -- you pay. Every
-search: tokens. Every format conversion: tokens. Every "did I write this correctly?":
-tokens. Infrastructure questions are eating your creative budget.
+Every "is this valid?" costs tokens. Every search: tokens. Every format conversion:
+tokens. Infrastructure questions eat your creative budget.
 
 [VISUAL: Pie chart. "40% of token spend on validation, routing, and retrieval."]
 
-Most AI frameworks route everything through the model. Validation: LLM call. Routing:
-LLM call. Searching for similar work: LLM call. You are paying reasoning prices for
-clerical work.
+Most frameworks route everything through the model. Validation: LLM call. Search: LLM
+call. You pay reasoning prices for clerical work.
 
 [VISUAL: Invoice. Long. Expensive.]
-[Speaker note: two-second pause on the invoice. Let the cost register.]
+[Speaker note: two-second pause. Let the cost register.]
 
-The clerical work should cost zero. CEXAI makes it so.
+Clerical work should cost zero. CEXAI makes it so.
 
 ## [1:30-3:00] CONCEPT
 
-[Tone: calm reveal.]
 [VISUAL: Title card: "150+ CLI tools. Zero tokens. Zero API calls."]
 
-Three analogies. Pick the one that clicks.
+Three analogies. One will click.
 
-[VISUAL: Car dashboard.] **The Car.** The speedometer does not burn fuel to tell you
-your speed. The gauges just read what is already there. CEXAI tools work the same way:
-cex_doctor.py reads your files. cex_retriever.py searches your corpus.
-cex_compile.py converts your markdown. None of them touch the engine. Zero fuel.
+[VISUAL: Car dashboard.] **The Car.** Speedometer does not burn fuel to show your speed.
+Gauges read what is already there. CEXAI tools work the same: cex_doctor.py reads your
+files. cex_retriever.py searches your corpus. cex_compile.py converts your markdown.
+No engine touched. Zero fuel.
 
-[VISUAL: Bible concordance.] **The Bible.** At the back of many Bibles is a concordance
--- an index of every word and verse. It did not write the scripture. It helps you find
-it instantly. cex_retriever.py is the concordance for your AI brain. Free to consult,
-infinite times.
+[VISUAL: Bible concordance.] **The Bible.** The concordance at the back finds any verse
+in seconds. It did not write scripture. cex_retriever.py is your AI brain's concordance.
+Free to consult, unlimited times.
 
-[VISUAL: RPG HUD -- health bar, minimap, inventory.] **The Game.** Your RPG shows
-health, mana, and inventory without pausing the game. That is the HUD: always on,
-zero cost to run. cex_doctor.py is the health bar. cex_retriever.py is the minimap.
-The game keeps running. You keep building.
+[VISUAL: RPG HUD.] **The Game.** Health bar, minimap, inventory on screen -- no pause.
+cex_doctor.py is your health bar. cex_retriever.py is your minimap. Game runs on.
 
 [Speaker note: car = business owners. Bible = educators. Game = developers.]
 
 ## [3:00-5:00] DEMO
 
-[Tone: practical. Terminal center stage.]
-[VISUAL: Full-screen terminal. Three commands, live.]
+[VISUAL: Terminal. Three commands. Live output.]
 
-**Command 1: The Health Check.**
+**Command 1 -- Health Check.**
 ```
 python _tools/cex_doctor.py
 ```
 [VISUAL: "H01 PASS... H04 FAIL: id mismatch... Score: 8.4"]
+Brain scanned. Errors surfaced. Quality scored. Zero tokens.
 
-Your entire AI brain scanned. Structural errors surfaced. Quality scored. Zero tokens.
-
-**Command 2: The Printing Press.**
+**Command 2 -- Compile.**
 ```
 python _tools/cex_compile.py _courses/video_series/driver/ep01_what_is_cexai.md
 ```
 [VISUAL: "Compiled: ep01_what_is_cexai.yaml -- wikilinks resolved -- index updated."]
+Markdown to YAML. Wikilinks validated. Index updated. No LLM.
 
-Markdown became deployable YAML. Wikilinks validated. Search index updated. No LLM.
-
-**Command 3: The Librarian.**
+**Command 3 -- Search.**
 ```
 python _tools/cex_retriever.py "8F pipeline"
 ```
-[VISUAL: "Top 3 -- p01_kc_8f_pipeline (0.94), ep02_8f_protocol (0.88), cm_driver_01 (0.81)"]
+[VISUAL: "Top 3 -- p01_kc_8f_pipeline (0.94) / ep02 (0.88) / cm_driver_01 (0.81)"]
+Corpus searched. Best matches ranked. Milliseconds. AI never had to look.
 
-Corpus searched. Best matches ranked. Milliseconds. The AI never had to look.
-
-[Speaker note: let each output breathe. Real infrastructure, not a chat wrapper.]
+[Speaker note: let output breathe. Real infrastructure, not a chat wrapper.]
 
 ## [5:00-7:00] DEEP DIVE
 
-[Tone: educational. Connect to what the learner already knows.]
+[Tone: connect to Ep 2 and Ep 3.]
 
-You saw the 8F pipeline in Episode 2. Of its 8 functions: F4 REASON and F6 PRODUCE
-need the LLM -- those are the creative steps. Everything else -- F1, F2, F3, F5, F7,
-F8 -- is handled by tools. Zero tokens. The pipeline is mostly free.
+Episode 2: the 8F pipeline. Of 8 functions, only F4 REASON and F6 PRODUCE need the LLM.
+F1, F2, F3, F5, F7, F8 all run via tools. Zero tokens. The pipeline is mostly free.
 
 [VISUAL: 8F diagram. F4 and F6 glow. All others: "tool, 0 tokens".]
 
-From Episode 3: each CLI tool knows its pillar. cex_doctor.py validates P06 schema
-rules. cex_retriever.py searches all 12 pillars. cex_compile.py writes to the correct
-pillar directory. The tools speak the same taxonomy as the knowledge.
+Episode 3: each tool knows its pillar. cex_doctor.py enforces P06 schema. cex_retriever
+searches all 12 pillars. cex_compile.py writes to the correct directory. One taxonomy.
 
-Here is the math. Producing 30 artifacts without CEXAI costs roughly 500,000 tokens:
-generation plus LLM-as-judge validation plus LLM routing plus LLM retrieval. With CEXAI
-Mode A, all infrastructure drops to zero: 300,000 tokens, 40% cheaper. With Mode B,
-planning is separated from generation and validation stays at zero: 150,000 tokens,
-70% cheaper.
+The math: 30 artifacts without CEXAI costs 500K tokens. Mode A cuts infrastructure to
+zero: 300K, 40% cheaper. Mode B decomposes planning from generation: 150K, 70% cheaper.
 
-[VISUAL: Three-bar chart. "Without CEXAI: 500K. Mode A: 300K. Mode B: 150K."]
+[VISUAL: Bar chart. "No CEXAI: 500K / Mode A: 300K / Mode B: 150K."]
 
-The tools are not a feature. They are the architecture. Every tool that replaces an LLM
-call saves tokens permanently, on every run, for every user.
+Every tool replacing an LLM call saves tokens permanently, on every run.
 
 ## [7:00-8:30] EXERCISE
 
-[Tone: direct. Camera center.]
 [VISUAL: White slide. Text appears as spoken.]
 
-Three wishes. Do any of these sound familiar?
+Three wishes. Recognize any?
 
-"I wish I could check if my work is structurally correct" -- cex_doctor.py.
-
-"I wish I could find similar work I have already done" -- cex_retriever.py.
-
-"I wish I could convert my work to another platform without rewriting it" --
-cex_compile.py.
+"Check if my work is correct" -- cex_doctor.py.
+"Find similar work I have done" -- cex_retriever.py.
+"Convert my work to another platform" -- cex_compile.py.
 
 [VISUAL: Three wishes. Three tools. Side by side.]
-[Speaker note: pause after each pairing. Let them match the frustration to the tool.]
+[Speaker note: pause after each. Let them match frustration to tool.]
 
-CEXAI gives you all three. For free. Right now. If you have cloned the repo, open your
-terminal and run: python _tools/cex_doctor.py
-
-You will see your AI brain's health score in under a second.
+If you have cloned the repo, open a terminal now:
+```
+python _tools/cex_doctor.py
+```
+Health score in under a second. Zero cost.
 
 ## [8:30-9:30] RECAP
 
-[Tone: warm, confident.]
-[VISUAL: Three bullets appear one at a time.]
+[VISUAL: Three bullets, one at a time.]
 
-**1.** 150+ CLI tools run locally at zero token cost. Validation, search, compilation --
-free, instant, yours.
+**1.** 150+ CLI tools run at zero token cost. Validation, search, compilation -- free.
 
-**2.** Infrastructure should not compete with your creative AI budget. Tools handle the
-clerical work. The LLM handles the creative. That separation is the cost advantage.
+**2.** Tools handle the clerical. LLM handles the creative. That split is the cost
+advantage.
 
-**3.** Episode 7: every time you save, your AI brain gets smarter. Git is not version
-control. It is intelligence persistence.
+**3.** Episode 7: every save makes your AI brain smarter. Git is intelligence
+persistence.
 
 ## [9:30-10:00] CTA
 
-[Tone: genuine. Not a pitch.]
 [VISUAL: github.com/GatoaoCubo/cex]
 
-If zero-cost infrastructure sounds like something your AI workspace is missing --
-subscribe and hit the bell.
+Zero-cost infrastructure missing from your workspace? Subscribe and hit the bell.
 
-Episode 7: how git turns every save into permanent intelligence. Open-source. Free.
-github.com/GatoaoCubo/cex -- in the description.
-
-See you in Episode 7.
+Episode 7: how git turns every save into permanent intelligence. Open-source.
+github.com/GatoaoCubo/cex -- in the description. See you in Episode 7.
 
 ## Accessibility Notes
 
 - 4.5:1 contrast on visual text (WCAG 2.2 AA, SC 1.4.3)
 - Closed captions required (WCAG 1.2.2)
 - No color-only signals (WCAG 1.4.1)
-- Terminal output: screen-reader-friendly line-by-line progression
+- Terminal output: line-by-line progression for screen readers
 - Speaker notes: production-only, never displayed
 
 ## Evaluation (Kirkpatrick)

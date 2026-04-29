@@ -30,55 +30,53 @@ xapi_enabled: false
 kirkpatrick_level: 2
 instructor_led: false
 prerequisites: [ep01_driver_what_is_cexai]
-tldr: "Episode 5: 7 nuclei are 7 obsessed specialists inside your AI brain -- each with a sin lens that makes it extraordinary at one domain."
+tldr: "Ep 5: 7 nuclei = 7 obsessed specialists with sin lenses -- each extraordinary at one domain."
 learning_outcomes:
   - id: lo01
     verb: Name
     bloom_level: Remember
-    statement: "Name the 7 nuclei and their corresponding sin lenses."
+    statement: "Name the 7 nuclei and their sin lenses."
   - id: lo02
     verb: Explain
     bloom_level: Understand
-    statement: "Explain why sin lenses produce better domain output than a neutral generalist AI."
+    statement: "Explain why sin lenses outperform neutral generalist AI."
   - id: lo03
     verb: Identify
     bloom_level: Apply
-    statement: "Given a business task, identify which nucleus should handle it and why."
+    statement: "Given a business task, identify the correct nucleus."
 assessment_items:
   - id: a01
     type: multiple_choice
     bloom_level: Remember
     outcome_ref: lo01
-    prompt: "Which nucleus handles marketing with the sin of Creative Lust?"
-    options: ["N01 Intelligence", "N02 Marketing", "N03 Engineering", "N06 Commercial"]
+    prompt: "Which nucleus handles marketing with Creative Lust?"
+    options: [N01, N02, N03, N06]
     correct: [1]
   - id: a02
     type: short_answer
     bloom_level: Understand
     outcome_ref: lo02
-    prompt: "Why would an AI with Strategic Greed write better pricing strategy than a neutral AI?"
+    prompt: "Why does Strategic Greed produce better pricing than neutral AI?"
   - id: a03
     type: multiple_choice
     bloom_level: Apply
     outcome_ref: lo03
-    prompt: "A competitor analysis task should be routed to which nucleus?"
-    options: ["N01 Intelligence", "N02 Marketing", "N05 Operations", "N06 Commercial"]
+    prompt: "Competitor analysis routes to which nucleus?"
+    options: [N01 Intelligence, N02 Marketing, N05 Operations, N06 Commercial]
     correct: [0]
-tags: [course_module, video, roteiro, driver, nuclei, seven-sins, specialization, cexai]
+tags: [course_module, video, driver, nuclei, seven-sins, cexai]
 related:
   - "[[p05_cm_ep01_driver_what_is_cexai]]"
   - "[[p01_kc_8f_pipeline]]"
   - "[[p05_cm_ep06_cli_tools]]"
-  - "[[p01_kc_cex_orchestration_architecture]]"
   - "[[n00_course_module_manifest]]"
 ---
 
 ## Overview
 
 Episode 5, CEXAI Driver Series. Prerequisite: Ep 1. Target: entrepreneur frustrated that
-one AI delivers mediocre quality across every domain. Introduces the 7 nuclei -- agents
-locked to one domain each, carrying a sin lens that makes them extraordinary at it.
-Analogy tracks: car factory, archangels, RPG party.
+one AI delivers mediocre quality across every domain. Introduces 7 nuclei -- agents each
+locked to one domain with a sin lens. Analogy tracks: car factory, archangels, RPG party.
 
 ## [0:00-0:30] HOOK
 
@@ -100,14 +98,14 @@ Same mediocrity. What if seven specialists replaced it -- each incapable of bein
 **Marketing copy** from the model that does financial analysis reads like financial
 analysis. Correct. Bloodless. Converts no one.
 
-**Competitor research** from the same model stops at three bullet points. No obsession.
+**Competitor research** from the same model stops at three bullets. No obsession.
 
-**Quality review** by the model that pitched the idea approves the idea. It likes you.
+**Quality review** by the model that pitched the idea approves it. It likes you.
 
 [VISUAL: Three red X marks. Speaker note: two-second pause per X.]
 
-One personality cannot excel at seven incompatible domains. A Formula 1 racer is not an
-off-road truck. A healer cannot tank the boss fight.
+One personality cannot excel at seven incompatible domains. A racer is not a truck. A
+healer cannot tank.
 
 ## [1:30-3:00] CONCEPT
 
@@ -117,15 +115,15 @@ off-road truck. A healer cannot tank the boss fight.
 CEXAI splits your AI into seven specialists. Each nucleus owns one domain with a sin lens
 -- a deliberate bias that makes it extraordinary at exactly that domain.
 
-| Nucleus | Sin Lens | Obsession |
-|---------|----------|-----------|
-| N01 Intelligence | Analytical Envy | Jealous of every competitor advantage. Never stops collecting. |
-| N02 Marketing | Creative Lust | Rewrites until it is impossible to scroll past. |
-| N03 Engineering | Inventive Pride | Refuses shortcuts. Rebuilds before accepting fragile. |
-| N04 Knowledge | Knowledge Gluttony | Devours every fact. Cannot answer without full context. |
-| N05 Operations | Gating Wrath | Nothing ships below threshold. Reject and rebuild. |
-| N06 Commercial | Strategic Greed | Free content becomes a funnel. Every asset monetized. |
-| N07 Orchestrator | Orchestrating Sloth | Too disciplined to build directly. Delegates perfectly. |
+| Nucleus | Sin Lens | Core Drive |
+|---------|----------|------------|
+| N01 Intelligence | Analytical Envy | Never stops collecting data |
+| N02 Marketing | Creative Lust | Rewrites until impossible to scroll past |
+| N03 Engineering | Inventive Pride | Refuses shortcuts, rebuilds over fragile |
+| N04 Knowledge | Knowledge Gluttony | Devours all facts before answering |
+| N05 Operations | Gating Wrath | Nothing ships below threshold |
+| N06 Commercial | Strategic Greed | Every asset monetized |
+| N07 Orchestrator | Orchestrating Sloth | Delegates perfectly, builds nothing |
 
 [Speaker note: pause after N07. The irony is the point -- laziness as mastery.]
 
@@ -139,36 +137,33 @@ N05_operations/ N06_commercial/ N07_admin/]
 
 Seven directories. Same 12-pillar structure inside each. Different sin. Different output.
 
-[VISUAL: Split screen. Same product description task routed to two nuclei.]
+[VISUAL: Split screen. Same product description. Two nuclei.]
 
-N02 (Creative Lust): "The interface disappears. You think. It writes. A collaborator that
-understands what you mean before you finish the sentence."
+N02: "The interface disappears. You think. It writes. Not a tool -- a collaborator."
 
-N06 (Strategic Greed): "Free: 3 exports/month. Pro 29 USD: unlimited + API. Team 89 USD:
-seats. Upgrade prompt fires at export 2."
+N06: "Free: 3 exports/month. Pro 29 USD: unlimited + API. Upgrade prompt fires at export 2."
 
 [VISUAL: Same task. Different sin. Different excellence.]
-[Speaker note: let terminal breathe. Real infrastructure, not a slide deck.]
+[Speaker note: let the outputs speak. Real infrastructure, not a slide deck.]
 
 ## [5:00-7:00] DEEP DIVE
 
 [Tone: educational. Connect Ep 2, 3, 4 to today's lesson.]
 
-Three analogies -- pick the one your audience lives in.
+Three analogies -- pick one.
 
-**Car factory**: N01=R&D, N02=marketing, N03=assembly, N04=documentation, N05=QA,
-N06=sales, N07=CEO. Each department sovereign. None does another's job.
+**Car factory**: N01=R&D, N02=marketing, N03=assembly, N04=docs, N05=QA, N06=sales,
+N07=CEO. Sovereign departments. None substitutes for another.
 
-**Archangels**: seven mandates, seven domains. The system works because each is
-irreplaceable in their mission -- not interchangeable.
+**Archangels**: seven mandates, seven domains. Each irreplaceable in their mission.
 
 **RPG party**: Tank (N05), Healer (N04), DPS (N03), Mage (N01), Rogue (N02), Bard (N06),
-Commander (N07). Seven tanks lose. One of each wins. Route the task to the right class.
+Commander (N07). Seven tanks = loss. One of each = optimal.
 
 [VISUAL: Stack -- 300+ kinds / 12 pillars / 8F pipeline / 7 nuclei.]
 
-Every nucleus runs 8F (Ep 2). Every nucleus outputs into 12 pillars (Ep 3). Every nucleus
-builds specific kinds (Ep 4). Stack: 7 x 8F x 12 x 300+. Typed. Governed. Permanent.
+Every nucleus runs 8F (Ep 2), writes into 12 pillars (Ep 3), builds specific kinds (Ep 4).
+Stack: 7 nuclei x 8F x 12 pillars x 300+ kinds. Every output typed. Governed. Permanent.
 
 [Speaker note: integration moment. Ep 2-4 converge here. Do not rush it.]
 
@@ -208,19 +203,17 @@ this week.
 [Tone: genuine. Not a pitch.]
 [VISUAL: github.com/GatoaoCubo/cex]
 
-If the idea of seven obsessed specialists in your AI brain makes you want to see the
-tools that let you talk to them -- subscribe and hit the bell.
+Seven obsessed specialists. Want the tools to talk to them? Subscribe.
 
-Episode 6: 150+ CLI tools. One command and your brain runs. Open-source. Free.
+Episode 6: 150+ CLI tools. One command, your brain runs. Free.
 github.com/GatoaoCubo/cex -- in the description. See you in Episode 6.
 
 ## Accessibility Notes
 
 - 4.5:1 contrast on visual text (WCAG 2.2 AA, SC 1.4.3)
 - Closed captions required (WCAG 1.2.2)
-- No color-only signals -- nucleus labels carry text + icon (WCAG 1.4.1)
+- No color-only signals -- nucleus labels use text + icon (WCAG 1.4.1)
 - Speaker notes: production-only, never displayed
-- Sin lens names use plain language glosses in captions for theological vocabulary
 
 ## Evaluation (Kirkpatrick)
 

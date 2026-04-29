@@ -75,8 +75,8 @@ related:
 
 ## Overview
 
-Episode 2, CEXAI Driver Series. Builds on Episode 1. Explains 8F via car factory assembly
-line. Target: non-technical entrepreneur. No prior pipeline knowledge assumed.
+Episode 2, CEXAI Driver Series. Builds on Episode 1. Explains 8F via car factory assembly line.
+Target: non-technical entrepreneur. No pipeline knowledge assumed.
 
 ## [0:00-0:30] HOOK
 
@@ -125,14 +125,13 @@ fiction. Game players -- 8 skill checks before the boss; skip buffs and you die.
 [Tone: let the tools speak.]
 [VISUAL: Split screen -- LEFT "Raw AI" / RIGHT "CEXAI 8F".]
 
-Same input. Five words: "make me a landing page."
+Same input: "make me a landing page." Five words.
 
-[VISUAL: LEFT -- generic output scrolls. Tab closes. Gone.]
+[VISUAL: LEFT -- generic output. Tab closes. Gone.]
 
-Left: not bad. Not yours. No quality check. Disappears with the tab.
+Left: not bad. Not yours. Disappears with the tab.
 
-[VISUAL: RIGHT -- terminal, each F appears in sequence.]
-[VISUAL: F1: kind=landing_page, pillar=P05 | F3: injected brand config + 3 examples. Match: 87% | F7: Gates 7/7 passed. | F8: saved, compiled, committed.]
+[VISUAL: RIGHT -- terminal. F1: kind=landing_page. F3: 3 examples injected, match 87%. F7: 7/7 gates passed. F8: saved, committed.]
 
 [Speaker note: let the terminal breathe. A process, not magic.]
 
@@ -140,22 +139,19 @@ Typed. Validated. Committed. Five words in. Eight steps of difference.
 
 ## [5:00-7:00] DEEP DIVE
 
-[Tone: reinforcing, never dry. Connect to Episode 1.]
+[Tone: reinforcing. Connect to Episode 1.]
 [VISUAL: Brain image. Assembly line overlaid.]
 
 Episode 1: CEXAI is the brain above your AI -- storing, compounding. A brain without
 discipline is noise. 8F is the discipline.
 
-**Bible lens.** Genesis before Law. Each step prepares the next. Skip F3: F6 writes fiction.
-**Game lens.** Buff before the boss fight. Skip it and you die. F7 is the save point. Skip
-it: a broken output ships with no respawn.
-**Car lens.** 8F is not the engine. It is the dashboard. The power was already there. 8F
-makes it controllable.
+**Bible lens.** Genesis before Law. Skip F3 and F6 writes fiction, not fact.
+**Game lens.** Buff before the boss. Skip it and you die. F7 is your save point.
+**Car lens.** 8F is not the engine. It is the dashboard. Power was already there.
 
-You do not run these steps manually. CEXAI runs them every time. Factory-grade result
-without running the factory.
+You do not run these steps manually. CEXAI runs them every time.
 
-[Speaker note: key reassurance -- complexity hidden, benefit visible.]
+[Speaker note: complexity hidden, benefit visible -- key reassurance for this tier.]
 
 ## [7:00-8:30] EXERCISE
 
@@ -193,8 +189,8 @@ CEXAI closes every gap. Automatically. Every time.
 [Tone: genuine.]
 [VISUAL: github.com/GatoaoCubo/cex]
 
-If you felt that gap -- subscribe and hit the bell. Episode 3: 12 pillars. Ten minutes.
-Open-source. Free. github.com/GatoaoCubo/cex -- description. See you in Episode 3.
+If you felt that gap -- subscribe. Episode 3: 12 pillars. Ten minutes. Open-source. Free.
+github.com/GatoaoCubo/cex -- description. See you in Episode 3.
 
 ## Accessibility Notes
 
