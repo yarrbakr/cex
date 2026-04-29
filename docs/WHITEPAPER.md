@@ -1008,6 +1008,29 @@ CREATE                    COMPILE                 VALIDATE
 
 ---
 
+## Companion Annexes
+
+Each annex was produced autonomously by a specialized nucleus, applying its
+sin lens to the whitepaper's claims. Together they form the evidence base,
+competitive context, business case, and implementation reference.
+
+| Annex | Title | Nucleus | Lens | Path |
+|-------|-------|---------|------|------|
+| A | Reproducibility & Evidence | N05 | Gating Wrath | `docs/WHITEPAPER_ANNEX_A_REPRODUCIBILITY.md` |
+| B | Competitive Landscape | N01 | Analytical Envy | `N01_intelligence/P01_knowledge/kc_whitepaper_competitive_landscape.md` |
+| C | Technical Architecture Deep-Dive | N03 | Inventive Pride | `N03_engineering/P08_architecture/ctx_whitepaper_technical_deepdive.md` |
+| D | Practical Solutions to 10 Failure Modes | N03 | Inventive Pride | `N03_engineering/P01_knowledge/kc_whitepaper_practical_solutions.md` |
+| E | Business Case & Adoption | N06 | Strategic Greed | `N06_commercial/P01_knowledge/kc_whitepaper_business_case.md` |
+| F | Glossary | N04 | Knowledge Gluttony | `N04_knowledge/P01_knowledge/kc_whitepaper_glossary.md` |
+| G | FAQ | N04 | Knowledge Gluttony | `N04_knowledge/P01_knowledge/kc_whitepaper_faq.md` |
+
+**Claude CLI as Orchestration Infrastructure**: `N03_engineering/P08_architecture/ctx_whitepaper_claude_cli_infra.md`
+
+These annexes are versioned alongside this whitepaper. Each references specific
+commits, tool paths, and stress test results that can be independently verified.
+
+---
+
 **License**: MIT
 
 **Repository**: [github.com/GatoaoCubo/cex](https://github.com/GatoaoCubo/cex)
