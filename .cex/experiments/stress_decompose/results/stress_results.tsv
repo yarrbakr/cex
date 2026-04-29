@@ -87,3 +87,9 @@ timestamp	task_id	model	mode	F1	F2	F3	F4	F5	F6	F7	F8	structural_score	time_s	not
 2026-04-28 19:45:13	VERIFY-B	gemini-flash-lite	B	1	1	1	1	1	1	1	1	8	31	COMMIT VERIFIED Mode B
 2026-04-28 19:50:31	VERIFY-CODEX-B	codex	B	1	1	1	1	1	1	1	1	8	107	COMMIT VERIFIED Codex Mode B
 2026-04-28 18:35:47	T08	qwen3_14b	B	1	1	1	1	1	1	0	1	4	579	score and evolve
+2026-04-28 18:35:47	T09	qwen3_14b	B	1	1	1	1	0	0	0	0	0	601	FAIL: cross-reference audit
+2026-04-29 14:00:00	W4_codex_pipeline_template	codex(gpt-5.4)	B	1	1	1	1	0	1	1	1	9	45	Mode B via codex exec - stdin; compile=PASS; fm=PASS; 3126B; 10 wikilinks; kind=pipeline_template
+2026-04-29 14:02:00	W4_codex_prompt_template	codex(gpt-5.4)	B	1	1	1	1	0	1	1	1	9	60	Mode B via codex exec - stdin; compile=PASS; fm=PASS; 5001B; 4 wikilinks; kind=prompt_template
+2026-04-29 14:04:00	W4_codex_decision_record	codex(gpt-5.4)	B	1	1	1	1	0	1	1	1	9	30	Mode B via codex exec - stdin; compile=PASS; fm=PASS; 3255B; 3 wikilinks; kind=decision_record
+2026-04-29 14:06:00	W4_codex_api_client	codex(gpt-5.4)	B	1	1	1	1	0	1	1	1	9	30	Mode B via codex exec - stdin; compile=PASS; fm=PASS; 1100B; 2 wikilinks; kind=api_client; title+tags post-fixed by N07
+2026-04-29 14:08:00	W4_codex_landing_page	codex(gpt-5.4)	B	1	1	1	1	0	1	1	1	9	90	Mode B via codex exec - stdin; compile=PASS; fm=PASS; 156648B; 141 wikilinks; kind=landing_page; full HTML generated
