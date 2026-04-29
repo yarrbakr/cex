@@ -1,8 +1,8 @@
 ---
 task: dispatch
-mission: WHITEPAPER_ANNEXES
-wave: COMPLETE
-status: CONSOLIDATED
+mission: INTELLIGENCE_AS_ASSET
+wave: 1
+status: DISPATCHED
 created: 2026-04-29
 related:
   - spec_8f_decompose
@@ -12,47 +12,37 @@ related:
 
 # Task for N07
 
-## Mission: WHITEPAPER_ANNEXES
+## Mission: INTELLIGENCE_AS_ASSET
 
-Full grid dispatch: each nucleus reads docs/WHITEPAPER.md and produces specialized annexes from their vertical lens.
+Propagate the investment/valuation/exchange thesis across N01, N02, N06 nucleus materials.
+9 artifacts total (3 per nucleus).
 
-## Wave 1 (DISPATCHED -- 5 nuclei parallel)
+## Pre-dispatch: Whitepaper Positioning Seeds (N07 direct, DONE)
+
+5 edits to docs/WHITEPAPER.md (commit 8a2a904):
+1. Abstract: "proprietary digital asset that appreciates with every commit"
+2. Section 2.3: git-as-intelligence-ops, JARVIS analogy, private vs OSS brains
+3. Section 7.7: valuation question, M&A angle, AI investing vs spending
+4. Appendix C (N02): "Build your JARVIS" launch messaging hook
+5. Appendix G (N06): Exchange vision, collective cognition marketplace
+
+## Wave 1 (DISPATCHED -- 3 nuclei parallel)
 
 | Nucleus | PID | Deliverable | Target Path | Status |
 |---------|-----|-------------|-------------|--------|
-| N01 | 22108 | Competitive Landscape | N01_intelligence/P01_knowledge/kc_whitepaper_competitive_landscape.md | DONE (dfdd2bd) |
-| N03 | 19912 | Technical Deep-Dive | N03_engineering/P08_architecture/ctx_whitepaper_technical_deepdive.md | DONE (f9bc207) |
-| N04 | 31812 | Glossary + FAQ | N04_knowledge/P01_knowledge/kc_whitepaper_{glossary,faq}.md | DONE (a8d0943) |
-| N05 | 22868 | Reproducibility | docs/WHITEPAPER_ANNEX_A_REPRODUCIBILITY.md | DONE (53c1491) |
-| N06 | 38380 | Business Case | N06_commercial/P01_knowledge/kc_whitepaper_business_case.md | DONE (cf44a82) |
+| N01 | 45972 | Intelligence as Digital Asset KC | N01_intelligence/P01_knowledge/kc_intelligence_as_digital_asset.md | PENDING |
+| N01 | 45972 | Collective Cognition Exchange KC | N01_intelligence/P01_knowledge/kc_collective_cognition_exchange.md | PENDING |
+| N01 | 45972 | AI Investment Thesis KC | N01_intelligence/P01_knowledge/kc_ai_investment_thesis.md | PENDING |
+| N02 | 47864 | Build Your JARVIS Campaign PT | N02_marketing/P03_prompt/p03_pt_build_your_jarvis.md | PENDING |
+| N02 | 47864 | Investment vs Expense Messaging KC | N02_marketing/P01_knowledge/kc_investment_vs_expense_messaging.md | PENDING |
+| N02 | 47864 | Collective Cognition Pitch PT | N02_marketing/P03_prompt/p03_pt_collective_cognition_pitch.md | PENDING |
+| N06 | 64092 | AI Brain Valuation Framework KC | N06_commercial/P01_knowledge/kc_ai_brain_valuation.md | PENDING |
+| N06 | 64092 | Intelligence Exchange Marketplace CM | N06_commercial/P11_feedback/cm_intelligence_exchange.md | PENDING |
+| N06 | 64092 | Invest vs Spend CFO Pitch KC | N06_commercial/P01_knowledge/kc_invest_vs_spend_cfo_pitch.md | PENDING |
 
 Session: s1776965973
 
-## Wave 2 (DISPATCHED)
+## Prior Mission: WHITEPAPER_ANNEXES (CONSOLIDATED)
 
-| Nucleus | PID | Deliverable | Target Path | Status |
-|---------|-----|-------------|-------------|--------|
-| N02 | 60616 | OSS Launch Announcements template v2 | N02_marketing/P03_prompt/p03_pt_oss_launch_announcements.md | DONE (81fa7a4) |
-| N03 | 64628 | Practical Solutions + Claude CLI infra | kc_whitepaper_practical_solutions.md + ctx_whitepaper_claude_cli_infra.md | DONE (6b29baa) |
-
-## Wave 3 (N07 consolidation) -- DONE
-
-1. Read ALL 8 annexes
-2. Planned 1-nucleus-per-appendix restructuring (A-H)
-3. Merged N03's 3 appendices into 1 (Appendix D)
-4. Merged N04's 2 appendices into 1 (Appendix E)
-5. Created NEW Appendix C (N02 Launch & Adoption Messaging)
-6. Created NEW Appendix H (N07 Orchestration Architecture)
-7. Relettered: C->B, D+E+F->D, B+I->E, H->F, G stays G
-8. Quality fixes: sub-functions in Section 3.1, 301/302 footnote, stress test command
-9. Seeded dev-collaboration philosophy in Abstract + Section 7
-
-Result: 1769 lines, 12,660 words, 8 appendices (A-H), all 7 nuclei represented
-
-## Completed (prior sessions)
-
-### Whitepaper v1.0 + v1.1
-- docs/WHITEPAPER.md: 6,712 words, 8 sections + appendices
-- v1.0 commit: 9de6e5e85
-- v1.1 commit: 31d4f3629 (8 stress-test fixes)
-- Stale number fixes: 47f37230e (11 public docs)
+All 3 waves complete. Result: 1806 lines, 8 appendices (A-H), all 7 nuclei represented.
+Commits: dfdd2bd, f9bc207, a8d0943, 53c1491, cf44a82, 81fa7a4, 6b29baa, d3b7f20, fdf9c1f, 8a2a904

@@ -12,19 +12,14 @@ tags:
 - open-source
 skill_count: 10
 command_count: 20
-related:
-- spec_n07_operational_intelligence
-- auto-accept-handoff
-- p01_kc_orchestration_best_practices
-- p08_ac_orchestrator
-- p03_sp_orchestration_nucleus
-- p01_kc_cex_orchestration_architecture
-- bld_examples_skill
-- p12_wf_admin_orchestration
-- n07_output_orchestration_audit
-- p12_wf_orchestration_pipeline
 density_score: 0.99
 updated: '2026-04-22'
+related:
+- spec_opensource_release_v2
+- spec_n07_operational_intelligence
+- p01_kc_orchestration_best_practices
+- component_map_n07
+- kc_orchestration_vocabulary
 skills: Skills are behaviors the system knows how to execute. Some fire automatically (auto-fire) in response to events. Others
   are triggered by the user with a slash command.
 how_skills_differ_from_commands: '| | Skills | Commands |
@@ -191,7 +186,7 @@ command_table: '| Command | Usage | What it does | When to use | Nucleus | Est. 
   | `/status` | `/status` | System health dashboard: processes, signals, quality metrics, PID states | Anytime; especially
   after dispatch | N07 | instant |
 
-  | `/cex-doctor` | `/cex-doctor` or `/cex-doctor --full` | Full diagnostics: builder health (301 builders), ISOs, schema
+  | `/cex-doctor` | `/cex-doctor` or `/cex-doctor --full` | Full diagnostics: builder health (300+ builders), ISOs, schema
   wiring | When something seems broken; before a release gate | N07 | 1-3 min |
 
   | `/consolidate` | `/consolidate` | Post-dispatch: verify deliverables, stop processes, commit results, archive signals
@@ -300,7 +295,7 @@ command_details: '#### `/init`
 
   Two tiers:
 
-  - fast (default): checks ISOs, sub-agents, schema wiring for all 301 builders
+  - fast (default): checks ISOs, sub-agents, schema wiring for all 300+ builders
 
   - full: adds flywheel audit (109 checks across 7 layers), ASCII compliance scan, brand ref scan
 
@@ -400,22 +395,13 @@ related_artifacts: '| Artifact | Relationship | Score |
 
   |----------|-------------|-------|
 
-  | `spec_n07_operational_intelligence` | downstream | 0.36 |
+  | [[spec_opensource_release_v2]] | downstream | 0.39 |
 
-  | `auto-accept-handoff` | downstream | 0.34 |
+  | [[spec_n07_operational_intelligence]] | downstream | 0.35 |
 
-  | `p01_kc_orchestration_best_practices` | sibling | 0.32 |
+  | [[p01_kc_orchestration_best_practices]] | sibling | 0.31 |
 
-  | `p08_ac_orchestrator` | downstream | 0.30 |
+  | [[component_map_n07]] | downstream | 0.30 |
 
-  | `p03_sp_orchestration_nucleus` | downstream | 0.29 |
-
-  | `p01_kc_cex_orchestration_architecture` | sibling | 0.28 |
-
-  | `bld_examples_skill` | downstream | 0.26 |
-
-  | `p12_wf_admin_orchestration` | downstream | 0.26 |
-
-  | `n07_output_orchestration_audit` | downstream | 0.25 |
-
-  | `p12_wf_orchestration_pipeline` | downstream | 0.25 |'
+  | [[kc_orchestration_vocabulary]] | sibling | 0.29 |'
+structural_score: 9
