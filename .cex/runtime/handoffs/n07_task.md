@@ -1,8 +1,8 @@
 ---
 task: dispatch
 mission: CEXAI_INFOPRODUCT
-wave: 1
-status: WAVE_0_COMPLETE
+wave: 4
+status: WAVE_3_COMPLETE
 created: 2026-04-29
 updated: 2026-04-29
 related:
@@ -22,7 +22,7 @@ related:
 **Spec:** _docs/specs/spec_cexai_infoproduct_video_series.md (97 artifacts, 6 waves)
 **Curriculum:** _courses/video_series/curriculum_video_series.md (30 roteiros, Bloom progression)
 **Template:** _courses/video_series/driver/ep01_what_is_cexai.md (231 lines, all 29 others follow)
-**Resume:** Dispatch Wave 1 -- Driver Ep 02-05 (N04 roteiros + N02 storyboards + companion KCs).
+**Resume:** Dispatch Wave 4 -- Mechanic tier roteiros (developer depth, CLI demos).
 
 ## Wave 0: Infrastructure + Hydration (COMPLETE -- 5 artifacts, 1,822 lines)
 
@@ -40,47 +40,58 @@ related:
 - Maximum differentiation episodes: Ep04 (Kinds), Ep07 (Git=Intelligence), Ep08 (Exchange), Ep02 (8F)
 - Counter-positioning: "A second brain is notes. An AI brain is infrastructure."
 
-## Wave 1: Driver Tier Ep 02-05 (NEXT -- 20 artifacts)
+## Wave 1+2: Driver Tier (COMPLETE -- 20 artifacts, ~6,000 lines)
+
+| # | Deliverable | Path | Lines | Status |
+|---|-------------|------|------:|--------|
+| 1 | Ep 01 roteiro (template) | _courses/video_series/driver/ep01_what_is_cexai.md | 231 | DONE |
+| 2 | Ep 02 roteiro | _courses/video_series/driver/ep02_8f_pipeline.md | ~220 | DONE |
+| 3 | Ep 03 roteiro | _courses/video_series/driver/ep03_twelve_pillars.md | ~234 | DONE |
+| 4 | Ep 04 roteiro | _courses/video_series/driver/ep04_kinds.md | ~304 | DONE |
+| 5 | Ep 05 roteiro | _courses/video_series/driver/ep05_nuclei.md | ~235 | DONE |
+| 6 | Ep 06 roteiro | _courses/video_series/driver/ep06_cli_tools.md | ~267 | DONE |
+| 7 | Ep 07 roteiro | _courses/video_series/driver/ep07_git_intelligence.md | ~325 | DONE |
+| 8 | Ep 08 roteiro | _courses/video_series/driver/ep08_exchange.md | ~327 | DONE |
+| 9 | Ep 09 roteiro | _courses/video_series/driver/ep09_multi_runtime.md | ~284 | DONE |
+| 10 | Ep 10 roteiro | _courses/video_series/driver/ep10_build_jarvis.md | ~337 | DONE |
+| 11-20 | 10 companion KCs | _courses/video_series/companion_kc/kc_ep{01-10}_*.md | ~1,500 | DONE |
+
+Commits: a5dfea3 (W0), 6c17f8f (W1 ep02-05 + KCs), da73ca2 (W2 ep06-10), 9b58ff0 (W2 KCs + refinements)
+
+## Wave 3: Storyboards + YouTube Copy + Interviews (COMPLETE -- 30 artifacts, ~2,850 lines)
+
+Commits: 90ede66 (W3 storyboards+youtube), 00ea7c8 (W3b interviews)
+
+## Wave 4: Mechanic Tier Ep 01-10 (NEXT -- 20 artifacts)
 
 | # | Deliverable | Nucleus | Kind | Seed |
 |---|-------------|---------|------|------|
-| 1-4 | Ep 02-05 roteiros | N04 | course_module (video_10min) | existing PT-BR courses |
-| 5-8 | Ep 02-05 companion KCs | N04 | knowledge_card | whitepaper sections |
-| 9-12 | Ep 02-05 storyboards | N02 | diagram | roteiro visual cues |
-| 13-16 | Ep 02-05 YouTube copy | N02 | prompt_template | episode hooks |
-| 17-20 | Internal repo audit (seed data) | N07 | -- | 31,000+ lines mapped |
+| 1-10 | Ep 01-10 storyboards | N02 | diagram | roteiro [VISUAL:] cues |
+| 11-20 | Ep 01-10 YouTube copy | N02 | prompt_template | episode hooks + titles |
 
-## Mission: INTELLIGENCE_AS_ASSET
+## Wave 4: Mechanic Tier Ep 01-10 (20 artifacts)
+
+| # | Deliverable | Nucleus | Kind | Seed |
+|---|-------------|---------|------|------|
+| 1-10 | Ep 01-10 mechanic roteiros | N04 | course_module (video_10min) | driver roteiros + CLI examples |
+| 11-20 | Ep 01-10 CLI demo scripts | N03 | diagram | real terminal transcripts |
+
+## Wave 5: Architect Tier Ep 01-10 (20 artifacts)
+
+| # | Deliverable | Nucleus | Kind | Seed |
+|---|-------------|---------|------|------|
+| 1-10 | Ep 01-10 architect roteiros | N04 | course_module (video_10min) | driver+mechanic + ROI angles |
+| 11-20 | Competitive positioning per concept | N01 | knowledge_card | existing N01 research |
+
+## Wave 6: Media Pipeline (batch)
+
+Batch produce all 30 roteiros via cex_media_produce.py -> audio + slides.
+
+## Mission: INTELLIGENCE_AS_ASSET (CONSOLIDATED)
 
 Propagate the investment/valuation/exchange thesis across N01, N02, N06 nucleus materials.
-9 artifacts total (3 per nucleus).
-
-## Pre-dispatch: Whitepaper Positioning Seeds (N07 direct, DONE)
-
-5 edits to docs/WHITEPAPER.md (commit 8a2a904):
-1. Abstract: "proprietary digital asset that appreciates with every commit"
-2. Section 2.3: git-as-intelligence-ops, JARVIS analogy, private vs OSS brains
-3. Section 7.7: valuation question, M&A angle, AI investing vs spending
-4. Appendix C (N02): "Build your JARVIS" launch messaging hook
-5. Appendix G (N06): Exchange vision, collective cognition marketplace
-
-## Wave 1 (CONSOLIDATED -- 3 nuclei, 8 artifacts, 2,046 lines)
-
-| Nucleus | Deliverable | Actual Path | Lines | Status |
-|---------|-------------|-------------|------:|--------|
-| N01 | Intelligence as Digital Asset KC | N01_intelligence/P01_knowledge/kc_intelligence_as_digital_asset.md | 134 | DONE |
-| N01 | Collective Cognition Exchange KC | N01_intelligence/P01_knowledge/kc_collective_cognition_exchange.md | 129 | DONE |
-| N01 | AI Investment Thesis KC | N01_intelligence/P01_knowledge/kc_ai_investment_thesis.md | 138 | DONE |
-| N02 | Build Your JARVIS Campaign PT | N02_marketing/P03_prompt/p03_pt_build_your_jarvis_campaign.md | 352 | DONE |
-| N02 | Intelligence as Asset Thesis KC | N02_marketing/P01_knowledge/p01_kc_intelligence_as_asset_thesis.md | 293 | DONE |
-| N06 | Intelligence as Asset KC | N06_commercial/P01_knowledge/kc_intelligence_as_asset.md | 273 | DONE |
-| N06 | Exchange Marketplace CM | N06_commercial/P11_feedback/p11_cm_exchange_marketplace.md | 329 | DONE |
-| N06 | Investor Pitch Deck (BONUS) | N06_commercial/P05_output/pitch_deck_intelligence_as_asset.md | 398 | DONE |
-
-Commits: 2957e0b (N01+N02), 8ead388 (N06+bonus). Pushed to public: 8ead388.
-All processes killed (12 total). All artifacts quality 9.0.
+8 artifacts total. Commits: 2957e0b (N01+N02), 8ead388 (N06+bonus).
 
 ## Prior Mission: WHITEPAPER_ANNEXES (CONSOLIDATED)
 
 All 3 waves complete. Result: 1806 lines, 8 appendices (A-H), all 7 nuclei represented.
-Commits: dfdd2bd, f9bc207, a8d0943, 53c1491, cf44a82, 81fa7a4, 6b29baa, d3b7f20, fdf9c1f, 8a2a904
