@@ -81,17 +81,17 @@ related:
 
 ## Overview
 
-Ep05 Architect. Audience: CTOs. Prerequisite: Ep04. Frames the 7-nucleus system
-as organizational architecture: bounded contexts, federated governance, explicit
-RACI. Thesis: Conway's Law applies to AI cognition.
+Ep05 Architect. CTOs. Prerequisite: Ep04. Thesis: Conway's Law applies to AI
+cognition. 7-nucleus system as org architecture: bounded contexts, federated
+governance, RACI.
 
 ## [0:00-0:30] HOOK
 
 [VISUAL: "Your AI team has no org chart. Your AI agents shouldn't either."]
 
-Every CTO who built microservices made one foundational decision: boundaries
-before scale. One service does not own the database, UI, billing, and logs.
-Your AI stack has no boundaries. One model, every domain. Architecture problem.
+Every CTO who built microservices chose boundaries before scale. One service
+does not own the database, UI, billing, and logs. Your AI stack: no boundaries,
+one model, every domain. Architecture problem.
 
 ## [0:30-1:30] PROBLEM -- Monolithic AI in Org Terms
 
@@ -99,21 +99,16 @@ Your AI stack has no boundaries. One model, every domain. Architecture problem.
 
 Three microservice antipatterns in AI:
 
-**1. No bounded context.** One model writes research and marketing copy. Correct.
-Bloodless. Converts no one.
+**1. No bounded context.** One model writes research and copy. Correct. Converts no one.
 
 **2. No adversarial review.** The model that designed the architecture approves it.
-Confirmation bias is structural.
 
-**3. No accountability.** When quality degrades, which team failed? No owner.
-No gate. No postmortem. Conway's Law does not stop at the org chart edge.
+**3. No accountability.** When quality degrades, which team failed? No owner, gate, postmortem. Conway's Law does not stop at the org chart edge.
 
 ## [1:30-3:00] CONCEPT -- Nucleus Architecture
 
-[VISUAL: 7 bounded boxes with typed handoff arrows.]
-
-7 specialized agents. Explicit domain ownership. RACI as hard dispatch contract.
-Sin lenses: optimization functions, not personality traits.
+7 specialized agents. RACI as hard dispatch contract. Sin lenses: optimization
+functions, not personality traits.
 
 | Nucleus | Domain | Sin Lens | Contract |
 |---------|--------|----------|----------|
@@ -125,12 +120,10 @@ Sin lenses: optimization functions, not personality traits.
 | N06 | Pricing | Strategic Greed | Every asset monetized |
 | N07 | Dispatch | Orchestrating Sloth | Delegates; never builds |
 
-N05 produces a binary: ship or block. Enforced in identity files and eval gates,
+N05 produces a binary: ship or block. Enforced in identity files + eval gates,
 not prompts. Linter vs release manager.
 
 ## [3:00-5:00] DEMO -- RACI Matrix
-
-[VISUAL: RACI matrix + prohibitions.]
 
 | Action | R | A | Constraint |
 |--------|---|---|------------|
@@ -140,58 +133,53 @@ not prompts. Linter vs release manager.
 | Dispatch wave | N07 | N07 | Nuclei never self-spawn |
 | Pricing | N06 | N07 | N06 requires N01 input |
 
-N07 never builds. N03 never self-scores. N05 never negotiates. N01 always
-produces 2+ alternatives. N06 never prices without N01 input.
-
 Enforced at routing time. Dispatch rejects misrouted calls before LLM fires.
 
 ## [5:00-7:00] DEEP DIVE -- Conway's Law for AI
 
-[VISUAL: "Organizations which design systems produce designs copying their
-communication structures. -- Melvin Conway, 1967"]
+[VISUAL: Conway, 1967: "Organizations produce designs copying their communication
+structures."]
 
-Monolithic AI -> monolithic output averaged across all domains. Response:
-federated governance. Three structural principles:
+Monolithic AI -> monolithic output averaged across domains. Response: federated
+governance.
 
-**1. Bounded context per nucleus.** N01 is a better researcher because identity,
-memory, vocabulary, and eval gates enforce research discipline. The boundary holds
+**1. Bounded context.** N01 is a better researcher because identity, memory,
+vocabulary, and eval gates all enforce research discipline. Boundary holds
 specialization. A longer prompt cannot replicate this.
 
-**2. Typed handoff contracts.** N01 delivers a `knowledge_card` to N02. Schema
-enforces what N02 receives -- a typed artifact, not raw markdown. API contract
-for AI cognition.
+**2. Typed handoffs.** N01 delivers `knowledge_card` to N02. Schema enforces
+what N02 receives -- typed artifact, not raw markdown.
 
-**3. Adversarial review as topology.** The `consensus` crew assigns the same task
-to multiple nuclei independently. They vote. Divergence above 0.3 blocks
-publication. You architect for adversarial review -- you do not ask for it.
+**3. Adversarial topology.** `consensus` crew assigns the same task to multiple
+nuclei. They vote. Divergence above 0.3 blocks publication. Architected in,
+not asked for.
 
 ## [7:00-8:30] EXERCISE -- Map Your AI Workflows
 
 [VISUAL: "Map your AI workflows to 7 domains. Where are the overlaps?"]
 
-Open your last three AI workflows. Assign each to a nucleus:
+Assign each of your last three AI workflows to a nucleus:
 
-- Competitor analysis -> N01. Stops at 3 sources if misrouted.
-- Product copy -> N02. Reads like a spec if N03 writes it.
-- Artifact build -> N03. Fragile if N07 touches it.
-- Knowledge synthesis -> N04. Shallow without RAG gates.
-- Quality check -> N05. Gate drifts if N07 reviews too.
-- Pricing -> N06. Invented if N01 research skipped.
-- Coordination -> N07. Breaks if orchestrator also builds.
+| Task | Nucleus | Failure if misrouted |
+|------|---------|----------------------|
+| Competitor analysis | N01 | Stops at 3 sources |
+| Product copy | N02 | Reads like a spec |
+| Artifact build | N03 | Fragile if N07 touches it |
+| Knowledge synthesis | N04 | Shallow, no RAG |
+| Quality check | N05 | Gate drifts |
+| Pricing | N06 | Invented without N01 |
+| Coordination | N07 | Breaks if it also builds |
 
-Where is one agent doing two nuclei's jobs -- averaging both contracts into
-mediocre output? Write the three highest-overlap points.
+Where is one agent doing two nuclei's jobs? Write the three highest-overlap points.
+Those are your decomposition targets. [3-second pause.]
 
-[Speaker note: 3-second pause.]
+## [8:30-9:30] RECAP
 
-## [8:30-9:30] RECAP -- 3 Executive Bullets
-
-**1. Conway's Law applies to AI.** Monolithic AI produces monolithic output.
-Nucleus architecture enforces federated governance: 7 bounded contexts, RACI,
-typed handoffs.
+**1. Conway's Law applies to AI.** Monolithic AI -> monolithic output. Nucleus
+architecture enforces federated governance: 7 bounded contexts, RACI, typed handoffs.
 
 **2. Sin lenses are optimization contracts.** N05 Gating Wrath: gate does not
-negotiate -- by design. Structural, not prompt-level.
+negotiate by design. Structural, not prompt-level.
 
 **3. Overlap is technical debt.** One agent, two domains = two contracts averaged
 into mediocre output. Decompose the overlap.
@@ -201,9 +189,7 @@ into mediocre output. Decompose the overlap.
 [VISUAL: github.com/GatoaoCubo/cex]
 
 RACI matrix, nucleus definitions, dispatch layer -- in the repository. MIT license.
-Assessment graded. Link in description.
-
-Episode 6: 150+ CLI tools. One command routes to the entire architecture.
+Assessment graded. Link in description. Ep06: 150+ CLI tools.
 
 ## Accessibility Notes
 
@@ -211,7 +197,6 @@ Episode 6: 150+ CLI tools. One command routes to the entire architecture.
 - Closed captions required (WCAG 1.2.2)
 - No color-only signals -- text + shape (WCAG 1.4.1)
 - Keyboard navigation for assessments (WCAG 2.1.1)
-- Speaker notes: production-only
 
 ## Evaluation (Kirkpatrick)
 
@@ -220,7 +205,7 @@ Episode 6: 150+ CLI tools. One command routes to the entire architecture.
 | L1 | 3-question in-player survey | End of video |
 | L2 | Assessment items a01-a04 | Immediately after |
 | L3 | "Decomposed a monolithic AI workflow?" check-in | 14 days |
-| L4 | CTO-reported output quality delta after nucleus routing | 90-day close |
+| L4 | CTO-reported quality delta after nucleus routing | 90-day close |
 
 ## Related Artifacts
 

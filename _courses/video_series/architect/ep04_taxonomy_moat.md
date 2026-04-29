@@ -73,85 +73,82 @@ related:
 
 ## Overview
 
-Ep 4, Architect Series. CTOs evaluating build vs buy. Argument: 301 kinds x 12
-ISOs = 3,612-file specification no competitor has replicated. That is the moat.
+Ep4, Architect Series. CTOs evaluating build vs buy. 301 kinds x 12 ISOs = 3,612
+files no competitor has replicated. That is the moat.
 
 ## [0:00-0:30] HOOK
 
-[VISUAL: "301 types. That's not a feature list. That's a moat." Hold 3s.]
+[VISUAL: "301 types. That's not a feature list. That's a moat."]
 
-You have evaluated AI platforms. One shared flaw: untyped output. An analysis is
-a file. An agent is a config. No schema. No registry. No governance.
+You have evaluated AI platforms. One shared flaw: untyped output.
+An analysis is a file. An agent is a config. No schema. No governance.
 
-[VISUAL: Competitor star counts. Then: "Formally defined artifact kinds: 0"]
+[VISUAL: Competitor star counts -> "Formally defined artifact kinds: 0"]
 
-Stars are not schemas. Popularity is not a type system.
+Stars are not schemas.
 
 ## [0:30-1:30] PROBLEM -- The Ungovernable Output Stack
 
-**Ungovernable.** No type = no schema, no gate. At 1,000 outputs x 10 engineers:
+**Ungovernable.** No type = no schema, no gate. 1,000 outputs x 10 engineers:
 1,000 implicit contracts, none machine-readable.
 
 **Unsearchable.** `knowledge_card[domain=competitive]` retrieves in milliseconds.
-`final_v3_REVISED.docx` retrieves by grep -- maybe. Typed retrieval is deterministic.
+`final_v3.docx` retrieves by grep -- maybe. Typed retrieval is deterministic.
 
 **Unvaluable.** Salesforce built $280B partly on the object model -- Account, Lead,
-Opportunity each typed. The schema is what makes CRM data composable and acquirable.
-Untyped AI output has no such surface.
+Opportunity each typed with API surface. Untyped AI output has no equivalent surface.
 
-[VISUAL: Balance sheet. Left: "AI outputs produced." Right: "Knowledge value: $0"]
+[VISUAL: "AI outputs produced" vs "Knowledge value: $0"]
 
 ## [1:30-3:00] CONCEPT -- Three Moat Patterns
 
-**Pattern 1: Salesforce Object Model.** Salesforce won on schema, not UI. 10,000
-AppExchange partners built against one contract. CEXAI kinds apply this pattern to
-AI output: `knowledge_card`, `agent`, `quality_gate` -- typed objects, integrable
-via kinds_meta.json as the AppExchange contract.
+**Pattern 1: Salesforce Object Model.** Won on schema, not UI. 10,000 AppExchange
+partners built against one contract. CEXAI applies this to AI output: `knowledge_card`,
+`agent`, `quality_gate` -- typed objects integrable via kinds_meta.json.
 
-**Pattern 2: API Schema Registry.** Stripe's moat is schema stability -- `charge`
-guarantees `amount`, `currency`, `status` across a decade. `kinds_meta.json` is
-CEXAI's registry: 301 contracts with `max_bytes`, `depends_on`, `llm_function`,
-`boundary`. Any tool reading it builds integrations without touching source code.
+**Pattern 2: API Schema Registry.** Stripe's moat: `charge` guarantees `amount`,
+`currency`, `status` across a decade. `kinds_meta.json` is CEXAI's registry: 301
+contracts with `max_bytes`, `depends_on`, `llm_function`, `boundary`. Any tool reading
+it builds integrations without touching source.
 
-**Pattern 3: Network Effects in a Type System.** Types compound via `depends_on`.
-Add `crew_template`: it connects to `role_assignment`, `team_charter`, `agent`.
-Each node added increases connectivity of all others. Combinatorial leverage.
+**Pattern 3: Network Effects.** Types compound via `depends_on`. Add `crew_template`:
+connects to `role_assignment`, `team_charter`, `agent`. Each node added increases
+connectivity of all others. Combinatorial leverage, not viral growth.
 
 ## [3:00-5:00] DEMO -- The Moat in Numbers
 
 ```
 $ python _tools/cex_taxonomy_scout.py --stats
-Kinds: 301  stable: 289  draft: 4  deprecated: 8
-ISOs per kind: 12  Total builder files: 3,612  Pillars: 12/12
+Kinds: 301  stable: 289  ISOs/kind: 12  Total files: 3,612
 ```
 
 [VISUAL: "3,612" large type. Hold 3 seconds.]
 
-**Kind composition via `depends_on` (governed agent pipeline):**
+**Kind composition (`depends_on` graph):**
 ```
 knowledge_card(P01) -> system_prompt(P03) -> agent(P02)
 quality_gate(P11) <----------------------------------+
 ```
-Every arrow is a declared edge in kinds_meta.json, enforced by cex_hygiene.py.
+Every arrow declared in kinds_meta.json, enforced by cex_hygiene.py at save time.
 
-**Builder ISO structure:** `archetypes/builders/knowledge-card-builder/` -- 12 ISOs
-mapping F1 (schema), F2 (persona), F6 (template), F7 (gates), F8 (orchestration).
-12 files per kind x 301 = 3,612. That is the moat surface.
+**Builder ISO structure:** `archetypes/builders/{kind}-builder/` -- 12 ISOs covering
+F1 (schema), F2 (persona), F6 (template), F7 (gates), F8 (orchestration).
+12 x 301 = 3,612. That is the moat surface.
 
 ## [5:00-7:00] DEEP DIVE -- Why Replication Fails
 
 Four sequential layers, each requiring the previous:
 
-| Layer | Work | Cost |
-|-------|------|------|
-| Domain modeling | 12 non-overlapping pillar domains, 301 boundaries | Months |
-| Schema stability | Required fields, size contracts, ID patterns, boundary defs | Months |
-| Builder ISO authoring | 3,612 spec files: build + validate + orchestrate | Years |
-| Governance tooling | cex_doctor/hygiene/index/score rebuilt from scratch | Quarters |
+| Layer | Cost |
+|-------|------|
+| Domain modeling (12 pillars, 301 boundaries) | Months |
+| Schema stability (fields, size contracts, ID patterns) | Months |
+| Builder ISO authoring (3,612 files) | Years |
+| Governance tooling (doctor/hygiene/index/score) | Quarters |
 
-A competitor copies kinds_meta.json in an afternoon. They cannot copy 3,612 ISOs,
-peer review history, gate calibration, and toolchain trust across 207 builders.
-Open-source does not reduce the moat -- it makes adoption lag visible.
+Competitors copy kinds_meta.json in an afternoon. They cannot copy 3,612 ISOs,
+peer review history, gate calibration, toolchain trust. Open-source makes the
+adoption lag visible -- it does not reduce the moat.
 
 ## [7:00-8:30] EXERCISE -- The Moat Audit
 
@@ -173,14 +170,14 @@ Most CTO viewers score 0-2. The score IS the adoption argument.
 
 ## [8:30-9:30] RECAP
 
-**1. Untyped AI output has no balance sheet value.** Salesforce, Stripe, and Shopify
-won on typed schemas. The kind is that primitive for AI output.
+**1.** Untyped AI output has no balance sheet value. Salesforce, Stripe, Shopify won
+on typed schemas. The kind is that primitive for AI output.
 
-**2. 3,612-file moat.** Four sequential layers: domain modeling -> schema stability
--> ISO authoring -> governance tooling. Open-source makes the lag visible, not smaller.
+**2.** 3,612-file moat. Four layers: domain modeling -> schema stability -> ISO
+authoring -> governance tooling. Open-source makes lag visible, not smaller.
 
-**3. Taxonomy compounds.** Every kind added increases value of existing kinds.
-Adopt early: knowledge compounds. Adopt late: gap widens with every community commit.
+**3.** Taxonomy compounds. Every kind added increases value of all existing kinds.
+Early adoption compounds. Late adoption widens the gap.
 
 ## [9:30-10:00] CTA
 
@@ -194,8 +191,8 @@ autonomous specialists. github.com/GatoaoCubo/cex
 
 ## Accessibility Notes
 
-WCAG 2.2 AA: 4.5:1 contrast (SC 1.4.3), closed captions (1.2.2), no color-only
-signals (1.4.1), screen-reader code labels, keyboard-operable assessments (2.1.1).
+WCAG 2.2 AA: contrast 4.5:1, closed captions, no color-only signals, screen-reader
+code labels, keyboard-operable assessments.
 
 ## Evaluation (Kirkpatrick)
 
