@@ -44,4 +44,4 @@ project so users know where to find the canonical version, report bugs, and get 
 ## Contact
 
 For trademark questions or licensing inquiries beyond MIT:
-**financeiro@gatoaocubo3.com**
+**cexai@gatoaocubo3.com**

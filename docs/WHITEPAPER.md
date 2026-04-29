@@ -1035,7 +1035,7 @@ commits, tool paths, and stress test results that can be independently verified.
 
 **Repository**: [github.com/GatoaoCubo/cex](https://github.com/GatoaoCubo/cex)
 
-**Contact**: financeiro@gatoaocubo3.com
+**Contact**: cexai@gatoaocubo3.com
 
 ---
 

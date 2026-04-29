@@ -16,7 +16,7 @@ at this time -- the repo follows a rolling-release model.
 
 Report via one of these private channels:
 
-1. **Email**: [financeiro@gatoaocubo3.com](mailto:financeiro@gatoaocubo3.com)
+1. **Email**: [cexai@gatoaocubo3.com](mailto:cexai@gatoaocubo3.com)
 2. **GitHub Private Reporting**: use the "Report a vulnerability" button on the
    [Security Advisories](https://github.com/GatoaoCubo/cex/security/advisories) page
 
