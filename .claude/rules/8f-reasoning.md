@@ -149,6 +149,32 @@ Signal: python -c "from _tools.signal_writer import write_signal; write_signal('
 Output: "F8: Saved {path}. Compiled. Committed. Signal sent."
 ```
 
+## Mode A vs Mode B (Execution Modes)
+
+The 8F pipeline runs in two modes, auto-detected from the model tier:
+
+| Mode | Who runs F1-F8 | Model requirement | When |
+|------|---------------|-------------------|------|
+| **Mode A** (monolithic) | Single model runs F1 through F8 | full_8f tier (Opus, Sonnet) | Default for capable models |
+| **Mode B** (decomposed) | Stage 1: Opus/Sonnet (F1-F4), Stage 2: cheap model (F6), Stage 3: tools (F7-F8) | f6_generation tier (Haiku, Gemini Flash) | Auto for cheap models |
+
+### Mode A Flow (default)
+One model executes the entire pipeline: F1 -> F2 -> F3 -> F4 -> F5 -> F6 -> F7 -> F8.
+
+### Mode B Flow (decomposed)
+Stage 1 (THINK): Opus/Sonnet runs F1-F4, writes a prompt_package to .cex/runtime/packages/.
+Stage 2 (GENERATE): Cheap model reads the prompt_package, executes F6 PRODUCE only.
+Stage 3 (VALIDATE): Tools run F7 GOVERN (structural_score) + F8 COLLABORATE (compile + commit + signal).
+
+### Auto-detection
+`cex_router_v2.get_mode(model)` reads `.cex/config/nucleus_models.yaml` tiers section.
+CLI: `python _tools/cex_8f_runner.py "intent" --mode auto --model haiku` (auto-detects Mode B).
+Override: `--mode A` or `--mode B` forces the mode regardless of model.
+
+### prompt_package (Mode B artifact)
+Template: `N00_genesis/P03_prompt/tpl_prompt_package.md`
+Spec: `_docs/specs/spec_8f_decompose.md`
+
 ## Output Format
 
 Every build MUST show the 8F trace:

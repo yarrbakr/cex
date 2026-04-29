@@ -63,7 +63,7 @@ Full list: `python _tools/<tool>.py --help`
 | Tool | Purpose |
 |------|---------|
 | `cex_run.py` | Unified entry: intent -> discover -> plan -> compose prompt |
-| `cex_8f_runner.py` | Full 8F pipeline (--execute, --nucleus, --kind) |
+| `cex_8f_runner.py` | Full 8F pipeline (--execute, --mode A\|B\|auto, --model) |
 | `cex_mission_runner.py` | Autonomous orchestration: waves -> grid -> poll -> gate -> consolidate |
 | `cex_compile.py` | .md -> .yaml compilation (--all) / reverse: --target claude-md,cursorrules,customgpt |
 | `cex_doctor.py` | Builder health check (size, density, frontmatter, wiring) |
@@ -72,6 +72,19 @@ Full list: `python _tools/<tool>.py --help`
 | `cex_score.py` | Peer review scoring (--apply) |
 | `cex_retriever.py` | TF-IDF artifact similarity (full-corpus index) |
 | `cex_flywheel_audit.py` | Doc vs Practice: 109 checks across 7 layers + 7 wires + 7 cascades |
+
+## Model Tiers (8F Execution Modes)
+
+| Tier | Models | 8F Mode | Capabilities |
+|------|--------|---------|-------------|
+| `full_8f` | Opus, Sonnet | Mode A (monolithic) | F1-F8 autonomous |
+| `f6_generation` | Haiku, Gemini Flash | Mode B (decomposed) | F6 only (needs prompt_package) |
+| `preflight_aux` | Gemini Pro, Codex | N/A | Read-only: web_fetch, code_scan |
+| `local_f6` | Ollama fine-tuned | Mode B | F6 from trained patterns (DEFERRED) |
+| `unsupported` | Ollama raw, Codex grid | N/A | BLOCKED (zero deliverables in STRESS_TEST) |
+
+Config: `.cex/config/nucleus_models.yaml` (tiers section).
+Routing: `_tools/cex_router_v2.py` (get_mode, get_tier).
 
 ## Related Artifacts
 

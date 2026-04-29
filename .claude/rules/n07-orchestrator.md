@@ -382,6 +382,16 @@ bash _spawn/dispatch.sh stop --dry-run    # preview what would die
 
 > **Preflight**: `cex_preflight.py` runs 3 phases — Phase 0: MCP gather (N07 only, external context via fetch/github/markitdown); Phase 1: local TF-IDF; Phase 2: Haiku reranking. Reduces token burn ~70%. Security: `.claude/nucleus-settings/n07.json` enforces GitHub read-only.
 
+### 8F Mode by Tier
+
+When dispatching to non-full_8f models (Haiku, Gemini Flash, Ollama), N07 should:
+1. Pre-compile prompt_packages via `cex_8f_runner.py "intent" --mode B --dry-run` (Stage 1 only)
+2. Dispatch the cheap model with `--prompt-package .cex/runtime/packages/pp_*.md`
+3. Let Stage 3 (tools) handle validation + commit
+
+This avoids sending cheap models into full 8F reasoning they cannot execute.
+Auto-detection: `--mode auto` with `--model haiku` resolves to Mode B automatically.
+
 ## Related Artifacts
 
 | Artifact | Relationship | Score |
