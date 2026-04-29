@@ -5,29 +5,50 @@ pillar: P10
 llm_function: INJECT
 purpose: Accumulated production experience for parser artifact generation
 memory_scope: project
-observation_types: [user, feedback, project, reference]
+observation_types:
+- user
+- feedback
+- project
+- reference
 quality: 9.2
-title: "Memory Parser"
-version: "1.0.0"
+title: Memory Parser
+version: 1.0.0
 author: n03_builder
-tags: [parser, builder, examples]
-tldr: "Golden and anti-examples for parser construction, demonstrating ideal structure and common pitfalls."
-domain: "parser construction"
-created: "2026-04-07"
-updated: "2026-04-07"
-8f: "F3_inject"
-keywords: [parser construction, memory parser, parser, builder, examples, summary
-parsers, context
-parsers, impact
-parsers, reproducibility
-for, fallback patterns]
-density_score: 0.90
+tags:
+- parser
+- builder
+- examples
+tldr: Golden and anti-examples for parser construction, demonstrating ideal structure
+  and common pitfalls.
+domain: parser construction
+created: '2026-04-07'
+updated: '2026-04-29'
+8f: F3_inject
+keywords:
+- parser construction
+- memory parser
+- parser
+- builder
+- examples
+- summary parsers
+- context parsers
+- impact parsers
+- reproducibility for
+- fallback patterns
+density_score: 0.9
 related:
-  - parser-builder
-  - bld_knowledge_card_parser
-  - n00_parser_manifest
-  - p03_ins_parser
-  - bld_architecture_parser
+- parser-builder
+- bld_knowledge_card_parser
+- n00_parser_manifest
+- p03_ins_parser
+- bld_architecture_parser
+confidence: 0.6
+observation_count: 3
+avg_confidence: 0.55
+observation: 'F3b inline: entity refs in C:\Users\CEX\Documents\GitHub\cex\.cex\experiments\stress_toolchain\artifacts\pa_stress_sample.md'
+pattern: entity-bearing artifact
+evidence: ''
+outcome: SUCCESS
 ---
 # Memory: parser-builder
 ## Summary
@@ -90,3 +111,28 @@ python _tools/cex_score.py --apply bld-memory-parser.md
 | [[n00_parser_manifest]] | upstream | 0.39 |
 | [[p03_ins_parser]] | upstream | 0.39 |
 | [[bld_architecture_parser]] | upstream | 0.39 |
+
+
+## Observation ({timestamp})
+- **Type**: {obs_type}
+- **Confidence**: {confidence:.2f}
+- **Outcome**: {outcome}
+- **Session**: {session_id or 'N/A'}
+
+**Observation**: {observation}
+
+**Pattern**: {pattern}
+
+**Evidence**: {evidence}
+
+## Observation ({timestamp})
+- **Type**: {obs_type}
+- **Confidence**: {confidence:.2f}
+- **Outcome**: {outcome}
+- **Session**: {session_id or 'N/A'}
+
+**Observation**: {observation}
+
+**Pattern**: {pattern}
+
+**Evidence**: {evidence}

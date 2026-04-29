@@ -1529,10 +1529,21 @@ domains:
     title: Agents.md Project-Root Manifest
     feeds_kinds: []
     origin: ''
+  kc_aggregate_root:
+    path: P01_knowledge\library\kind\kc_aggregate_root.md
+    title: ''
+    feeds_kinds: []
+    origin: ''
   kc_ai_rmf_profile:
     path: P01_knowledge\library\kind\kc_ai_rmf_profile.md
     title: AI RMF Profile
     feeds_kinds: []
+    origin: ''
+  p01_kc_alert_rule:
+    path: P01_knowledge\library\kind\kc_alert_rule.md
+    title: Alert Rule -- Deep Knowledge for alert_rule
+    feeds_kinds:
+    - alert_rule
     origin: ''
   kc_analyst_briefing:
     path: P01_knowledge\library\kind\kc_analyst_briefing.md
@@ -1568,11 +1579,22 @@ domains:
     title: Immutable Audit Log Configuration for SOC2 Type II Compliance
     feeds_kinds: []
     origin: ''
+  p01_kc_autoresearch:
+    path: P01_knowledge\library\kind\kc_autoresearch.md
+    title: Autoresearch -- Autonomous Experiment Loop for Artifact Evolution
+    feeds_kinds: []
+    origin: ''
   p01_kc_axiom:
     path: P01_knowledge\library\kind\kc_axiom.md
     title: Axiom — Deep Knowledge for axiom
     feeds_kinds:
     - axiom
+    origin: ''
+  p01_kc_backpressure_policy:
+    path: P01_knowledge\library\kind\kc_backpressure_policy.md
+    title: Backpressure Policy -- Deep Knowledge for backpressure_policy
+    feeds_kinds:
+    - backpressure_policy
     origin: ''
   p01_kc_batch_config:
     path: P01_knowledge\library\kind\kc_batch_config.md
@@ -1602,6 +1624,12 @@ domains:
     feeds_kinds:
     - boot_config
     origin: ''
+  p01_kc_bounded_context:
+    path: P01_knowledge\library\kind\kc_bounded_context.md
+    title: Bounded Context -- Deep Knowledge for bounded_context
+    feeds_kinds:
+    - bounded_context
+    origin: ''
   p01_kc_browser_tool:
     path: P01_knowledge\library\kind\kc_browser_tool.md
     title: Browser Tool — Deep Knowledge for browser_tool
@@ -1617,6 +1645,11 @@ domains:
   kc_c2pa_manifest:
     path: P01_knowledge\library\kind\kc_c2pa_manifest.md
     title: C2PA 2.3 Content Credential Manifest
+    feeds_kinds: []
+    origin: ''
+  kc_canary_config:
+    path: P01_knowledge\library\kind\kc_canary_config.md
+    title: 'Canary Config: Progressive Traffic Rollout Strategy'
     feeds_kinds: []
     origin: ''
   p08_kc_capability_registry:
@@ -1656,6 +1689,12 @@ domains:
     path: P01_knowledge\library\kind\kc_churn_prevention_playbook.md
     title: Churn Prevention Playbook
     feeds_kinds: []
+    origin: ''
+  p01_kc_circuit_breaker:
+    path: P01_knowledge\library\kind\kc_circuit_breaker.md
+    title: Circuit Breaker -- Deep Knowledge for circuit_breaker
+    feeds_kinds:
+    - circuit_breaker
     origin: ''
   p01_kc_citation:
     path: P01_knowledge\library\kind\kc_citation.md
@@ -1733,6 +1772,11 @@ domains:
     title: Consolidation Policy
     feeds_kinds: []
     origin: ''
+  kc_constitutional_rule:
+    path: P01_knowledge\library\kind\kc_constitutional_rule.md
+    title: ''
+    feeds_kinds: []
+    origin: ''
   p01_kc_constraint_spec:
     path: P01_knowledge\library\kind\kc_constraint_spec.md
     title: Constraint Spec — Deep Knowledge for constraint_spec
@@ -1755,6 +1799,16 @@ domains:
     title: Context Doc — Deep Knowledge for context_doc
     feeds_kinds:
     - context_doc
+    origin: ''
+  kc_context_file:
+    path: P01_knowledge\library\kind\kc_context_file.md
+    title: context_file -- Workspace Instruction Auto-Injection
+    feeds_kinds: []
+    origin: ''
+  kc_context_map:
+    path: P01_knowledge\library\kind\kc_context_map.md
+    title: Knowledge Card -- Context Map
+    feeds_kinds: []
     origin: ''
   p01_kc_context_window_config:
     path: P01_knowledge\library\kind\kc_context_window_config.md
@@ -1783,9 +1837,24 @@ domains:
     title: Crew Template
     feeds_kinds: []
     origin: ''
-  kc_customer_segment:
+  p01_kc_cross_reference:
+    path: P01_knowledge\library\kind\kc_cross_reference.md
+    title: Cross-Reference Wiring -- Knowledge Graph Edges for Artifact Compounding
+    feeds_kinds: []
+    origin: ''
+  kc_curation_nudge:
+    path: P01_knowledge\library\kind\kc_curation_nudge.md
+    title: 'KC: Curation Nudge'
+    feeds_kinds: []
+    origin: ''
+  kc_curriculum_config:
+    path: P01_knowledge\library\kind\kc_curriculum_config.md
+    title: Curriculum Config -- Training Data Ordering and Adaptive Pacing
+    feeds_kinds: []
+    origin: ''
+  p01_kc_customer_segment:
     path: P01_knowledge\library\kind\kc_customer_segment.md
-    title: Customer Segment Definition
+    title: 'Customer Segment: ICP Targeting and Cohort Definition'
     feeds_kinds: []
     origin: ''
   p01_kc_daemon:
@@ -1799,6 +1868,12 @@ domains:
     title: DAG — Deep Knowledge for dag
     feeds_kinds:
     - dag
+    origin: ''
+  p01_kc_data_contract:
+    path: P01_knowledge\library\kind\kc_data_contract.md
+    title: Data Contract -- Deep Knowledge for data_contract
+    feeds_kinds:
+    - data_contract
     origin: ''
   p09_kc_data_residency:
     path: P01_knowledge\library\kind\kc_data_residency.md
@@ -1822,11 +1897,21 @@ domains:
     feeds_kinds:
     - decision_record
     origin: ''
+  kc_deployment_manifest:
+    path: P01_knowledge\library\kind\kc_deployment_manifest.md
+    title: ''
+    feeds_kinds: []
+    origin: ''
   p01_kc_diagram:
     path: P01_knowledge\library\kind\kc_diagram.md
     title: Diagram — Deep Knowledge for diagram
     feeds_kinds:
     - diagram
+    origin: ''
+  kc_diff_strategy:
+    path: P01_knowledge\library\kind\kc_diff_strategy.md
+    title: 'Diff Strategy: Change Application and Matching Algorithm'
+    feeds_kinds: []
     origin: ''
   kc_discovery_questions:
     path: P01_knowledge\library\kind\kc_discovery_questions.md
@@ -1839,11 +1924,34 @@ domains:
     feeds_kinds:
     - dispatch_rule
     origin: ''
+  kc_distillation_config:
+    path: P01_knowledge\library\kind\kc_distillation_config.md
+    title: Distillation Config -- Teacher-Student Knowledge Transfer
+    feeds_kinds: []
+    origin: ''
   p01_kc_document_loader:
     path: P01_knowledge\library\kind\kc_document_loader.md
     title: Document Loader — Deep Knowledge for document_loader
     feeds_kinds:
     - document_loader
+    origin: ''
+  p01_kc_domain_event:
+    path: P01_knowledge\library\kind\kc_domain_event.md
+    title: Domain Event -- Deep Knowledge for domain_event
+    feeds_kinds:
+    - domain_event
+    origin: ''
+  p01_kc_domain_vocabulary:
+    path: P01_knowledge\library\kind\kc_domain_vocabulary.md
+    title: Domain Vocabulary -- Deep Knowledge for domain_vocabulary
+    feeds_kinds:
+    - domain_vocabulary
+    origin: ''
+  p01_kc_drift_detector:
+    path: P01_knowledge\library\kind\kc_drift_detector.md
+    title: Drift Detector -- Deep Knowledge for drift_detector
+    feeds_kinds:
+    - drift_detector
     origin: ''
   kc_dual_loop_architecture:
     path: P01_knowledge\library\kind\kc_dual_loop_architecture.md
@@ -1866,6 +1974,11 @@ domains:
     title: Edit Format Specification
     feeds_kinds: []
     origin: ''
+  p01_kc_edtech_vertical:
+    path: P01_knowledge\library\kind\kc_edtech_vertical.md
+    title: 'EdTech Vertical: LMS Integration, Compliance, and Learning Analytics'
+    feeds_kinds: []
+    origin: ''
   p01_kc_effort_profile:
     path: P01_knowledge\library\kind\kc_effort_profile.md
     title: Effort Profile — Deep Knowledge for effort_profile
@@ -1884,9 +1997,9 @@ domains:
     feeds_kinds:
     - embedding_config
     origin: ''
-  kc_enterprise_sla:
+  p01_kc_enterprise_sla:
     path: P01_knowledge\library\kind\kc_enterprise_sla.md
-    title: Enterprise SLA Template
+    title: Enterprise SLA — Service Level Agreement Kind
     feeds_kinds: []
     origin: ''
   p01_kc_entity_memory:
@@ -1906,6 +2019,12 @@ domains:
     title: Environment Configuration for LLM Systems
     feeds_kinds: []
     origin: ''
+  p01_kc_episodic_memory:
+    path: P01_knowledge\library\kind\kc_episodic_memory.md
+    title: Episodic Memory -- Deep Knowledge for episodic_memory
+    feeds_kinds:
+    - episodic_memory
+    origin: ''
   p01_kc_eval_dataset:
     path: P01_knowledge\library\kind\kc_eval_dataset.md
     title: Eval Dataset — Deep Knowledge for eval_dataset
@@ -1920,6 +2039,16 @@ domains:
   kc_eval_metric:
     path: P01_knowledge\library\kind\kc_eval_metric.md
     title: Evaluation Metric Definition
+    feeds_kinds: []
+    origin: ''
+  kc_event_schema:
+    path: P01_knowledge\library\kind\kc_event_schema.md
+    title: Knowledge Card -- Event Schema
+    feeds_kinds: []
+    origin: ''
+  kc_event_stream:
+    path: P01_knowledge\library\kind\kc_event_stream.md
+    title: ''
     feeds_kinds: []
     origin: ''
   kc_expansion_play:
@@ -1944,9 +2073,9 @@ domains:
     feeds_kinds:
     - fallback_chain
     origin: ''
-  kc_faq_entry:
+  p01_kc_faq_entry:
     path: P01_knowledge\library\kind\kc_faq_entry.md
-    title: FAQ Entry
+    title: FAQ Entry Kind — Atomic Q&A for Support Deflection
     feeds_kinds: []
     origin: ''
   p01_kc_feature_flag:
@@ -1971,6 +2100,11 @@ domains:
     title: 'finetune_config: Model Fine-Tuning Configuration'
     feeds_kinds:
     - finetune_config
+    origin: ''
+  p01_kc_fintech_vertical:
+    path: P01_knowledge\library\kind\kc_fintech_vertical.md
+    title: Fintech Vertical — Builder Kind Reference
+    feeds_kinds: []
     origin: ''
   p01_kc_formatter:
     path: P01_knowledge\library\kind\kc_formatter.md
@@ -2038,6 +2172,11 @@ domains:
     title: Healthcare Vertical Knowledge Card
     feeds_kinds: []
     origin: ''
+  kc_hibernation_policy:
+    path: P01_knowledge\library\kind\kc_hibernation_policy.md
+    title: 'Knowledge Card: hibernation_policy'
+    feeds_kinds: []
+    origin: ''
   p01_kc_hitl_config:
     path: P01_knowledge\library\kind\kc_hitl_config.md
     title: 'hitl_config: Human-in-the-Loop Review Configuration'
@@ -2059,6 +2198,11 @@ domains:
   kc_incident_report:
     path: P01_knowledge\library\kind\kc_incident_report.md
     title: Incident Report
+    feeds_kinds: []
+    origin: ''
+  kc_inference_config:
+    path: P01_knowledge\library\kind\kc_inference_config.md
+    title: Inference Config -- Generation-Time Parameters
     feeds_kinds: []
     origin: ''
   p01_kc_input_schema:
@@ -2134,6 +2278,11 @@ domains:
     feeds_kinds:
     - learning_record
     origin: ''
+  kc_legal_vertical:
+    path: P01_knowledge\library\kind\kc_legal_vertical.md
+    title: 'Legal Industry Vertical: Key Concepts'
+    feeds_kinds: []
+    origin: ''
   p01_kc_lens:
     path: P01_knowledge\library\kind\kc_lens.md
     title: Lens — Deep Knowledge for lens
@@ -2146,6 +2295,11 @@ domains:
     feeds_kinds:
     - lifecycle_rule
     origin: ''
+  kc_lineage_record:
+    path: P01_knowledge\library\kind\kc_lineage_record.md
+    title: 'Lineage Record: Artifact Provenance Chain via W3C PROV-O'
+    feeds_kinds: []
+    origin: ''
   kc_llm_evaluation_scenario:
     path: P01_knowledge\library\kind\kc_llm_evaluation_scenario.md
     title: LLM Evaluation Scenario
@@ -2156,6 +2310,11 @@ domains:
     title: LLM Judge — Deep Knowledge for llm_judge
     feeds_kinds:
     - llm_judge
+    origin: ''
+  p01_kc_llm_wiki:
+    path: P01_knowledge\library\kind\kc_llm_wiki.md
+    title: LLM Wiki -- Self-Maintaining Knowledge Base Pattern
+    feeds_kinds: []
     origin: ''
   kc_marketplace_app_manifest:
     path: P01_knowledge\library\kind\kc_marketplace_app_manifest.md
@@ -2209,6 +2368,11 @@ domains:
     title: Mental Model — Deep Knowledge for mental_model
     feeds_kinds:
     - mental_model
+    origin: ''
+  kc_messaging_gateway:
+    path: P01_knowledge\library\kind\kc_messaging_gateway.md
+    title: 'KC: messaging_gateway'
+    feeds_kinds: []
     origin: ''
   kc_model_architecture:
     path: P01_knowledge\library\kind\kc_model_architecture.md
@@ -2291,6 +2455,11 @@ domains:
     title: Ontology (P01)
     feeds_kinds: []
     origin: ''
+  kc_openapi_spec:
+    path: P01_knowledge\library\kind\kc_openapi_spec.md
+    title: Knowledge Card -- OpenAPI Spec
+    feeds_kinds: []
+    origin: ''
   p01_kc_optimizer:
     path: P01_knowledge\library\kind\kc_optimizer.md
     title: Optimizer — Deep Knowledge for optimizer
@@ -2332,14 +2501,24 @@ domains:
     feeds_kinds:
     - permission
     origin: ''
+  kc_personality:
+    path: P01_knowledge\library\kind\kc_personality.md
+    title: 'KC: personality'
+    feeds_kinds: []
+    origin: ''
+  kc_pipeline_template:
+    path: P01_knowledge\library\kind\kc_pipeline_template.md
+    title: 'KC: pipeline_template'
+    feeds_kinds: []
+    origin: ''
   kc_pitch_deck:
     path: P01_knowledge\library\kind\kc_pitch_deck.md
     title: Pitch Deck
     feeds_kinds: []
     origin: ''
-  unknown:
-    path: P01_knowledge\library\kind\kc_workflow_run_crate.md
-    title: Workflow Run Crate
+  kc_planning_strategy:
+    path: P01_knowledge\library\kind\kc_planning_strategy.md
+    title: Planning Strategy Knowledge Core (KC)
     feeds_kinds: []
     origin: ''
   kc_playground_config:
@@ -2353,6 +2532,12 @@ domains:
     feeds_kinds:
     - plugin
     origin: ''
+  p01_kc_preference_dataset:
+    path: P01_knowledge\library\kind\kc_preference_dataset.md
+    title: Preference Dataset -- Deep Knowledge for preference_dataset
+    feeds_kinds:
+    - preference_dataset
+    origin: ''
   kc_press_release:
     path: P01_knowledge\library\kind\kc_press_release.md
     title: Press Release
@@ -2360,12 +2545,17 @@ domains:
     origin: ''
   kc_pricing_page:
     path: P01_knowledge\library\kind\kc_pricing_page.md
-    title: Pricing Page
+    title: 'KC: Pricing Page'
     feeds_kinds: []
     origin: ''
   kc_procedural_memory:
     path: P01_knowledge\library\kind\kc_procedural_memory.md
     title: Procedural Memory
+    feeds_kinds: []
+    origin: ''
+  kc_process_manager:
+    path: P01_knowledge\library\kind\kc_process_manager.md
+    title: ''
     feeds_kinds: []
     origin: ''
   kc_product_tour:
@@ -2413,6 +2603,12 @@ domains:
     title: Prosody Config -- Deep Knowledge for prosody_config
     feeds_kinds: []
     origin: ''
+  p01_kc_prospective_memory:
+    path: P01_knowledge\library\kind\kc_prospective_memory.md
+    title: Prospective Memory -- Deep Knowledge for prospective_memory
+    feeds_kinds:
+    - prospective_memory
+    origin: ''
   p01_kc_quality_gate:
     path: P01_knowledge\library\kind\kc_quality_gate.md
     title: Quality Gate — Deep Knowledge for quality_gate
@@ -2422,6 +2618,11 @@ domains:
   kc_quantization_config:
     path: P01_knowledge\library\kind\kc_quantization_config.md
     title: Quantization Configuration
+    feeds_kinds: []
+    origin: ''
+  kc_query_optimizer:
+    path: P01_knowledge\library\kind\kc_query_optimizer.md
+    title: Query Optimizer -- RAG Query Rewriting and Decomposition
     feeds_kinds: []
     origin: ''
   kc_quickstart_guide:
@@ -2506,6 +2707,11 @@ domains:
     feeds_kinds:
     - response_format
     origin: ''
+  kc_retrieval_evaluator:
+    path: P01_knowledge\library\kind\kc_retrieval_evaluator.md
+    title: Retrieval Evaluator -- RAG-Specific IR Metrics Suite
+    feeds_kinds: []
+    origin: ''
   p01_kc_retriever:
     path: P01_knowledge\library\kind\kc_retriever.md
     title: Retriever — Deep Knowledge for retriever
@@ -2517,6 +2723,21 @@ domains:
     title: Retriever Configuration — Deep Knowledge for retriever configuration
     feeds_kinds:
     - retriever_config
+    origin: ''
+  kc_retry_policy:
+    path: P01_knowledge\library\kind\kc_retry_policy.md
+    title: Knowledge Card -- Retry Policy
+    feeds_kinds: []
+    origin: ''
+  kc_revision_loop_policy:
+    path: P01_knowledge\library\kind\kc_revision_loop_policy.md
+    title: 'KC: revision_loop_policy'
+    feeds_kinds: []
+    origin: ''
+  kc_reward_model:
+    path: P01_knowledge\library\kind\kc_reward_model.md
+    title: Reward Model Design and Implementation
+    feeds_kinds: []
     origin: ''
   p01_kc_reward_signal:
     path: P01_knowledge\library\kind\kc_reward_signal.md
@@ -2565,6 +2786,11 @@ domains:
   kc_safety_policy:
     path: P01_knowledge\library\kind\kc_safety_policy.md
     title: Safety Policy
+    feeds_kinds: []
+    origin: ''
+  kc_saga:
+    path: P01_knowledge\library\kind\kc_saga.md
+    title: 'Saga: Long-Running Distributed Transaction with Compensation'
     feeds_kinds: []
     origin: ''
   kc_sales_playbook:
@@ -2645,6 +2871,11 @@ domains:
     feeds_kinds:
     - skill
     origin: ''
+  kc_slo_definition:
+    path: P01_knowledge\library\kind\kc_slo_definition.md
+    title: 'SLO Definition: Service Level Objectives with Error Budgets'
+    feeds_kinds: []
+    origin: ''
   p01_kc_smoke_eval:
     path: P01_knowledge\library\kind\kc_smoke_eval.md
     title: Smoke Eval — Deep Knowledge for smoke_eval
@@ -2674,6 +2905,16 @@ domains:
     title: SSO/SAML/OIDC Configuration Guide
     feeds_kinds: []
     origin: ''
+  kc_state_machine:
+    path: P01_knowledge\library\kind\kc_state_machine.md
+    title: Knowledge Card -- State Machine
+    feeds_kinds: []
+    origin: ''
+  kc_streaming_config:
+    path: P01_knowledge\library\kind\kc_streaming_config.md
+    title: Streaming Configuration for P01 Knowledge (P05)
+    feeds_kinds: []
+    origin: ''
   kc_stt_provider:
     path: P01_knowledge\library\kind\kc_stt_provider.md
     title: Speech-to-Text Provider Integration
@@ -2696,6 +2937,11 @@ domains:
     feeds_kinds:
     - supervisor
     origin: ''
+  kc_synthetic_data_config:
+    path: P01_knowledge\library\kind\kc_synthetic_data_config.md
+    title: Synthetic Data Config -- Training Data Generation Pipeline
+    feeds_kinds: []
+    origin: ''
   kc_system_prompt:
     path: P01_knowledge\library\kind\kc_system_prompt.md
     title: System Prompt Engineering
@@ -2711,6 +2957,31 @@ domains:
     title: Team Charter
     feeds_kinds: []
     origin: ''
+  kc_terminal_backend:
+    path: P01_knowledge\library\kind\kc_terminal_backend.md
+    title: 'Knowledge Card: terminal_backend'
+    feeds_kinds: []
+    origin: ''
+  kc_test_consolidate_loop:
+    path: P01_knowledge\library\kind\kc_test_consolidate_loop.md
+    title: Test Consolidate Loop
+    feeds_kinds: []
+    origin: ''
+  kc_test_dispatch_pattern:
+    path: P01_knowledge\library\kind\kc_test_dispatch_pattern.md
+    title: Test Dispatch Pattern
+    feeds_kinds: []
+    origin: ''
+  kc_test_ollama_wrapper:
+    path: P01_knowledge\library\kind\kc_test_ollama_wrapper.md
+    title: Ollama Wrapper Test Guide
+    feeds_kinds: []
+    origin: ''
+  kc_test_signal_flow:
+    path: P01_knowledge\library\kind\kc_test_signal_flow.md
+    title: Test Signal Flow Documentation
+    feeds_kinds: []
+    origin: ''
   kc_thinking_config:
     path: P01_knowledge\library\kind\kc_thinking_config.md
     title: Thinking Configuration Settings
@@ -2719,6 +2990,11 @@ domains:
   kc_threat_model:
     path: P01_knowledge\library\kind\kc_threat_model.md
     title: Threat Model
+    feeds_kinds: []
+    origin: ''
+  kc_tokenizer_config:
+    path: P01_knowledge\library\kind\kc_tokenizer_config.md
+    title: Tokenizer Config -- BPE/SentencePiece/Tiktoken Parameters
     feeds_kinds: []
     origin: ''
   p01_kc_toolkit:
@@ -2732,6 +3008,16 @@ domains:
     title: Trace Config -- Deep Knowledge for trace_config
     feeds_kinds:
     - trace_config
+    origin: ''
+  kc_training_method:
+    path: P01_knowledge\library\kind\kc_training_method.md
+    title: Training Methodologies for Knowledge Systems
+    feeds_kinds: []
+    origin: ''
+  kc_trajectory_eval:
+    path: P01_knowledge\library\kind\kc_trajectory_eval.md
+    title: Trajectory Evaluation in Knowledge Systems
+    feeds_kinds: []
     origin: ''
   kc_transport_config:
     path: P01_knowledge\library\kind\kc_transport_config.md
@@ -2770,6 +3056,11 @@ domains:
     title: User Journey Map
     feeds_kinds: []
     origin: ''
+  kc_user_model:
+    path: P01_knowledge\library\kind\kc_user_model.md
+    title: 'KC: user_model'
+    feeds_kinds: []
+    origin: ''
   kc_vad_config:
     path: P01_knowledge\library\kind\kc_vad_config.md
     title: Voice Activity Detection (VAD) Configuration
@@ -2786,6 +3077,11 @@ domains:
     title: Validator — Deep Knowledge for validator
     feeds_kinds:
     - validator
+    origin: ''
+  kc_value_object:
+    path: P01_knowledge\library\kind\kc_value_object.md
+    title: ''
+    feeds_kinds: []
     origin: ''
   kc_vc_credential:
     path: P01_knowledge\library\kind\kc_vc_credential.md
@@ -2847,8 +3143,19 @@ domains:
     feeds_kinds:
     - workflow_primitive
     origin: ''
+  kc_workflow_run_crate:
+    path: P01_knowledge\library\kind\kc_workflow_run_crate.md
+    title: Workflow Run Crate
+    feeds_kinds: []
+    origin: ''
+  p01_kc_working_memory:
+    path: P01_knowledge\library\kind\kc_working_memory.md
+    title: Working Memory -- Deep Knowledge for working_memory
+    feeds_kinds:
+    - working_memory
+    origin: ''
   p01_kc_a2a_protocol:
-    path: P01_knowledge\library\domain\_reference\kc_a2a_protocol.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_a2a_protocol.md
     title: 'Google A2A Protocol: Agent-to-Agent Communication Standard'
     feeds_kinds:
     - agent
@@ -2858,7 +3165,7 @@ domains:
     - mcp_server
     origin: src_standards_global
   p01_kc_academic_agent_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_academic_agent_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_academic_agent_patterns.md
     title: 'Academic Agent Patterns: ReAct, CoT, Reflexion, CoALA, LATS'
     feeds_kinds:
     - agent
@@ -2869,7 +3176,7 @@ domains:
     - handoff_protocol
     origin: src_standards_global
   p01_kc_academic_rag_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_academic_rag_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_academic_rag_patterns.md
     title: 'Academic RAG Patterns: Foundational Retrieval-Augmented Generation Research'
     feeds_kinds:
     - retriever_config
@@ -2880,7 +3187,7 @@ domains:
     - search_tool
     origin: src_standards_global
   p01_kc_agent_identity:
-    path: P01_knowledge\library\domain\_reference\kc_agent_identity.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_agent_identity.md
     title: Agent Identity — Lenses, Mental Models, Model Cards, Boot Configs, ISO
       Packages, Axioms
     feeds_kinds:
@@ -2892,7 +3199,7 @@ domains:
     - axiom
     origin: manual
   p01_kc_anthropic_api_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_anthropic_api_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_anthropic_api_patterns.md
     title: 'Anthropic API Patterns: Tool Use, Computer Use, Prompt Caching, Server
       Tools'
     feeds_kinds:
@@ -2904,7 +3211,7 @@ domains:
     - input_schema
     origin: src_provider_taxonomy
   p01_kc_aws_bedrock_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_aws_bedrock_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_aws_bedrock_patterns.md
     title: 'AWS Bedrock Patterns: Agents, Knowledge Bases, Guardrails, Orchestration'
     feeds_kinds:
     - agent
@@ -2915,7 +3222,7 @@ domains:
     - env_config
     origin: src_provider_taxonomy
   p01_kc_chinese_llm_ecosystem:
-    path: P01_knowledge\library\domain\_reference\kc_chinese_llm_ecosystem.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_chinese_llm_ecosystem.md
     title: 'Chinese LLM Ecosystem: Agent Frameworks and Patterns'
     feeds_kinds:
     - agent
@@ -2926,7 +3233,7 @@ domains:
     - director
     origin: src_standards_global
   p01_kc_crewai_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_crewai_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_crewai_patterns.md
     title: CrewAI Patterns — Agent, Task, Crew, Process, Memory, Delegation
     feeds_kinds:
     - agent
@@ -2942,7 +3249,7 @@ domains:
     - signal
     origin: src_framework_taxonomy
   p01_kc_dspy_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_dspy_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_dspy_patterns.md
     title: DSPy Patterns — Signatures, Modules, Optimizers, Assertions
     feeds_kinds:
     - prompt_template
@@ -2957,7 +3264,7 @@ domains:
     - constraint_spec
     origin: src_framework_taxonomy
   p01_kc_eval_testing:
-    path: P01_knowledge\library\domain\_reference\kc_eval_testing.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_eval_testing.md
     title: Evaluation Testing -- Benchmarks, Evals, Red Team, Regression
     feeds_kinds:
     - benchmark
@@ -2968,7 +3275,7 @@ domains:
     - regression_check
     origin: manual
   p01_kc_external_integrations:
-    path: P01_knowledge\library\domain\_reference\kc_external_integrations.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_external_integrations.md
     title: External Integrations — API Clients, Webhooks, Notifications, DB Connectors,
       Browser Automation
     feeds_kinds:
@@ -2979,14 +3286,14 @@ domains:
     - browser_tool
     origin: manual
   p01_kc_feedback_loops:
-    path: P01_knowledge\library\domain\_reference\kc_feedback_loops.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_feedback_loops.md
     title: Feedback Loops — Bug Loops, Lifecycle Rules for Continuous Improvement
     feeds_kinds:
     - bugloop
     - lifecycle_rule
     origin: manual
   p01_kc_google_ai_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_google_ai_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_google_ai_patterns.md
     title: 'Google Gemini API Patterns: Function Calling, Grounding, Tool Config'
     feeds_kinds:
     - function_def
@@ -2997,7 +3304,7 @@ domains:
     - response_format
     origin: src_provider_taxonomy
   p01_kc_governance_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_governance_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_governance_patterns.md
     title: Governance -- Laws, Component Maps, Diagrams, Decision Records
     feeds_kinds:
     - law
@@ -3006,7 +3313,7 @@ domains:
     - decision_record
     origin: manual
   p01_kc_haystack_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_haystack_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_haystack_patterns.md
     title: Haystack Patterns — Pipeline, Component, DocumentStore, Generators
     feeds_kinds:
     - workflow
@@ -3021,7 +3328,7 @@ domains:
     - document_loader
     origin: src_framework_taxonomy
   p01_kc_infra_config:
-    path: P01_knowledge\library\domain\_reference\kc_infra_config.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_infra_config.md
     title: Infrastructure Configuration — Paths, Permissions, Feature Flags, Runtime
       Rules, Secrets, Rate Limits
     feeds_kinds:
@@ -3033,7 +3340,7 @@ domains:
     - rate_limit_config
     origin: manual
   p01_kc_langchain_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_langchain_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_langchain_patterns.md
     title: LangChain Patterns — LCEL, Runnables, Tools, Retrievers, Output Parsers
     feeds_kinds:
     - agent
@@ -3050,7 +3357,7 @@ domains:
     - workflow
     origin: src_framework_taxonomy
   p01_kc_llamaindex_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_llamaindex_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_llamaindex_patterns.md
     title: LlamaIndex Patterns — Query Engines, Node Parsers, Response Synthesizers,
       Workflows
     feeds_kinds:
@@ -3066,7 +3373,7 @@ domains:
     - knowledge_card
     origin: src_framework_taxonomy
   p01_kc_mcp_protocol:
-    path: P01_knowledge\library\domain\_reference\kc_mcp_protocol.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_mcp_protocol.md
     title: 'MCP Protocol: Tools, Resources, Prompts, Transport, Capabilities'
     feeds_kinds:
     - mcp_server
@@ -3077,7 +3384,7 @@ domains:
     - hook
     origin: src_provider_taxonomy
   p01_kc_memory_persistence:
-    path: P01_knowledge\library\domain\_reference\kc_memory_persistence.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_memory_persistence.md
     title: Memory & Persistence — Learning Records, Session State, Runtime State,
       Entity Memory, Summaries
     feeds_kinds:
@@ -3088,7 +3395,7 @@ domains:
     - memory_summary
     origin: manual
   p01_kc_openai_api_patterns:
-    path: P01_knowledge\library\domain\_reference\kc_openai_api_patterns.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_openai_api_patterns.md
     title: 'OpenAI API Patterns: Function Calling, Structured Outputs, Assistants,
       Evals'
     feeds_kinds:
@@ -3101,7 +3408,7 @@ domains:
     - vision_tool
     origin: src_provider_taxonomy
   p01_kc_orchestration_runtime:
-    path: P01_knowledge\library\domain\_reference\kc_orchestration_runtime.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_orchestration_runtime.md
     title: Orchestration Runtime — DAGs, Spawn Configs, Schedules, RAG Sources
     feeds_kinds:
     - dag
@@ -3110,7 +3417,7 @@ domains:
     - rag_source
     origin: manual
   p01_kc_output_formatting:
-    path: P01_knowledge\library\domain\_reference\kc_output_formatting.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_output_formatting.md
     title: Output Formatting -- Formatters, Naming, Response Structure
     feeds_kinds:
     - formatter
@@ -3118,7 +3425,7 @@ domains:
     - response_format
     origin: manual
   p01_kc_perception_tools:
-    path: P01_knowledge\library\domain\_reference\kc_perception_tools.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_perception_tools.md
     title: Perception Tools — Audio Processing, Vision/Image, CLI Automation, Background
       Daemons
     feeds_kinds:
@@ -3128,7 +3435,7 @@ domains:
     - daemon
     origin: manual
   p01_kc_prompt_engineering:
-    path: P01_knowledge\library\domain\_reference\kc_prompt_engineering.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_prompt_engineering.md
     title: Prompt Engineering — Instructions, Versioning, Context Docs, Glossary Entries
     feeds_kinds:
     - instruction
@@ -3137,7 +3444,7 @@ domains:
     - glossary_entry
     origin: manual
   p01_kc_reward_and_alignment:
-    path: P01_knowledge\library\domain\_reference\kc_reward_and_alignment.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_reward_and_alignment.md
     title: 'Reward Modeling and Alignment: RLHF, DPO, Constitutional AI'
     feeds_kinds:
     - reward_signal
@@ -3148,7 +3455,7 @@ domains:
     - golden_test
     origin: src_standards_global
   p01_kc_routing_resilience:
-    path: P01_knowledge\library\domain\_reference\kc_routing_resilience.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_routing_resilience.md
     title: Routing & Resilience — Intent Routers, Fallback Chains, Dispatch Rules
     feeds_kinds:
     - router
@@ -3156,7 +3463,7 @@ domains:
     - dispatch_rule
     origin: manual
   p01_kc_schema_validation:
-    path: P01_knowledge\library\domain\_reference\kc_schema_validation.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_schema_validation.md
     title: Schema Validation -- Types, Enums, Interfaces, Validators
     feeds_kinds:
     - type_def
@@ -3166,7 +3473,7 @@ domains:
     - validator
     origin: manual
   p01_kc_terminology_anthropic_canonical:
-    path: P01_knowledge\library\domain\_reference\kc_terminology_anthropic_canonical.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_terminology_anthropic_canonical.md
     title: 'Anthropic Official Terminology: Canonical Vocabulary (2026)'
     feeds_kinds:
     - function_def
@@ -3176,7 +3483,7 @@ domains:
     - prompt_template
     origin: src_provider_taxonomy
   p01_kc_terminology_google_mcp_canonical:
-    path: P01_knowledge\library\domain\_reference\kc_terminology_google_mcp_canonical.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_terminology_google_mcp_canonical.md
     title: 'Google & MCP Official Terminology: Canonical Vocabulary (2026)'
     feeds_kinds:
     - function_def
@@ -3187,7 +3494,7 @@ domains:
     - system_prompt
     origin: src_provider_taxonomy
   p01_kc_terminology_openai_canonical:
-    path: P01_knowledge\library\domain\_reference\kc_terminology_openai_canonical.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_terminology_openai_canonical.md
     title: 'OpenAI Official Terminology: Canonical Vocabulary (2026)'
     feeds_kinds:
     - function_def
@@ -3198,7 +3505,7 @@ domains:
     - system_prompt
     origin: src_provider_taxonomy
   p01_kc_terminology_rosetta_stone:
-    path: P01_knowledge\library\domain\_reference\kc_terminology_rosetta_stone.md
+    path: N00_genesis\P01_knowledge\library\domain\_reference\kc_terminology_rosetta_stone.md
     title: 'LLM Terminology Rosetta Stone: Cross-Provider Canonical Mapping'
     feeds_kinds:
     - knowledge_card
@@ -3229,6 +3536,8 @@ coverage:
   agent_package:
   - p01_kc_agent_package
   - p01_kc_agent_identity
+  alert_rule:
+  - p01_kc_alert_rule
   steps:
   - kc_analyst_briefing
   core:
@@ -3242,6 +3551,8 @@ coverage:
   axiom:
   - p01_kc_axiom
   - p01_kc_agent_identity
+  backpressure_policy:
+  - p01_kc_backpressure_policy
   batch_config:
   - p01_kc_batch_config
   benchmark:
@@ -3250,6 +3561,8 @@ coverage:
   boot_config:
   - p01_kc_boot_config
   - p01_kc_agent_identity
+  bounded_context:
+  - p01_kc_bounded_context
   browser_tool:
   - p01_kc_browser_tool
   - p01_kc_external_integrations
@@ -3269,6 +3582,8 @@ coverage:
   - p01_kc_academic_rag_patterns
   - p01_kc_langchain_patterns
   - p01_kc_llamaindex_patterns
+  circuit_breaker:
+  - p01_kc_circuit_breaker
   citation:
   - p01_kc_citation
   cli_tool:
@@ -3307,6 +3622,8 @@ coverage:
   dag:
   - p01_kc_dag
   - p01_kc_orchestration_runtime
+  data_contract:
+  - p01_kc_data_contract
   db_connector:
   - p01_kc_db_connector
   - p01_kc_external_integrations
@@ -3326,6 +3643,12 @@ coverage:
   - p01_kc_haystack_patterns
   - p01_kc_langchain_patterns
   - p01_kc_llamaindex_patterns
+  domain_event:
+  - p01_kc_domain_event
+  domain_vocabulary:
+  - p01_kc_domain_vocabulary
+  drift_detector:
+  - p01_kc_drift_detector
   e2e_eval:
   - p01_kc_e2e_eval
   - p01_kc_eval_testing
@@ -3346,6 +3669,8 @@ coverage:
   enum_def:
   - p01_kc_enum_def
   - p01_kc_schema_validation
+  episodic_memory:
+  - p01_kc_episodic_memory
   eval_dataset:
   - p01_kc_eval_dataset
   - p01_kc_reward_and_alignment
@@ -3504,6 +3829,8 @@ coverage:
   - p01_kc_plugin
   - p01_kc_chinese_llm_ecosystem
   - p01_kc_mcp_protocol
+  preference_dataset:
+  - p01_kc_preference_dataset
   prompt_cache:
   - p01_kc_prompt_cache
   prompt_compiler:
@@ -3521,6 +3848,8 @@ coverage:
   prompt_version:
   - p01_kc_prompt_version
   - p01_kc_prompt_engineering
+  prospective_memory:
+  - p01_kc_prospective_memory
   quality_gate:
   - p01_kc_quality_gate
   - p01_kc_reward_and_alignment
@@ -3648,6 +3977,8 @@ coverage:
   - p01_kc_llamaindex_patterns
   workflow_primitive:
   - p01_kc_workflow_primitive
+  working_memory:
+  - p01_kc_working_memory
   system_prompt:
   - p01_kc_academic_agent_patterns
   - p01_kc_anthropic_api_patterns

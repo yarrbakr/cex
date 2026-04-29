@@ -326,11 +326,13 @@ User: "make me a landing page" (5 words)
   F7 GOVERN:     7 hard gates passed, structural score 9/10
   F8 COLLABORATE: saved, compiled, committed, signaled
 
-Output: production-ready landing page
+Output: structurally validated, governed landing page
 ```
 
 The user does not need to know about builders, pillars, or gates. They state
-intent; the pipeline handles precision.
+intent; the pipeline handles constraint resolution, context injection,
+planning, and structural validation. Semantic quality is verified separately
+by peer review (a different nucleus).
 
 ### 3.3 Mode A vs Mode B: Decomposed Pipeline
 
@@ -366,9 +368,10 @@ generate according to the specification.
 This decomposition enables cost-efficient scaling. Stage 1 uses a capable
 model once to plan. Stage 2 uses a cheap model to generate (potentially
 hundreds of artifacts in parallel). Stage 3 uses zero-cost deterministic
-tools to validate. In stress testing, Mode B produced valid artifacts at
-roughly 10x lower cost than Mode A, with structural scores within 2 points
-of Mode A baselines.
+tools to validate. In stress testing (STRESS_TEST_DECOMPOSE, April 2026),
+Mode B with Haiku generation achieved structural scores of 9/10 across all
+9 test tasks -- a 1-point delta from Opus Mode A baselines (10/10) -- at
+3-5x lower inference cost due to stage decomposition.
 
 ---
 
@@ -453,8 +456,8 @@ Not every model has the same capabilities. CEXAI defines four tiers:
 
 | Tier | Models | Pipeline Mode | Capabilities |
 |------|--------|---------------|-------------|
-| full_8f | Opus, Sonnet | Mode A | F1-F8 autonomous |
-| f6_generation | Haiku, Gemini Flash | Mode B | F6 only (needs prompt_package) |
+| full_8f | Opus, Sonnet, Haiku | Mode A | F1-F8 autonomous (Haiku: 9/10 in stress test) |
+| f6_generation | Gemini Flash, GPT | Mode B | F6 only (needs prompt_package) |
 | preflight_aux | Gemini Pro, Codex | N/A | Read-only: web fetch, code scan |
 | unsupported | Raw Ollama (untrained) | N/A | Blocked (zero deliverables in stress test) |
 
@@ -470,8 +473,8 @@ identical.
   Limited to Mode B with pre-compiled prompt packages.
 - **Mixed**: Claude or Gemini for reasoning-heavy nuclei, Ollama for
   generation. Best cost/quality tradeoff.
-- **Premium**: Best cloud model per domain. Opus for research, Sonnet for
-  engineering, Gemini Pro for preflight.
+- **Premium**: Opus across all nuclei (primary). Gemini Pro for preflight
+  context. Per-nucleus fallback chains ensure no single provider blocks work.
 
 ---
 
@@ -529,10 +532,11 @@ instructions can execute Stage 2. The planning intelligence (expensive) is
 used once; the generation (cheap) can be parallelized across hundreds of
 artifacts.
 
-In practice, Mode B produces valid artifacts at roughly 3-5x lower cost than
-Mode A. For batch operations (scaffold 30 artifacts), the savings compound:
-one Stage 1 planning pass generates 30 prompt_packages, each executed by a
-cheap model in parallel.
+Mode B produces valid artifacts at 3-5x lower inference cost than Mode A
+(estimated from stage decomposition: ~2K planning + ~3K generation vs ~8-15K
+monolithic). For batch operations (scaffold 30 artifacts), the savings
+compound: one Stage 1 planning pass generates 30 prompt_packages, each
+executed by a cheap model in parallel.
 
 ### 6.3 Structural Score: Quality Without Inference
 
@@ -554,10 +558,11 @@ computed by `cex_doctor.py` and `cex_score.py` at zero token cost:
 9. Section structure matches builder template
 10. No undeclared terms in controlled vocabulary
 
-These 10 checks catch ~80% of structural defects without any LLM call. The
-remaining quality assessment (semantic coherence, factual accuracy, creative
-quality) is handled by peer review -- a different nucleus scores the artifact,
-not the one that produced it. This separation eliminates sycophantic
+These 10 checks catch structural defects -- malformed frontmatter, missing
+fields, oversized bodies, broken wikilinks, vocabulary violations -- without
+any LLM call. The remaining quality assessment (semantic coherence, factual
+accuracy, creative quality) is handled by peer review -- a different nucleus
+scores the artifact, not the one that produced it. This separation eliminates sycophantic
 self-assessment while keeping the cost of routine validation at zero.
 
 ### 6.4 The Token Budget Comparison
@@ -791,12 +796,19 @@ and cross-repository synchronization.
 
 ### 7.6 Cross-Runtime Testing
 
-Test on Ollama with local models and report results. The stress test data
-shows that raw Ollama models (without fine-tuning or prompt packages) produce
-zero deliverables. But Mode B with pre-compiled prompt packages shows
-promise -- llama3.1:8b achieved structural scores of 7/10 on 9/9 tasks in
-Mode B. The community can push this frontier by testing more models, more
-kinds, and documenting which local models work best for which artifact types.
+Test on Ollama with local models and report results. Stress test data
+(STRESS_TEST_DECOMPOSE, April 2026) shows clear results:
+
+- **llama3.1:8b**: 7/10 structural score on 9/9 Mode B tasks (the only
+  successful open-source model)
+- **qwen3:14b, qwen3:8b, gemma2:9b, cex-student**: 0/10 -- blocked by
+  insufficient reasoning capacity for even Mode B generation
+- **Raw Ollama without prompt packages**: zero deliverables across all models
+
+The frontier is narrow: local models require Mode B decomposition (the
+prompt_package carries the reasoning they cannot do), and even then only
+llama3.1:8b currently passes. The community can push this by testing more
+models, more kinds, and fine-tuning on CEXAI's published training data.
 
 ### 7.7 The Compounding Thesis
 
@@ -971,7 +983,8 @@ CREATE                    COMPILE                 VALIDATE
 | CLI tools | 156 | _tools/cex_\*.py |
 | Sub-agent definitions | 302 | .claude/agents/\*.md |
 | Test files | 190 | _tools/tests/test_\*.py |
-| Test functions | 2,537 | pytest collected |
+| Test functions | 2,604 | pytest collected |
+| Total artifacts in repo | 2,735 | N0*/P* directories |
 | Structural score (deterministic) | 10-point scale | cex_doctor.py + cex_score.py |
 | Zero-token tool operations | 10+ | Section 6 toolchain |
 

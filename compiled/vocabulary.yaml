@@ -10,19 +10,14 @@ tags:
 - rosetta
 - open-source
 entry_count: 98
-related:
-- p01_kc_cex_project_overview
-- p03_sp_cex_core_identity
-- ctx_cex_new_dev_guide
-- p01_kg_cex_system_architecture
-- bld_knowledge_card_kind
-- skill
-- p03_sp_n03_creation_nucleus
-- p01_ctx_cex_project
-- p01_kc_8f_pipeline
-- report_intent_resolution_value_prop
 density_score: 1.0
 updated: '2026-04-22'
+related:
+- mental_model_cex_architecture
+- spec_opensource_release_v2
+- p01_faq_cex_common_questions
+- spec_nucleus_interconnection_map
+- p06_kind_cex_artifact_type
 architecture_terms: '| CEX Term | Dev Equivalent | AI/LLM Equivalent | Definition |
 
   |----------|---------------|-------------------|------------|
@@ -239,7 +234,7 @@ tool_integration_terms: '| CEX Term | Dev Equivalent | AI/LLM Equivalent | Defin
   | `intent resolver` | router / dispatcher | NLU classifier | Maps user''s words to {kind, pillar, nucleus, verb}. Tool:
   `cex_intent_resolver.py` (Python-first, 0 tokens). |
 
-  | `prompt compiler` | template engine | prompt optimizer | Bilingual (EN+PT) pattern table mapping 300 kinds to dispatch
+  | `prompt compiler` | template engine | prompt optimizer | Bilingual (EN+PT) pattern table mapping 301 kinds to dispatch
   targets. Kind: `prompt_compiler`. |
 
 
@@ -392,22 +387,13 @@ related_artifacts: '| Artifact | Relationship | Score |
 
   |----------|-------------|-------|
 
-  | `p01_kc_cex_project_overview` | related | 0.32 |
+  | [[mental_model_cex_architecture]] | related | 0.41 |
 
-  | `p03_sp_cex_core_identity` | downstream | 0.31 |
+  | [[spec_opensource_release_v2]] | downstream | 0.33 |
 
-  | `ctx_cex_new_dev_guide` | related | 0.31 |
+  | [[p01_faq_cex_common_questions]] | related | 0.32 |
 
-  | `p01_kg_cex_system_architecture` | related | 0.31 |
+  | [[spec_nucleus_interconnection_map]] | related | 0.32 |
 
-  | `bld_knowledge_card_kind` | related | 0.30 |
-
-  | `skill` | downstream | 0.30 |
-
-  | `p03_sp_n03_creation_nucleus` | downstream | 0.30 |
-
-  | `p01_ctx_cex_project` | related | 0.29 |
-
-  | `p01_kc_8f_pipeline` | related | 0.28 |
-
-  | `report_intent_resolution_value_prop` | related | 0.27 |'
+  | [[p06_kind_cex_artifact_type]] | downstream | 0.30 |'
+structural_score: 9
