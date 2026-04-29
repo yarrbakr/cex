@@ -162,8 +162,8 @@ Model routing is configured in `.cex/config/nucleus_models.yaml` with per-nucleu
 | `N00_genesis/` | Archetype -- schemas, builders, KCs |
 | `N01_intelligence/` through `N06_commercial/` | Nucleus workspaces |
 | `N07_admin/` | Orchestrator workspace |
-| `archetypes/builders/` | 302 builder definitions (12 ISOs each) |
-| `.claude/agents/` | 301 sub-agent definitions |
+| `archetypes/builders/` | 300+ builder definitions (12 ISOs each) |
+| `.claude/agents/` | 300+ sub-agent definitions |
 | `.claude/rules/` | System-wide rules (8F, GDP, dispatch-depth) |
 | `.claude/commands/` | Slash command definitions |
 | `.cex/` | Runtime state, config, brand, cache |

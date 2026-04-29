@@ -161,7 +161,7 @@ To add a new kind:
 
 ## Builders
 
-A builder is a 12-file specification that teaches an LLM how to produce a specific kind. There are 302 builders (301 kinds plus 1 meta-builder).
+A builder is a 12-file specification that teaches an LLM how to produce a specific kind. There are 300+ builders (one per kind, plus a meta-builder).
 
 ### The 12 ISOs
 
@@ -304,7 +304,7 @@ Intelligence compounds faster when exchanged.
 ## See Also
 
 - [Quickstart](quickstart.md) -- Build your first artifact
-- [CLI Reference](cli-reference.md) -- All 156 tools
+- [CLI Reference](cli-reference.md) -- All 150+ tools
 - [SDK Reference](sdk-reference.md) -- Python API
 - [Glossary](glossary.md) -- Term definitions
 - [Vocabulary](vocabulary.md) -- Full controlled vocabulary

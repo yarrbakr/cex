@@ -17,10 +17,10 @@ Each kind has:
 
 | Metric | Count |
 |--------|-------|
-| Total kinds | 300 |
-| Builders | 302 |
-| ISOs (12 per builder) | 3,647 |
-| Kind KCs | 299 |
+| Total kinds | 300+ |
+| Builders | 300+ |
+| ISOs (12 per builder) | 3,600+ |
+| Kind KCs | 290+ |
 
 ## Kinds by Pillar
 
@@ -208,7 +208,7 @@ The [8F Pipeline](8F%20Pipeline.md) (F1 CONSTRAIN) automatically resolves your i
 python _tools/cex_query.py "research pipeline"
 ```
 
-Uses TF-IDF to find matching builders from the 302-builder registry.
+Uses TF-IDF to find matching builders from the 300+ builder registry.
 
 **Method 3: Browse the kind registry**
 

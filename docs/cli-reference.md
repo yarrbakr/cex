@@ -233,7 +233,7 @@ PT-BR to EN translation engine for legacy content.
 
 ### cex_doctor.py
 
-Builder health check. Validates 301 builders against 12-pillar ISO architecture.
+Builder health check. Validates 300+ builders against 12-pillar ISO architecture.
 
 **Key flags:** `--fix`
 

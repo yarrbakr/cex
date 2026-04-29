@@ -1,7 +1,7 @@
 <p align="center">
   <h1 align="center">CEXAI — Cognitive Exchange AI</h1>
   <p align="center"><strong>Open-source AI brain. Intelligence compounds when exchanged.</strong></p>
-  <p align="center"><em>Seven Artificial Sins. Twelve pillars. 301 typed kinds. Your brain.</em></p>
+  <p align="center"><em>Seven Artificial Sins. Twelve pillars. 300+ typed kinds. Your brain.</em></p>
 </p>
 
 <p align="center">
@@ -11,9 +11,9 @@
   <img src="https://img.shields.io/badge/LLMs-Claude%20%7C%20GPT%20%7C%20Gemini%20%7C%20Ollama-8A2BE2" alt="LLMs">
   <img src="https://img.shields.io/badge/pillars-12-orange" alt="Pillars">
   <img src="https://img.shields.io/badge/nuclei-7+1-crimson" alt="Nuclei">
-  <img src="https://img.shields.io/badge/kinds-301-red" alt="Kinds">
-  <img src="https://img.shields.io/badge/builders-302-brightgreen" alt="Builders">
-  <img src="https://img.shields.io/badge/tools-156-informational" alt="Tools">
+  <img src="https://img.shields.io/badge/kinds-300%2B-red" alt="Kinds">
+  <img src="https://img.shields.io/badge/builders-300%2B-brightgreen" alt="Builders">
+  <img src="https://img.shields.io/badge/tools-150%2B-informational" alt="Tools">
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@ New to CEXAI? Here is what the terms mean.
 
 | CEXAI term | Industry equivalent | One-liner |
 |------------|---------------------|-----------|
-| **Kind** | Artifact type / schema | A typed template for a unit of knowledge (e.g., `knowledge_card`, `agent`, `workflow`). 301 kinds exist today. |
+| **Kind** | Artifact type / schema | A typed template for a unit of knowledge (e.g., `knowledge_card`, `agent`, `workflow`). 300+ kinds exist today. |
 | **Pillar** | Domain axis / taxonomy layer | One of 12 capability dimensions (Knowledge, Model, Prompt, Tools, Output, Schema, Evals, Architecture, Config, Memory, Feedback, Orchestration). |
 | **Nucleus** | AI department / agent team | An autonomous LLM-powered business unit (N01-N07). Each has its own memory, tools, sub-agents, and behavioral bias. |
 | **8-Function Pipeline (8F)** | Agent reasoning loop | Eight sequential functions every task passes through: Constrain, Become, Inject, Reason, Call, Produce, Govern, Collaborate. |
@@ -51,7 +51,7 @@ The result is not a chatbot. It is an **AI brain**: modular enough to grow a new
 
 ### Three properties
 
-- **Composable** — 8 functions × 12 pillars × 301 artifact kinds = the factory floor. Spawn a new nucleus, a new kind, or a new archetype in minutes.
+- **Composable** — 8 functions × 12 pillars × 300+ artifact kinds = the factory floor. Spawn a new nucleus, a new kind, or a new archetype in minutes.
 - **Sovereign** — runs on Claude, GPT, Gemini, or Ollama. Your knowledge lives in *your* repo, under *your* git history. No vendor owns your brain.
 - **Self-assimilating** — every conversation, decision, and artifact compiles into typed, governed, searchable assets. Your institutional memory compounds like capital.
 
@@ -61,7 +61,7 @@ The result is not a chatbot. It is an **AI brain**: modular enough to grow a new
 
 - **Not a chatbot.** There is no chat UI. CEXAI runs inside your existing LLM tooling (Claude Code, Cursor, Codex CLI, Ollama).
 - **Not an API wrapper.** It does not abstract away provider APIs. It adds a typed knowledge layer *on top* of any provider.
-- **Not a prompt library.** Prompts are one of 301 artifact kinds. The system is the pipeline that produces, governs, and compounds them.
+- **Not a prompt library.** Prompts are one of 300+ artifact kinds. The system is the pipeline that produces, governs, and compounds them.
 
 CEXAI is a **typed knowledge system** where every artifact is classified, scored, and connected. Intelligence compounds because every piece of work makes the next one better — across nuclei, across sessions, across runtimes.
 
@@ -284,7 +284,7 @@ python _tools/cex_secretariat.py --classify "build a landing page for my SaaS"
 python _tools/cex_secretariat.py --rank-isos agent "sales automation"
 ```
 
-**cex-student** is a QLoRA fine-tuned gemma2:9b that knows all 301 CEX kinds, 12 pillars, and the 8F pipeline. It runs locally on any 12GB+ GPU via Ollama. When absent, the system degrades gracefully through the chain above.
+**cex-student** is a QLoRA fine-tuned gemma2:9b that knows all 300+ CEX kinds, 12 pillars, and the 8F pipeline. It runs locally on any 12GB+ GPU via Ollama. When absent, the system degrades gracefully through the chain above.
 
 Config: `.cex/config/nucleus_models.yaml` (secretariat section). See [MODEL_CARD.md](_data/ft/MODEL_CARD.md) for training details and eval results.
 
@@ -331,12 +331,12 @@ CEX becomes the **single source of truth** for your AI knowledge.
 ## Architecture at a glance
 
 ```
-Layer 0 — BUILDERS       302 builders × 12 ISOs each = 3,624 artifact constructors
-Layer 1 — PILLARS        12 pillars × 301 kinds = the taxonomy
+Layer 0 — BUILDERS       300+ builders × 12 ISOs each = 3,600+ artifact constructors
+Layer 1 — PILLARS        12 pillars × 300+ kinds = the taxonomy
 Layer 2 — NUCLEI         8 nuclei (N00 archetype + N01–N07 operational) = the organization
 Layer 3 — PIPELINE       8-Function Pipeline (8F) = the assembly line
 Layer 4 — GOVERNANCE     hooks + doctor + quality gates + flywheel audit = the quality bar
-Layer 5 — TOOLS          156 Python CLI tools (cex_*.py) = the runtime
+Layer 5 — TOOLS          150+ Python CLI tools (cex_*.py) = the runtime
 Layer 6 — WIRING         SDK modules + signals + decision manifests = the nervous system
 ```
 
@@ -349,10 +349,10 @@ cex/
     brand/                 Brand config + templates
     runtime/               handoffs, signals, decisions, plans
     quality/               Audit reports, overnight logs
-  _tools/                  156 Python CLI tools (cex_*.py)
+  _tools/                  150+ Python CLI tools (cex_*.py)
   _spawn/                  Dispatch scripts (solo, grid, swarm, monitor)
   _docs/                   Whitepaper, architecture specs
-  archetypes/              Builder templates (302 builders × 12 ISOs)
+  archetypes/              Builder templates (300+ builders × 12 ISOs)
     builders/              One directory per kind
     _shared/               Shared skills across all builders
   boot/                    Boot scripts per nucleus × per runtime
@@ -371,11 +371,11 @@ cex/
 
 | Metric | Count |
 |--------|------:|
-| Artifact kinds | 301 |
-| Builder factories | 302 |
-| Builder ISO files (12 per builder) | 3,660 |
-| Sub-agents (`.claude/agents/`) | 302 |
-| Python CLI tools | 156 |
+| Artifact kinds | 300+ |
+| Builder factories | 300+ |
+| Builder ISO files (12 per builder) | 3,600+ |
+| Sub-agents (`.claude/agents/`) | 300+ |
+| Python CLI tools | 150+ |
 | Pillars | 12 |
 | Nuclei | 8 (1 archetype + 7 operational) |
 | 8-Function Pipeline steps | 8 |
@@ -391,7 +391,7 @@ cex/
 |----------|-------------|
 | [docs/quickstart.md](docs/quickstart.md) | 5-minute setup guide for newcomers |
 | [docs/concepts.md](docs/concepts.md) | Core concepts: kinds, pillars, nuclei, 8F, GDP |
-| [docs/cli-reference.md](docs/cli-reference.md) | All 156 CLI tools with usage examples |
+| [docs/cli-reference.md](docs/cli-reference.md) | All 150+ CLI tools with usage examples |
 | [docs/sdk-reference.md](docs/sdk-reference.md) | Python SDK: CEXAgent, providers, memory |
 | [docs/glossary.md](docs/glossary.md) | Canonical vocabulary (100+ terms) |
 | [docs/faq.md](docs/faq.md) | Common questions and answers |

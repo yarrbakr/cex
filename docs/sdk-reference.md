@@ -26,7 +26,7 @@ The SDK is **not** the production CLI runtime. The 153 CLI tools in `_tools/cex_
 
 | Surface | Location | Purpose | Maturity |
 |---------|----------|---------|----------|
-| **CLI tools** | `_tools/cex_*.py` | Run builds, dispatch nuclei, validate, evolve -- the operational runtime | Production (156 tools, daily use) |
+| **CLI tools** | `_tools/cex_*.py` | Run builds, dispatch nuclei, validate, evolve -- the operational runtime | Production (150+ tools, daily use) |
 | **SDK** | `cex_sdk/` | Embed CEX in your Python apps, call LLMs, build artifacts from code | Early (real core + some scaffolds) |
 
 If you want to **use** CEXAI: start with the CLI tools and slash commands (see [cli-reference.md](cli-reference.md)).

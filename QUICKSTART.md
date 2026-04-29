@@ -83,7 +83,7 @@ You edit:        .cex/config/nucleus_models.yaml  (which LLM per nucleus)
                  .cex/brand/brand_config.yaml      (your brand identity)
                  .env                               (API keys)
 
-CEX manages:     archetypes/builders/   (301 builder factories)
+CEX manages:     archetypes/builders/   (300+ builder factories)
                  P01-P12_*/            (12 knowledge pillars)
                  N01-N07_*/            (7 operational nuclei)
                  _tools/               (197 CLI tools)

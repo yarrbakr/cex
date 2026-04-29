@@ -2,7 +2,7 @@
 id: doc_executive_summary
 kind: context_doc
 pillar: P01
-title: "CEX Executive Summary -- Decide if CEX fits in 60 seconds"
+title: "CEXAI Executive Summary -- Decide if CEXAI fits in 60 seconds"
 version: 1.0.0
 created: 2026-04-27
 quality: null
@@ -14,9 +14,9 @@ related:
   - QUICKSTART
 ---
 
-# CEX Executive Summary
+# CEXAI Executive Summary
 
-> Decide if CEX fits your team in 60 seconds.
+> Decide if CEXAI fits your team in 60 seconds.
 
 ## The Promise
 
@@ -28,13 +28,13 @@ AI agents forget between sessions. Teams duplicate work across tools. Knowledge 
 
 ## The Difference
 
-- **Composable** -- 8 reasoning functions x 12 pillars x 300 artifact kinds. Not another prompt library. A factory floor for intelligence.
+- **Composable** -- 8 reasoning functions x 12 pillars x 300+ artifact kinds. Not another prompt library. A factory floor for intelligence.
 - **Sovereign** -- runs on Claude, Codex, Gemini, or Ollama. Your knowledge lives in your repo, under your git history. Switch providers in one YAML file. No vendor owns your brain.
-- **Self-assimilating** -- every conversation, decision, and artifact compiles into typed, governed, searchable assets. Institutional memory compounds like capital.
+- **Self-assimilating** -- every conversation, decision, and artifact compiles into typed, governed, searchable assets. Institutional memory compounds like capital -- a proprietary digital asset that appreciates with every commit.
 
 ## The Proof
 
-302 builders. 12 ISOs per builder. 301 typed kinds. 7 specialized nuclei. 4 runtimes. 156 CLI tools. 109 flywheel checks at 100% wired.
+300+ builders. 12 ISOs per builder. 300+ typed kinds. 7 specialized nuclei. 4 runtimes. 150+ CLI tools. 100+ flywheel checks at 100% wired.
 
 This document was produced by the system it describes -- `spec_repo_clarity_and_runtime_parity.md` dispatched N02 (Creative Lust) to write it via the 8F pipeline.
 
