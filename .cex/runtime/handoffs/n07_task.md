@@ -1,8 +1,8 @@
 ---
 task: dispatch
 mission: CEXAI_INFOPRODUCT
-wave: 5
-status: WAVE_4_COMPLETE
+wave: 6
+status: WAVE_5_COMPLETE
 created: 2026-04-29
 updated: 2026-04-29
 related:
@@ -22,7 +22,7 @@ related:
 **Spec:** _docs/specs/spec_cexai_infoproduct_video_series.md (97 artifacts, 6 waves)
 **Curriculum:** _courses/video_series/curriculum_video_series.md (30 roteiros, Bloom progression)
 **Template:** _courses/video_series/driver/ep01_what_is_cexai.md (231 lines, all 29 others follow)
-**Resume:** Dispatch Wave 5 -- Architect tier roteiros (enterprise depth, ROI angles).
+**Resume:** Wave 6 -- Media pipeline batch (audio + slides via cex_media_produce.py).
 
 ## Wave 0: Infrastructure + Hydration (COMPLETE -- 5 artifacts, 1,822 lines)
 
@@ -79,14 +79,24 @@ Commit: e915871
 | 9 | Ep 09 mechanic | mechanic/ep09_multi_runtime.md | 312 | DONE |
 | 10 | Ep 10 mechanic | mechanic/ep10_zero_to_brain.md | 497 | DONE |
 
-## Wave 5: Architect Tier Ep 01-10 (NEXT -- 20 artifacts)
+## Wave 5: Architect Tier Ep 01-10 (COMPLETE -- 10 artifacts, ~3,070 lines)
 
-| # | Deliverable | Nucleus | Kind | Seed |
-|---|-------------|---------|------|------|
-| 1-10 | Ep 01-10 architect roteiros | N04 | course_module (video_10min) | driver+mechanic + ROI angles |
-| 11-20 | Competitive positioning per concept | N01 | knowledge_card | existing N01 research |
+Commit: 26a1df3
 
-## Wave 6: Media Pipeline (batch)
+| # | Deliverable | Path | Lines | Status |
+|---|-------------|------|------:|--------|
+| 1 | Ep 01 architect | architect/ep01_governed_ai.md | 288 | DONE |
+| 2 | Ep 02 architect | architect/ep02_reasoning_protocol.md | 247 | DONE |
+| 3 | Ep 03 architect | architect/ep03_convention_config.md | 296 | DONE |
+| 4 | Ep 04 architect | architect/ep04_taxonomy_moat.md | 278 | DONE |
+| 5 | Ep 05 architect | architect/ep05_nucleus_architecture.md | 292 | DONE |
+| 6 | Ep 06 architect | architect/ep06_tool_composition.md | 298 | DONE |
+| 7 | Ep 07 architect | architect/ep07_intelligence_asset.md | 430 | DONE |
+| 8 | Ep 08 architect | architect/ep08_collective_cognition.md | 354 | DONE |
+| 9 | Ep 09 architect | architect/ep09_runtime_sovereignty.md | 274 | DONE |
+| 10 | Ep 10 architect | architect/ep10_enterprise_deployment.md | 366 | DONE |
+
+## Wave 6: Media Pipeline (batch -- NEXT)
 
 Batch produce all 30 roteiros via cex_media_produce.py -> audio + slides.
 

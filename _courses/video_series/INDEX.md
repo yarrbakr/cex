@@ -49,7 +49,7 @@ _courses/video_series/
   mechanic/                    <-- Mechanic tier roteiros (developer depth, CLI demos)
     ep01_typed_knowledge_layer.md ... ep10_zero_to_brain.md (10 files, DONE)
   architect/                   <-- Architect tier roteiros (enterprise, ROI, certification)
-    (Wave 5 -- PENDING)
+    ep01_governed_ai.md ... ep10_enterprise_deployment.md (10 files, DONE)
   companion_kc/                <-- Reference-card knowledge cards (linked from video descriptions)
     kc_ep01_what_is_cexai.md   ... kc_ep10_build_jarvis.md (10 files, DONE)
   storyboards/                 <-- Visual direction for video editor (scene-by-scene)
@@ -81,7 +81,7 @@ _courses/video_series/
 | W3 | Storyboards + YouTube copy | 20 | ~1,990 | DONE |
 | W3b | Podcast interview scripts + style guide | 11 | ~1,030 | DONE |
 | W4 | Mechanic tier roteiros | 10 | ~2,930 | DONE |
-| W5 | Architect tier roteiros + positioning | 20 | -- | QUEUED |
+| W5 | Architect tier roteiros | 10 | ~3,070 | DONE |
 | W6 | Media pipeline batch (audio + slides) | -- | -- | QUEUED |
 
 ## Related Nucleus Artifacts
