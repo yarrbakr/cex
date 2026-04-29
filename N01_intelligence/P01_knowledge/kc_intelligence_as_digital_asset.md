@@ -96,34 +96,31 @@ change.
 
 ## Valuation Framework
 
-How much is an AI brain worth? The answer is empirical, not abstract:
+How much is an AI brain worth? Six measurable signals:
 
-| Dimension | Measurable Signal | Tool |
-|-----------|-------------------|------|
+| Dimension | Signal | Tool |
+|-----------|--------|------|
 | Volume | Artifact count by pillar/kind | `cex_index.py` |
-| Quality | Mean quality score, % above 9.0 | `cex_doctor.py` |
-| Domain coverage | Distinct domains touched (P01 KCs) | `cex_retriever.py` |
+| Quality | Mean quality, % above 9.0 | `cex_doctor.py` |
+| Domain coverage | Distinct P01 KC domains | `cex_retriever.py` |
 | Cross-reference density | Avg `[[wikilinks]]` per artifact | `cex_index.py` |
-| Operational maturity | Crews, workflows, scoring rubrics live | `cex_doctor.py` |
-| Governance depth | Audit logs, lineage records, RBAC policies | grep + lineage_record kind |
+| Operational maturity | Crews, workflows, rubrics live | `cex_doctor.py` |
+| Governance depth | Audit logs, lineage records, RBAC | lineage_record |
 
-These six metrics produce a comparable valuation surface across CEXAI
-instances -- the same way EBITDA produces comparable valuations across
-businesses. A 2,000-artifact repo with 9.1 mean quality, 12 domains
-covered, and 3.4 wikilinks per artifact is materially more valuable than
-a 200-artifact repo with 7.8 quality and no cross-references, even before
-revenue is considered.
+Six metrics yield a comparable valuation surface across CEXAI instances
+-- the way EBITDA enables comparable business valuations. A 2,000-
+artifact repo at 9.1 mean quality with 3.4 wikilinks per artifact
+materially outvalues a 200-artifact repo at 7.8 quality with no
+cross-references, before revenue.
 
 ## M&A Implication
 
-When the business is sold, a CEXAI repo transfers as part of the asset
-package -- like a customer database, but with reasoning capacity. The
-acquirer inherits not just the data but the *decision logic* trained on
-the brand's accumulated context. Whitepaper §7.7: "the AI brain --
-trained, governed, and appreciating -- transfers with it." This is
-materially different from buying a company that runs on ChatGPT Teams,
-where the AI competence is rented from a third party and resets on every
-seat reassignment.
+A CEXAI repo transfers in an asset sale -- like a customer database, but
+with reasoning capacity. The acquirer inherits the *decision logic*
+trained on the brand's accumulated context. Whitepaper §7.7: "the AI
+brain -- trained, governed, and appreciating -- transfers with it."
+Acquiring a ChatGPT-Teams-only competitor delivers no equivalent: AI
+competence resets at seat reassignment.
 
 ## Related Artifacts
 

@@ -34,56 +34,50 @@ related:
 
 ## The Thesis
 
-Whitepaper §2.3 declares the X in CEXAI is *Exchange*: every artifact
-that enters the system makes every future artifact more valuable. The
-Appendix G "Exchange vision" extends that compounding from intra-repo to
-inter-repo: "a collective cognition marketplace where specialized AI
-brains (healthcare compliance, fintech risk, legal due diligence) can be
-exchanged, forked, and composed." This card formalizes that thesis as a
-discrete economic system rather than a slogan.
+Whitepaper §2.3: the X in CEXAI is *Exchange*. Appendix G extends
+intra-repo compounding to inter-repo: "a collective cognition
+marketplace where specialized AI brains (healthcare compliance, fintech
+risk, legal due diligence) can be exchanged, forked, and composed."
+This KC formalizes that as an economic system, not a slogan.
 
-## Transmutation Examples (Knowledge -> Tradeable Asset)
+## Transmutation Examples
 
-| Original Asset | Transmuted Form | Pillar | Tradeable Unit |
-|----------------|-----------------|--------|----------------|
-| Recorded consultation (1hr video) | Reusable agent | P02 | `agent` + `system_prompt` + `knowledge_card` bundle |
-| Sales playbook (PDF) | Governed workflow | P12 | `workflow` + `decision_record` set |
-| Compliance audit transcript | Inspection guardrail | P11 | `guardrail` + `compliance_framework` + `eval_metric` |
-| Domain expert interview | Vertical KC pack | P01 | `knowledge_card` cluster (15-50 KCs) |
-| Brand voice guide (DOC) | Typed prompt template | P03 | `prompt_template` + `personality` + `tagline` |
+| Original Asset | Transmuted Form | Tradeable Unit |
+|----------------|-----------------|----------------|
+| Recorded consultation (1hr) | Reusable agent | `agent` + `system_prompt` + KC bundle |
+| Sales playbook (PDF) | Governed workflow | `workflow` + `decision_record` set |
+| Compliance audit transcript | Inspection guardrail | `guardrail` + `compliance_framework` |
+| Domain expert interview | Vertical KC pack | `knowledge_card` cluster (15-50) |
+| Brand voice guide | Typed prompt template | `prompt_template` + `personality` |
 
-Each row is a real conversion path the 8F pipeline already supports. The
-left column is liability-shaped (one human's tribal knowledge); the
-right column is asset-shaped (composable, queryable, transferable).
+Each row is a 8F-supported conversion. Left column = liability-shaped
+(tribal); right column = asset-shaped (composable, queryable,
+transferable).
 
 ## Vertical Brain Examples
 
-The Whitepaper Appendix G vertical table maps regulated domains to
-specific kinds. That mapping is the *bill of materials* for a vertical
-brain that can be sold, licensed, or open-sourced as a unit.
+Whitepaper Appendix G's vertical table maps regulated domains to kinds;
+that mapping is the *bill of materials* for a sellable vertical brain.
 
-| Vertical Brain | Anchor Kinds | Plausible Buyer |
-|----------------|--------------|-----------------|
-| Healthcare compliance | `guardrail` (PHI), `api_reference` (FHIR R4), `hook` (CDS Hooks), `safety_policy` (HIPAA) | Hospital IT, telehealth, EHR vendors |
-| Fintech risk | `compliance_framework` (PCI-DSS), `eval_metric` (AML), `workflow` (KYC), `lineage_record` | Banks, neobanks, payment processors |
-| Legal due diligence | `workflow` (CLM), `decision_record` (playbooks), `diff_strategy` (redlines), `guardrail` (privilege) | Law firms, legaltech SaaS |
-| EdTech delivery | `interface` (LTI 1.3), `event_schema` (xAPI), `guardrail` (COPPA), `course_module` | LMS vendors, K-12 districts |
-| GovTech procurement | `compliance_framework` (FedRAMP), `safety_policy` (NIST 800-53), `audit_log` | Federal agencies, integrators |
+| Vertical | Anchor Kinds | Plausible Buyer |
+|----------|--------------|-----------------|
+| Healthcare compliance | `guardrail` (PHI), `api_reference` (FHIR), `hook` (CDS), `safety_policy` (HIPAA) | Hospitals, EHR vendors |
+| Fintech risk | `compliance_framework` (PCI-DSS), `eval_metric` (AML), `workflow` (KYC) | Banks, payment processors |
+| Legal due diligence | `workflow` (CLM), `decision_record`, `diff_strategy`, `guardrail` | Law firms, legaltech |
+| EdTech delivery | `interface` (LTI 1.3), `event_schema` (xAPI), `guardrail` (COPPA) | LMS vendors |
+| GovTech procurement | `compliance_framework` (FedRAMP), `safety_policy` (NIST 800-53) | Federal integrators |
 
 ## Exchange Mechanics
 
-The Exchange runs on three primitives lifted from open-source package
-ecosystems and re-typed for AI:
+Three primitives lifted from open-source package ecosystems, re-typed:
 
-1. **Fork** -- clone the repo, retain the kind contracts, diverge the
-   content. The receiver instantly inherits the type system, scoring
-   rubrics, and validation tools. Work begins; no integration tax.
-2. **Compose** -- import another repo's artifacts as a knowledge layer.
-   `cex_doctor.py` validates them against your local schemas; conflicts
-   surface as concrete kind/pillar mismatches, not silent overwrites.
-3. **License** -- attach an SPDX identifier (or a dual-license model:
-   community MIT + commercial vertical) to the artifact bundle. The
-   `lineage_record` kind tracks origin, version, and downstream
+1. **Fork** -- clone, retain kind contracts, diverge content. Type
+   system + rubrics + validation inherited. No integration tax.
+2. **Compose** -- import another repo's artifacts as a layer.
+   `cex_doctor.py` surfaces kind/pillar conflicts as concrete errors,
+   not silent overwrites.
+3. **License** -- SPDX identifier or dual model (MIT community +
+   commercial vertical). `lineage_record` tracks origin, version, and
    derivatives.
 
 ## Comparison to Existing Exchange Ecosystems
@@ -100,32 +94,28 @@ Analytical Envy mandate: benchmark against >=2 alternatives.
 | GitHub Marketplace | Actions, apps | Weak (manifest) | GitHub review | No | Closest in fork-from-template |
 | Anthropic / OpenAI custom GPTs | Configured chatbots | None (UI-only) | Vendor moderation | Yes | Vendor-locked anti-pattern |
 
-Three observations from the comparison:
+Three observations:
 
-- **npm/PyPI prove the substrate works at scale.** Millions of packages,
-  semantic versioning, dependency resolution -- the social and tooling
-  patterns transfer directly.
+- **npm/PyPI prove the substrate at scale.** Versioning, dependency
+  resolution, social tooling -- patterns transfer directly.
 - **Hugging Face is closest but type-light.** Model cards are markdown
-  templates, not enforced schemas. CEXAI's 301-kind taxonomy + `cex_doctor`
-  is the missing typing layer.
-- **Custom GPTs are the failure mode to avoid.** Vendor-locked, untyped,
+  templates, not enforced schemas. CEXAI's 301-kind taxonomy +
+  `cex_doctor` is the missing typing layer.
+- **Custom GPTs are the failure mode.** Vendor-locked, untyped,
   non-portable. The Exchange must be runtime-agnostic by construction.
 
-## Risks (Honest Section)
+## Risks (Honest)
 
-| Risk | Description | Mitigation |
-|------|-------------|------------|
-| IP boundary leakage | Forking a private vertical brain may expose proprietary decisions | License layer (commercial dual-license) + `lineage_record` provenance |
-| Quality governance across forks | Forked repos drift in quality discipline | Shared `scoring_rubric` + `quality_gate` artifacts; doctor as gate |
-| Semantic drift in composed brains | Two repos define the same kind differently | F2b SPEAK rule + `controlled_vocabulary` KC per nucleus |
-| Adversarial artifacts | Malicious KC poisoning downstream context | `guardrail` + provenance chain + community moderation |
-| Centralization gravity | A dominant exchange host could lock the ecosystem | Federation by design: any git host + any runtime |
+| Risk | Mitigation |
+|------|------------|
+| IP boundary leakage | Dual-license + `lineage_record` provenance |
+| Quality drift across forks | Shared `scoring_rubric` + doctor gate |
+| Semantic drift in composed brains | F2b SPEAK + `controlled_vocabulary` KC |
+| Adversarial KC poisoning | `guardrail` + provenance + moderation |
+| Centralization gravity | Federation: any git host + any runtime |
 
-## Cross-Reference
-
-Whitepaper anchors: §2.3 (Exchange thesis), §7.7 (Compounding/M&A
-transfer), Appendix G ("Exchange vision" + vertical table). This KC
-operationalizes those positioning seeds into a discrete economic model.
+Whitepaper anchors: §2.3 (Exchange thesis), §7.7 (M&A), App G (vision +
+vertical table). This KC operationalizes those seeds.
 
 ## Related Artifacts
 
