@@ -80,29 +80,39 @@ if ($handoffs.Count -eq 0) {
 if ($mode -eq "auto") {
     $mode = if ($handoffs.Count -gt $maxSlots) { "continuous" } else { "static" }
 }
-# Fixed 3x2 grid layout (3 cols, 2 rows) -- each nucleus has a PERMANENT cell
-# Just by looking at screen position you know which nucleus it is:
+# Adaptive grid layout -- each nucleus has a PERMANENT cell
+# Layout adapts: 3x2 for N01-N06, 4x2 when N07 is included
 #
-#   +--------+--------+--------+
-#   |  N01   |  N02   |  N03   |
-#   +--------+--------+--------+
-#   |  N04   |  N05   |  N06   |
-#   +--------+--------+--------+
+#   3x2 (default):                4x2 (with N07):
+#   +------+------+------+       +-----+-----+-----+-----+
+#   | N01  | N02  | N03  |       | N01 | N02 | N03 | N07 |
+#   +------+------+------+       +-----+-----+-----+-----+
+#   | N04  | N05  | N06  |       | N04 | N05 | N06 |     |
+#   +------+------+------+       +-----+-----+-----+-----+
 #
 $n = $handoffs.Count
-$gCols = 3; $gRows = 2
+
+# Fixed cell map: nucleus -> (col, row) -- stable identity by position
+$fixedCells = @{
+    "n01" = @{col=0; row=0}
+    "n02" = @{col=1; row=0}
+    "n03" = @{col=2; row=0}
+    "n04" = @{col=0; row=1}
+    "n05" = @{col=1; row=1}
+    "n06" = @{col=2; row=1}
+    "n07" = @{col=3; row=0}
+}
+
+# Auto-detect: if any handoff targets N07, use 4 columns
+$hasN07 = $false
+foreach ($h in $handoffs) {
+    $parts = [System.IO.Path]::GetFileNameWithoutExtension($h.Name) -split '_'
+    if ($parts[-1] -eq "n07") { $hasN07 = $true; break }
+}
+$gCols = if ($hasN07) { 4 } else { 3 }
+$gRows = 2
 $gW = [math]::Floor($scr.Width / $gCols)
 $gH = [math]::Floor($scr.Height / $gRows)
-
-# Fixed cell map: nucleus -> (col, row) -- NEVER changes regardless of dispatch order
-$fixedCells = @{
-    "n01" = @{col=0; row=0}  # top-left
-    "n02" = @{col=1; row=0}  # top-center
-    "n03" = @{col=2; row=0}  # top-right
-    "n04" = @{col=0; row=1}  # bottom-left
-    "n05" = @{col=1; row=1}  # bottom-center
-    "n06" = @{col=2; row=1}  # bottom-right
-}
 
 # Build position map from fixed cells
 foreach ($h in $handoffs) {

@@ -24,11 +24,10 @@ public class Win32One {
 
 Add-Type -AssemblyName System.Windows.Forms
 $scr = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-$gW = [math]::Floor($scr.Width / 3)
-$gH = [math]::Floor($scr.Height / 2)
 $gOx = $scr.X; $gOy = $scr.Y
 
-# Fixed 3x2 cell map (same as spawn_grid.ps1 -- DO NOT DIVERGE)
+# Adaptive cell map (same as spawn_grid.ps1 -- DO NOT DIVERGE)
+# 3x2 for N01-N06, 4x2 when N07 included
 $fixedCells = @{
     "n01" = @{col=0; row=0}
     "n02" = @{col=1; row=0}
@@ -36,13 +35,29 @@ $fixedCells = @{
     "n04" = @{col=0; row=1}
     "n05" = @{col=1; row=1}
     "n06" = @{col=2; row=1}
+    "n07" = @{col=3; row=0}
 }
 
 $cell = $fixedCells[$Nucleus.ToLower()]
 if (-not $cell) {
-    Write-Error "[POS] Unknown nucleus: $Nucleus (expected n01..n06)"
+    Write-Error "[POS] Unknown nucleus: $Nucleus (expected n01..n07)"
     exit 1
 }
+
+# Auto-detect columns: if N07 is being positioned, use 4 cols
+$gCols = if ($Nucleus.ToLower() -eq "n07") { 4 } else { 3 }
+# Also check PID file for running N07
+$pidPath = "$(Split-Path $PSScriptRoot -Parent)\.cex\runtime\pids\spawn_pids.txt"
+if (Test-Path $pidPath) {
+    foreach ($pl in Get-Content $pidPath) {
+        if ($pl -match "\bn07\b") {
+            $pp = ($pl -split '\s+')[0] -as [int]
+            if ($pp -and (Get-Process -Id $pp -EA SilentlyContinue)) { $gCols = 4 }
+        }
+    }
+}
+$gW = [math]::Floor($scr.Width / $gCols)
+$gH = [math]::Floor($scr.Height / 2)
 
 $posX = $gOx + $cell.col * $gW
 $posY = $gOy + $cell.row * $gH

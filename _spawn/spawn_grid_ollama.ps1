@@ -1,13 +1,13 @@
-# spawn_grid_ollama.ps1 - Interactive 3x2 grid of Ollama-powered nuclei
+# spawn_grid_ollama.ps1 - Interactive adaptive grid of Ollama-powered nuclei
 #
-# Spawns 6 PowerShell windows positioned 3 cols x 2 rows on primary monitor.
+# Spawns up to 7 PowerShell windows in adaptive grid on primary monitor.
 # Each window runs boot/n0x_ollama.ps1 with the matching handoff.
 # User can observe + interact in each window in real-time.
 
 param(
     [string]$Mission = "LEVERAGE_MAP_V2",
     [string]$Model = "llama3.1:8b",
-    [string[]]$Nuclei = @("n01","n02","n03","n04","n05","n06"),
+    [string[]]$Nuclei = @("n01","n02","n03","n04","n05","n06","n07"),
     [int]$MaxIters = 15,
     [int]$RequireReads = 2,
     [string]$OutputTag = "",
@@ -36,7 +36,8 @@ $screen = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
 $screenW = $screen.Width
 $screenH = $screen.Height
 
-$cols = 3
+$hasN07 = $Nuclei -contains "n07"
+$cols = if ($hasN07) { 4 } else { 3 }
 $rows = 2
 $cellW = [int]($screenW / $cols)
 $cellH = [int]($screenH / $rows)
@@ -49,7 +50,7 @@ Write-Host "  Model:   $Model"
 Write-Host "  Nuclei:  $($Nuclei -join ',')"
 Write-Host "============================================================"
 
-# Position map: 3 cols x 2 rows, top-to-bottom left-to-right
+# Position map: adaptive grid, top-to-bottom left-to-right
 $positions = @{
     "n01" = @{ Col=0; Row=0 }
     "n02" = @{ Col=1; Row=0 }
@@ -57,6 +58,7 @@ $positions = @{
     "n04" = @{ Col=0; Row=1 }
     "n05" = @{ Col=1; Row=1 }
     "n06" = @{ Col=2; Row=1 }
+    "n07" = @{ Col=3; Row=0 }
 }
 
 $handoffDir = Join-Path $RepoRoot ".cex\runtime\handoffs"

@@ -20,28 +20,59 @@ public class Win32 {
 }
 "@
 
-# Dynamic grid: detect screen size, calculate 3x2 layout
-# Works on any monitor. Taskbar-aware via WorkingArea.
+# Dynamic grid: detect screen size, adaptive layout
+# Supports N01-N07. Taskbar-aware via WorkingArea.
+# Layout adapts: 3x2 for N01-N06, 4x2 when N07 included.
 Add-Type -AssemblyName System.Windows.Forms
 $screen = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-$cols = 3; $rows = 2
-$cellW = [math]::Floor($screen.Width / $cols)
-$cellH = [math]::Floor($screen.Height / $rows)
 $ox = $screen.X; $oy = $screen.Y
 
-# Fixed cell map -- same layout as spawn_grid.ps1
-# +--------+--------+--------+
-# |  N01   |  N02   |  N03   |
-# +--------+--------+--------+
-# |  N04   |  N05   |  N06   |
-# +--------+--------+--------+
-$grid = @{
-    n01 = @{x=$ox;             y=$oy}
-    n02 = @{x=$ox+$cellW;      y=$oy}
-    n03 = @{x=$ox+2*$cellW;    y=$oy}
-    n04 = @{x=$ox;             y=$oy+$cellH}
-    n05 = @{x=$ox+$cellW;      y=$oy+$cellH}
-    n06 = @{x=$ox+2*$cellW;    y=$oy+$cellH}
+# Adaptive cell map -- 4x2 grid supports all 7 nuclei
+# When N07 is absent, columns 0-2 of row 0-1 fill a 3x2 naturally.
+#
+# +--------+--------+--------+--------+
+# |  N01   |  N02   |  N03   |  N07   |  row 0
+# +--------+--------+--------+--------+
+# |  N04   |  N05   |  N06   |        |  row 1
+# +--------+--------+--------+--------+
+#
+$fixedCells = @{
+    n01 = @{col=0; row=0}
+    n02 = @{col=1; row=0}
+    n03 = @{col=2; row=0}
+    n04 = @{col=0; row=1}
+    n05 = @{col=1; row=1}
+    n06 = @{col=2; row=1}
+    n07 = @{col=3; row=0}
+}
+
+# Auto-detect grid dimensions from which nuclei are active
+# Check PID file for nuclei in current session + the one being spawned
+$activeNuclei = @($nucleus)
+$tmpPidFile = "$runtimeDir\pids\spawn_pids.txt"  # declared below, but path is predictable
+$tmpPidFile = "$(Split-Path $PSScriptRoot -Parent)\.cex\runtime\pids\spawn_pids.txt"
+if (Test-Path $tmpPidFile) {
+    foreach ($pidLine in Get-Content $tmpPidFile) {
+        if ($pidLine -match "^\s*(\d+)\s+(n0[1-7])") {
+            $pNuc = $matches[2]
+            $pPid = [int]$matches[1]
+            if ((Get-Process -Id $pPid -EA SilentlyContinue) -and $pNuc -ne $nucleus) {
+                $activeNuclei += $pNuc
+            }
+        }
+    }
+}
+$hasN07 = $activeNuclei -contains "n07"
+$cols = if ($hasN07) { 4 } else { 3 }
+$rows = 2
+$cellW = [math]::Floor($screen.Width / $cols)
+$cellH = [math]::Floor($screen.Height / $rows)
+
+# Build position map
+$grid = @{}
+foreach ($nuc in $fixedCells.Keys) {
+    $c = $fixedCells[$nuc]
+    $grid[$nuc] = @{x=$ox + $c.col * $cellW; y=$oy + $c.row * $cellH}
 }
 
 $root = Split-Path $PSScriptRoot -Parent
@@ -141,6 +172,10 @@ if (Test-Path $bootPs1) {
         $env:CEX_MODEL_OVERRIDE = $Model
         Write-Output "[$upper] Model override: $Model (via CEX_MODEL_OVERRIDE)"
     }
+    # Signal boot script to skip self-sizing (spawn_solo controls window position)
+    $env:CEX_GRID = "1"
+    $env:CEX_GRID_W = "$cellW"
+    $env:CEX_GRID_H = "$cellH"
     Write-Output "[$upper] Boot: PowerShell (sin-aware UX)"
     $proc = Start-Process powershell -ArgumentList @(
         "-NoProfile", "-NoExit", "-ExecutionPolicy", "Bypass",

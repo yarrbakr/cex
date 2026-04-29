@@ -1,5 +1,5 @@
-# CEX Aider Grid -- PowerShell Visual Mode (3x2 layout)
-# Opens 1 window per nucleus with aider + ollama, tiled 3 columns x 2 rows
+# CEX Aider Grid -- PowerShell Visual Mode (adaptive layout)
+# Opens 1 window per nucleus with aider + ollama, tiled adaptively
 #
 # Usage: powershell -File _spawn\spawn_grid_aider.ps1 -mission MISSION
 #        (or via: bash _spawn/dispatch.sh grid-aider MISSION)
@@ -7,7 +7,7 @@
 param(
     [string]$mission = "GRID",
     [string]$model = "ollama_chat/qwen3:8b",
-    [string[]]$nuclei = @("n01","n02","n03","n04","n05","n06")
+    [string[]]$nuclei = @("n01","n02","n03","n04","n05","n06","n07")
 )
 
 $CEX_ROOT = Split-Path -Parent $PSScriptRoot
@@ -29,7 +29,8 @@ public class Win32 {
 Add-Type -AssemblyName System.Windows.Forms
 $screenW = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Width
 $screenH = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Height
-$cols = 3
+$hasN07 = $nuclei -contains "n07"
+$cols = if ($hasN07) { 4 } else { 3 }
 $rows = 2
 $cellW = [int]($screenW / $cols)
 $cellH = [int]($screenH / $rows)
@@ -41,7 +42,8 @@ $positions = @(
     @(2, 0), # N03: top-right
     @(0, 1), # N04: bottom-left
     @(1, 1), # N05: bottom-center
-    @(2, 1)  # N06: bottom-right
+    @(2, 1), # N06: bottom-right
+    @(3, 0)  # N07: top-far-right
 )
 
 # Nucleus display colors (foreground only, no background fill)
