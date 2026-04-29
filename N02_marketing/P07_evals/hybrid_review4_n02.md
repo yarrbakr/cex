@@ -66,7 +66,7 @@ Source model: qwen3:14b (Wave 3 via gen_v2)
 |-----|---------|--------|
 | bld_memory | kind=learning_record (D02 CRITICAL) | Fixed: kind=memory, id=p10_mem_* |
 | bld_instruction | Unicode [OK] in checklist (D12); SCHEMA.md refs (D10) | Fixed: ASCII checklist, named file refs |
-| bld_tools | 6 fabricated tools (cex_optimizer.py, cex_synthesizer.py, val_*.py) | Fixed: replaced with real CEX tools + industry ref table |
+| bld_tools | 6 fabricated tools (cex_evolve.py, cex_synthesizer.py, val_*.py) | Fixed: replaced with real CEX tools + industry ref table |
 | bld_schema | Unicode <= >= in constraints (D12) | Fixed: ASCII <= >= |
 | bld_collaboration | Generic org names (D15) | Fixed: real CEX builder kinds |
 | bld_system_prompt | llm_function=BECOME (D01 PASS) | No change needed |
@@ -92,7 +92,7 @@ Source model: qwen3:14b (Wave 3 via gen_v2)
 | bld_quality_gate | Actions table missing numeric thresholds | Fixed: >=9.5 GOLDEN, >=8.0 PUBLISH, etc. |
 | bld_quality_gate | Bypass approver "CTO" = generic org name | Fixed: N07 |
 | bld_instruction | Unicode [OK] + SCHEMA.md refs (D10+D12) | Fixed |
-| bld_tools | 6 fabricated tools (cex_generator.py, cex_tuner.py, val_*.py) | Fixed: real CEX tools + DSPy/OPRO/APE/PromptWizard table |
+| bld_tools | 6 fabricated tools (cex_8f_runner.py, cex_tuner.py, val_*.py) | Fixed: real CEX tools + DSPy/OPRO/APE/PromptWizard table |
 | bld_examples | Golden example = vendor tool catalog entry (PromptHero Inc.) | REWRITTEN: proper CEX artifact with before/after optimization passes |
 | bld_knowledge_card | Missing core frameworks: DSPy, OPRO, APE, PromptWizard | Fixed: added to Key Concepts + Industry Standards |
 
@@ -114,7 +114,7 @@ Source model: qwen3:14b (Wave 3 via gen_v2)
 | bld_quality_gate | H03 uses Unicode != (D12) | Fixed: ASCII != |
 | bld_quality_gate | Actions table missing numeric thresholds | Fixed: >=9.5/>=8.0/>=7.0/<7.0 |
 | bld_instruction | Unicode [OK] + SCHEMA.md refs (D10+D12) | Fixed |
-| bld_tools | 6 fabricated tools (cex_optimizer.py, cex_linter.py, cex_auditor.py, etc.) | Fixed: real CEX tools + Mermaid/LangGraph/Flowise/n8n/Dify table |
+| bld_tools | 6 fabricated tools (cex_evolve.py, cex_builder_linter.py, cex_auditor.py, etc.) | Fixed: real CEX tools + Mermaid/LangGraph/Flowise/n8n/Dify table |
 | bld_knowledge_card | RFC 7525 cited as "Real-Time Collaboration Protocol" (false) | Fixed: CRDT/OT reference (Shapiro 2011) |
 | bld_system_prompt | llm_function=BECOME (D01 PASS) | No change |
 | bld_examples | Anti-examples explain Airflow/Luigi failure well | No change needed |

@@ -30,7 +30,7 @@ related:
 | cex_score.py       | Score NRR model and trigger completeness   | Post-generation quality check   |
 | cex_retriever.py   | Fetch similar expansion plays for reference| During F3 INJECT phase          |
 | cex_doctor.py      | Diagnose schema compliance issues          | Pre-validation checks           |
-| cex_validator.py   | Enforce frontmatter schema rules           | Data ingestion and post-build   |
+| cex_doctor.py   | Enforce frontmatter schema rules           | Data ingestion and post-build   |
 
 ## Validation Tools
 | Tool               | Purpose                                    | When                            |

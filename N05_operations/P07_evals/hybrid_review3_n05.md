@@ -86,7 +86,7 @@ Changed `kind: learning_record` -> `kind: memory`
 ### bld_tools (D07)
 Removed fabricated Validation Tools section (val_metrics.py, param_check.py, dist_analyzer.py).
 Replaced with External References table listing real frameworks (AutoGPTQ, AutoAWQ, bitsandbytes, llama.cpp/GGUF).
-CEX tools section (cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_optimizer.py) retained as-is.
+CEX tools section (cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_evolve.py) retained as-is.
 
 ### bld_output_template (D08)
 Added Field Guidance table before the YAML template block.

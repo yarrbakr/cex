@@ -30,7 +30,7 @@ related:
 | cex_score.py         | Peer-review quality scoring                | F7 GOVERN                   |
 | cex_retriever.py     | Find similar existing scenarios            | F3 INJECT / duplicate check |
 | cex_doctor.py        | Builder health diagnostics                 | Pre-build validation        |
-| cex_validator.py     | Schema compliance check (H01-H08 gates)    | F7 GOVERN                   |
+| cex_doctor.py     | Schema compliance check (H01-H08 gates)    | F7 GOVERN                   |
 | cex_query.py         | TF-IDF discovery of related eval kinds     | F5 CALL                     |
 
 ## Validation Tools

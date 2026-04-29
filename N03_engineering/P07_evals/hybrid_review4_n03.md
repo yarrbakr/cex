@@ -53,7 +53,7 @@ All 39 ISOs pass cex_wave_validator both pre- and post-fix.
 |-----------|-------|----------|---------|----------|
 | D03 | bld_quality_gate | CRITICAL | SOFT dims tested runtime Code Quality / Error Handling / Performance / Test Coverage | Dims now test artifact structure: schema compliance, edge clarity, contract rigor, industry alignment, documentation |
 | D11 | bld_quality_gate | HIGH | SOFT weights summed 0.90 (not 1.00) | Exactly 1.00 with explicit weight-check line |
-| D07 | bld_tools | HIGH | cex_executor.py, cex_optimizer.py, val_integrity_check.py, val_compatibility_test.py, val_performance_monitor.py, val_security_audit.py -- all fabricated | Replaced with real cex_* pipeline tools + real external pkgs (langgraph, prefect, temporalio, dagster, apache-airflow) |
+| D07 | bld_tools | HIGH | cex_8f_runner.py, cex_evolve.py, val_integrity_check.py, val_compatibility_test.py, val_performance_monitor.py, val_security_audit.py -- all fabricated | Replaced with real cex_* pipeline tools + real external pkgs (langgraph, prefect, temporalio, dagster, apache-airflow) |
 | (new) | bld_schema | HIGH | Generic input_type/output_type/dependencies/status -- no canonical fields | Added node_type enum, next_nodes, retry_policy, timeout_s, state_update, trigger_rule (Airflow), heartbeat_s (Temporal), cache_key (Prefect), required_resources (Dagster) |
 | (new) | bld_knowledge_card | MEDIUM | Legacy-BPM focus (BPMN, WfMC, XPDL); missing LangGraph, Prefect, Temporal, Dagster; XGBoost mis-cited as "node serialization standard" | Rewritten with LangGraph as primary reference + full concept table citing Prefect, Temporal, Dagster, Airflow, Argo, Step Functions |
 
@@ -63,7 +63,7 @@ All 39 ISOs pass cex_wave_validator both pre- and post-fix.
 |-----------|-------|----------|---------|----------|
 | D03 | bld_quality_gate | CRITICAL | HARD gates tested runtime (Performance latency <= 200ms, Test coverage >= 80%, Scalability 10k TPS); hallucinated "CEX API v2.1+ compatibility" | HARD gates now test artifact structure: framework_type declared, tasks non-empty, metrics non-empty, runner declared, references a canonical framework |
 | D11 | bld_quality_gate | HIGH | SOFT weights summed 0.85 | Exactly 1.00 |
-| D07 | bld_tools | HIGH | cex_analyzer.py, cex_reporter.py, val_checker.py, val_comparator.py, val_profiler.py, val_validator.py -- all fabricated | Replaced with real external pkgs: lm-evaluation-harness (EleutherAI), openai-evals, HELM, BIG-Bench, DeepEval, Ragas, Giskard |
+| D07 | bld_tools | HIGH | cex_retriever.py, cex_doctor.py, val_checker.py, val_comparator.py, val_profiler.py, val_validator.py -- all fabricated | Replaced with real external pkgs: lm-evaluation-harness (EleutherAI), openai-evals, HELM, BIG-Bench, DeepEval, Ragas, Giskard |
 | (new) | bld_schema | HIGH | Generic framework_type + evaluation_criteria; missing the core eval triple | Added tasks, metrics, runner, adapter, fewshot_k, sample_size, seed, prompt_template_ref -- the canonical eval_framework triple plus reproducibility manifest |
 | (new) | bld_knowledge_card | HIGH | Missing the actual LLM eval canon (EleutherAI, HELM, BIG-Bench, OpenAI Evals, DeepEval, Ragas); over-indexed on MLPerf/MLCommons (hardware benchmarks) | Rewritten around LLM eval canon; covers task-vs-judge-vs-trajectory eval patterns; lists AgentBench/SWE-bench/TAU-bench |
 

@@ -30,8 +30,8 @@ related:
 | cex_score.py | Evaluates model performance using standardized metrics | Post-training validation |
 | cex_retriever.py | Fetches and preprocesses training/test audio datasets | During data preparation |
 | cex_doctor.py | Diagnoses and fixes common model training issues | When encountering training failures |
-| cex_optimizer.py | Fine-tunes hyperparameters for optimal model performance | During model training |
-| cex_validator.py | Ensures compliance with security and quality standards | Before production release |
+| cex_evolve.py | Fine-tunes hyperparameters for optimal model performance | During model training |
+| cex_doctor.py | Ensures compliance with security and quality standards | Before production release |
 
 ## Validation Tools
 | Tool | Purpose | When |

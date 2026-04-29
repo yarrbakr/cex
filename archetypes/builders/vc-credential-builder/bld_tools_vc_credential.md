@@ -30,7 +30,7 @@ related:
 | cex_score.py     | Score VC against quality gates       | Post-production validation   |
 | cex_retriever.py | Fetch similar VC examples            | During context assembly      |
 | cex_doctor.py    | Validate VC structure and fields     | Pre-commit check             |
-| cex_validator.py | JSON Schema validation of claims     | credentialSchema check       |
+| cex_doctor.py | JSON Schema validation of claims     | credentialSchema check       |
 
 ## Validation Tools
 | Tool               | Purpose                              | When                         |

@@ -51,7 +51,7 @@ related:
 - **DVC** (`dvc.org`): `dvc exp run`, `params.yaml`, `metrics.json`, `dvc.yaml`
 
 ## Anti-Patterns
-- Do NOT fabricate tools (`cex_logger.py`, `cex_verify.py`, `cex_audit.py`, `cex_tester.py` do not exist).
+- Do NOT fabricate tools (`cex_doctor.py`, `cex_doctor.py`, `cex_flywheel_audit.py`, `cex_e2e_test.py` do not exist).
 - When logging frameworks are needed, emit integration code that calls the real backend SDK (mlflow/wandb/neptune), not a made-up CEX wrapper.
 
 ## Related Artifacts

@@ -63,7 +63,7 @@ Total ISOs modified: 22 / 39
 
 **Pre-fix issues:**
 - bld_memory: `kind: learning_record` (D02 CRITICAL)
-- bld_tools: 6 fabricated tools (cex_visualizer.py, cex_formatter.py, val_*.py) + fake SaaS refs (D07)
+- bld_tools: 6 fabricated tools (cex_visualizer.py, cex_compile.py, val_*.py) + fake SaaS refs (D07)
 - bld_architecture: all 12 ISOs assigned pillar P05, correct varies P01/P03/P04/P06/P08/P09/P10/P11/P12 (D09)
 - bld_instruction: references SCHEMA.md and OUTPUT_TEMPLATE.md instead of bld_* files (D10)
 - bld_instruction: Unicode checkmarks U+2705 in validate checklist (D12)
@@ -116,7 +116,7 @@ Total ISOs modified: 22 / 39
 
 **Pre-fix issues:**
 - bld_memory: `kind: learning_record` (D02 CRITICAL)
-- bld_tools: cex_analyzer.py, cex_optimizer.py, val_checker.py, val_simulator.py, val_reporter.py, val_comparator.py fabricated + Tour.js/Storybook/Lodash as "external refs" (D07)
+- bld_tools: cex_retriever.py, cex_evolve.py, val_checker.py, val_simulator.py, val_reporter.py, val_comparator.py fabricated + Tour.js/Storybook/Lodash as "external refs" (D07)
 - bld_architecture: all 12 ISOs assigned pillar P05 (D09)
 - bld_instruction: references SCHEMA.md and OUTPUT_TEMPLATE.md (D10)
 - bld_instruction: Unicode checkmarks U+2705 in validate checklist (D12)

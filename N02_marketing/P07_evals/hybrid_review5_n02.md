@@ -45,7 +45,7 @@ Full 5D scoring applied below.
 |---|--------|------|----------------|----------|--------|
 | D02 | kind=learning_record (should be memory) | bld_memory_*.md | 3 files | CRITICAL | Fixed: kind->memory, id->p10_mem_* |
 | D04 | Domain hallucination (crypto/fintech in PLG builder) | bld_examples_onboarding_flow.md | 1 file | CRITICAL | Rebuilt: Binance/crypto -> Notion/Slack PLG patterns |
-| D07 | Fabricated tools (val_*.py, cex_generator.py, cex_tracker.py, etc.) | bld_tools_*.md | 3 files | HIGH | Fixed: replaced with real CEX tools only |
+| D07 | Fabricated tools (val_*.py, cex_8f_runner.py, cex_tracker.py, etc.) | bld_tools_*.md | 3 files | HIGH | Fixed: replaced with real CEX tools only |
 | D09 | Architecture ISO pillar column uniform wrong (all P05/P11 instead of per-ISO) | bld_architecture_*.md | 3 files | HIGH | Fixed: correct pillar per ISO (P01-P12) |
 | D10 | File reference drift (SCHEMA.md, OUTPUT_TEMPLATE.md) | bld_instruction_pricing_page.md | 1 file | HIGH | Fixed: -> bld_schema_*.md, bld_output_template_*.md |
 | D11 | SOFT weights do not sum to 1.00 | bld_quality_gate_referral_program.md (0.95), bld_quality_gate_onboarding_flow.md (0.90) | 2 files | MEDIUM | Fixed: referral D7 0.10->0.15; onboarding rebuilt 8-dim->7-dim correct |

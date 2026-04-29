@@ -60,7 +60,7 @@ related:
 2. **Quality gate ID pattern contradicted schema** -- H02 used `THREAT-XXXX` format while schema defined `^p11_tm_*`. All artifacts would fail H02 as soon as they were created.
 3. **Weight sum error** -- soft scoring dimensions summed to 0.90 not 1.00. Scoring was systematically biased downward.
 4. **No MITRE ATLAS coverage** -- AI-specific threat techniques (data poisoning, model inversion, adversarial examples) were mentioned in knowledge_card but not surfaced in the quality gate, output template, or examples as mandatory items.
-5. **Tools referenced nonexistent executables** -- cex_analyzer.py, cex_exporter.py, val_checker.py, val_simulator.py do not exist in cex_sdk. Would mislead builders attempting to run validation.
+5. **Tools referenced nonexistent executables** -- cex_retriever.py, cex_compile.py, val_checker.py, val_simulator.py do not exist in cex_sdk. Would mislead builders attempting to run validation.
 
 ## Recommendations
 

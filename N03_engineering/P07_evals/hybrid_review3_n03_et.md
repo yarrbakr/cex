@@ -50,7 +50,7 @@ related:
 | D04 domain hallucination | NO | P07 correct, no trading/finance leakage | — |
 | D05 quality non-null | NO | all frontmatters = null | — |
 | D05 schema default="high" | YES | bld_schema | quality default -> `null` |
-| D07 fabricated tools | YES | `cex_logger.py`, `cex_verify.py`, `cex_audit.py`, `cex_tester.py` | replaced with real tools + MLflow/W&B/Neptune |
+| D07 fabricated tools | YES | `cex_doctor.py`, `cex_doctor.py`, `cex_flywheel_audit.py`, `cex_e2e_test.py` | replaced with real tools + MLflow/W&B/Neptune |
 | D08 bare placeholders | NO | output_template has numbered sections w/ guidance | — |
 | D09 generic tech stack | YES | "Data Ingestor, Metric Store, Viz Engine" | rewritten as 13-ISO map |
 | D10 SCHEMA.md drift | NO | — | — |

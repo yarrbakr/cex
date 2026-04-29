@@ -90,7 +90,7 @@ related:
 
 **D04 (CRITICAL)**: bld_tools descriptions wrong: cex_compile.py described as "aggregates and standardizes raw gov data" (hallucination). cex_score.py described as "evaluates compliance with policy benchmarks" (wrong). Corrected all CEX tool descriptions to actual functions.
 
-**D07 (HIGH)**: Fabricated tools removed: `cex_reporter.py`, `val_integrity_checker.py`, `val_compliance_scanner.py`, `val_security_audit.py`. Replaced with real CEX tools + govtech-specific external references (FedRAMP Marketplace, NIST SP 800-53, CJIS SP 20-01, GSA SAM, StateRAMP APL).
+**D07 (HIGH)**: Fabricated tools removed: `cex_doctor.py`, `val_integrity_checker.py`, `val_compliance_scanner.py`, `val_security_audit.py`. Replaced with real CEX tools + govtech-specific external references (FedRAMP Marketplace, NIST SP 800-53, CJIS SP 20-01, GSA SAM, StateRAMP APL).
 
 **D08 (HIGH)**: output_template rebuilt from minimal 5-field YAML + API JSON snippet to full 6-section govtech artifact template with FedRAMP/FISMA/CJIS/Section 508 compliance tables, GSA procurement path, and implementation status tracker.
 
@@ -147,7 +147,7 @@ related:
 ## High-ACV Vertical Lens (N06 Commercial Assessment)
 
 ### expansion_play -- NRR Engine
-The expansion_play builder is the primary NRR lever in the CEX commercial stack. Post-fix quality: 8.8. Remaining gap: bld_tools includes `cex_validator.py` which may be fabricated (not in core CEX _tools/) -- flagged for Wave 8 review. The NRR model, trigger specificity, and QBR structure are industry-standard (SaaStr/TSIA benchmarks, MEDDIC account mapping). Ready for production use.
+The expansion_play builder is the primary NRR lever in the CEX commercial stack. Post-fix quality: 8.8. Remaining gap: bld_tools includes `cex_doctor.py` which may be fabricated (not in core CEX _tools/) -- flagged for Wave 8 review. The NRR model, trigger specificity, and QBR structure are industry-standard (SaaStr/TSIA benchmarks, MEDDIC account mapping). Ready for production use.
 
 ### govtech_vertical -- $50K-$500K ACV deals
 The pre-fix builder would have generated artifacts failing enterprise procurement review: vague "FedRAMP compliance" without impact level, runtime quality gates, and fabricated tools. Post-fix: FedRAMP Moderate/High distinction, CJIS SP 20-01 version citation, StateRAMP separate from FedRAMP, WCAG 2.1 AA VPAT requirement, GSA MAS vs SAM registration distinction. These are the exact differentiators that separate winning from losing govtech proposals.
@@ -161,7 +161,7 @@ The pre-fix builder had Python API snippets in the output template and hallucina
 
 | Risk | Builder | ISO | Severity |
 |------|---------|-----|---------|
-| cex_validator.py may be fabricated | expansion_play | bld_tools | LOW |
+| cex_doctor.py may be fabricated | expansion_play | bld_tools | LOW |
 | govtech KC missing CMMI detail (defined, needs example) | govtech | bld_knowledge_card | LOW |
 | edtech examples ISO not reviewed (Wave 6 gen quality) | edtech | bld_examples | MEDIUM |
 | govtech examples ISO not reviewed | govtech | bld_examples | MEDIUM |

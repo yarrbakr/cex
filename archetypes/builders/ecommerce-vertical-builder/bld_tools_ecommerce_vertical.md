@@ -31,8 +31,8 @@ related:
 | cex_score.py | Assesses product data quality | Pre-launch validation |
 | cex_retriever.py | Fetches product metadata | Syncing inventory |
 | cex_doctor.py | Diagnoses system health | Troubleshooting |
-| cex_validator.py | Ensures compliance with schema | Deployment checks |
-| cex_exporter.py | Exports data to CSV/JSON | Integration workflows |
+| cex_doctor.py | Ensures compliance with schema | Deployment checks |
+| cex_compile.py | Exports data to CSV/JSON | Integration workflows |
 
 ## Validation Tools
 | Tool | Purpose | When |

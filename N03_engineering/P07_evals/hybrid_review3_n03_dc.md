@@ -50,7 +50,7 @@ related:
 | D04 financial hallucination | NO | no trading/portfolio leakage | — |
 | D05 quality non-null | NO | all ISO frontmatters = null | — |
 | D05 schema default="high" | YES | bld_schema | quality default -> `null` |
-| D07 fabricated tools | YES | bld_tools: `schema_validator.py`, `lint_card.py`, `integrity_check.py`, `cex_formatter.py` | replaced with real cex_* tools |
+| D07 fabricated tools | YES | bld_tools: `schema_validator.py`, `lint_card.py`, `integrity_check.py`, `cex_compile.py` | replaced with real cex_* tools |
 | D08 bare placeholders | PARTIAL | output_template uses guided placeholders like `{{use_cases_and_applications}}` | LEAVE |
 | D09 generic tech stack | YES | architecture listed "S3 Connector, UI/CLI Interface, Template Engine" | rewritten as 13-ISO map |
 | D10 SCHEMA.md drift | NO | — | — |

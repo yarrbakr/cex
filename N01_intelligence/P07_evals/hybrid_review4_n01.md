@@ -58,7 +58,7 @@ related:
 - Fix: Rebuilt with H01-H07 artifact-structural checks; 5D soft scoring aligned to step-log completeness.
 
 **D07 -- Hallucinated tools**
-- Fake: cex_visualizer.py, cex_linter.py, cex_consistency_checker.py, cex_performance_analyzer.py
+- Fake: cex_visualizer.py, cex_builder_linter.py, cex_consistency_checker.py, cex_performance_analyzer.py
 - Wrong domain: TrajectoryEval Framework, Waymo Open Dataset, CARLA Simulation
 - Fix: Replaced with real CEX tools (cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py,
   cex_wave_validator.py, cex_hygiene.py) + correct benchmark references.
@@ -93,7 +93,7 @@ related:
   feedback_sources reference, safety guard documentation).
 
 **D07 -- Hallucinated tools**
-- Fake: cex_analyzer.py, cex_optimizer.py, cex_monitor.py, cex_stress_test.py
+- Fake: cex_retriever.py, cex_evolve.py, cex_monitor.py, cex_stress_test.py
 - Wrong expansion: "CEX Framework (Core Execution eXchange)" -- CEX is "Typed Knowledge System for LLM Agents"
 - Fix: Replaced with real CEX tools + accurate external references (DSPy, STaR, Self-Refine, Constitutional AI).
 
@@ -120,7 +120,7 @@ related:
 - Fix: Replaced `- [ ] [checkmark]` -> `- [ ]`
 
 **D07 -- Hallucinated tools**
-- Fake: cex_optimizer.py, cex_analyzer.py, val_tester.py, val_benchmark.py, val_debugger.py, val_checker.py
+- Fake: cex_evolve.py, cex_retriever.py, val_tester.py, val_benchmark.py, val_debugger.py, val_checker.py
 - Fix: Replaced with real CEX tools (cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py,
   cex_prompt_optimizer.py, cex_wave_validator.py) + real paper references.
 

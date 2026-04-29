@@ -60,7 +60,7 @@ Average family score: **4.45 / 10**. Target: 9.0. Gap: **-4.55**.
 6. **Invented architecture.** `bld_architecture` references "trading, notifications, order management" — hallucinated CEX-as-exchange context.
 7. **Placeholder-only template.** `bld_output_template` has six `{{placeholder}}` sections with zero structure guidance.
 8. **Wrong HARD gates.** `quality_gate` checks `TLS version < 1.2` and `heartbeat_interval` — neither applies to LLM realtime APIs.
-9. **Tool list is fiction.** `cex_analyzer.py`, `cex_optimizer.py`, `val_*.py` do not exist in `_tools/`.
+9. **Tool list is fiction.** `cex_retriever.py`, `cex_evolve.py`, `val_*.py` do not exist in `_tools/`.
 10. **No KC boundary.** `bld_knowledge_card` cites RFCs (8829, 5245, 4566) but not the OpenAI Realtime API docs, Gemini Live docs, or Anthropic streaming docs -- the actual sources of truth.
 
 ## Critical Gaps (must be fixed before publish)

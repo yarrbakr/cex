@@ -127,7 +127,7 @@ F8 COLLABORATE: saved N05_operations/audits/hybrid_review7_n05.md. Compile. Comm
 | Defect | Status | File Fixed | Description |
 |--------|--------|------------|-------------|
 | D01 system_prompt llm_function | PASS | -- | llm_function: BECOME correctly set |
-| D07 fabricated tools | **FIXED** | bld_tools | Removed val_check.py, val_audit.py, val_comparator.py, val_sanitizer.py (all fabricated -- confirmed not in _tools/). Removed cex_validator.py (also non-existent). Added cex_wave_validator.py, cex_schema_hydrate.py, cex_hooks.py |
+| D07 fabricated tools | **FIXED** | bld_tools | Removed val_check.py, val_audit.py, val_comparator.py, val_sanitizer.py (all fabricated -- confirmed not in _tools/). Removed cex_doctor.py (also non-existent). Added cex_wave_validator.py, cex_schema_hydrate.py, cex_hooks.py |
 | D09 architecture pillar errors | **FIXED** | bld_architecture | bld_manifest pillar P05->P11; bld_system_prompt pillar P12->P03 |
 | D03 quality_gate | PASS | -- | H04-H08 test artifact structure (renewal_stage enum, days_to_renewal, GRR_impact, escalation, jurisdiction) |
 | D04 domain contamination | PASS | -- | No finance/trading hallucination; Gainsight/Salesforce/TSIA sources are correct |

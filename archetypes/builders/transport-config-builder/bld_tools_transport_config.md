@@ -30,8 +30,8 @@ related:
 | cex_score.py | Evaluates configuration performance against metrics | Optimization |  
 | cex_retriever.py | Fetches historical transport data for analysis | Preprocessing |  
 | cex_doctor.py | Diagnoses configuration errors and suggests fixes | Debugging |  
-| cex_validator.py | Ensures compliance with transport protocol standards | Validation |  
-| cex_optimizer.py | Automates parameter tuning for efficiency | Scaling |  
+| cex_doctor.py | Ensures compliance with transport protocol standards | Validation |  
+| cex_evolve.py | Automates parameter tuning for efficiency | Scaling |  
 
 ## Validation Tools  
 | Tool | Purpose | When |  

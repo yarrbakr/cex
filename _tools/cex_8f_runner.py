@@ -160,6 +160,12 @@ try:
 except ImportError:
     _ENFORCER_AVAILABLE = False
 
+try:
+    from signal_writer import write_signal as _write_signal
+    _SIGNAL_AVAILABLE = True
+except ImportError:
+    _SIGNAL_AVAILABLE = False
+
 # Load .env for API keys
 for _ep in [CEX_ROOT / ".env", CEX_ROOT.parent / "organization-core" / ".env"]:
     if _ep.exists():
@@ -1670,6 +1676,18 @@ class EightFRunner:
                 except Exception as e:
                     self._log("F8", f"auto-commit skipped: {e}")
 
+            # Signal completion
+            signaled = False
+            if _SIGNAL_AVAILABLE and committed:
+                try:
+                    nuc = os.environ.get("CEX_NUCLEUS", "n03")
+                    _write_signal(nuc, "complete", 8.0,
+                                  mission=os.environ.get("CEX_MISSION", ""))
+                    signaled = True
+                    self._log("F8", f"signal sent: {nuc} complete")
+                except Exception as e:
+                    self._log("F8", f"signal skipped: {e}")
+
             # Quality monitor: track build in snapshot
             monitored = False
             if _MONITOR_AVAILABLE and self.state.verdict.get("passed"):
@@ -1719,6 +1737,7 @@ class EightFRunner:
                 "compiled": compiled,
                 "indexed": indexed,
                 "committed": committed,
+                "signaled": signaled,
                 "monitored": monitored,
                 "notebooklm": notebooklm_uploaded,
                 "mode": "execute",

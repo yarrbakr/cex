@@ -58,9 +58,9 @@ All three builders listed non-existent tools. Fixed to only reference real CEX t
 
 | Builder | Fabricated (removed) | Real tools (kept/added) |
 |---------|---------------------|-------------------------|
-| changelog | cex_formatter.py, cex_publisher.py, val_syntax_checker.py, val_link_linter.py, val_version_comparator.py, val_duplicate_finder.py | cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_wave_validator.py, cex_hooks.py |
-| case_study | cex_analyzer.py, val_check.py, consistency_validator.py, data_integrity_checker.py, code_linter.py | cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_wave_validator.py, cex_hooks.py |
-| competitive_matrix | cex_visualizer.py, cex_analyzer.py, validator_check.py, consistency_checker.py, anomaly_detector.py, benchmark_comparator.py | cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_wave_validator.py, cex_hooks.py |
+| changelog | cex_compile.py, cex_publisher.py, val_syntax_checker.py, val_link_linter.py, val_version_comparator.py, val_duplicate_finder.py | cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_wave_validator.py, cex_hooks.py |
+| case_study | cex_retriever.py, val_check.py, consistency_validator.py, data_integrity_checker.py, code_linter.py | cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_wave_validator.py, cex_hooks.py |
+| competitive_matrix | cex_visualizer.py, cex_retriever.py, validator_check.py, consistency_checker.py, anomaly_detector.py, benchmark_comparator.py | cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_wave_validator.py, cex_hooks.py |
 
 ### D08: Output templates with bare placeholders (HIGH)
 All three output templates had minimal guidance. Rebuilt with industry-standard structure.

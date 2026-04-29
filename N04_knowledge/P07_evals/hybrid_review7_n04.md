@@ -113,7 +113,7 @@ F8 COLLABORATE: committed, signal pending
 | Defect | ISO | Finding | Action |
 |--------|-----|---------|--------|
 | D02 | bld_memory | kind=learning_record (should be kind=memory) | FIXED |
-| D07 | bld_tools | 6 fabricated tools (cex_validator.py, cex_analyzer.py, validator_check.py, schema_validator.py, consistency_checker.py, code_linter.py) | FIXED |
+| D07 | bld_tools | 6 fabricated tools (cex_doctor.py, cex_retriever.py, validator_check.py, schema_validator.py, consistency_checker.py, code_linter.py) | FIXED |
 | D09 | bld_architecture | All 13 ISOs listed with pillar=P05 (wrong) | FIXED |
 | D12 | bld_quality_gate | Unicode >=, !=, >= chars in HARD Gates and Actions | FIXED (-> ASCII) |
 | D01 | bld_system_prompt | llm_function=BECOME | PASS |
@@ -126,7 +126,7 @@ F8 COLLABORATE: committed, signal pending
 **Pre-fix score**: 7.2 | **Post-fix score**: 8.7 | **Fixes**: 4 (most fixes in this builder)
 
 **Fabricated tools removed (D07):**
-- Removed: cex_validator.py, cex_analyzer.py, validator_check.py, schema_validator.py, consistency_checker.py, code_linter.py
+- Removed: cex_doctor.py, cex_retriever.py, validator_check.py, schema_validator.py, consistency_checker.py, code_linter.py
 - Replaced with: cex_wave_validator.py, cex_hygiene.py, cex_hooks.py, cex_sanitize.py, cex_schema_hydrate.py
 - External references updated: Product Hunt, Chrome Web Store, W3C Web App Manifest, Apple App Store guidelines
 

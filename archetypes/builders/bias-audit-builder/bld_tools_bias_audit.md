@@ -34,8 +34,8 @@ This ISO drives a bias audit: measuring fairness across demographic slices.
 | cex_score.py | Quantifies bias metrics using statistical models | During audit execution |
 | cex_retriever.py | Fetches training/test data for analysis | Pre-audit data collection |
 | cex_doctor.py | Diagnoses inconsistent or missing audit inputs | Pre-audit validation |
-| cex_analyzer.py | Identifies biased patterns in model outputs | During audit execution |
-| cex_reporter.py | Generates bias audit summaries and visualizations | Post-audit completion |
+| cex_retriever.py | Identifies biased patterns in model outputs | During audit execution |
+| cex_doctor.py | Generates bias audit summaries and visualizations | Post-audit completion |
 
 ## Validation Tools
 | Tool | Purpose | When |

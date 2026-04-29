@@ -61,7 +61,7 @@ related:
 
 Defects found:
 - D02: `bld_memory_reranker_config.md` had `kind: learning_record` -- fixed to `kind: memory`, id `p10_mem_*`
-- D07: tools listed `cex_optimizer.py`, `cex_exporter.py`, `validation_*.py` (none exist in CEX) -- replaced with real CEX tools + industry external refs (Cohere Rerank v3, BGE, ColBERT v2, ms-marco, RankGPT, RankVicuna, FAISS)
+- D07: tools listed `cex_evolve.py`, `cex_compile.py`, `validation_*.py` (none exist in CEX) -- replaced with real CEX tools + industry external refs (Cohere Rerank v3, BGE, ColBERT v2, ms-marco, RankGPT, RankVicuna, FAISS)
 - D10: instruction used `SCHEMA.md` / `OUTPUT_TEMPLATE.md` -- fixed to `bld_schema_reranker_config.md` / `bld_output_template_reranker_config.md`
 - D11: SOFT weights summed to 1.03 -- redistributed to 1.00 (D03 +0.03, D07 -0.01, D09 -0.02, D10 -0.03)
 - D12: Phase 3 checklist had `✅` Unicode -- replaced with plain `[ ]`
@@ -101,7 +101,7 @@ KC rewrite summary:
 Defects found:
 - D02: `bld_memory_agentic_rag.md` had `kind: learning_record` -- fixed to `kind: memory`
 - D03 (CRITICAL): Quality gate measured runtime system performance (Retrieval Accuracy 95%, Response Latency 500ms, 10k+ reqs/sec). Completely rewritten to test artifact structure: HARD gates check frontmatter fields, agent_type, knowledge_source, reflection loop documentation. SOFT scoring covers schema completeness, agent loop clarity, retrieval strategy, knowledge source provenance, fallback coverage.
-- D07: tools listed `cex_validator.py`, `cex_optimizer.py`, `val_check.py`, `consistency_checker.py`, `unit_tester.py`, `data_integrity.py`, `AgenticRAGFramework` (all fabricated/hallucinated) -- replaced with real CEX tools + published framework refs (Self-RAG, CRAG, RAG-Fusion, LangGraph, LlamaIndex)
+- D07: tools listed `cex_doctor.py`, `cex_evolve.py`, `val_check.py`, `consistency_checker.py`, `unit_tester.py`, `data_integrity.py`, `AgenticRAGFramework` (all fabricated/hallucinated) -- replaced with real CEX tools + published framework refs (Self-RAG, CRAG, RAG-Fusion, LangGraph, LlamaIndex)
 - D08: output_template had generic `{{field1}}`, `{{field2}}` structure unrelated to agentic RAG -- rewritten with full artifact structure: agent config table, knowledge sources, execution workflow with retrieve->reflect->re-query steps, tool plan, compliance section
 - D10: instruction used `SCHEMA.md` / `OUTPUT_TEMPLATE.md` -- fixed
 - D12: Phase 3 checklist had `✅` Unicode and runtime metrics -- fixed to plain checklist with artifact-structure checks

@@ -30,8 +30,8 @@ related:
 | cex_score.py | Scores compliance against regulatory benchmarks | Post-policy evaluation |
 | cex_retriever.py | Fetches external regulatory data | When updating policy databases |
 | cex_doctor.py | Diagnoses policy conflicts and errors | During policy drafting |
-| cex_generator.py | Automates template creation for compliance documents | On-demand |
-| cex_analyzer.py | Analyzes risk exposure based on policy gaps | Quarterly audits |
+| cex_8f_runner.py | Automates template creation for compliance documents | On-demand |
+| cex_retriever.py | Analyzes risk exposure based on policy gaps | Quarterly audits |
 
 ## Validation Tools
 | Tool | Purpose | When |

@@ -39,7 +39,7 @@ related:
 |--------|-----|---------|--------|
 | D02 | bld_memory | kind=learning_record | Fixed -> kind=memory |
 | D03 | bld_quality_gate | Definition table: runtime metrics (latency 100ms, accuracy 95%) | Fixed -> artifact structure checks |
-| D07+D12 | bld_tools | 4 fabricated tools (cex_analyzer.py, cex_runner.py, val_*.py); Chinese chars (base64 chars in External Refs) | Fixed: removed fabricated tools, replaced with real CEX tools + real external refs |
+| D07+D12 | bld_tools | 4 fabricated tools (cex_retriever.py, cex_runner.py, val_*.py); Chinese chars (base64 chars in External Refs) | Fixed: removed fabricated tools, replaced with real CEX tools + real external refs |
 | D09 | bld_architecture | Pillar column: P07 for all 13 ISOs | Fixed: each ISO now shows correct pillar (P01, P03, P04, etc.) |
 
 ISO check: D01 PASS (system_prompt llm_function=BECOME). D05 PASS (quality=null). D11 PASS (weights sum 1.00).
@@ -50,7 +50,7 @@ ISO check: D01 PASS (system_prompt llm_function=BECOME). D05 PASS (quality=null)
 |--------|-----|---------|--------|
 | D02 | bld_memory | kind=learning_record | Fixed -> kind=memory |
 | D03 | bld_quality_gate | Definition table: runtime metrics (accuracy 0.95, latency 100ms) | Fixed -> artifact structure checks |
-| D07 | bld_tools | 6 fabricated tools (cex_validator.py, cex_formatter.py, metric_validator.py, etc.) | Fixed: replaced with real CEX tools + real external refs |
+| D07 | bld_tools | 6 fabricated tools (cex_doctor.py, cex_compile.py, metric_validator.py, etc.) | Fixed: replaced with real CEX tools + real external refs |
 | D11 | bld_quality_gate | SOFT weights summed to 0.90 (missing 0.10) | Fixed: D2=0.20, D3=0.15, D6=0.10 -> sum=1.00 |
 
 ISO check: D01 PASS (system_prompt llm_function=BECOME). D05 PASS (quality=null). D06 PASS (H02 pattern matches schema).

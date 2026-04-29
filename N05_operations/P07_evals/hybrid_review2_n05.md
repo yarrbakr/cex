@@ -39,7 +39,7 @@ related:
 | bld_collaboration_sandbox_config | 8.0 | 8.0 | PASS -- boundary clear |
 | bld_config_sandbox_config | 7.5 | 7.5 | PASS -- naming pattern and limits correct |
 | bld_memory_sandbox_config | 7.0 | 7.0 | PASS -- recommendations solid |
-| bld_tools_sandbox_config | 4.5 | 9.0 | REBUILD: Removed all fabricated tools (cex_validator.py, cex_analyzer.py, config_linter.py, schema_checker.py, test_executor.py, dependency_resolver.py); added real tools (E2B SDK, Modal, Daytona, Docker, nsjail, bubblewrap, Firecracker, gVisor/runsc, seccomp-bpf, libseccomp, AppArmor) |
+| bld_tools_sandbox_config | 4.5 | 9.0 | REBUILD: Removed all fabricated tools (cex_doctor.py, cex_retriever.py, config_linter.py, schema_checker.py, test_executor.py, dependency_resolver.py); added real tools (E2B SDK, Modal, Daytona, Docker, nsjail, bubblewrap, Firecracker, gVisor/runsc, seccomp-bpf, libseccomp, AppArmor) |
 
 **Total: 5 pass, 8 fixed/rebuilt**
 

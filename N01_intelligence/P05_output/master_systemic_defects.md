@@ -405,11 +405,11 @@ assert nm_slug[:6] in qg_content, f"D06: {path} H02 pattern missing prefix from 
 
 **Root cause:** `build_tools_prompt` asks for "Validation Tools (3-4 tools)" without specifying
 which real tools exist. The LLM invents plausible-sounding tool names (val_checker.py, val_analyzer.py,
-val_comparator.py, cex_optimizer.py) that don't exist in the CEX codebase. External references
+val_comparator.py, cex_evolve.py) that don't exist in the CEX codebase. External references
 include unrelated libraries (CCXT, Backtrader, PyTorch, Apache Spark, TensorFlow).
 
 **Evidence (N02-R1):** "All 4 `bld_tools_*.md` files referenced imaginary validation tools: val_checker.py, val_analyzer.py, val_comparator.py, val_reporter.py. External references included CEX cryptocurrency exchange (cex.io), PyTorch, Apache Spark."
-**Evidence (N03-R1):** "`bld_tools_{kind}.md` across 4 kinds lists 15+ nonexistent `cex_*.py` scripts (cex_analyzer.py, cex_optimizer.py, val_check.py, cex_realtime.py)"
+**Evidence (N03-R1):** "`bld_tools_{kind}.md` across 4 kinds lists 15+ nonexistent `cex_*.py` scripts (cex_retriever.py, cex_evolve.py, val_check.py, cex_realtime.py)"
 **Evidence (N06-R2):** "tools pre: CCXT, Backtrader, strat_backtest.py, strat_stress_test.py"
 
 **File:** `_tools/wave1_builder_gen.py`
@@ -447,7 +447,7 @@ Generate markdown body (NO frontmatter) with:
 (Table: Tool | Purpose | When -- from the real CEX pipeline list above)
 ## Domain Tools
 (Table: Tool | Purpose | When -- 2-4 REAL external libraries/tools that practitioners use for {kind}.
-Must be real, installable packages -- not invented names like val_checker.py or cex_analyzer.py.)
+Must be real, installable packages -- not invented names like val_checker.py or cex_retriever.py.)
 ## MCP Tools
 (brain_query for semantic search, filesystem tools for read/write)
 

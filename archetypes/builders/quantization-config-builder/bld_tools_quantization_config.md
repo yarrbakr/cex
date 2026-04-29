@@ -30,7 +30,7 @@ related:
 | cex_score.py | Evaluate accuracy metrics | Post-quantization |
 | cex_retriever.py | Fetch optimal hyperparams | Config search |
 | cex_doctor.py | Debug config mismatches | Deployment prep |
-| cex_optimizer.py | Fine-tune bit-width | Optimization loop |
+| cex_evolve.py | Fine-tune bit-width | Optimization loop |
 
 ## External References
 | Library | Purpose | When |

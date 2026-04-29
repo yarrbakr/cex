@@ -121,7 +121,7 @@ related:
 | # | Defect | ID | Severity | File | Fix applied |
 |---|--------|-----|----------|------|-------------|
 | 1 | kind=learning_record in memory ISO | D02 | CRITICAL | bld_memory_contributor_guide.md | Changed to kind=memory |
-| 2 | Fabricated tools: cex_formatter.py, cex_linter.py, validate_guide.py, check_links.py, syntax_validator.py, consistency_checker.py | D07 | HIGH | bld_tools_contributor_guide.md | Rebuilt: CEX core tools only + grep-based manual checks |
+| 2 | Fabricated tools: cex_compile.py, cex_builder_linter.py, validate_guide.py, check_links.py, syntax_validator.py, consistency_checker.py | D07 | HIGH | bld_tools_contributor_guide.md | Rebuilt: CEX core tools only + grep-based manual checks |
 | 3 | Bare output template: 2 placeholder steps ("step1", "step2"), no section structure | D08 | HIGH | bld_output_template_contributor_guide.md | Rebuilt: full 7-section scaffold matching schema body structure |
 | 4 | Architecture: all ISOs show pillar=P05 (wrong), no file names, no llm_functions | D09 | HIGH | bld_architecture_contributor_guide.md | Rebuilt: correct pillars P01-P12, file names, llm_functions, load order, pillar coverage table |
 | 5 | Instruction references "SCHEMA.md" and "OUTPUT_TEMPLATE.md" | D10 | HIGH | bld_instruction_contributor_guide.md | Rebuilt: references bld_schema_contributor_guide.md and bld_output_template_contributor_guide.md |

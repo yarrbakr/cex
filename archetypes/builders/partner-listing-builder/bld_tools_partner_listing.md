@@ -30,8 +30,8 @@ related:
 | cex_score.py      | Assigns partner ratings  | Post-validation phase     |
 | cex_retriever.py  | Fetches partner metadata | On-demand queries         |
 | cex_doctor.py     | Diagnoses data issues    | Pre-validation checks     |
-| cex_validator.py  | Enforces schema rules    | Data ingestion pipeline   |
-| cex_analyzer.py   | Generates partner insights | Reporting cycles        |
+| cex_doctor.py  | Enforces schema rules    | Data ingestion pipeline   |
+| cex_retriever.py   | Generates partner insights | Reporting cycles        |
 
 ## Validation Tools
 | Tool              | Purpose                  | When                      |

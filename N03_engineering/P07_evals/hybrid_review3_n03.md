@@ -54,7 +54,7 @@ Both builders had the **same gemma4 contamination pattern**: generation budget e
 
 ## gemma4:26b Behavior Notes
 1. Generates decent scaffolding/frontmatter but **runs out of tokens** for content-heavy ISOs (instruction, quality_gate).
-2. Confidently hallucinates plausible-but-nonexistent tool names (`cex_logger.py`, `schema_validator.py`).
+2. Confidently hallucinates plausible-but-nonexistent tool names (`cex_doctor.py`, `schema_validator.py`).
 3. Defaults to **generic enterprise architecture language** ("Viz Engine", "S3 Connector") instead of the meta-fractal 13-ISO structure.
 4. Sets schema `quality: high` despite project rule being `quality: null` — model prior dominates instruction.
 5. Preserves `llm_function: BECOME` correctly (D01 negative — **gemma4 beat qwen3:8b on this**).

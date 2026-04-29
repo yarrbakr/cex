@@ -58,7 +58,7 @@ related:
 | D1 | Domain accuracy | 0.90 | SOC2 Type II, NIST 800-63B, ISO 27001 correctly cited |
 | D2 | Structural integrity | 0.55 | D02, D06 (.yaml), D07, D08, D10, D12 |
 | D3 | Regulatory precision | 0.85 | Immutable log standards correctly specified |
-| D4 | Tool integrity | 0.40 | 6 fabricated tools (cex_formatter.py, val_*.py) |
+| D4 | Tool integrity | 0.40 | 6 fabricated tools (cex_compile.py, val_*.py) |
 | D5 | File reference accuracy | 0.50 | .yaml extension in ID pattern, SCHEMA.md references |
 
 ### data_residency (pre-fix: 6.5/10)
@@ -68,7 +68,7 @@ related:
 | D1 | Domain accuracy | 0.85 | GDPR, CCPA, ISO/IEC 27001 cited correctly |
 | D2 | Structural integrity | 0.50 | D02, D06 (.yaml + pillar=P11), D07, D08, D10, D12 |
 | D3 | Regulatory precision | 0.80 | GDPR Art. 44-50 cited; Schrems II in tools refs |
-| D4 | Tool integrity | 0.35 | cex_transformer.py, cex_logger.py, PyResidency (fake) |
+| D4 | Tool integrity | 0.35 | cex_transformer.py, cex_doctor.py, PyResidency (fake) |
 | D5 | Pillar consistency | 0.45 | quality_gate pillar=P11 while manifest says P09 |
 
 ---
@@ -84,7 +84,7 @@ related:
 | D06 | quality_gate pillar=P11 (should be P09) | data_residency | bld_quality_gate_data_residency.md | pillar corrected to P09 |
 | D06 | ID pattern uses .yaml not .md (data_residency quality_gate) | data_residency | bld_quality_gate_data_residency.md | H02 pattern changed to .md |
 | D07 | Fabricated validation tools | compliance_checklist | bld_tools_compliance_checklist.md | val_checker.py, rule_linter.py, sim_validator.py removed; cex_hygiene.py added |
-| D07 | Fabricated tools (cex_formatter.py, val_*.py, OpenAudit) | audit_log | bld_tools_audit_log.md | All fabricated tools removed; file rewritten with real CEX tools + real refs |
+| D07 | Fabricated tools (cex_compile.py, val_*.py, OpenAudit) | audit_log | bld_tools_audit_log.md | All fabricated tools removed; file rewritten with real CEX tools + real refs |
 | D07 | Fabricated tools (cex_transformer.py, PyResidency) | data_residency | bld_tools_data_residency.md | All fabricated tools removed; real CEX tools + GDPR/Schrems II refs |
 | D08 | output_template id uses .yaml (audit_log) | audit_log | bld_output_template_audit_log.md | id pattern changed to .md |
 | D08 | output_template id uses .yaml (data_residency) | data_residency | bld_output_template_data_residency.md | id pattern changed to .md |

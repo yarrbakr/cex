@@ -34,8 +34,8 @@ This ISO defines a content filter -- the moderation rules that gate output or in
 | cex_score.py | Assigns risk scores based on policy rules | Filtering |
 | cex_retriever.py | Fetches external data for context checks | Validation |
 | cex_doctor.py | Diagnoses content for harmful patterns | Post-processing |
-| cex_analyzer.py | Parses metadata and language features | Initial screening |
-| cex_optimizer.py | Refines filters for accuracy and efficiency | Deployment |
+| cex_retriever.py | Parses metadata and language features | Initial screening |
+| cex_evolve.py | Refines filters for accuracy and efficiency | Deployment |
 
 ## Validation Tools
 | Tool | Purpose | When |

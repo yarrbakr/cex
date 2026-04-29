@@ -31,8 +31,8 @@ related:
 | cex_score.py | Evaluates strategy effectiveness using metrics | After strategy execution |
 | cex_retriever.py | Fetches data from external sources | During query processing |
 | cex_doctor.py | Diagnoses strategy errors and inefficiencies | During testing/iteration |
-| cex_optimizer.py | Refines strategies for performance | Post-initial deployment |
-| cex_executor.py | Runs compiled strategies in production | In live search operations |
+| cex_evolve.py | Refines strategies for performance | Post-initial deployment |
+| cex_8f_runner.py | Runs compiled strategies in production | In live search operations |
 
 ## Validation Tools
 | Tool | Purpose | When |

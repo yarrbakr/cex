@@ -34,8 +34,8 @@ This ISO specifies an edit format: how diffs or patches are expressed and applie
 | cex_score.py | Scores data against format rules for compliance | During validation phases |  
 | cex_retriever.py | Retrieves format templates from external repositories | When initializing new formats |  
 | cex_doctor.py | Diagnoses format rule conflicts and suggests fixes | During rule editing |  
-| cex_formatter.py | Applies format rules to transform raw data | During data preprocessing |  
-| cex_validator.py | Validates format rule syntax and semantics | Before rule deployment |  
+| cex_compile.py | Applies format rules to transform raw data | During data preprocessing |  
+| cex_doctor.py | Validates format rule syntax and semantics | Before rule deployment |  
 
 ## Validation Tools  
 | Tool | Purpose | When |  

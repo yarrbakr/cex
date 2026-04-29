@@ -31,8 +31,8 @@ related:
 | cex_score.py      | Evaluates performance metrics    | After training iterations     |
 | cex_retriever.py  | Fetches environment data         | During preprocessing          |
 | cex_doctor.py     | Diagnoses algorithm failures     | When training diverges        |
-| cex_optimizer.py  | Optimizes hyperparameters        | During tuning phase           |
-| cex_trainer.py    | Executes training loops          | When initializing experiments |
+| cex_evolve.py  | Optimizes hyperparameters        | During tuning phase           |
+| cex_8f_runner.py    | Executes training loops          | When initializing experiments |
 
 ## Validation Tools
 | Tool              | Purpose                          | When                          |

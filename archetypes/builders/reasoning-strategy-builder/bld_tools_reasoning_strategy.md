@@ -34,8 +34,8 @@ This ISO selects a reasoning strategy (e.g. chain-of-thought) and the conditions
 | cex_score.py | Evaluates strategy performance against benchmarks | After strategy execution |
 | cex_retriever.py | Fetches external data for strategy inputs | When real-time data is required |
 | cex_doctor.py | Diagnoses logical inconsistencies in strategies | During debugging phases |
-| cex_optimizer.py | Refines strategy parameters for efficiency | During iterative improvement |
-| cex_validator.py | Ensures strategy compliance with constraints | Before deployment |
+| cex_evolve.py | Refines strategy parameters for efficiency | During iterative improvement |
+| cex_doctor.py | Ensures strategy compliance with constraints | Before deployment |
 
 ## Validation Tools
 | Tool | Purpose | When |

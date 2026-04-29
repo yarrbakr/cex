@@ -36,11 +36,11 @@ related:
 ## Validation Tools
 | Tool                      | Purpose                                      | When      |
 |---------------------------|----------------------------------------------|-----------|
-| cex_validate_agent_id.py  | Resolve .claude/P02_model/*.md or N0x/agents/  | Pre-commit|
-| cex_tools_subset.py       | Verify tools_allowed is subset of agent native| F7 GOVERN|
-| cex_delegation_lint.py    | Check can_delegate_to uses role_names only   | F7 GOVERN |
-| cex_backstory_lint.py     | Flag generic backstories (no domain nouns)   | F7 GOVERN |
-| cex_goal_measurability.py | Require threshold/count/gate in goal         | F7 GOVERN |
+| cex_doctor.py  | Resolve .claude/P02_model/*.md or N0x/agents/  | Pre-commit|
+| cex_doctor.py       | Verify tools_allowed is subset of agent native| F7 GOVERN|
+| cex_builder_linter.py    | Check can_delegate_to uses role_names only   | F7 GOVERN |
+| cex_builder_linter.py     | Flag generic backstories (no domain nouns)   | F7 GOVERN |
+| cex_builder_linter.py | Require threshold/count/gate in goal         | F7 GOVERN |
 
 ## External References
 - CrewAI Agent class API docs (role + goal + backstory + tools + allow_delegation).

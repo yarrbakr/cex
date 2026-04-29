@@ -31,7 +31,7 @@ related:
 | cex_score.py | Scores variant performance using metrics | Post-experiment |
 | cex_retriever.py | Fetches historical AB test data | Analysis phase |
 | cex_doctor.py | Diagnoses config conflicts or errors | Debugging |
-| cex_analyzer.py | Analyzes variant distribution and coverage | Planning phase |
+| cex_retriever.py | Analyzes variant distribution and coverage | Planning phase |
 
 ## Validation Tools
 | Tool | Purpose | When |

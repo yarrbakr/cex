@@ -30,7 +30,7 @@ related:
 | cex_score.py | Scores model outputs against predefined reward criteria | After training iterations |
 | cex_retriever.py | Retrieves training data and alignment references | During data preparation |
 | cex_doctor.py | Diagnoses model misalignments and edge cases | When validation fails |
-| cex_optimizer.py | Fine-tunes reward weights via gradient-based methods | During hyperparameter tuning |
+| cex_evolve.py | Fine-tunes reward weights via gradient-based methods | During hyperparameter tuning |
 
 ## Validation Tools
 | Tool | Purpose | When |

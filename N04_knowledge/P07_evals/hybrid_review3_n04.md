@@ -55,7 +55,7 @@ related:
 
 | ISO | Defect | Fix Applied |
 | :--- | :--- | :--- |
-| bld_tools | D07: `val_schema.py`, `val_drift.py`, `val_security.py`, `cex_deploy.py` fabricated | Replaced with real CEX tools (cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_hygiene.py). Added industry platform reference table (MLflow, W&B, SageMaker, Vertex AI, HuggingFace). |
+| bld_tools | D07: `val_schema.py`, `val_drift.py`, `val_security.py`, `cex_deploy_gate.py` fabricated | Replaced with real CEX tools (cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_hygiene.py). Added industry platform reference table (MLflow, W&B, SageMaker, Vertex AI, HuggingFace). |
 | bld_examples | Date typo `202    3-10-12` | Fixed to `2023-10-12`. |
 | bld_collaboration | D15: generic builders (checkpoint_builder, deployment_engine) | Replaced with CEX nuclei: N01 Research, N03 Build, N04 Knowledge, N05 Operations, N07 Orchestrator. |
 | bld_architecture | D15: generic roles (Core Team, Data Eng, ML Ops, Security) | Replaced with CEX nuclei ownership. Dependencies table updated to reflect CEX tool chain. |

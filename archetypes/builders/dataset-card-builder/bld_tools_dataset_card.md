@@ -52,7 +52,7 @@ related:
 - **W3C DCAT-3** (data catalog vocabulary)
 
 ## Anti-Patterns
-- Do NOT invent tool names (e.g., `schema_validator.py`, `lint_card.py`, `integrity_check.py`, `cex_formatter.py` — none exist in this repo).
+- Do NOT invent tool names (e.g., `schema_validator.py`, `lint_card.py`, `integrity_check.py`, `cex_compile.py` — none exist in this repo).
 - Do NOT reference tools from `N04_knowledge/` internals; use only public `_tools/*.py`.
 
 ## Related Artifacts

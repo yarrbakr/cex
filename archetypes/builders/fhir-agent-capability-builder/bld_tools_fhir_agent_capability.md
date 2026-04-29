@@ -30,7 +30,7 @@ related:
 | cex_score.py      | Peer-review quality scoring (HIPAA gates)       | F7 GOVERN                 |
 | cex_retriever.py  | Find similar FHIR capability artifacts          | F3 INJECT / duplicate check|
 | cex_doctor.py     | Builder health + schema diagnostics             | Pre-build validation      |
-| cex_validator.py  | H01-H08 HARD gate compliance check              | F7 GOVERN                 |
+| cex_doctor.py  | H01-H08 HARD gate compliance check              | F7 GOVERN                 |
 
 ## Validation Tools
 | Tool                    | Purpose                                    | When                      |

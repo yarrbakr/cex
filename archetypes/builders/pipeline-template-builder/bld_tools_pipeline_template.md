@@ -37,10 +37,10 @@ related:
 ## Validation Tools
 | Tool | Purpose | When |
 |---------------------------|----------------------------------------------|------------|
-| cex_validate_scenario.py | Confirm scenario in canonical 7-value enum | Pre-commit |
-| cex_stage_linter.py | Validate stage order + role names | F7 GOVERN |
-| cex_gate_checker.py | Confirm reviewer + tester in mandatory gates | F7 GOVERN |
-| cex_tier_validator.py | Validate model_tier values per stage | F7 GOVERN |
+| cex_doctor.py | Confirm scenario in canonical 7-value enum | Pre-commit |
+| cex_builder_linter.py | Validate stage order + role names | F7 GOVERN |
+| cex_doctor.py | Confirm reviewer + tester in mandatory gates | F7 GOVERN |
+| cex_router_v2.py | Validate model_tier values per stage | F7 GOVERN |
 
 ## External References
 - multi-agent multiagent catalog: github.com/multi-agent-pattern

@@ -50,7 +50,7 @@ related:
 | D02-uq | kind=learning_record (should be memory) | usage_quota | bld_memory | CRITICAL | YES |
 | D07-rbac | Fabricated tools (rbac_compile.py, rbac_validator.py, etc.) | rbac_policy | bld_tools | HIGH | YES |
 | D07-sso | Fabricated tools (sso_compile.py, sso_score.py, etc.) | sso_config | bld_tools | HIGH | YES |
-| D07-uq | Mixed: real CEX tools + fabricated (cex_analyzer.py, val_*.py, QuotaManager API) | usage_quota | bld_tools | HIGH | YES |
+| D07-uq | Mixed: real CEX tools + fabricated (cex_retriever.py, val_*.py, QuotaManager API) | usage_quota | bld_tools | HIGH | YES |
 | D10-rbac | References SCHEMA.md + OUTPUT_TEMPLATE.md (not real ISO filenames) | rbac_policy | bld_instruction | HIGH | YES |
 | D10-sso | References SCHEMA.md + OUTPUT_TEMPLATE.md (not real ISO filenames) | sso_config | bld_instruction | HIGH | YES |
 | D10-uq | References SCHEMA.md + OUTPUT_TEMPLATE.md (not real ISO filenames) | usage_quota | bld_instruction | HIGH | YES |
@@ -105,7 +105,7 @@ Changed `kind: learning_record` -> `kind: memory` and `id: p10_lr_*` -> `id: p10
 
 ### D07 -- Fabricated tools replaced (all 3 builders)
 
-Replaced fabricated `rbac_*.py`, `sso_*.py`, `val_*.py`, `cex_analyzer.py` with real CEX tools:
+Replaced fabricated `rbac_*.py`, `sso_*.py`, `val_*.py`, `cex_retriever.py` with real CEX tools:
 - cex_compile.py, cex_score.py --apply, cex_doctor.py, cex_hygiene.py (production)
 - cex_wave_validator.py, cex_hooks.py pre-commit, cex_retriever.py (validation)
 External refs updated to real industry standards (OPA, Casbin, NIST; SAML 2.0, OIDC, SCIM; RFC 6585, Stripe, AWS API Gateway)

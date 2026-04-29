@@ -66,7 +66,7 @@ Pre-rewrite quality_gate used id pattern `agent-[a-z0-9]{8}` which is not a CEX 
 Fix: Rewrite uses `^p02_ap_[a-z][a-z0-9_]+$` aligned with schema, and properly formed scoring/action tables.
 
 ### Issue 3: Generic content with zero agent_profile specificity
-Output template was a LinkedIn-style resume scaffold (Email, Phone, Experience) — completely wrong domain. Tools ISO lists 3 nonexistent tools (`cex_analyzer.py`, `cex_optimizer.py`, `val_check.py`). Architecture ISO invents roles like "Profile Validator / Compliance Team" unrelated to CEX topology.
+Output template was a LinkedIn-style resume scaffold (Email, Phone, Experience) — completely wrong domain. Tools ISO lists 3 nonexistent tools (`cex_retriever.py`, `cex_evolve.py`, `val_check.py`). Architecture ISO invents roles like "Profile Validator / Compliance Team" unrelated to CEX topology.
 Fix: Rewrites anchor to CEX vocabulary (identity vectors, persona frame, P02 pillar, sibling agent_profile ids). Tools/architecture ISOs remain as flagged for a future pass — they require domain-specific rebuild, not just field fixes.
 
 ## List of Rewrites
@@ -79,7 +79,7 @@ Fix: Rewrites anchor to CEX vocabulary (identity vectors, persona frame, P02 pil
 
 ## Recommended Follow-up (not done in this pass)
 1. Rewrite `bld_architecture_agent_profile` — remove invented team names, anchor to CEX nucleus topology.
-2. Rewrite `bld_tools_agent_profile` — drop nonexistent `cex_analyzer.py`, `cex_optimizer.py`, `val_*.py`; list real `_tools/cex_*.py` utilities.
+2. Rewrite `bld_tools_agent_profile` — drop nonexistent `cex_retriever.py`, `cex_evolve.py`, `val_*.py`; list real `_tools/cex_*.py` utilities.
 3. Rewrite `bld_collaboration_agent_profile` — replace abstract `MissionStmt/RoleDesc/Constraints` with real sibling builders (agent-builder, system-prompt-builder, agent-card-builder).
 4. Fix `bld_system_prompt_agent_profile` frontmatter (missing keywords, triggers, rules_count, safety_level, tone) to match knowledge-card-builder template.
 5. Fix `bld_manifest_agent_profile` Crew Role section — reference named collaborators by builder id, not abstract roles.

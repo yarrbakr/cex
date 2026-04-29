@@ -36,10 +36,10 @@ related:
 ## Validation Tools
 | Tool                  | Purpose                                    | When          |
 |-----------------------|--------------------------------------------|---------------|
-| cex_validate_refs.py  | Resolve p02_ra_* references                | Pre-commit    |
-| cex_process_lint.py   | Check topology vs dependency graph         | F7 GOVERN     |
-| cex_memory_scope.py   | Flag over-shared memory_scope              | F7 GOVERN     |
-| cex_success_linter.py | Require measurable success_criteria       | F7 GOVERN     |
+| cex_doctor.py  | Resolve p02_ra_* references                | Pre-commit    |
+| cex_builder_linter.py   | Check topology vs dependency graph         | F7 GOVERN     |
+| cex_retriever.py   | Flag over-shared memory_scope              | F7 GOVERN     |
+| cex_builder_linter.py | Require measurable success_criteria       | F7 GOVERN     |
 
 ## External References
 - CrewAI Process API docs (`crewai.process.Process`)

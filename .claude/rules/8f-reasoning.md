@@ -100,10 +100,13 @@ Output: "F6: Draft generated ({bytes} bytes, {sections} sections)"
 
 ### F7 GOVERN
 ```
-Validate: H01-H07 gates
-Run: 12LP checklist (all 12 points)
+Validate: H01-H06 universal gates + kind-specific gates from bld_eval ISO
+  Universal: H01 frontmatter parses, H02 id matches, H03 kind matches,
+             H04 quality is null, H05 required fields, H06 body <= max_bytes
+  Kind-specific: H07+ defined per-kind in archetypes/builders/{kind}-builder/bld_eval_{kind}.md
+Check: 12LP (nucleus-level pillar completeness -- enforced by cex_doctor.py, not per-artifact)
 Score: 5D dimensions (D1-D5 weighted)
-Output: "F7: Score {X}/10. Gates: {pass}/{total}. 12LP: {pass}/12"
+Output: "F7: Score {X}/10. Gates: {pass}/{total}."
 If FAIL: return to F6 (max 2 retries)
 ```
 
@@ -187,7 +190,7 @@ F3 INJECT: kc_agent.md + 2 examples. Match: 72%
 F4 REASON: 4 sections, approach=template (adapt from match)
 F5 CALL: compile+doctor+index ready. 3 similar found.
 F6 PRODUCE: 3,200 bytes, 4 sections, density=0.88
-F7 GOVERN: 9.0/10. Gates: 7/7. 12LP: 12/12
+F7 GOVERN: 9.0/10. Gates: 6/6 universal + kind-specific.
 F8 COLLABORATE: saved P02/agent_x.md. Compiled. Committed.
 ===================
 ```

@@ -30,8 +30,8 @@ related:
 | cex_score.py | Evaluates strategy effectiveness using weighted metrics | Testing phase |
 | cex_retriever.py | Fetches historical data for scenario analysis | Research stage |
 | cex_doctor.py | Debugs inconsistencies in logic or dependencies | Troubleshooting |
-| cex_optimizer.py | Refines parameters for optimal performance | Iterative refinement |
-| cex_validator.py | Ensures compliance with domain-specific rules | Final validation |
+| cex_evolve.py | Refines parameters for optimal performance | Iterative refinement |
+| cex_doctor.py | Ensures compliance with domain-specific rules | Final validation |
 
 ## Validation Tools
 | Tool | Purpose | When |

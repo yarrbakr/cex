@@ -30,8 +30,8 @@ related:
 | cex_score.py | Assigns severity and impact scores | During triage |
 | cex_retriever.py | Fetches incident-related data from logs | During investigation |
 | cex_doctor.py | Diagnoses report inconsistencies | Before finalization |
-| cex_analyzer.py | Identifies root causes | During analysis |
-| cex_generator.py | Creates report templates | At report initiation |
+| cex_retriever.py | Identifies root causes | During analysis |
+| cex_8f_runner.py | Creates report templates | At report initiation |
 
 ## Validation Tools
 | Tool | Purpose | When |

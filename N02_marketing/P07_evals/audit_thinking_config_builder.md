@@ -48,7 +48,7 @@ related:
    structure. Soft dimensions were YAML syntax and ID validity with redundant weighting.
 2. **bld_memory**: Wrong kind (`learning_record`). Missing memory-specific structure.
 3. **bld_tools**: Referenced PyTorch, Hugging Face Transformers, Apache Spark as external refs --
-   irrelevant to a config builder. Used imaginary `val_check.py`, `cex_validator.py`.
+   irrelevant to a config builder. Used imaginary `val_check.py`, `cex_doctor.py`.
 
 ### Significant (Score 6-7 -- Fixed)
 4. **bld_system_prompt**: `llm_function: INJECT` should be `BECOME`. Missing ALWAYS/NEVER.

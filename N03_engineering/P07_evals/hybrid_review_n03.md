@@ -72,7 +72,7 @@ qwen3:8b mis-framed the kind entirely in 3 families:
 Cross-kind pattern: ISOs reference non-canonical paths (`SCHEMA.md`, `OUTPUT_TEMPLATE.md`, `VALIDATION_RULES.md`) instead of `bld_schema_{kind}.md`, `bld_output_template_{kind}.md`. Breaks 8F F1 CONSTRAIN because the builder cannot resolve its own schema.
 
 ### 3. Fabricated tooling
-`bld_tools_{kind}.md` across 4 kinds lists 15+ nonexistent `cex_*.py` scripts (cex_analyzer.py, cex_optimizer.py, val_check.py, cex_realtime.py). Correct pattern: reference real `_tools/cex_*.py` (cex_compile, cex_score, cex_doctor, signal_writer).
+`bld_tools_{kind}.md` across 4 kinds lists 15+ nonexistent `cex_*.py` scripts (cex_retriever.py, cex_evolve.py, val_check.py, cex_realtime.py). Correct pattern: reference real `_tools/cex_*.py` (cex_compile, cex_score, cex_doctor, signal_writer).
 
 ### 4. Pillar mis-assignment and fake density scores
 Multiple ISOs within a single family disagree on pillar (P03 / P06 / P09 / P11 co-exist for realtime_session). All 52 ISOs claim identical `density_score: 0.85` regardless of actual information density -- the model self-scored uniformly.

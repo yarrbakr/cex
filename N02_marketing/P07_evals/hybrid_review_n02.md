@@ -89,7 +89,7 @@ Gold standard (`bld_memory_prompt_template.md`) uses `kind: memory` with fields:
 
 All 4 `bld_tools_*.md` files referenced imaginary validation tools:
 `val_checker.py`, `val_analyzer.py`, `val_comparator.py`, `val_reporter.py`,
-`val_consistency_checker.py`, `cex_optimizer.py`, `cex_executor.py`, `cex_validator.py`
+`val_consistency_checker.py`, `cex_evolve.py`, `cex_8f_runner.py`, `cex_doctor.py`
 
 External references included CEX cryptocurrency exchange (cex.io), PyTorch, Apache Spark,
 TensorFlow -- unrelated to CEX knowledge system builder tooling.

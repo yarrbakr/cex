@@ -30,8 +30,8 @@ related:
 | cex_score.py      | Evaluate profile quality         | Validating agent performance  |
 | cex_retriever.py  | Fetch external data sources      | Building knowledge base       |
 | cex_doctor.py     | Diagnose profile inconsistencies | Debugging agent behavior      |
-| cex_analyzer.py   | Deep profile analysis            | Optimizing agent parameters   |
-| cex_optimizer.py  | Tune agent configuration         | Refining system performance   |
+| cex_retriever.py   | Deep profile analysis            | Optimizing agent parameters   |
+| cex_evolve.py  | Tune agent configuration         | Refining system performance   |
 
 ## Validation Tools
 | Tool              | Purpose                          | When                          |

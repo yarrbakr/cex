@@ -67,8 +67,8 @@ Root cause: wave1_builder_gen_v2 generator bug (known D02, master_systemic_defec
 | Builder | Fabricated tools removed | Real CEX tools kept |
 |---|---|---|
 | healthcare | val_ehr_checker.py, val_model_eval.py, val_compliance.py | cex_compile, cex_score, cex_retriever, cex_doctor |
-| fintech | val_data_integrity.py, val_compliance_checker.py, val_perf_analyzer.py, val_security_audit.py, cex_validator.py, cex_deployer.py | cex_compile, cex_score, cex_retriever, cex_doctor |
-| legal | cex_analyzer.py, cex_contractor.py, val_regulator.py, val_consistency.py, val_citation.py | cex_compile, cex_score, cex_retriever, cex_doctor |
+| fintech | val_data_integrity.py, val_compliance_checker.py, val_perf_analyzer.py, val_security_audit.py, cex_doctor.py, cex_deployer.py | cex_compile, cex_score, cex_retriever, cex_doctor |
+| legal | cex_retriever.py, cex_contractor.py, val_regulator.py, val_consistency.py, val_citation.py | cex_compile, cex_score, cex_retriever, cex_doctor |
 
 All tools ISO replaced with: cex_compile.py, cex_score.py, cex_retriever.py, cex_doctor.py, cex_wave_validator.py, cex_hygiene.py + domain-relevant external references.
 

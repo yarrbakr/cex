@@ -68,7 +68,7 @@ related:
 | bld_output_template | D04+D08 | Workflow table, no skill namespace or verification |
 | bld_architecture | D09 | All ISOs listed as P10 (wrong pillar assignments) |
 | bld_config | D04 | Wrong paths |
-| bld_tools | D07 | Hallucinated: cex_executor.py, PyTorch, LLVM refs |
+| bld_tools | D07 | Hallucinated: cex_8f_runner.py, PyTorch, LLVM refs |
 | bld_collaboration | D04+D15 | sensor_data_processor, habit_former_builder (non-CEX) |
 
 **Score before fix: 5.5/10** (partial domain match, key references missing)

@@ -59,7 +59,7 @@ mis-assigned as P03 (Prompt) when it should be P08 (Architecture).
 1. **Domain inversion (all 13)**: corporate strategy instead of agent planning algorithms. Anti-example in bld_examples even flips the rule -- calls "Prompt-Based Decision Framework" an anti-pattern when *that is exactly what planning_strategy IS*.
 2. **Wrong pillar (10 of 13)**: tagged P03 or mixed; should be P08 (Architecture) per task spec.
 3. **ID regex wrong**: schema says `^p03_ps_[a-zA-Z0-9_-]+\.md$`; quality_gate says `P[0-9]{2}-[A-Z]{3}`. Conflict and both wrong (should be `^p08_ps_[a-z0-9_]+$`).
-4. **Fabricated tools** (bld_tools): `cex_optimizer.py`, `cex_validator.py`, `strategy_checker.py`, `risk_analyzer.py`, `compliance_scanner.py`, `performance_simulator.py`, `Backtrader`, `Pandas` -- none exist in CEX and none are relevant to agent planning.
+4. **Fabricated tools** (bld_tools): `cex_evolve.py`, `cex_doctor.py`, `strategy_checker.py`, `risk_analyzer.py`, `compliance_scanner.py`, `performance_simulator.py`, `Backtrader`, `Pandas` -- none exist in CEX and none are relevant to agent planning.
 5. **No step schema anywhere**: zero mention of thought/action/observation/reflection structure.
 6. **No named algorithms**: ReAct, ToT, MCTS, HTN, Plan-and-Execute, Reflexion, Self-Refine, LLMCompiler, CoT -- none cited.
 7. **No branching params**: max_depth, max_breadth, selection policy, expansion strategy -- absent.

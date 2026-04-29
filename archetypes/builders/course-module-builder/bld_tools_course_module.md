@@ -31,8 +31,8 @@ related:
 | cex_score.py | Automates scoring of learner submissions | Post-activity |
 | cex_retriever.py | Fetches external content for module integration | Content assembly |
 | cex_doctor.py | Diagnoses module errors and suggests fixes | Debugging |
-| cex_generator.py | Creates boilerplate module structures | Initial setup |
-| cex_validator.py | Ensures compliance with course standards | Quality checks |
+| cex_8f_runner.py | Creates boilerplate module structures | Initial setup |
+| cex_doctor.py | Ensures compliance with course standards | Quality checks |
 
 ## Validation Tools
 | Tool | Purpose | When |

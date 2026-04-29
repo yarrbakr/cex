@@ -49,7 +49,7 @@ related:
 2. **bld_memory**: Wrong kind (`learning_record`) -- gold standard uses `kind: memory`. Missing
    memory_scope, observation_types fields. Content was generic without CEX-specific patterns.
 3. **bld_tools**: Referenced non-existent tools (`val_checker.py`, `val_analyzer.py`,
-   `cex_optimizer.py`, `cex_executor.py`). Gold standard uses `brain_query [MCP]` + FS tools.
+   `cex_evolve.py`, `cex_8f_runner.py`). Gold standard uses `brain_query [MCP]` + FS tools.
 
 ### Significant (Score 6-7 -- Fixed)
 4. **bld_system_prompt**: `llm_function: INJECT` should be `BECOME` (this defines builder identity).

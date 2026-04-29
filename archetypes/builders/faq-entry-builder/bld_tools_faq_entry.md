@@ -31,8 +31,8 @@ related:
 | cex_score.py | Scores FAQ quality based on relevance | Pre-publishing |
 | cex_retriever.py | Fetches external data for entries | When sourcing data |
 | cex_doctor.py | Diagnoses entry inconsistencies | On validation failure |
-| cex_formatter.py | Enforces markdown syntax standards | Pre-export |
-| cex_validator.py | Validates entry schema compliance | During build |
+| cex_compile.py | Enforces markdown syntax standards | Pre-export |
+| cex_doctor.py | Validates entry schema compliance | During build |
 
 ## Validation Tools
 | Tool | Purpose | When |

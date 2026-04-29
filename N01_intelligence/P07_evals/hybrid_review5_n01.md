@@ -74,7 +74,7 @@ Replaced with generic B2B ICP template covering: firmographics, technographics, 
 CAC/LTV metrics. Financial vocabulary entirely removed.
 **D03:** quality_gate H08 was "Stakeholder approval" (runtime process) -- replaced with structural
 check: "ICP scoring methodology documented".
-**D07:** Fabricated tools removed: `cex_analyzer.py`, `cex_optimizer.py`, `val_validator.py`,
+**D07:** Fabricated tools removed: `cex_retriever.py`, `cex_evolve.py`, `val_validator.py`,
 `val_consistency_checker.py`, `val_data_cleaner.py`, `val_profiler.py`.
 Replaced with verified real tools: `cex_hygiene.py`, `cex_memory_select.py`, `cex_wave_validator.py`,
 `cex_hooks.py`, `cex_sanitize.py`.
@@ -99,7 +99,7 @@ STP framework, ICP vs firmographic comparison table, 3:1 LTV:CAC benchmark.
 
 **D01 check:** system_prompt llm_function=BECOME [PASS]
 **D02:** memory kind was `learning_record` -> fixed to `kind: memory`
-**D07:** Fabricated tools removed: `cex_validator.py`, `cex_reporter.py`, `val_check.py`,
+**D07:** Fabricated tools removed: `cex_doctor.py`, `cex_doctor.py`, `val_check.py`,
 `val_cross.py`, `val_audit.py`. Replaced with real tools + accurate external refs.
 **D10:** bld_instruction referenced `SCHEMA.md` and `OUTPUT_TEMPLATE.md` ->
 fixed to `bld_schema_cohort_analysis.md` and `bld_output_template_cohort_analysis.md`.
@@ -124,7 +124,7 @@ Kaplan-Meier vs CLV comparison table, RFM scoring overlay, LTV:CAC benchmark.
 
 **D01 check:** system_prompt llm_function=BECOME [PASS]
 **D02:** memory kind was `learning_record` -> fixed to `kind: memory`
-**D07:** Fabricated tools removed: `cex_analyzer.py`, `cex_optimizer.py`, `val_check.py`,
+**D07:** Fabricated tools removed: `cex_retriever.py`, `cex_evolve.py`, `val_check.py`,
 `val_validator.py`, `val_simulator.py`, `val_auditor.py`.
 Replaced with real tools + industry references (NNg, Forrester, AIDA, AARRR).
 **D10:** bld_instruction referenced `SCHEMA.md` and `OUTPUT_TEMPLATE.md` ->

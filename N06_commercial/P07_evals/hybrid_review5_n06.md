@@ -51,7 +51,7 @@ Wave validator: structural pass on frontmatter + YAML on all 39 files.
 | D01 system_prompt BECOME | -- | CLEAR | bld_system_prompt | llm_function: BECOME -- correct |
 | D02 memory kind | D02 | CRITICAL | bld_memory | kind: learning_record (should be memory) |
 | D03 quality_gate runtime metrics | D03 | CRITICAL | bld_quality_gate | H04-H07 check live service uptime/latency/support -- runtime metrics, not artifact structure |
-| D07 fabricated tools | D07 | HIGH | bld_tools | cex_analyzer.py, cex_optimizer.py, sla_validator.py, sla_simulator.py, sla_reporter.py, sla_comparator.py -- none exist |
+| D07 fabricated tools | D07 | HIGH | bld_tools | cex_retriever.py, cex_evolve.py, sla_validator.py, sla_simulator.py, sla_reporter.py, sla_comparator.py -- none exist |
 | D10 file ref drift | D10 | HIGH | bld_instruction | References "SCHEMA.md" instead of bld_schema_enterprise_sla.md |
 | Commercial gap | N06-LENS | HIGH | bld_knowledge_card | Missing uptime math table (99.9%=43.8min/mo), error budget (Google SRE), RPO/RTO definitions |
 | D11 weights | -- | CLEAR | bld_quality_gate | Sum = 1.00 -- correct |
@@ -67,7 +67,7 @@ Wave validator: structural pass on frontmatter + YAML on all 39 files.
 | D02 memory kind | D02 | CRITICAL | bld_memory | kind: learning_record (should be memory) |
 | D03 runtime in soft scores | D03 | HIGH | bld_quality_gate | D05 "Latency < 200ms" -- runtime performance metric in artifact quality scoring |
 | D06 ID/pillar mismatch | D06 | HIGH | bld_quality_gate | id: p09_qg_white_label_config but pillar: P11 -- wrong prefix |
-| D07 fabricated tools | D07 | HIGH | bld_tools | cex_generator.py, cex_deployer.py, validation_check.py, consistency_validator.py, config_linter.py -- none exist |
+| D07 fabricated tools | D07 | HIGH | bld_tools | cex_8f_runner.py, cex_deployer.py, validation_check.py, consistency_validator.py, config_linter.py -- none exist |
 | D11 weights sum | D11 | MEDIUM | bld_quality_gate | Weights sum = 0.90 (8 dims at 0.10 each = 0.80 + 0.15+0.15=0.30... actual sum 0.90) |
 | Commercial gap | N06-LENS | HIGH | bld_knowledge_card | Missing Stripe Connect sub-account model, OEM licensing, theming API, custom domain/email, reseller margins |
 
@@ -80,7 +80,7 @@ Wave validator: structural pass on frontmatter + YAML on all 39 files.
 | D01 system_prompt BECOME | -- | CLEAR | bld_system_prompt | llm_function: BECOME -- correct |
 | D02 memory kind | D02 | CRITICAL | bld_memory | kind: learning_record (should be memory) |
 | D06 ID/pillar mismatch | D06 | MEDIUM | bld_quality_gate | id: p07_qg_usage_report but pillar: P11 -- wrong prefix |
-| D07 fabricated tools | D07 | HIGH | bld_tools | cex_analyzer.py, cex_formatter.py, val_checker.py, val_validator.py, val_reporter.py -- none exist |
+| D07 fabricated tools | D07 | HIGH | bld_tools | cex_retriever.py, cex_compile.py, val_checker.py, val_validator.py, val_reporter.py -- none exist |
 | Commercial gap | N06-LENS | HIGH | bld_knowledge_card | Missing showback/chargeback distinction, CSV exports, Snowflake/Databricks, Metabase/Looker, department allocation |
 
 **Pre-fix score: 6.9/10**

@@ -69,13 +69,13 @@ gen_v2 generator produced structurally clean ISOs across all top systemic defect
 ## Surgical Fixes Applied
 
 ### Fix 1 -- bld_tools_playground_config.md (D07)
-Replaced fabricated tools (cex_optimizer.py, cex_generator.py, val_schema.py, val_consistency.py, val_input.py) with real tools (cex_compile.py, cex_retriever.py, cex_score.py, cex_doctor.py, cex_hygiene.py, cex_prompt_optimizer.py, cex_wave_validator.py, cex_sanitize.py, cex_hooks.py). Added handoff-specified external refs: OpenAI Playground, Swagger Try-It-Out, Replit/CodeSandbox, JupyterLite.
+Replaced fabricated tools (cex_evolve.py, cex_8f_runner.py, val_schema.py, val_consistency.py, val_input.py) with real tools (cex_compile.py, cex_retriever.py, cex_score.py, cex_doctor.py, cex_hygiene.py, cex_prompt_optimizer.py, cex_wave_validator.py, cex_sanitize.py, cex_hooks.py). Added handoff-specified external refs: OpenAI Playground, Swagger Try-It-Out, Replit/CodeSandbox, JupyterLite.
 
 ### Fix 2 -- bld_tools_sandbox_spec.md (D07)
 Replaced fabricated tools (val_checker.py, val_linter.py, val_comparator.py, "CEX Framework", "Sandbox Validator") with real CEX tools. Added handoff-specified refs: PCI-DSS v4.0, gVisor, Firecracker, Stripe test mode, HIPAA 164.312, NIST SP 800-190, ISO 27001 A.8.31.
 
 ### Fix 3 -- bld_tools_integration_guide.md (D07)
-Replaced fabricated tools (cex_validator.py, cex_analyzer.py, val_checker.py, val_formatter.py, val_linter.py) with real CEX tools. Added handoff-specified refs: Diataxis How-To quadrant, Auth0 quickstarts, OAuth 2.1/OIDC/SAML, AppExchange, Slack directory.
+Replaced fabricated tools (cex_doctor.py, cex_retriever.py, val_checker.py, val_formatter.py, val_linter.py) with real CEX tools. Added handoff-specified refs: Diataxis How-To quadrant, Auth0 quickstarts, OAuth 2.1/OIDC/SAML, AppExchange, Slack directory.
 
 ### Fix 4 -- bld_knowledge_card_playground_config.md
 Rewrote Domain Overview + Key Concepts + Industry Standards + Common Patterns + Pitfalls to anchor in PLG conversion framing. Added activation-metric and quota-gate concepts. Distinguished playground vs sandbox roles explicitly. Added shareable-reproduction pattern.

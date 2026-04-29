@@ -30,7 +30,7 @@ related:
 | cex_score.py     | Score manifest against quality gates | Post-production validation   |
 | cex_retriever.py | Fetch similar manifest examples      | During context assembly      |
 | cex_doctor.py    | Validate manifest structure          | Pre-commit check             |
-| cex_validator.py | MIME type and assertion validation   | Schema compliance check      |
+| cex_doctor.py | MIME type and assertion validation   | Schema compliance check      |
 
 ## Validation Tools
 | Tool                            | Purpose                                | When                        |

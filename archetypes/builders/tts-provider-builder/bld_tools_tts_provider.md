@@ -30,7 +30,7 @@ related:
 | cex_score.py | Evaluates TTS quality using MOS and latency metrics | Post-training |  
 | cex_retriever.py | Fetches training data from external repositories | Model development |  
 | cex_doctor.py | Diagnoses model inconsistencies and errors | Debugging |  
-| cex_optimizer.py | Optimizes model parameters for performance | Fine-tuning |  
+| cex_evolve.py | Optimizes model parameters for performance | Fine-tuning |  
 
 ## Validation Tools  
 | Tool | Purpose | When |  

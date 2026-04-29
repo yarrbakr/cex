@@ -31,8 +31,8 @@ related:
 | cex_score.py | Scores config quality based on metrics | Optimization |  
 | cex_retriever.py | Fetches external data for config generation | Data integration |  
 | cex_doctor.py | Diagnoses config issues and suggests fixes | Debugging |  
-| cex_validator.py | Validates config syntax and structure | Pre-deployment |  
-| cex_optimizer.py | Automates config parameter tuning | Performance tuning |  
+| cex_doctor.py | Validates config syntax and structure | Pre-deployment |  
+| cex_evolve.py | Automates config parameter tuning | Performance tuning |  
 
 ## Validation Tools  
 | Tool | Purpose | When |  

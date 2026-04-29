@@ -30,7 +30,7 @@ related:
 | cex_score.py     | Score crate against quality gates        | Post-production validation    |
 | cex_retriever.py | Fetch similar workflow run crate examples| During context assembly       |
 | cex_doctor.py    | Validate crate structure and fields      | Pre-commit check              |
-| cex_validator.py | JSON-LD context and entity validation    | Schema compliance check       |
+| cex_doctor.py | JSON-LD context and entity validation    | Schema compliance check       |
 
 ## Validation Tools
 | Tool               | Purpose                                  | When                          |
