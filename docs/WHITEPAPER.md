@@ -21,8 +21,8 @@ persist, or compound what those calls produce.
 
 CEXAI (Cognitive Exchange AI) is a typed knowledge system that treats every
 piece of AI-generated work as a governed, validated, exchangeable artifact.
-301 artifact kinds. 302 builders (12 instruction files each). 12 taxonomic
-pillars. 7 specialized nuclei. 156 CLI tools that validate, compile, route,
+300+ artifact kinds. 300+ builders (12 instruction files each). 12 taxonomic
+pillars. 7 specialized nuclei. 150+ CLI tools that validate, compile, route,
 and score at zero token cost. An 8-function reasoning pipeline (8F) that is
 mandatory -- not optional middleware -- on every task. Four runtime targets
 (Claude, GPT/Codex, Gemini, Ollama) sharing the same artifacts, the same
@@ -146,7 +146,7 @@ Each solves real problems. None solves the structural ones.
 | Gap | LangChain | CrewAI | DSPy | What is needed |
 |-----|-----------|--------|------|----------------|
 | Output governance | Opt-in callbacks | None | Metric optimization | **Mandatory** quality gates on every output |
-| Typed knowledge | Pydantic for tool I/O | None | Typed signatures | **301 artifact kinds** with schema + validation |
+| Typed knowledge | Pydantic for tool I/O | None | Typed signatures | **300+ artifact kinds** with schema + validation |
 | Knowledge compounding | None | None | None | Every artifact enriches future context |
 | Zero-token validation | LLM-as-judge | None | None | Deterministic tooling at 0 inference cost |
 | Runtime sovereignty | Model adapters | Partial | Model-agnostic | Same artifacts on Claude, GPT, Gemini, Ollama |
@@ -170,7 +170,7 @@ typed artifact with identity, schema, validation, and provenance.
 
 ### 2.1 Kinds
 
-CEXAI defines 301 artifact types -- called **kinds** -- registered in a
+CEXAI defines 300+ artifact types -- called **kinds** -- registered in a
 central kind registry (`.cex/kinds_meta.json`). Each kind is a category of
 AI work product: `knowledge_card`, `agent`, `workflow`, `scoring_rubric`,
 `landing_page`, `system_prompt`, `pipeline_template`, and 294 others.
@@ -499,7 +499,7 @@ can do -- reason (F4) and generate (F6).**
 
 ### 6.1 The Principle: Offload to Tools
 
-CEXAI ships with 156 CLI tools (`_tools/cex_*.py`). Each replaces an operation
+CEXAI ships with 150+ CLI tools (`_tools/cex_*.py`). Each replaces an operation
 that other frameworks perform via LLM inference:
 
 | Tool | What it replaces | Token cost |
@@ -606,7 +606,7 @@ replaces an LLM call saves tokens permanently, on every run, for every user.
 
 ### 6.5 The Core Tools
 
-CEXAI's 156 CLI tools serve four roles: they think, they build, they validate,
+CEXAI's 150+ CLI tools serve four roles: they think, they build, they validate,
 and they connect. Here are the principal tools in each category.
 
 **Tools that THINK (routing + planning, 0 tokens):**
@@ -768,7 +768,7 @@ artifacts that pass all gates.
 
 ### 7.2 Improved Builders
 
-The existing 302 builders each contain 12 instruction files -- over 3,600
+The existing 300+ builders each contain 12 instruction files -- over 3,600
 ISOs in total. Many can be improved with better examples, stricter evaluation
 rubrics, or more precise prompt instructions. Pick a builder, study its
 output quality, and submit improvements to specific ISOs.
@@ -804,7 +804,7 @@ knowledge card about API design patterns improves every api_client builder.
 
 Add CLI tools, MCP servers, API clients, or browser integrations to expand
 the system's capability surface. Tools live in `_tools/` and integrate with
-the 8F pipeline at F5 CALL. The existing 156 tools cover compilation,
+the 8F pipeline at F5 CALL. The existing 150+ tools cover compilation,
 validation, scoring, retrieval, routing, orchestration, and preflight --
 but gaps remain in areas like automated deployment, performance benchmarking,
 and cross-repository synchronization.
@@ -992,23 +992,23 @@ CREATE                    COMPILE                 VALIDATE
 
 | Metric | Value | Source |
 |--------|-------|--------|
-| Artifact kinds | 301 | .cex/kinds_meta.json |
-| Builders | 302 | archetypes/builders/ |
-| Builder ISOs | 3,646 | archetypes/builders/\*\*/bld_\*.md |
+| Artifact kinds | 300+ | .cex/kinds_meta.json |
+| Builders | 300+ | archetypes/builders/ |
+| Builder ISOs | 3,600+ | archetypes/builders/\*\*/bld_\*.md |
 | Pillars | 12 | N00_genesis/P01-P12 |
 | Nuclei (core) | 7 | N01-N07 |
 | Runtimes | 4 | Claude, GPT/Codex, Gemini, Ollama |
-| CLI tools | 156 | _tools/cex_\*.py |
-| Sub-agent definitions | 302 | .claude/agents/\*.md |
-| Test files | 190 | _tools/tests/test_\*.py |
-| Test functions | 2,604 | pytest collected |
-| Total artifacts in repo | 2,735 | N0*/P* directories |
+| CLI tools | 150+ | _tools/cex_\*.py |
+| Sub-agent definitions | 300+ | .claude/agents/\*.md |
+| Test files | 190+ | _tools/tests/test_\*.py |
+| Test functions | 2,600+ | pytest collected |
+| Total artifacts in repo | 2,700+ | N0*/P* directories |
 | Structural score (deterministic) | 10-point scale | cex_doctor.py + cex_score.py |
 | Zero-token tool operations | 10+ | Section 6 toolchain |
 
-*Note: 301 kinds map to 302 builders because one builder (`kind-builder`)
-covers two related artifact types. The 1:N mapping is intentional -- the
-builder is the instruction set; kinds are the output contracts.*
+*Note: the kind count and builder count differ by one because a single
+builder (`kind-builder`) covers two related artifact types. Builders are
+instruction sets; kinds are output contracts. Both grow together.*
 
 ---
 
@@ -1021,7 +1021,7 @@ builder is the instruction set; kinds are the output contracts.*
 | Dimension | CEXAI | LangChain | CrewAI | AutoGen | DSPy | LlamaIndex | Semantic Kernel | Haystack |
 |-----------|-------|-----------|--------|---------|------|------------|----------------|----------|
 | Output governance | Mandatory 8F + 6 hard gates | Opt-in callbacks | None | None | Metric optimization | None | None | None |
-| Typed knowledge taxonomy | 301 kinds + schema | Pydantic for tool I/O | None | None | Typed signatures | Document types | None | Document types |
+| Typed knowledge taxonomy | 300+ kinds + schema | Pydantic for tool I/O | None | None | Typed signatures | Document types | None | Document types |
 | Knowledge compounding | Every artifact enriches future context | None | None | None | None | Index persistence | None | Pipeline caching |
 | Zero-token validation | 10-check structural score | LLM-as-judge | LLM-as-judge | None | None | None | None | None |
 | Runtime sovereignty | 4 runtimes, same artifacts | Model adapters | Partial | Azure tie-in | Model-agnostic | Model-agnostic | Azure-first | Model adapters |
@@ -1031,11 +1031,11 @@ builder is the instruction set; kinds are the output contracts.*
 | Autonomous orchestration | cex_mission_runner.py (waves) | None | Kickoff (single crew) | Chat loops | None | None | Stepwise planner | None |
 | Git-native persistence | Every artifact versioned | External | External | External | External | External | External | External |
 | API stability | Convention over configuration | Frequent breaking changes | Weekly releases | Preview APIs | Stable | Breaking changes | Stable | Minor breaks |
-| Community kinds/plugins | 301 extensible kinds | 700+ integrations | 10+ tools | 5+ patterns | 10+ modules | 100+ readers | 20+ plugins | 60+ components |
+| Community kinds/plugins | 300+ extensible kinds | 700+ integrations | 10+ tools | 5+ patterns | 10+ modules | 100+ readers | 20+ plugins | 60+ components |
 
 ### Five Architectural Gaps Competitors Cannot Retrofit
 
-1. **No output type system.** Competitors return free-text strings or Pydantic models for tool I/O -- neither types the knowledge artifact itself. Adding 301 kinds post-hoc would require rewriting every prompt, every callback, every evaluation.
+1. **No output type system.** Competitors return free-text strings or Pydantic models for tool I/O -- neither types the knowledge artifact itself. Adding 300+ kinds post-hoc would require rewriting every prompt, every callback, every evaluation.
 
 2. **No deterministic quality gate.** LLM-as-judge is the industry norm. It is expensive (doubles token cost), non-reproducible (different scores per run), and sycophantic (judges trained on the same RLHF as producers). A structural score that runs at zero tokens is a different category of validation.
 
@@ -1080,9 +1080,9 @@ community norms, link placement) while preserving technical accuracy.
 > leak your knowledge into someone else's model. Every product starts from
 > scratch.
 >
-> CEXAI treats AI as **typed infrastructure**. 301 kinds. 302 builders
+> CEXAI treats AI as **typed infrastructure**. 300+ kinds. 300+ builders
 > (12 ISO files each). The 8-Function Pipeline runs every task. Three
-> properties: **Composable** (8F x 12P x 301K), **Sovereign** (Claude /
+> properties: **Composable** (8F x 12P x 300+K), **Sovereign** (Claude /
 > Codex / Gemini / Ollama -- knowledge in your repo), **Self-assimilating**
 > (every conversation compiles into typed, governed assets).
 
@@ -1097,12 +1097,12 @@ community norms, link placement) while preserving technical accuracy.
 
 ### Show HN (130 words)
 
-> Built CEXAI because every AI product I touched started from scratch. 301
-> kinds. 302 builders (12 ISO files each, one per pillar). 8-Function
+> Built CEXAI because every AI product I touched started from scratch. 300+
+> kinds. 300+ builders (12 ISO files each, one per pillar). 8-Function
 > Pipeline on every task. 7 nuclei run as sin-driven AI departments -- own
 > toolbox, memory, sub-agents, behavioral bias. Same artifact runs on
 > Claude, Codex, Gemini, or local Ollama; provider switch is a YAML edit.
-> 156 Python CLI tools. MIT. Peer-reviewed quality gates (>= 8.0 floor).
+> 150+ Python CLI tools. MIT. Peer-reviewed quality gates (>= 8.0 floor).
 
 ### Twitter/X Thread (5 tweets, each <= 280 chars)
 
@@ -1110,9 +1110,9 @@ community norms, link placement) while preserving technical accuracy.
 |-------|------|-------|
 | 1/5 | "AI that forgets. Prompts trapped in one provider. Best work dying in chat." | 260 |
 | 2/5 | Maturity gap: nucleus = full AI department (sin lens, sub-agents, MCP, memory, gates) | 220 |
-| 3/5 | 8F pipeline mechanism: 302 builders x 12 ISOs = 3,624 typed constructors | 219 |
+| 3/5 | 8F pipeline mechanism: 300+ builders x 12 ISOs = 3,600+ typed constructors | 219 |
 | 4/5 | Sovereignty: run on Claude/Codex/Gemini/Ollama, switch in ONE YAML edit | 252 |
-| 5/5 | CTA: "301 kinds. 7 nuclei. 156 tools. 4 runtimes. MIT." | 178 |
+| 5/5 | CTA: "300+ kinds. 7 nuclei. 150+ tools. 4 runtimes. MIT." | 178 |
 
 ### Variable Contract
 
@@ -1124,9 +1124,9 @@ verified defaults from the canonical repository.
 |----------|---------|-------------|
 | `repo_url` | github.com/GatoaoCubo/cex | Canonical repository |
 | `tagline` | Intelligence compounds when exchanged | One-line positioning |
-| `stats_kinds` | 301 | Typed artifact kinds |
-| `stats_builders` | 302 | Builder instruction sets |
-| `stats_tools` | 156 | CLI tools |
+| `stats_kinds` | 300+ | Typed artifact kinds |
+| `stats_builders` | 300+ | Builder instruction sets |
+| `stats_tools` | 150+ | CLI tools |
 | `stats_nuclei` | 7 | Specialized nuclei |
 | `stats_runtimes` | 4 | Runtime targets |
 
@@ -1222,8 +1222,8 @@ graph TB
 
 ```
 $ python _tools/cex_doctor.py
-Result: 301 PASS | 0 WARN | 0 FAIL | Avg density: 0.89 | Oversized: 0
-Builders: 301 | Total files: 3612 | Expected: 3612 | Missing ISOs: 0
+Result: 300+ PASS | 0 WARN | 0 FAIL | Avg density: 0.89 | Oversized: 0
+Builders: 300+ | Total files: 3612 | Expected: 3612 | Missing ISOs: 0
 ```
 
 **Router (model selection):**
@@ -1258,7 +1258,7 @@ Each failure mode from Section 1 mapped to a concrete CEXAI mechanism:
 | 1.4 | Quality Drift | F7 runs structural score -- pure Python on bytes, cannot drift with model versions | cex_doctor.py |
 | 1.5 | Prompt Brittleness | 12 ISOs per kind decouple identity/schema/examples/template | archetypes/builders/ |
 | 1.6 | Vendor Lock-in | Same artifacts, 4 runtimes via boot polymorphism; prompt_package is Markdown | boot/*.ps1 |
-| 1.7 | Output Chaos | 301 typed kinds, frontmatter validated against schema, pre-commit blocks violations | cex_compile.py |
+| 1.7 | Output Chaos | 300+ typed kinds, frontmatter validated against schema, pre-commit blocks violations | cex_compile.py |
 | 1.8 | Sycophancy | `quality: null` invariant + F7c COUNCIL cross-provider scoring | cex_hooks.py |
 | 1.9 | Coordination Failure | F2b SPEAK loads vocabulary; prompt_compiler maps to canonical tuples | cex_intent_resolver.py |
 | 1.10 | Knowledge Entropy | F8 saves + compiles + commits; cex_evolve.py improves low-scoring artifacts | cex_evolve.py |
@@ -1357,7 +1357,7 @@ appears.
 | **Hard Gate (H01-H06)** | Six universal validation checks every artifact must pass: YAML valid, id matches, kind matches, quality null, required fields, body size. | 2.1 |
 | **Hook** | Mandatory boundary check (pre-commit, pre-save, post-save, validate-all) executed by `cex_hooks.py`; not opt-in. | 6.7 |
 | **ISO** | One of 12 builder instruction files mapped 1:1 to pillars. | 2.1 |
-| **Kind** | One of 301 artifact types in `.cex/kinds_meta.json`; replaces "type" to avoid language conflicts. | 2.1 |
+| **Kind** | One of 300+ artifact types in `.cex/kinds_meta.json`; replaces "type" to avoid language conflicts. | 2.1 |
 | **Knowledge Entropy** | Failure mode: best prompts die in chat threads, decisions die in DMs; nothing compounds without typing. | 1.10 |
 | **Lost in the Middle** | Documented LLM failure where information mid-prompt is ignored more than at start or end. | 1.2 |
 | **Mode A** | Monolithic 8F: one capable model (Opus, Sonnet) runs F1 through F8 autonomously. | 3.3 |
@@ -1399,7 +1399,7 @@ Sixteen questions a reader is most likely to ask after the first pass.
 LangChain is an orchestration framework: it routes and chains LLM calls. CEXAI
 is a typed knowledge system: it governs what those calls produce. LangChain has
 opt-in callbacks, no typed knowledge taxonomy, no cross-runtime portability,
-and frequent breaking changes. CEXAI ships 301 kinds with mandatory validation.
+and frequent breaking changes. CEXAI ships 300+ kinds with mandatory validation.
 They are complementary -- you can run LangChain inside an `agent` artifact.
 
 **Q2. How does CEXAI compare to CrewAI / AutoGen / DSPy?**
@@ -1416,7 +1416,7 @@ one-line config change, not a rewrite.
 
 **Q4. Does CEXAI work offline / air-gapped?**
 Yes. (1) The free-tier setup uses Ollama locally -- no API keys, no internet.
-(2) The 156 CLI tools are pure Python with no network calls. Routing, scoring,
+(2) The 150+ CLI tools are pure Python with no network calls. Routing, scoring,
 compilation all run offline.
 
 #### Pipeline & Performance
@@ -1453,7 +1453,7 @@ One nucleus, one kind, one builder, one pillar. Keep only `N00_genesis/`,
 `N03_engineering/`, one builder, and `cex_doctor.py` + `cex_compile.py`. ~50MB,
 single-machine, no API keys (Ollama Mode B).
 
-**Q11. What if I do not want all 301 kinds?**
+**Q11. What if I do not want all 300+ kinds?**
 Nothing breaks. Kinds are loaded lazily. To remove: delete from
 `kinds_meta.json`, delete the builder directory, delete the KC. The system
 continues for remaining kinds.
@@ -1482,7 +1482,7 @@ compiles to portable `.yaml`. To share: git push; the recipient runs
 private (gitignored).
 
 **Q16. Can I use just the tools without the full system?**
-Yes. The 156 tools at `_tools/cex_*.py` are independent Python scripts.
+Yes. The 150+ tools at `_tools/cex_*.py` are independent Python scripts.
 `cex_doctor.py` validates, `cex_compile.py` compiles, `cex_retriever.py`
 searches, `cex_intent_resolver.py` resolves kinds. They expect the artifact
 format but do not require the full directory tree.
