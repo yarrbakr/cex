@@ -53,9 +53,11 @@ _courses/video_series/
   companion_kc/                <-- Reference-card knowledge cards (linked from video descriptions)
     kc_ep01_what_is_cexai.md   ... kc_ep10_build_jarvis.md (10 files, DONE)
   storyboards/                 <-- Visual direction for video editor (scene-by-scene)
-    (Wave 3 -- PENDING)
+    sb_ep01_what_is_cexai.md   ... sb_ep10_build_jarvis.md (10 files, DONE)
   youtube/                     <-- YouTube SEO: title, description, thumbnail copy, tags
-    (Wave 3 -- PENDING)
+    yt_ep01_what_is_cexai.md   ... yt_ep10_build_jarvis.md (10 files, DONE)
+  interview/                   <-- Podcast Q&A scripts for NotebookLM (Gato3 interviews N07)
+    int_ep01_what_is_cexai.md  ... int_ep10_build_jarvis.md (10 files, IN PROGRESS)
   research/                    <-- Competitive + free education landscape analysis
     competitive_education_landscape.md (636L)
     free_education_landscape.md (432L)
@@ -76,7 +78,8 @@ _courses/video_series/
 |------|---------|----------:|------:|--------|
 | W0 | Infrastructure + hydration | 5 | 1,822 | DONE |
 | W1-2 | Driver roteiros + companion KCs | 20 | ~5,200 | DONE |
-| W3 | Storyboards + YouTube copy | 20 | -- | NEXT |
+| W3 | Storyboards + YouTube copy | 20 | ~1,990 | DONE |
+| W3b | Podcast interview scripts | 10 | -- | IN PROGRESS |
 | W4 | Mechanic tier roteiros + CLI demos | 20 | -- | QUEUED |
 | W5 | Architect tier roteiros + positioning | 20 | -- | QUEUED |
 | W6 | Media pipeline batch (audio + slides) | -- | -- | QUEUED |
