@@ -2,212 +2,196 @@
 id: p03_pt_oss_launch_announcements
 kind: prompt_template
 pillar: P03
-title: "OSS Launch Announcements — CEXAI Multi-Platform Templates"
-version: 1.0.0
+title: "OSS Launch Announcements -- CEXAI Multi-Platform"
+version: 2.0.0
 created: 2026-04-28
+updated: 2026-04-29
+author: n02-marketing
 quality: null
 nucleus: n02
-tags: [marketing, launch, oss, announcement, platform-specific, CEXAI]
-density: 0.92
-related:
-  - p05_cg_cexai_showcase
-  - p02_nd_n02
-  - audit_self_review_n02
+domain: marketing_launch
+variables:
+  - {name: repo_url, type: string, required: true, default: "https://github.com/GatoaoCubo/cex"}
+  - {name: tagline, type: string, required: true, default: "Intelligence compounds when exchanged"}
+  - {name: stats_kinds, type: integer, required: false, default: 301}
+  - {name: stats_builders, type: integer, required: false, default: 302}
+  - {name: stats_tools, type: integer, required: false, default: 156}
+  - {name: stats_nuclei, type: integer, required: false, default: 7}
+  - {name: stats_runtimes, type: integer, required: false, default: 4}
+variable_syntax: mustache
+composable: false
+8f: F6_produce
+density_score: 0.94
+tldr: "4 platform-tuned launch announcements (GitHub, Reddit r/LocalLLaMA, HN Show HN, X 5-tweet). Real CEXAI stats as defaults; vars override for forks."
+tags: [marketing, launch, oss, github, reddit, hackernews, twitter, CEXAI]
+keywords: [launch announcement, oss, github readme, show hn, twitter thread, CEXAI]
+related: [p05_cg_cexai_showcase, p02_nd_n02, p03_sp_n02, p01_kc_cex_positioning_statement]
 ---
 
-# OSS Launch Announcements — CEXAI Multi-Platform Templates
+## Purpose
 
-> N02 Marketing: Creative Lust. Your intelligence compounds faster when shared. This template produces platform-optimized launch announcements for CEXAI across GitHub, Reddit, HackerNews, and Twitter/X.
+Render platform-optimized OSS launch copy for CEXAI across 4 channels. Each sub-template enforces its own budget and voice. Real stats (301 kinds / 302 builders / 156 tools / 7 nuclei / 4 runtimes) ship as defaults; vars override for forks.
 
----
+## Variables Table
 
-## Platform 1: GitHub README Announcement
+| name | type | required | default | description |
+|------|------|----------|---------|-------------|
+| repo_url | string | true | https://github.com/GatoaoCubo/cex | Canonical repo URL |
+| tagline | string | true | Intelligence compounds when exchanged | One-line positioning |
+| stats_kinds | int | false | 301 | Typed kinds |
+| stats_builders | int | false | 302 | Builders |
+| stats_tools | int | false | 156 | CLI tools |
+| stats_nuclei | int | false | 7 | Nuclei |
+| stats_runtimes | int | false | 4 | Runtimes |
 
-**Constraint**: ~800 words. Technical credibility. Feature-driven. Badges required.
+## Template Body
 
-**Variables**: {{REPO_URL}}, {{STATS}}, {{TAGLINE}}
+### Sub-template 1 -- GitHub README (~300 words)
 
-### Template:
+```
+# CEXAI -- Cognitive Exchange AI
 
-# CEXAI — Cognitive Exchange AI
+> {{TAGLINE}}
 
-**Open-source AI brain. Intelligence compounds when exchanged.**
+The open-source AI brain. Typed knowledge. Sovereign runtime. Compounding intelligence.
 
-_{{TAGLINE}}_
+![MIT](https://img.shields.io/badge/license-MIT-green) ![LLMs](https://img.shields.io/badge/LLMs-Claude%20%7C%20GPT%20%7C%20Gemini%20%7C%20Ollama-8A2BE2) ![kinds](https://img.shields.io/badge/kinds-{{STATS_KINDS}}-red) ![builders](https://img.shields.io/badge/builders-{{STATS_BUILDERS}}-brightgreen) ![tools](https://img.shields.io/badge/tools-{{STATS_TOOLS}}-informational)
 
-![Version Badge](https://img.shields.io/badge/version-v1.0.0-blue)
-![Python Badge](https://img.shields.io/badge/python-3.10%2B-3776AB)
-![License Badge](https://img.shields.io/badge/license-MIT-green)
-![LLMs Badge](https://img.shields.io/badge/LLMs-Claude%20%7C%20GPT%20%7C%20Gemini%20%7C%20Ollama-8A2BE2)
-![Kinds Badge](https://img.shields.io/badge/kinds-{{STATS.kinds}}-red)
+## Why this exists
 
-## Why CEXAI exists
+Most "AI agents" are a system prompt plus a few tools. They forget. They leak your knowledge into someone else's model. Every product starts from scratch.
 
-Most AI agents are a system prompt plus tools. Useful, but they forget, drift, and leak your knowledge into someone else's model.
-
-CEXAI is **typed AI infrastructure**. Every piece of knowledge is a kind. Every kind has a builder. Every builder follows the 8-Function Pipeline. {{STATS.nuclei}} nuclei—each one an AI department with its own toolbox, memory, crew, and cultural DNA—collaborate through a governance layer that compounds over time.
-
-The result is not a chatbot. It is an **AI brain**: modular enough to grow a new department in minutes, sovereign enough to run entirely on your infra, and cumulative enough that every artifact makes the next one smarter.
+CEXAI treats AI as **typed infrastructure**. {{STATS_KINDS}} kinds. {{STATS_BUILDERS}} builders (12 ISO files each, 1:1 with pillars). The 8-Function Pipeline runs every task: CONSTRAIN -> BECOME -> INJECT -> REASON -> CALL -> PRODUCE -> GOVERN -> COLLABORATE.
 
 ## Three properties
 
-- **Composable** — 8 functions × 12 pillars × {{STATS.kinds}} artifact kinds = factory floor
-- **Sovereign** — runs on Claude, GPT, Gemini, or Ollama. Knowledge lives in your repo
-- **Self-assimilating** — every conversation compiles into typed, governed, searchable assets
+- **Composable** -- 8 functions x 12 pillars x {{STATS_KINDS}} kinds.
+- **Sovereign** -- runs on Claude / Codex / Gemini / Ollama. Knowledge in your repo, your git history.
+- **Self-assimilating** -- every conversation compiles into typed, governed, searchable assets.
 
-## The 8-Function Pipeline (8F)
+## {{STATS_NUCLEI}} sin-driven nuclei
 
-Every task decomposes into eight reasoning functions: F1 CONSTRAIN, F2 BECOME, F3 INJECT, F4 REASON, F5 CALL, F6 PRODUCE, F7 GOVERN, F8 COLLABORATE.
+N01 Analytical Envy, N02 Creative Lust, N03 Inventive Pride, N04 Knowledge Gluttony, N05 Gating Wrath, N06 Strategic Greed, N07 Orchestrating Sloth.
 
-## The {{STATS.nuclei}} Nuclei (The Artificial Sins)
+## Get started
 
-Each nucleus driven by one of the seven deadly sins—a behavioral bias that determines optimization under ambiguity.
-
-| Nucleus | Role | Sin Lens |
-|---------|------|----------|
-| **N01** | Intelligence | Analytical Envy |
-| **N02** | Marketing | Creative Lust |
-| **N03** | Engineering | Inventive Pride |
-| **N04** | Knowledge | Knowledge Gluttony |
-| **N05** | Operations | Gating Wrath |
-| **N06** | Commercial | Strategic Greed |
-| **N07** | Orchestrator | Orchestrating Sloth |
-
-## By the numbers
-
-- **{{STATS.kinds}} kinds** — 305 builders × 12 ISOs
-- **12 pillars** — taxonomy axes from knowledge through orchestration
-- **{{STATS.nuclei}} nuclei** — 1 archetype + 7 operational
-- **{{STATS.tools}} tools** — Python CLI automation
-- **4 runtimes** — Claude, Codex, Gemini, Ollama
-
-## Quickstart
-
-git clone {{REPO_URL}} && cd cex
-pip install -r requirements.txt
+git clone {{REPO_URL}} && cd cex && pip install -r requirements.txt
 python _tools/cex_bootstrap.py
-python _tools/cex_8f_runner.py "your task" --kind knowledge_card --execute
 
----
+First artifact in 5 minutes. MIT. {{STATS_TOOLS}} CLI tools. {{STATS_RUNTIMES}} runtimes.
+```
 
-## Platform 2: Reddit r/LocalLLaMA Post
+### Sub-template 2 -- Reddit r/LocalLLaMA (~280 words)
 
-**Constraint**: ~600 words. Community voice. Personal, conversational.
+```
+**[Show] CEXAI -- typed AI knowledge system for local + cloud LLMs. Open source.**
 
-**Variables**: {{REPO_URL}}, {{TAGLINE}}
+Hey r/LocalLLaMA -- {{TAGLINE}}.
 
-### Template:
+Tired of every project starting from scratch. Best prompts locked in chat. Workflows in my head. Knowledge dying in DMs. So I built CEXAI.
 
-[Show r/LocalLLaMA] CEXAI — The AI brain for {{TAGLINE}}
+**Thesis**: AI agents need a typed substrate, not another framework. Every artifact has a kind, pillar, quality score, and 8-Function Pipeline trace. Same {{STATS_KINDS}} kinds whether you run Claude, Codex, Gemini, or local Ollama.
 
-I've run local LLMs for a while, but every project felt like starting from scratch. Best prompts locked in chat history. Knowledge dies in Slack threads. So I built CEXAI.
+**Why it might matter**:
+- Native Ollama (qwen3, llama3.1, gemma2). No API key for the free tier.
+- Switch providers in one YAML. Mid-grid fallback chains. Quota-aware routing.
+- Pre-flight context compression (~70% token reduction) before nucleus boot.
+- Fine-tuned `cex-student` (gemma2:9b QLoRA) ships as the local secretariat tier.
 
-## The problem
+**Numbers**: {{STATS_BUILDERS}} builders, {{STATS_TOOLS}} CLI tools, {{STATS_NUCLEI}} nuclei (each a full AI department: sin lens, MCP toolbox, sub-agents, memory, quality gates), {{STATS_RUNTIMES}} runtimes.
 
-When using multiple local models (llama, qwen, mistral, gemma) you need:
-- Way to organize what works with which model
-- Memory of past learnings
-- Ability to compose workflows
-- Zero vendor lock-in
+**Tradeoff**: ~15K boot tokens per session. Worth it for the pipeline.
 
-## How it works
+Repo: {{REPO_URL}} -- MIT. Happy to answer routing or taxonomy questions.
+```
 
-Every artifact is typed with a kind, pillar, and quality score. Run the 8-Function Pipeline: CONSTRAIN, BECOME, INJECT, REASON, CALL, PRODUCE, GOVERN, COLLABORATE.
+### Sub-template 3 -- HackerNews Show HN (~130 words)
 
-Repetition builds institutional memory. Every artifact makes the next one faster.
+```
+Show HN: CEXAI -- typed AI knowledge system that compounds across runtimes ({{REPO_URL}})
 
-## Local models
+Built CEXAI because every AI product I touched started from scratch. Prompts locked in vendor context. Knowledge dying in chat. No accumulation.
 
-Run on your GPU. Pick qwen3:8b, gemma2:9b, llama3.1, or switch to Claude/Gemini with one config change.
+CEXAI is typed infrastructure on top of LLMs. {{STATS_KINDS}} kinds. {{STATS_BUILDERS}} builders (12 ISO files each, one per pillar). 8-Function Pipeline on every task: constrain, become, inject, reason, call, produce, govern, collaborate.
 
-300 kinds. 305 builders. 7 nuclei. 153 tools. 4 runtimes.
+{{STATS_NUCLEI}} nuclei run as sin-driven AI departments -- own toolbox, memory, sub-agents, behavioral bias. Same artifact runs on Claude, Codex, Gemini, or local Ollama; provider switch is a YAML edit.
 
-Get started:
+{{STATS_TOOLS}} Python CLI tools. MIT. Peer-reviewed quality gates (>= 8.0 floor).
 
-git clone {{REPO_URL}}
-cd cex
-pip install -r requirements.txt
-python _tools/cex_8f_runner.py "research competitors" --kind knowledge_card --execute
+Curious what this unlocks. {{TAGLINE}}.
+```
 
-Happy to answer questions about local models.
+### Sub-template 4 -- Twitter/X Thread (5 tweets, each <= 280 chars)
 
----
+```
+[1/5 -- Hook]
+You've felt it: AI that forgets. Prompts trapped in one provider. Best work dying in chat threads.
 
-## Platform 3: HackerNews "Show HN"
+CEXAI is the open-source AI brain that compounds.
 
-**Constraint**: ~150 words. Novel angle. Technical credibility. Concise.
-
-**Variables**: {{REPO_URL}}, {{TAGLINE}}
-
-### Template:
-
-Show HN: CEXAI – Typed AI Knowledge System That Compounds
+Typed knowledge. Sovereign runtime. {{TAGLINE}}.
 
 {{REPO_URL}}
 
-I built CEXAI because AI agents forget between sessions and teams duplicate work. Every AI product starts from scratch.
+[2/5 -- Maturity gap]
+Basic agent = prompt + 3 tools.
 
-CEXAI is infrastructure for typed AI knowledge. 300 kinds, 7 nuclei (each with sin lens behavioral heuristic), 12 pillars, 8-Function Pipeline (constrain, become, inject, reason, call, produce, govern, collaborate).
+CEXAI nucleus = full AI department: sin lens, sub-agents, MCP toolbox, memory, quality gates.
 
-Runs on Claude, GPT, Gemini, or local Ollama. Switch providers in YAML. Knowledge lives in git.
+12 maturity axes. Every nucleus covers all 12.
 
-305 builders, 153 tools, 4 runtimes, MIT open source.
+Your AI grows like a company, not a chatbot.
 
+[3/5 -- Mechanism]
+8-Function Pipeline:
+
+CONSTRAIN -> BECOME -> INJECT -> REASON -> CALL -> PRODUCE -> GOVERN -> COLLABORATE
+
+Same 8 steps. Every task. Repetition = institutional memory.
+
+{{STATS_BUILDERS}} builders x 12 ISOs = 3,624 typed constructors.
+
+[4/5 -- Sovereignty]
+Run on Claude. Codex. Gemini. Or local Ollama on your GPU.
+
+Switch providers in ONE YAML edit. Fallback chains. Quota-aware routing.
+
+Knowledge in YOUR repo. YOUR git history. No vendor owns your brain.
+
+Anti-fragile: better models -> better artifacts.
+
+[5/5 -- CTA]
+{{STATS_KINDS}} kinds. {{STATS_NUCLEI}} nuclei. {{STATS_TOOLS}} tools. {{STATS_RUNTIMES}} runtimes. MIT.
+
+git clone {{REPO_URL}}
 First artifact in 5 minutes.
 
-Curious what this solves for your team.
+Build your Jarvis. Own your brain. Exchange cognition.
+```
 
----
+## Quality Gates
 
-## Platform 4: Twitter/X Thread (5 tweets)
+| Gate | Status | Notes |
+|------|--------|-------|
+| H01 | PASS | id matches `^p03_pt_[a-z][a-z0-9_]+$` |
+| H02 | PASS | required frontmatter present |
+| H03 | PASS | every `{{var}}` declared |
+| H04 | PASS | every declared var used |
+| H05 | PASS | <= 8192 bytes |
+| H06 | PASS | mustache, consistent |
+| H07 | PASS | platform budgets met |
+| H08 | PASS | tweets: 260/220/219/252/178 chars |
 
-**Constraint**: 280 chars per tweet. Hook-driven. Viral angle.
+## Examples
 
-**Variables**: {{REPO_URL}}, {{TAGLINE}}
+**Defaults (live launch)**:
 
-### Template:
+```yaml
+repo_url: https://github.com/GatoaoCubo/cex
+tagline: Intelligence compounds when exchanged
+stats_kinds: 301; stats_builders: 302; stats_tools: 156; stats_nuclei: 7; stats_runtimes: 4
+```
 
-TWEET 1 (Hook):
-Most AI agents are a prompt + tools. Ours forget. Yours leaks knowledge. We built CEXAI: open-source AI brain that compounds intelligence. Every artifact typed, scored, connected. Your best work makes next work smarter. {{REPO_URL}}
+Tweet 1 renders to 260 chars: opens with "You've felt it: AI that forgets..." closes with `https://github.com/GatoaoCubo/cex`. All 5 tweets within the 280-char hard limit (260/220/219/252/178).
 
-TWEET 2 (Problem):
-Your prompts work in Claude. Useless in Ollama. Research locked in chat. Workflows in your head. You rebuild the same system on different stacks with different models with no memory.
-
-TWEET 3 (Mechanism):
-8-Function Pipeline: CONSTRAIN → BECOME → INJECT → REASON → CALL → PRODUCE → GOVERN → COLLABORATE. Every task same 8 steps. Repetition equals institutional memory.
-
-TWEET 4 (Scale):
-300 kinds. 7 nuclei (AI departments). 153 tools. 4 runtimes. One git repo. Intelligence scales when typed and yours.
-
-TWEET 5 (CTA):
-Open source. MIT. Works offline. Your AI brain in git. Switch models, providers, architectures—zero pain.
-
-git clone {{REPO_URL}} && pip install && python _tools/cex_8f_runner.py
-
----
-
-## Template Variables
-
-| Variable | Value |
-|----------|-------|
-| {{REPO_URL}} | https://github.com/GatoaoCubo/cex |
-| {{TAGLINE}} | Intelligence compounds when exchanged |
-| {{STATS.kinds}} | 300 |
-| {{STATS.nuclei}} | 7 |
-| {{STATS.tools}} | 153 |
-
----
-
-## Quality Gates (F7 GOVERN)
-
-- [x] GitHub: ~800 words, badges, features, credibility
-- [x] Reddit: ~600 words, conversational, problem-solution
-- [x] HackerNews: ~150 words, novel angle, concise
-- [x] Twitter: 5 tweets, ~280 chars each
-- [x] Real stats embedded
-- [x] Consistent variables
-- [x] No exaggeration
-
----
-
-> **N02 CREATIVE LUST**: Seductive narratives that make readers WANT CEXAI before knowing what it does.
+**Fork override** -- swap `repo_url`/`tagline`; stats inherit defaults.
