@@ -72,25 +72,23 @@ related:
 ## Overview
 
 Mechanic Ep01. Developer audience. Schema, CLI output, system reasoning.
-Driver Ep01 = value proposition. This episode = implementation: typed layer,
+Driver Ep01 = value prop. This episode = implementation: typed layer,
 kinds_meta.json enforcement, cex_run.py 8-step chain.
 
 ## [0:00-0:30] HOOK
 
-[VISUAL: Terminal. Dark background. Blinking cursor on a chaotic directory listing.]
+[VISUAL: Terminal. Dark background. Directory listing:]
 
 ```
 $ ls outputs/
-chatgpt_analysis_v3_FINAL.txt
-claude_response_draft.md
+chatgpt_analysis_v3_FINAL.txt  claude_response_draft.md
 gpt4_competitor_scan_maybe_useful.txt
 ```
 
-[Speaker note: hold 3 seconds. Developers recognize this file tree. It is their repo.]
+[Speaker note: hold 3 seconds. Developers recognize this. It is their repo.]
 
-That directory is a symptom. No types. No schema. No query surface. Blobs, not
-artifacts. CEXAI inserts a typed knowledge layer between your intent and your file
-system -- not another wrapper, a type system.
+That directory is the symptom: no types, no schema, no query surface. Blobs.
+CEXAI inserts a typed knowledge layer between intent and file system.
 
 ## [0:30-1:30] PROBLEM
 
@@ -111,7 +109,7 @@ This is a missing-layer problem. The layer is the typed knowledge layer.
 
 ## [1:30-3:00] CONCEPT
 
-[VISUAL: Stack -- LLM at base, Typed Knowledge Layer highlighted in middle, app at top.]
+[VISUAL: Stack -- LLM base, Typed Knowledge Layer highlighted, app top.]
 
 Every artifact has four mandatory coordinates enforced at write time:
 
@@ -122,42 +120,34 @@ id:      p01_kc_rag_patterns # unique address, pattern-checked
 quality: null                # null until peer-reviewed -- never self-assigned
 ```
 
-Not conventions. The compiler rejects wrong kind patterns. The pre-commit hook
-blocks `quality != null` on new builds. Non-compliance is a build failure.
+Not conventions. Compiler rejects wrong kind patterns. Pre-commit hook blocks
+`quality != null` on new builds. Non-compliance = build failure.
 
 [VISUAL: YAML frontmatter with kind, pillar, id, quality highlighted.]
 
-301 kinds across 12 pillars. Each kind declares `max_bytes`, `llm_function` (which
-8F step produces it), `naming` (machine-enforced pattern), and `boundary` (what it
-IS and what it is NOT).
+301 kinds x 12 pillars. Each kind: `max_bytes`, `llm_function`, `naming`, `boundary`.
 
-[Speaker note: boundary prevents semantic drift across 301 kinds and 7 parallel
-LLM agents running simultaneously. Two agents inventing synonyms is a type error.]
+[Speaker note: boundary prevents semantic drift. 7 parallel LLM agents inventing
+synonyms is a type error -- boundary makes it a compile error instead.]
 
 ## [3:00-5:00] DEMO
 
-[VISUAL: Full-screen terminal. Real command, real output structure.]
+[VISUAL: Terminal.]
 
 ```bash
 $ python _tools/cex_run.py "explain CEXAI" --dry-run
-```
-
-Output:
-
-```
 [cex_run]       Intent: "explain CEXAI"
 [cex_query]     Builder: knowledge-card-builder (score 0.84)
-[cex_8f_motor]  Kind: knowledge_card | Pillar: P01 | Max: 4096B | LLM fn: PRODUCE
+[cex_8f_motor]  Kind: knowledge_card | Pillar: P01 | Max: 4096B | fn: PRODUCE
 [cex_crew_runner] Prompt: 2,341 tokens
 [DRY-RUN]       Output: P01_knowledge/library/kc_explain_cexai.md
 [DRY-RUN]       Post: validate -> compile -> memory_update -> score
 ```
 
-[VISUAL: Chain -- cex_query -> cex_8f_motor -> cex_crew_runner -> LLM -> cex_hooks -> cex_compile -> score.]
+[VISUAL: cex_query -> cex_8f_motor -> cex_crew_runner -> LLM -> cex_hooks -> cex_compile -> score.]
 
-8 tools. Kind resolved, builder selected, prompt composed from 12 spec files,
-output path identified -- from a 2-word intent. Remove --dry-run: artifact lands
-at that path, compiled to YAML, committed, scored. Typed from first write.
+8 tools. Kind resolved, prompt composed from 12 spec files -- 2-word intent in.
+Remove --dry-run: artifact lands compiled, committed, scored. Typed from write.
 
 ## [5:00-7:00] DEEP DIVE
 
@@ -173,13 +163,12 @@ The type registry is `.cex/kinds_meta.json`. Abbreviated entry:
 }
 ```
 
-`llm_function` maps kinds to 8F steps: BECOME=F2, PRODUCE=F6, GOVERN=F7,
-COLLABORATE=F8. A GOVERN kind blocks production if its conditions fail --
-enforced by the pipeline, not convention.
+`llm_function`: BECOME=F2, PRODUCE=F6, GOVERN=F7, COLLABORATE=F8. GOVERN kinds
+block production on failure -- pipeline enforcement, not convention.
 
 [VISUAL: 12-pillar grid -- P01 Knowledge through P12 Orchestration.]
 
-12 pillars. 301 kinds. Every artifact in exactly one pillar. Finite. Enforced.
+12 pillars. 301 kinds. One pillar per artifact. Finite. Enforced.
 
 ## [7:00-8:30] EXERCISE
 
@@ -198,32 +187,29 @@ head -20 N00_genesis/P01_knowledge/kc_8f_pipeline.md
 [Speaker note: --dry-run is non-destructive. If kind resolution surprises you,
 read the boundary field -- system definition vs your expectation is a taxonomy gap.]
 
-Expected: 301 kinds. Dry-run shows resolved kind, builder, output path. The live
-artifact has `kind`, `pillar`, `id`, `quality: null` -- four type coordinates, all
-enforced.
+Expected output: 301. Dry-run shows resolved kind, builder, path. Live artifact
+has `kind`, `pillar`, `id`, `quality: null` -- four type coordinates, all enforced.
 
 ## [8:30-9:30] RECAP
 
-[VISUAL: Three bullets, white on black, appear one at a time.]
+[VISUAL: Three bullets, white on black.]
 
-**1.** Untyped AI output is an architectural failure. No kind = no query, no
-composition, no automated validation. CEXAI inserts the typed layer.
+**1.** No kind = no query, no composition, no validation. CEXAI inserts the typed layer.
 
-**2.** 301 kinds x 12 pillars x 8 LLM functions. Each kind: boundary, max_bytes,
-naming pattern, enforced production step. kinds_meta.json is the registry.
+**2.** 301 kinds x 12 pillars x 8 LLM functions. boundary + max_bytes + naming +
+production step per kind. kinds_meta.json is the registry.
 
-**3.** cex_run.py chains 8 tools: discover -> plan -> compose -> call -> validate ->
-compile -> memory -> score. One intent string. Typed artifact. Zero manual steps.
+**3.** cex_run.py: discover -> plan -> compose -> call -> validate -> compile ->
+memory -> score. One intent. Typed artifact. Zero manual steps.
 
 ## [9:30-10:00] CTA
 
-[VISUAL: github.com/GatoaoCubo/cex with clone command visible.]
+[VISUAL: github.com/GatoaoCubo/cex]
 
-Open source, MIT. Link in description.
+MIT. Link in description.
 
-Episode 2: the 8F protocol. Live build -- F1 CONSTRAIN resolves the type, F6
-PRODUCE writes the artifact, F7 GOVERN rejects it, pipeline retries. All 8
-functions in 10 minutes.
+Episode 2: 8F protocol live build -- F1 resolves type, F6 produces, F7 rejects,
+pipeline retries. All 8 functions in 10 minutes.
 
 github.com/GatoaoCubo/cex -- description. See you in Episode 2.
 

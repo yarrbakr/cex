@@ -49,7 +49,7 @@ assessment_items:
     type: short_answer
     bloom_level: Analyze
     outcome_ref: lo01
-    prompt: "A competitor migrated from OpenAI to Gemini in 48 hours. Identify 3 architectural decisions that made this possible and 2 lock-in vectors they must have eliminated first."
+    prompt: "A competitor migrated OpenAI to Gemini in 48 hours. Identify 3 architectural decisions that enabled this and 2 lock-in vectors they must have eliminated."
   - id: a02
     type: scenario
     bloom_level: Evaluate
@@ -90,21 +90,20 @@ leverages that capability before the email arrives.
 ## [0:30-1:30] PROBLEM
 
 [Tone: analytical. CTO-register.]
-[VISUAL: Four lock-in vectors appear sequentially.]
+[VISUAL: Four lock-in vectors.]
 
-**Prompt dependency.** System prompts, chains, and templates tuned to one
-provider's API surface. Migration means unpredictable regressions.
+**Prompt dependency.** System prompts tuned to one API surface -- migration means
+unpredictable regressions across every chain.
 
-**Data residency.** Embeddings and fine-tune datasets on a vendor's servers.
-GDPR Article 46, LGPD, and sector regulations restrict cross-border transfer.
-When the provider is the only option, compliance is not a choice -- it is a
-hostage situation.
+**Data residency.** Embeddings on a vendor's servers. GDPR Art. 46, LGPD, and
+sector regs restrict cross-border transfer. Provider as sole option = compliance
+hostage.
 
-**Workflow coupling.** Orchestration and evaluation wired to provider SDKs.
-Switching cost is not one API call -- it is 18 months of integrations.
+**Workflow coupling.** Orchestration wired to provider SDKs. Switching cost is not
+one API call -- it is 18 months of integrations.
 
-**Negotiation asymmetry.** A vendor who knows you cannot switch has no incentive
-to compete on price, SLA, or data governance.
+**Negotiation asymmetry.** Vendor who knows you cannot leave has no incentive to
+compete on price, SLA, or governance terms.
 
 [VISUAL: "Lock-in is a procurement problem, not a technical one."]
 
@@ -112,47 +111,46 @@ to compete on price, SLA, or data governance.
 
 [Tone: architectural. Analogy-driven.]
 
-**Multi-cloud posture.** Mature cloud strategy means portable workloads: same
-Terraform, different provider. Runtime sovereignty applies the same discipline to
-AI. The brain -- knowledge, pipeline, quality gates -- lives in your git repo.
+**Multi-cloud posture.** Mature cloud strategy = portable workloads: same
+Terraform, different provider. Runtime sovereignty applies the same discipline
+to AI. The brain -- knowledge, pipeline, quality gates -- lives in your git repo.
 The provider processes tokens; it does not store intelligence.
 
 **Data sovereignty parallel.** GDPR forced organizations to audit where personal
-data lives and who controls it. Runtime sovereignty applies the same audit to AI
-knowledge assets: where do your prompts live, who controls your embeddings, can
-artifacts be audited independent of a vendor console?
+data lives and who controls it. Apply the same audit to AI knowledge assets:
+where do prompts live, who controls embeddings, can artifacts be audited without
+a vendor portal?
 
-**Vendor risk management.** Single-source procurement is a risk management failure.
-Approved vendor lists, dual-source requirements, and contractual switching clauses
-exist because concentration creates leverage asymmetry. Runtime sovereignty is the
-AI equivalent of a qualified second source.
+**Vendor risk management.** Single-source procurement is a risk failure. Approved
+vendor lists and dual-source requirements exist because concentration creates
+leverage asymmetry. Runtime sovereignty is the AI equivalent: maintain a viable
+qualified second source.
 
 [VISUAL: "One YAML file. One line change. Full provider swap."]
 
-All provider coupling in CEXAI lives in one config file. The knowledge base --
-300+ artifact types, quality gates, 8F pipeline -- is provider-agnostic by design.
+All provider coupling lives in one config file. The knowledge base -- 300+
+artifact types, quality gates, 8F pipeline -- is provider-agnostic by design.
 
 ## [3:00-5:00] DEMO
 
-[Tone: concrete. Show the business scenario, not the internals.]
+[Tone: concrete. Business scenario, not internals.]
 [VISUAL: YAML file left, terminal right.]
 
 **Scenario: pricing email received Friday 17:00.**
 
 Step 1. Edit `nucleus_models.yaml`. Change primary provider for affected nuclei.
-[VISUAL: Three lines change. 90 seconds elapsed.]
+[VISUAL: Three lines. 90 seconds.]
 
-Step 2. Run `cex_doctor.py`. Quality gates re-execute against the new backend.
-[VISUAL: Green. All gates pass. Same artifact scores.]
+Step 2. Run `cex_doctor.py`. Gates re-execute against the new backend.
+[VISUAL: Green. All gates pass. Same scores.]
 
-Step 3. Existing artifacts -- knowledge cards, evaluation rubrics, agent specs --
-unchanged. Every deliverable produced over 18 months: still in git. Still valid.
+Step 3. Existing artifacts -- knowledge cards, rubrics, agent specs -- unchanged.
+Every deliverable from 18 months: still in git. Still valid.
 
 [VISUAL: "Zero artifacts lost. Zero rebuilds. One config change."]
 
-Board update Monday: provider migration complete, zero service disruption, $X saved.
-
-The vendor pricing email reads differently when you have a tested fallback ready.
+Board update Monday: migration complete, zero disruption, $X saved.
+The pricing email reads differently when the fallback is already tested.
 
 ## [5:00-7:00] DEEP DIVE
 
@@ -215,49 +213,44 @@ Scores below 8 belong in your risk register.
 
 ## [8:30-9:30] RECAP
 
-[VISUAL: Three executive bullets.]
+[VISUAL: Three bullets.]
 
 **1. Sovereignty is a procurement posture.**
-When switching cost is near zero, you negotiate from strength. One config file,
-48-hour switch window, zero artifact loss -- that is the leverage position.
+Switching cost near zero = negotiating from strength. One config file, 48-hour
+window, zero artifact loss -- that is the leverage position.
 
 **2. AI and data sovereignty converge.**
-GDPR-era questions apply directly: who controls the knowledge? If the answer is
-"our git repo," you can answer any auditor. If it is "our vendor's console,"
-you have a compliance gap that belongs on the risk register.
+Who controls the knowledge? "Our git repo" = auditor-ready. "Our vendor's
+console" = compliance gap on the risk register.
 
-**3. Run the four-dimension audit before the next renewal.**
-Knowledge portability. Provider dependency surface. Offline execution. Compliance
-residency. Below 8: risk item. Above 8: negotiation asset.
+**3. Run the audit before the next renewal.**
+Knowledge portability. Dependency surface. Offline execution. Compliance residency.
+Below 8: risk item. Above 8: negotiation asset.
 
 ## [9:30-10:00] CTA
 
 [VISUAL: github.com/GatoaoCubo/cex]
 
-Sovereignty is demonstrated with a working fallback, a clean audit trail, and a
-contract you can walk away from.
+Sovereignty is demonstrated: working fallback, clean audit trail, contract you
+can walk away from. Run the audit. Add the fallback. Star the repo.
 
-Run the audit. Add the fallback. Star the repo.
-
-Episode 10: 8F + seven nuclei + multi-runtime = your JARVIS in ten minutes.
+Episode 10: 8F + seven nuclei + multi-runtime = JARVIS in ten minutes.
 github.com/GatoaoCubo/cex -- link in description.
 
 ## Accessibility Notes
 
-- 4.5:1 contrast minimum (WCAG 2.2 AA, SC 1.4.3)
-- Closed captions required (WCAG 1.2.2)
-- No color-only signals in audit rubric (WCAG 1.4.1)
-- Table headers use scope for screen reader navigation
-- Speaker notes: production-only, never displayed
+- 4.5:1 contrast (WCAG 2.2 AA, SC 1.4.3). Captions required (WCAG 1.2.2).
+- No color-only signals in audit rubric (WCAG 1.4.1).
+- Table headers scoped for screen readers. Speaker notes: production-only.
 
 ## Evaluation (Kirkpatrick)
 
 | Level | Method | Timing |
 |---|---|---|
-| L1 Reaction | 3-question in-player survey (relevance, clarity, applicability) | End of video |
-| L2 Learning | Items a01-a03 (Analyze + Evaluate) | Immediately after |
-| L3 Behavior | "Sovereignty audit completed and added to risk register?" | 30 days |
-| L4 Results | Vendor contract terms delta at next renewal | Renewal cycle |
+| L1 | 3-question in-player survey | End of video |
+| L2 | Items a01-a03 (Analyze + Evaluate) | Immediately after |
+| L3 | "Audit completed and in risk register?" | 30 days |
+| L4 | Vendor contract terms delta | Next renewal |
 
 ## Related Artifacts
 

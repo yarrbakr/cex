@@ -73,10 +73,9 @@ related:
 
 ## Overview
 
-Episode 3, CEXAI Mechanic Series. Audience: developers familiar with DDD,
-module systems, or namespace-based architectures. 12 pillars = bounded domain
-namespaces with machine-readable schemas. System enforces placement.
-You read the schema; cex_doctor.py enforces it.
+Episode 3, CEXAI Mechanic Series. Audience: developers familiar with DDD or
+namespace-based architectures. 12 pillars = bounded domain namespaces with
+machine-readable schemas. You read the schema; cex_doctor.py enforces it.
 
 ## [0:00-0:30] HOOK
 
@@ -164,14 +163,14 @@ kinds:
 
 [VISUAL: Three callouts appear.]
 
-**`boundary:`** -- the negative definition IS the domain wall. "NOT an instruction,
+**`boundary:`** -- the negative definition IS the domain wall. "NOT instruction,
 template, or configuration" routes prompts to P03, configs to P09.
 
-**`constraints.max_bytes:`** -- the size contract. 5120B for a knowledge_card.
-Exceed it: cex_doctor.py reports WARN. The constraint enforces cognitive density.
+**`constraints.max_bytes:`** -- 5120B for knowledge_card. Exceed it: WARN.
+Enforces cognitive density, not storage.
 
-**`llm_function:`** -- which 8F stage fires this artifact. `INJECT` = loaded at F3.
-`COLLABORATE` = used at F8. A routing instruction, not documentation.
+**`llm_function:`** -- which 8F stage fires this artifact. `INJECT` = F3.
+`COLLABORATE` = F8. A routing instruction.
 
 [VISUAL: Fractal diagram -- N00_genesis center, N01-N07 each mirroring 12 pillars.]
 
@@ -184,27 +183,18 @@ Schema kind-count reflects domain complexity.
 
 ## [7:00-8:30] EXERCISE
 
-[VISUAL: Three commands appear one at a time. Run them now.]
-
 ```bash
-# 1 -- map the domain model
 ls N00_genesis/P{01..12}_*/
-
-# 2 -- read a real schema boundary
-grep -A3 "boundary:" N00_genesis/P01_knowledge/_schema.yaml | head -30
-
-# 3 -- validate your placement
+grep -A3 "boundary:" N00_genesis/P01_knowledge/_schema.yaml | head -20
 python _tools/cex_doctor.py
 ```
 
-Every FAIL line in Exercise 3 is a pillar mismatch. Fix: move the artifact to
-the directory the schema declares.
+Every FAIL = pillar mismatch. Fix: move to the directory the schema declares.
 
-Classification challenge -- name the pillar:
-`scoring_rubric` -> P07 | `system_prompt` -> P03 | `entity_memory` -> P10
-`fallback_chain` -> P02 | `env_config` -> P09
+Classify these kinds (state the pillar):
+`scoring_rubric` | `system_prompt` | `entity_memory` | `fallback_chain` | `env_config`
 
-Kind name encodes the domain. Schema makes it unambiguous.
+Answers: P07 | P03 | P10 | P02 | P09. Kind name encodes the domain.
 
 ## [8:30-9:30] RECAP
 
@@ -229,18 +219,18 @@ github.com/GatoaoCubo/cex -- in the description.
 
 ## Accessibility Notes
 
-- 4.5:1 contrast on terminal overlays (WCAG 2.2 AA, SC 1.4.3)
-- Captions required (WCAG 1.2.2); FAIL/PASS text labels not color-only (WCAG 1.4.1)
-- Code blocks: alt description required in video production
+- 4.5:1 contrast on terminal overlays (WCAG AA, SC 1.4.3)
+- Captions required (WCAG 1.2.2); FAIL/PASS text labels, not color-only (WCAG 1.4.1)
+- Code blocks: alt text required in production
 
 ## Evaluation (Kirkpatrick)
 
 | Level | Method | Timing |
 |-------|--------|--------|
-| L1 Reaction | 3-question in-player survey | End of video |
-| L2 Learning | Assessment items a01-a03 | Immediately after |
-| L3 Behavior | "Run cex_doctor.py on your repo, fix all FAIL lines" check-in | 7 days post-watch |
-| L4 Results | Cohort-level pillar compliance rate | 30-day close |
+| L1 | In-player survey | End of video |
+| L2 | Assessment a01-a03 | Immediately after |
+| L3 | Fix all cex_doctor.py FAILs in your repo | 7 days |
+| L4 | Pillar compliance rate (cohort) | 30 days |
 
 ## Related Artifacts
 

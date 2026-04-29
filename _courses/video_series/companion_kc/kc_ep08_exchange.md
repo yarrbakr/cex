@@ -80,43 +80,28 @@ Each conversion is 8F-supported. Left column = tribal (invisible, non-transferab
 
 | Vertical | Anchor Kinds | Typical Buyer |
 |----------|--------------|---------------|
-| Healthcare compliance | `guardrail` (PHI), `compliance_framework` (HIPAA) | Hospitals, EHR vendors |
-| Fintech risk | `compliance_framework` (PCI-DSS), `workflow` (KYC) | Banks, payment processors |
-| Legal due diligence | `workflow` (CLM), `decision_record`, `guardrail` | Law firms, legaltech |
-| EdTech delivery | `interface` (LTI 1.3), `event_schema` (xAPI) | LMS vendors |
-| GovTech procurement | `compliance_framework` (FedRAMP), `safety_policy` | Federal integrators |
+| Healthcare | `guardrail` (PHI), `compliance_framework` (HIPAA) | Hospitals, EHR vendors |
+| Fintech | `compliance_framework` (PCI-DSS), `workflow` (KYC) | Banks, processors |
+| Legal | `workflow` (CLM), `decision_record`, `guardrail` | Law firms, legaltech |
+| EdTech | `interface` (LTI 1.3), `event_schema` (xAPI) | LMS vendors |
 
 ## The Liquidity Concept
 
-**More types = more tradeable.** Liquidity in the Exchange scales with kind coverage and quality:
+More types = more tradeable. Liquidity scales with kind coverage (300+ = any domain), quality (>9.0 mean = premium pricing), and cross-reference density (wikilinks/artifact signals integration depth).
 
-- A repo with 300+ kinds can produce artifacts in any domain
-- A repo with high mean quality (> 9.0) commands premium pricing
-- Cross-reference density (avg wikilinks per artifact) signals integration depth
+## Exchange Mechanics
 
-## Exchange Mechanics (3 Primitives)
+| Primitive | How | Type Guarantee |
+|-----------|-----|---------------|
+| **Fork** | Clone, retain kind contracts, diverge content | Rubrics + type system inherited |
+| **Compose** | Import artifacts as a layer | cex_doctor.py flags conflicts as errors |
+| **License** | SPDX; lineage_record tracks origin + derivatives | Provenance hash enforced |
 
-| Primitive | How it Works | Type Guarantee Maintained? |
-|-----------|-------------|---------------------------|
-| **Fork** | Clone, retain kind contracts, diverge content | Yes -- type system + rubrics inherited |
-| **Compose** | Import another repo's artifacts as a layer | Yes -- cex_doctor.py surfaces conflicts as errors |
-| **License** | SPDX identifier; lineage_record tracks origin + derivatives | Yes -- provenance hash enforced |
-
-These mirror npm/PyPI mechanics. The difference: CEXAI adds the type contract that npm/PyPI lack.
+npm/PyPI prove the substrate at scale. CEXAI adds the type contract they lack.
 
 ## The Network Effect
 
-Each artifact added to the system raises the context floor for all future artifacts:
-
-```
-Artifact N enriches context for artifacts N+1, N+2, ... N+infinity
-  |
-  +-- The 1st artifact makes the 2nd easier to produce
-  +-- The 100th makes the 101st richer with context
-  +-- The 500th knows your business better than most employees
-```
-
-This is multiplicative growth, not additive. The Exchange extends this beyond one repo: every public artifact raises the context floor for every CEXAI user.
+Each artifact raises the context floor for all future artifacts. Artifact N enriches N+1, N+2, ... N+infinity. Growth is multiplicative, not additive. The Exchange extends this inter-repo: every public artifact raises the context floor for every CEXAI user.
 
 ## Ecosystem Comparison
 
@@ -131,21 +116,20 @@ This is multiplicative growth, not additive. The Exchange extends this beyond on
 
 | Term | Meaning |
 |------|---------|
-| transmutation | Converting tribal knowledge (liability) into typed artifacts (asset) |
-| liquidity | Measure of how easily artifacts are traded; scales with kind coverage + quality |
-| lineage_record | Artifact tracking origin, version, and derivative chain; royalty enforcement |
-| fork | Clone while retaining type contracts; content diverges, governance is inherited |
-| compose | Import artifacts from another repo as a layer; doctor flags conflicts |
-| network effect | Each new artifact raises context floor for all future artifacts (multiplicative) |
+| transmutation | Tribal knowledge (liability) -> typed artifact (asset) |
+| liquidity | Ease of trade; scales with kind coverage + quality |
+| lineage_record | Tracks origin, version, derivatives; enables royalty enforcement |
+| fork | Clone retaining type contracts; content diverges, governance inherited |
+| compose | Import artifacts as a layer; cex_doctor flags conflicts |
+| network effect | Each artifact raises context floor for all future artifacts |
 
 ## Further Reading
 
 | Artifact | Why |
 |----------|-----|
 | [[ep08_driver_exchange]] | Full Ep08 roteiro with transmutation demo |
-| [[kc_collective_cognition_exchange]] | Deep dive: vertical brain examples + ecosystem comparison |
+| [[kc_collective_cognition_exchange]] | Deep dive: vertical brains + ecosystem comparison |
 | [[p11_cm_exchange_marketplace]] | Marketplace economics: take rates, royalties, escrow |
-| [[kc_ep07_git_intelligence]] | How git primitives underpin the Exchange substrate |
 
 Repo: https://github.com/GatoaoCubo/cex
 

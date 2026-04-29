@@ -47,45 +47,15 @@ criticality: critical
 episode: Ep10 -- Build Your JARVIS (Capstone)
 ```
 
-## What JARVIS Means Here
-
-JARVIS is the analogy: a private AI brain that knows your business, talks your language, and compounds with every use. The difference from Stark's JARVIS: you build it from typed, governed, open-source infrastructure. The brain is yours. The providers are interchangeable fuel.
-
-## Quick-Start Checklist
-
-Three commands. Five minutes. First governed artifact:
+## Quick-Start: 3 Commands, 5 Minutes
 
 ```bash
-# 1. Clone the repo
 git clone https://github.com/GatoaoCubo/cex.git && cd cex
-
-# 2. Install dependencies
 pip install -r requirements.txt
-
-# 3. Produce your first governed artifact
 python _tools/cex_8f_runner.py "create knowledge card about <your topic>" --execute
 ```
 
-**What command 3 does automatically (the full 8F pipeline fires):**
-
-| Step | Action |
-|------|--------|
-| F1 CONSTRAIN | Resolves kind=knowledge_card, pillar=P01, schema loaded |
-| F2 BECOME | Loads knowledge-card-builder (12 ISO files) |
-| F3 INJECT | Retrieves similar artifacts via TF-IDF; assembles context |
-| F4 REASON | Plans sections and approach |
-| F5 CALL | Tools ready; similar artifacts scanned |
-| F6 PRODUCE | Generates artifact with frontmatter + structured body |
-| F7 GOVERN | Validates against 6 hard gates; structural score computed |
-| F8 COLLABORATE | Saves to correct pillar directory; compiles to YAML; commits to git |
-
-**Validate independently:**
-
-```bash
-python _tools/cex_doctor.py <path-to-artifact>
-```
-
-No configuration required for the first experience. `cex_bootstrap.py` configures brand identity when ready to customize.
+Command 3 runs the full 8F pipeline: F1 resolves kind/schema, F2 loads builder, F3 injects context, F4 plans, F5 readies tools, F6 generates, F7 validates (6 gates), F8 saves+compiles+commits. First governed artifact in 5 minutes. Validate with `python _tools/cex_doctor.py <path>`. No configuration required for first experience.
 
 ## The 9 Building Blocks
 
@@ -103,18 +73,12 @@ No configuration required for the first experience. `cex_bootstrap.py` configure
 
 ## Growth Projection
 
-```
-Day 1    |  1 artifact  -- First knowledge card produced
-Week 1   | 20 artifacts -- First nucleus taking shape
-Month 1  | 100 artifacts -- Cross-pillar references emerging
-Month 3  | 500 artifacts -- Context-aware; system knows your business
-```
-
-At 500 artifacts:
-- Cross-reference density begins compounding (each new artifact enriches all prior context)
-- Retrieval becomes meaningful (TF-IDF finds highly relevant prior work)
-- The brain "knows" your business better than a new hire
-- Exchange liquidity: enough volume to list bundles with real buyer value
+| Milestone | Artifacts | What Changes |
+|-----------|-----------|-------------|
+| Day 1 | 1 | First knowledge card |
+| Week 1 | 20 | First nucleus taking shape |
+| Month 1 | 100 | Cross-pillar references emerging |
+| Month 3 | 500 | System knows your business; Exchange-ready bundles |
 
 ## Key Commands Reference
 
@@ -139,16 +103,11 @@ At 500 artifacts:
 | 4. Council review (optional) | Cross-provider consensus >= 8.5 | F7c COUNCIL |
 | 5. Certificate issued | Signed artifact + git tag | cex_compile.py --certify |
 
-Certification is version-locked to CEXAI v1.x. Re-certification required on major version bump.
+Certification version-locked to CEXAI v1.x; re-certification on major version bump.
 
-## What JARVIS Looks Like at Month 3
+## Month 3 State
 
-- 500+ typed artifacts in git, organized across 12 pillars
-- Nuclei (N01-N07) producing specialized work in their domains
-- Autonomous overnight improvement running (`overnight.ps1`)
-- Exchange-ready bundles listed for your vertical
-- Quality gate enforcing >= 8.0 on every artifact automatically
-- Zero vendor lock-in: swap providers by editing one YAML file
+500+ typed artifacts across 12 pillars. Nuclei (N01-N07) producing specialized work. Autonomous overnight improvement via `overnight.ps1`. Quality gate at >= 8.0 automatic. Zero vendor lock-in: swap providers by editing one YAML line.
 
 ## Key Terms
 

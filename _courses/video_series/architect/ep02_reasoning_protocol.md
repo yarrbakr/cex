@@ -30,37 +30,37 @@ xapi_enabled: false
 kirkpatrick_level: 3
 instructor_led: false
 prerequisites: [ep01_architect_cexai_typed_knowledge_system]
-tldr: "8F pipeline as mandatory reasoning protocol: 8 auditable steps per AI call, maps to ISO 42001 + EU AI Act + SOC 2, closes the AI governance gap."
+tldr: "8F as mandatory reasoning protocol: 8 auditable steps per AI call, maps to ISO 42001 + EU AI Act + SOC 2."
 learning_outcomes:
   - id: lo01
     verb: Analyze
     bloom_level: Analyze
-    statement: "Analyze an organizational AI workflow against the 8F gate sequence and identify which steps lack audit trail evidence."
+    statement: "Analyze an AI workflow against 8F gate sequence and identify steps lacking audit trail evidence."
   - id: lo02
     verb: Evaluate
     bloom_level: Evaluate
-    statement: "Evaluate whether an AI output meets publication readiness by applying the H01-H10 hard gate checklist."
+    statement: "Evaluate an AI output for publication readiness using the H01-H10 hard gate checklist."
   - id: lo03
     verb: Critique
     bloom_level: Evaluate
-    statement: "Critique the regulatory adequacy of a raw-LLM deployment against ISO 42001 Article 6.1 and EU AI Act Article 9."
+    statement: "Critique the regulatory adequacy of a raw-LLM deployment against ISO 42001 Art. 6.1 and EU AI Act Art. 9."
 assessment_items:
   - id: a01
     type: scenario_analysis
     bloom_level: Analyze
     outcome_ref: lo01
-    prompt: "Your team uses GPT-4 via direct API. Outputs vary for identical inputs. Map to 8F trace. Name three missing functions and the evidence each would produce."
+    prompt: "Team uses GPT-4 direct API. Outputs vary for identical inputs. Map to 8F trace. Name three missing functions and their evidence."
   - id: a02
     type: checklist_audit
     bloom_level: Evaluate
     outcome_ref: lo02
-    prompt: "An AI report has no frontmatter and quality: 9.5 (self-scored). Apply H01-H10. List every failing gate and severity (BLOCKING / HIGH / MEDIUM)."
+    prompt: "AI report: no frontmatter, quality: 9.5 self-scored. Apply H01-H10. List failing gates and severity."
   - id: a03
     type: short_essay
     bloom_level: Evaluate
     outcome_ref: lo03
-    prompt: "Write a 150-word gap analysis: raw-LLM deployment vs 8F-governed deployment under EU AI Act Article 9."
-tags: [course_module, video, architect, 8f_pipeline, cexai, governance, compliance, audit_trail]
+    prompt: "150-word gap analysis: raw-LLM vs 8F-governed deployment under EU AI Act Article 9."
+tags: [course_module, video, architect, 8f_pipeline, governance, compliance, audit_trail]
 related:
   - "[[p01_kc_8f_pipeline]]"
   - "[[ep01_architect_cexai_typed_knowledge_system]]"
@@ -71,142 +71,124 @@ related:
 
 ## Overview
 
-Ep02, Architect Series. Audience: CTOs, compliance officers, AI governance leads.
+Ep02, Architect Series. CTOs, compliance officers, AI governance leads.
 Argument: unauditable AI is regulatory debt. 8F converts every AI call into a
-documented, gate-validated decision record. Analogies: SOX Sec. 302, ISO 42001,
-EU AI Act Art. 9, FDA 21 CFR Part 11.
+documented, gate-validated decision record. Analogies: SOX Sec. 302, ISO 42001, EU AI Act Art. 9.
 
 ## [0:00-0:30] HOOK
 
 "Can you audit every AI decision your organization made last month?"
-[3-second silence. Dark slide, white serif.]
+[3-second silence.]
 
-Not reconstruct. Audit -- with trace, timestamp, gate log, approver signature.
+Not reconstruct. Audit -- trace, timestamp, gate log, approver signature.
 If no: compliance gap. Today we close it.
 
 ## [0:30-1:30] PROBLEM
 
-SOX Sec. 302 requires CFOs to certify controls exist and catch material misstatements.
-Apply that standard to AI output. Who signed off on the reasoning? What gate caught
-hallucinations? In most organizations: nobody, nothing, nowhere.
+SOX Sec. 302: CFOs certify controls catch material misstatements. Apply to AI.
+Who signed off on the reasoning? What gate caught hallucinations? Nowhere.
 
-ISO 9001 requires a nonconformance log -- failure documented, root-caused, corrective
-action assigned. A raw LLM call produces no log. EU AI Act Art. 9 requires a risk
-management system. ISO 42001 mandates documented AI objectives and controls.
-None are satisfied by a chat session.
+ISO 9001: nonconformance log required -- failure documented, corrective action assigned.
+Raw LLM: no log. EU AI Act Art. 9: risk management system required.
+ISO 42001: documented AI controls mandatory. None satisfied by a chat session.
 
 ## [1:30-3:00] CONCEPT -- 8F as Mandatory Reasoning Protocol
 
 | Function | Governance Purpose | Audit Evidence |
 |----------|-------------------|---------------|
-| F1 CONSTRAIN | Scope lock -- output type declared | kind, pillar, max_bytes logged |
-| F2 BECOME | Role accountability -- specialist assigned | builder ISOs, identity confirmed |
-| F3 INJECT | Provenance -- sources declared before generation | context bundle, match %, source paths |
-| F4 REASON | Documented plan before execution | section plan, approach |
-| F5 CALL | Tool inventory enumerated | tool manifest, reuse set |
-| F6 PRODUCE | Single LLM call, bounded by prior state | bytes, density, model, timestamp |
-| F7 GOVERN | Hard gates + scored dimensions | gate log, structural_score, retries |
-| F8 COLLABORATE | Permanent record committed | file path, git hash, signal |
+| F1 CONSTRAIN | Scope lock | kind, pillar, max_bytes logged |
+| F2 BECOME | Role accountability | builder ISOs, identity confirmed |
+| F3 INJECT | Provenance -- sources before generation | context bundle, match %, paths |
+| F4 REASON | Documented plan | section plan, approach |
+| F5 CALL | Tool inventory | tool manifest, reuse set |
+| F6 PRODUCE | Single LLM call, bounded by prior state | bytes, density, model, ts |
+| F7 GOVERN | Hard gates + scoring | gate log, structural_score, retries |
+| F8 COLLABORATE | Permanent record | file path, git hash, signal |
 
-F6 is the ONLY LLM generation step. Seven of eight functions are deterministic
-and produce verifiable evidence. This is what makes 8F auditable.
+F6 is the ONLY LLM step. Seven functions are deterministic with verifiable evidence.
 
 ## [3:00-5:00] DEMO -- 8F Trace as Compliance Artifact
 
 ```
-F1 CONSTRAIN: kind=knowledge_card, pillar=P01, max=4096B
-              [AUDIT] scope_lock: 2026-04-29T14:32:01Z
-F3 INJECT:    3 examples. Match: 78%.
-              [AUDIT] provenance: .cex/cache/preflight/f3_sources.json
-F6 PRODUCE:   3,840 bytes, density=0.88.
-              [AUDIT] model: claude-sonnet-4-6, ts: 14:32:08Z
-F7 GOVERN:    H01-H10: all PASS. Score: 8.8/10. Retries: 0.
-              [AUDIT] gate_log: .cex/runtime/logs/govern_20260429.json
-F8 COLLABORATE: Committed: git sha 9a1c4f2.
-                [AUDIT] permanent_record: git log --follow
+F1: kind=knowledge_card, pillar=P01 [AUDIT] scope_lock: 2026-04-29T14:32:01Z
+F3: 3 examples. Match: 78%. [AUDIT] provenance: f3_sources.json
+F6: 3,840 bytes, density=0.88. [AUDIT] model: claude-sonnet-4-6 ts: 14:32:08Z
+F7: H01-H10: all PASS. Score: 8.8/10. [AUDIT] gate_log: govern_20260429.json
+F8: Committed: git sha 9a1c4f2. [AUDIT] permanent_record: git log --follow
 ```
 
-Gate H10 enforces `quality: null`. No artifact self-scores. Peer review assigns
-the score separately. Equivalent to a CFO not signing their own expense report.
+H10 enforces `quality: null`. No self-scoring. Peer review assigns score.
+CFO independence requirement -- enforced structurally.
 
 ## [5:00-7:00] DEEP DIVE -- Regulatory Mapping
 
 | Regulation | Requirement | 8F Control |
 |------------|-------------|-----------|
-| ISO 42001 Art. 6.1 | Document AI objectives and scope | F1 CONSTRAIN scope_lock |
+| ISO 42001 Art. 6.1 | Document AI objectives + scope | F1 scope_lock |
 | ISO 42001 Art. 8.4 | Documented AI development process | F1-F8 full trace |
-| EU AI Act Art. 9 | Risk management system with controls | F7 GOVERN gate log |
+| EU AI Act Art. 9 | Risk management system | F7 gate log |
 | EU AI Act Art. 13 | Transparency and traceability | F3 provenance + F8 git hash |
-| SOC 2 CC6.1 | Logical access controls | F2 BECOME builder identity |
-| SOC 2 CC7.2 | System monitoring | F7b LEARN regression signals |
+| SOC 2 CC6.1 | Logical access controls | F2 builder identity |
 | SOX Sec. 302 | Material control certification | F7 gate log + quality floor |
-| FDA 21 CFR 11 | Audit trail for regulated software | F8 commit + signal + compile |
+| FDA 21 CFR 11 | Audit trail | F8 commit + signal + compile |
 
 | Severity | Trigger | Action |
 |----------|---------|--------|
-| BLOCKING | Frontmatter missing, schema invalid | Halt. No publication. Logged. |
+| BLOCKING | Frontmatter missing, schema invalid | Halt. Logged. |
 | HIGH | Quality < 8.0, compile broken | Block + one F6 retry. Logged. |
 | MEDIUM | Size > soft cap, density 0.78-0.85 | Log + proceed. |
 
-BLOCKING = AI material misstatement. Pipeline stops. Corrective action bounded:
-maximum two retries before escalation.
+BLOCKING = AI material misstatement. Pipeline halts. Max two retries.
 
 ## [7:00-8:30] EXERCISE -- Gap Analysis
 
-Apply to your current AI deployment:
+Four-question audit of your current AI deployment:
 
-**1. Scope lock (F1):** Every AI call declares output type before generation?
-   Evidence: logged kind, schema, size constraint per call.
-
-**2. Provenance (F3):** Sources declared before LLM generates?
-   Evidence: context bundle path, match score, source timestamps.
-
-**3. Gate log (F7):** Output checked against hard gates before delivery?
-   Evidence: pass/fail per gate, retry count, quality floor enforced.
-
-**4. Permanent record (F8):** Output committed with traceable ID?
-   Evidence: git hash or equivalent, timestamp, model version.
+| # | Question | Evidence Required |
+|---|----------|-----------------|
+| 1. Scope lock (F1) | Every call declares output type before generation? | kind, schema, size constraint per call |
+| 2. Provenance (F3) | Sources declared before LLM generates? | context bundle path, match score, timestamps |
+| 3. Gate log (F7) | Output checked against hard gates before delivery? | pass/fail per gate, retry count, quality floor |
+| 4. Permanent record (F8) | Output committed with traceable ID? | git hash, timestamp, model version |
 
 | Gaps | Assessment | Next Step |
 |------|-----------|-----------|
 | 0 | Audit-ready | Extend to additional use cases |
 | 1-2 | Partial governance | Add logging at missing stages |
-| 3-4 | Uncontrolled AI | Mandatory 8F adoption before next audit |
+| 3-4 | Uncontrolled AI | 8F adoption before next audit |
 
 ## [8:30-9:30] RECAP
 
-**1. 8F produces a compliance artifact, not just output.** Eight functions.
-Seven deterministic. One LLM call. Every function logs state. The log is the audit trail.
+**1. 8F produces a compliance artifact.** Seven deterministic functions. One LLM call.
+Every function logs state. The log is the audit trail.
 
 **2. Regulatory mapping is direct.** ISO 42001, EU AI Act Art. 9, SOC 2, FDA 21 CFR 11 --
-each has a corresponding 8F control. Uncontrolled AI fails all four.
+each maps to an 8F control. Uncontrolled AI fails all four.
 
-**3. quality: null is a governance primitive.** Self-scoring is an AI governance
-anti-pattern. Peer-review-assigned scores satisfy the independence requirement for audit.
+**3. quality: null is a governance primitive.** Self-scoring is an AI anti-pattern.
+Peer-review-assigned scores satisfy the independence requirement for credible audit evidence.
 
 ## [9:30-10:00] CTA
 
-8F pipeline: open source. Gate log format documented. Regulatory mapping in the repo.
-github.com/GatoaoCubo/cex
-
-Episode 3: 12-pillar domain model -- 301 artifact types, organized. Ten minutes.
+Open source. Gate log format documented. github.com/GatoaoCubo/cex
+Episode 3: 12-pillar domain model -- 301 artifact types. Ten minutes.
 
 ## Accessibility Notes
 
 - 4.5:1 contrast minimum (WCAG 2.2 AA, SC 1.4.3)
-- Closed captions on all video segments (WCAG 1.2.2)
-- Table header rows: scope="col" in HTML export (WCAG 1.3.1)
+- Closed captions on all video (WCAG 1.2.2)
+- Table headers: scope="col" in HTML export (WCAG 1.3.1)
 - No color-only signals; PASS/FAIL in text (WCAG 1.4.1)
-- Terminal: monospace, minimum 14px, high-contrast background
+- Terminal: monospace, 14px min, high-contrast
 
 ## Evaluation (Kirkpatrick)
 
 | Level | Method | Timing |
 |-------|--------|--------|
-| L1 Reaction | 3-question in-player survey (relevance, credibility, actionability) | End of video |
-| L2 Learning | Assessment items a01-a03 | Immediately after |
-| L3 Behavior | Gap analysis applied to real deployment? | 30 days post-watch |
-| L4 Results | Compliance audit pass rate delta for cohort orgs | 6-month close |
+| L1 | 3-question survey (relevance, credibility, actionability) | End of video |
+| L2 | Assessment items a01-a03 | Immediately after |
+| L3 | Gap analysis applied to real deployment? | 30 days post |
+| L4 | Compliance audit pass rate delta for cohort | 6-month close |
 
 ## Related Artifacts
 

@@ -49,39 +49,27 @@ episode: Ep09 -- Runtime Sovereignty
 
 ## The Sovereignty Principle
 
-> **Artifacts are the brain. Providers are the fuel.**
-
-The brain lives in git (typed, governed, versioned). Any provider can burn the fuel. Switch providers by changing one YAML line -- no code changes, no prompt rewrites, no structural modifications.
-
-**Migration cost = zero.** Because knowledge is in git, not in the provider.
+Artifacts are the brain. Providers are the fuel. The brain lives in git; any provider can burn the fuel. Switch providers with one YAML line -- no code changes, no prompt rewrites. Migration cost = zero because knowledge is in git, not in the provider.
 
 ## The 4 Runtimes
 
 | Runtime | Provider | Best For | Auth |
 |---------|----------|----------|------|
-| **Claude** (Anthropic) | Anthropic API | High-quality reasoning, long context, tool use | API key or Anthropic Max |
+| **Claude** (Anthropic) | Anthropic API | High-quality reasoning, long context, tool use | API key / Anthropic Max |
 | **GPT / Codex** (OpenAI) | OpenAI API | Code generation, broad capability | OpenAI API key |
 | **Gemini** (Google) | Google AI API | Large context window, free tier available | Google API key |
-| **Ollama** (local) | Local machine | Free, private, offline, no API key | None (local) |
+| **Ollama** (local) | Local machine | Free, private, offline, no API key | None |
 
-All 4 runtimes share the same: builder ISOs, knowledge cards, quality gates, and 8F pipeline. The prompt_package format is runtime-agnostic -- any model that can read Markdown can execute it.
+All 4 share the same builder ISOs, knowledge cards, quality gates, and 8F pipeline. prompt_package is runtime-agnostic -- any model that reads Markdown can execute it.
 
 ## Mode A vs Mode B
 
-| Mode | Pipeline | Who Runs It | Cost | Best For |
-|------|----------|-------------|------|----------|
-| **Mode A** | Full F1-F8, single model | Opus, Sonnet (full_8f tier) | ~8K-15K tokens/artifact | High-quality single artifacts |
-| **Mode B** | Stage 1 THINK (Opus) + Stage 2 GENERATE (cheap) + Stage 3 VALIDATE (tools) | Mixed: capable + cheap + tools | ~5K tokens/artifact (3-5x cheaper) | Batch operations, cost-sensitive |
+| Mode | Pipeline | Cost/artifact | Best For |
+|------|----------|--------------|----------|
+| **Mode A** | Full F1-F8, single capable model | ~8-15K tokens | High-quality single artifacts |
+| **Mode B** | THINK (Opus, F1-F4) + GENERATE (cheap, F6) + VALIDATE (tools, 0 tokens) | ~5K tokens | Batch, cost-sensitive |
 
-**Mode B breakdown:**
-
-```
-Stage 1: THINK    ~2K tokens  -- Opus plans: F1-F4, writes prompt_package
-Stage 2: GENERATE ~3K tokens  -- Haiku/Flash executes: F6 only
-Stage 3: VALIDATE  0 tokens   -- Tools enforce: F7-F8 (doctor + compile)
-```
-
-Auto-detection: `cex_router_v2.py` reads the model tier and selects mode. `--mode auto` resolves Mode B for Haiku/Flash automatically.
+Auto-detection: `cex_router_v2.py` reads model tier; `--mode auto` resolves Mode B for Haiku/Flash.
 
 ## Model Tiers
 
@@ -105,9 +93,7 @@ n03:
     - ollama
 ```
 
-To switch N03 from Claude to Gemini: change `model: claude-opus-4-6` to `model: gemini-2.5-pro`. One line. The builder ISOs, knowledge cards, quality gates, and 8F pipeline remain identical.
-
-**Per-nucleus routing:** each of the 7 nuclei has its own entry. High-reasoning nuclei (N01, N03) can use Opus; generation-heavy nuclei (N04) can use Haiku. Budget is configurable per task, not globally.
+To switch N03 from Claude to Gemini: change one line. Builder ISOs, KCs, quality gates, and 8F pipeline remain identical. Each of the 7 nuclei has its own entry -- N01/N03 can use Opus, N04 can use Haiku. Budget is per-nucleus, not global.
 
 ## Budget Profiles
 
@@ -127,37 +113,31 @@ To switch N03 from Claude to Gemini: change `model: claude-opus-4-6` to `model: 
 | llama3.1:8b (Mode B) | B | 7/10 | 9/9 |
 | qwen3:14b, gemma2:9b (raw) | -- | 0/10 | 0/9 |
 
-**Key finding**: Mode B with a capable cheap model is production-viable. Raw Ollama without prompt packages is blocked.
+Mode B with a capable cheap model is production-viable. Raw Ollama without prompt packages is blocked.
 
 ## Why It Works
 
-Runtime-agnostic artifacts are possible because CEXAI separates:
-
-1. **Reasoning** (F4) -- done by the capable model once, encoded in prompt_package
-2. **Generation** (F6) -- done by any model that follows Markdown instructions
-3. **Validation** (F7-F8) -- done by deterministic Python tools, zero tokens
-
-The expensive intelligence is used once. The cheap generation is parallelizable.
+CEXAI separates: **Reasoning** (F4, capable model once -> prompt_package) | **Generation** (F6, any Markdown-capable model) | **Validation** (F7-F8, deterministic tools, 0 tokens). The expensive intelligence is used once. The cheap generation is parallelizable.
 
 ## Key Terms
 
 | Term | Meaning |
 |------|---------|
-| runtime sovereignty | the system runs on any provider; knowledge is not locked to any model or vendor |
-| Mode A | monolithic pipeline: single capable model runs F1-F8 |
-| Mode B | decomposed pipeline: THINK (capable) + GENERATE (cheap) + VALIDATE (tools) |
-| prompt_package | artifact bridging Stage 1 THINK to Stage 2 GENERATE; carries the reasoning plan |
-| fallback_chain | ordered list of providers to try when primary is unavailable or over quota |
-| nucleus_models.yaml | single config file controlling model, tier, and fallback per nucleus |
+| runtime sovereignty | runs on any provider; knowledge never locked to a vendor |
+| Mode A | monolithic: single capable model runs F1-F8 |
+| Mode B | decomposed: THINK (capable) + GENERATE (cheap) + VALIDATE (tools) |
+| prompt_package | artifact bridging Stage 1->Stage 2; carries the reasoning plan |
+| fallback_chain | ordered providers tried when primary is unavailable or over quota |
+| nucleus_models.yaml | config file: model + tier + fallback per nucleus |
 
 ## Further Reading
 
 | Artifact | Why |
 |----------|-----|
-| [[ep09_driver_multi_runtime]] | Full Ep09 roteiro with live YAML config demo |
-| [[kc_ep06_cli_tools]] | How the zero-token toolchain enables Stage 3 VALIDATE |
-| [[kc_ep02_8f_pipeline]] | Mode A vs Mode B explained in the pipeline context |
-| [[kc_ep10_build_jarvis]] | How to apply multi-runtime in your first JARVIS build |
+| [[ep09_driver_multi_runtime]] | Ep09 roteiro with live YAML config demo |
+| [[kc_ep06_cli_tools]] | Zero-token toolchain enables Stage 3 VALIDATE |
+| [[kc_ep02_8f_pipeline]] | Mode A vs Mode B in the pipeline context |
+| [[kc_ep10_build_jarvis]] | Apply multi-runtime in your first JARVIS build |
 
 Repo: https://github.com/GatoaoCubo/cex
 
