@@ -6,14 +6,17 @@ Targeted fix: uses force click to bypass Material overlay.
 """
 
 import json
+import os
 import time
 from pathlib import Path
 
 CONTENT_FILE = Path(__file__).parent.parent / "N00_genesis" / "P01_knowledge" / "library" / "domain" / "meta" / "kc_8f_pipeline.md"
-STATE_FILE = Path(r"C:\Users\PC\AppData\Local\notebooklm-mcp\Data\browser_state\state.json")
+_default_state = Path.home() / "AppData" / "Local" / "notebooklm-mcp" / "Data" / "browser_state" / "state.json"
+STATE_FILE = Path(os.environ.get("NOTEBOOKLM_STATE_FILE", str(_default_state)))
 SS_DIR = Path(__file__).parent
 
-NOTEBOOK_URL = "https://notebooklm.google.com/notebook/940fd258-847f-47c1-b7e6-caca7b730681"
+NOTEBOOK_URL = os.environ.get("NOTEBOOKLM_NOTEBOOK_URL",
+    "https://notebooklm.google.com/notebook/940fd258-847f-47c1-b7e6-caca7b730681")
 
 
 def load_cookies():
@@ -107,7 +110,8 @@ def main():
                 try:
                     txt = el.inner_text(timeout=500).strip().replace("\n"," ")[:60]
                     if txt: print(f"    '{txt}'")
-                except: pass
+                except Exception:
+                    pass
 
         time.sleep(3)
         page.screenshot(path=str(SS_DIR / "nlm_paste_02.png"))
@@ -299,9 +303,11 @@ def main():
                                             loc3.click()
                                             time.sleep(2)
                                             break
-                                    except: pass
+                                    except Exception:
+                                        pass
                                 break
-                        except: pass
+                        except Exception:
+                            pass
 
                     # Copy link
                     for copy_sel in [
@@ -315,7 +321,8 @@ def main():
                                 print("  [OK] Copied link")
                                 time.sleep(2)
                                 break
-                        except: pass
+                        except Exception:
+                            pass
 
                     page.screenshot(path=str(SS_DIR / "nlm_paste_07.png"))
                     break
