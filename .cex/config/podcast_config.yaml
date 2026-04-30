@@ -1,0 +1,76 @@
+# podcast_config.yaml -- runtime config for /podcast skill + cex_say_show.py
+#
+# Schema source of truth: N05_operations/P09_config/p09_ec_podcast.md (env_config artifact)
+# Setup validator: python _tools/cex_podcast_setup.py
+# Skill contract: .claude/skills/podcast.md
+# Decision rationale: N03_engineering/P08_architecture/dr_podcast_stack.md
+#
+# Resolution order for every key: CLI flag > environment variable > this file > built-in fallback.
+# All values are OPEN VARIABLES per DP2 -- override per call without editing this file.
+
+# ---- voices ----------------------------------------------------------------
+# edge-tts neural voice IDs. Reference table in .claude/skills/podcast.md.
+# Override with --voice-host / --voice-guest / --voice or env CEX_PODCAST_VOICE*.
+voices:
+  default: en-US-GuyNeural        # /podcast practice and single-voice modes
+  host:    en-US-AriaNeural       # warm conversational interviewer
+  guest:   en-US-GuyNeural        # confident authoritative expert
+  fallback_pt: pt-BR-FranciscaNeural
+
+# ---- speaker labels --------------------------------------------------------
+# Mapping from script speaker tag to the role that owns the voice. The skill
+# parses **Gato3:** / **N07:** blocks; these labels are configurable so other
+# series can rebind without code changes.
+speaker_labels:
+  host:  Gato3
+  guest: N07
+
+# ---- vault ------------------------------------------------------------------
+# Empty string -> auto-detect by walking up from the repo root looking for
+# .obsidian/. Override with --vault-name or env CEX_VAULT_NAME.
+vault_name: ""
+
+# ---- paths ------------------------------------------------------------------
+# Where /podcast play writes audio.mp3 + manifest.json + obsidian_recording.md
+# (one folder per episode_id). Override with --output-dir.
+output_dir: _courses/video_series/produced
+
+# Where /podcast list scans for int_ep*.md interview scripts.
+interview_dir: _courses/video_series/interview
+
+# Where /podcast new drops scaffolded scripts.
+scaffold_dir: _courses/video_series/interview
+
+# ---- engine -----------------------------------------------------------------
+# Locked stack (see dr_podcast_stack DP1/DP3/DP5). Treat as read-only unless
+# changing the engine swap is the explicit task at hand.
+tts_engine: edge-tts
+audio_player: powershell_mediaplayer
+platform: windows
+
+# ---- obsidian integration ---------------------------------------------------
+# Required plugins for full /podcast play behavior. cex_podcast_setup probes
+# these against .obsidian/community-plugins.json.
+obsidian:
+  vault_root: "."                 # repo root doubles as the Obsidian vault
+  community_plugins_file: .obsidian/community-plugins.json
+  required_plugins:
+    - obsidian-advanced-uri
+  optional_plugins: []
+
+# ---- runtime gates ----------------------------------------------------------
+# Used by cex_say_show retry logic. Documented here for transparency; not all
+# are wired -- treat as soft hints until the helper consumes them.
+runtime:
+  tts_retry_count: 1              # one retry on edge-tts failure
+  tts_retry_delay_seconds: 2
+  obsidian_settle_ms: 400         # pause after firing a URI before next action
+  speak_pace_wpm: 150             # used to estimate duration for legacy --scroll
+
+# ---- known limitations ------------------------------------------------------
+# Surfaced by /podcast setup as INFO so users know what is and is not in scope.
+known_limitations:
+  - "Windows-only playback (DP3). list/new/setup work cross-platform; play does not."
+  - "edge-tts depends on Microsoft availability; voice catalog can drift over time."
+  - "Advanced URI version is not pinned; very old releases may miss heading= support."
+  - "/podcast new drafts -- review before /podcast play, no auto-narration on new."

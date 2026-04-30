@@ -591,154 +591,54 @@ def _check_gpu() -> list[CheckResult]:
 # ---------------------------------------------------------------------------
 # Category: PODCAST
 # ---------------------------------------------------------------------------
+# Delegates to _tools/cex_podcast_setup.py (canonical /podcast preflight).
+# Contract: N05_operations/P06_schema/p06_val_podcast_setup.md.
+# Config:   .cex/config/podcast_config.yaml.
 
-PODCAST_INTERVIEW_DIR = "_courses/video_series/interview"
-PODCAST_STYLE_GUIDE = "_courses/video_series/seeds/podcast_style_lex_fridman.md"
-PODCAST_CONFIG_YAML = "N05_operations/P09_config/podcast_config.yaml"
-PODCAST_BATCH_CONFIG = "N05_operations/P09_config/p09_bc_podcast_cexai.md"
-PODCAST_OUTPUT_DIR = "_output/podcast"
-PODCAST_CHROME_CDP_BOOT = "boot/chrome_cdp.ps1"
-PODCAST_MCP_FILE = ".mcp.json"
-PODCAST_EPISODE_COUNT = 10
+PODCAST_VALIDATOR = "_tools/cex_podcast_setup.py"
 
 
 def check_podcast(fix_mode: bool = False) -> list[CheckResult]:
-    """Validate the podcast production pipeline preconditions."""
+    """Run cex_podcast_setup.py --json and translate its results into CheckResult."""
     results = []
+    validator = ROOT / PODCAST_VALIDATOR
+    if not validator.exists():
+        results.append(CheckResult("PODCAST", "validator_present", FAIL,
+                                   "%s missing" % PODCAST_VALIDATOR))
+        return results
 
-    # 1. Chrome CDP boot script
-    cdp_boot = ROOT / PODCAST_CHROME_CDP_BOOT
-    if cdp_boot.exists():
-        results.append(CheckResult("PODCAST", "chrome_cdp_boot", OK,
-                                   "%s present" % PODCAST_CHROME_CDP_BOOT))
-    else:
-        results.append(CheckResult("PODCAST", "chrome_cdp_boot", FAIL,
-                                   "%s missing (Chrome CDP launcher)" % PODCAST_CHROME_CDP_BOOT))
+    cmd = [sys.executable, str(validator), "--json"]
+    if fix_mode:
+        cmd.append("--fix")
+    rc, out, err = run_cmd(cmd, timeout=60)
+    if rc < 0 or not out:
+        results.append(CheckResult("PODCAST", "validator_run", FAIL,
+                                   "podcast validator failed to run: %s" % (err[:80] or "no output")))
+        return results
 
-    # 2. Chrome binary discoverable (Windows-aware)
-    chrome_paths = [
-        Path(os.environ.get("ProgramFiles", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
-        Path(os.environ.get("ProgramFiles(x86)", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
-        Path(os.environ.get("LOCALAPPDATA", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
-    ]
-    chrome_found = next((str(p) for p in chrome_paths if p.exists()), None)
-    if not chrome_found:
-        which_chrome = shutil.which("chrome") or shutil.which("google-chrome") or shutil.which("chromium")
-        chrome_found = which_chrome
-    if chrome_found:
-        results.append(CheckResult("PODCAST", "chrome_binary", OK,
-                                   "Chrome: %s" % chrome_found))
-    else:
-        results.append(CheckResult("PODCAST", "chrome_binary", FAIL,
-                                   "Chrome binary not found (install Chrome for NotebookLM browser automation)"))
+    try:
+        payload = json.loads(out)
+    except Exception as e:
+        results.append(CheckResult("PODCAST", "validator_parse", FAIL,
+                                   "could not parse validator output: %s" % str(e)[:80]))
+        return results
 
-    # 3. Playwright MCP server entry in .mcp.json (disabled flag is informational)
-    mcp_path = ROOT / PODCAST_MCP_FILE
-    if mcp_path.exists():
-        try:
-            data = json.loads(mcp_path.read_text(encoding="utf-8"))
-            servers = data.get("mcpServers", {})
-            if "playwright" in servers:
-                disabled = servers["playwright"].get("disabled", False)
-                state = "disabled (run boot/chrome_cdp.ps1, then flip)" if disabled else "enabled"
-                results.append(CheckResult("PODCAST", "playwright_mcp", OK,
-                                           "playwright MCP server registered (%s)" % state))
-            else:
-                results.append(CheckResult("PODCAST", "playwright_mcp", FAIL,
-                                           "playwright server entry missing in %s" % PODCAST_MCP_FILE))
-        except Exception as e:
-            results.append(CheckResult("PODCAST", "playwright_mcp", FAIL,
-                                       "%s parse error: %s" % (PODCAST_MCP_FILE, str(e)[:60])))
-    else:
-        results.append(CheckResult("PODCAST", "playwright_mcp", FAIL,
-                                   "%s missing" % PODCAST_MCP_FILE))
-
-    # 4. _output/podcast/ writable (auto-created on demand if --fix)
-    out_dir = ROOT / PODCAST_OUTPUT_DIR
-    if out_dir.is_dir():
-        results.append(CheckResult("PODCAST", "output_dir", OK,
-                                   "%s exists" % PODCAST_OUTPUT_DIR))
-    elif fix_mode:
-        try:
-            out_dir.mkdir(parents=True, exist_ok=True)
-            results.append(CheckResult("PODCAST", "output_dir", OK,
-                                       "%s created" % PODCAST_OUTPUT_DIR))
-        except Exception as e:
-            results.append(CheckResult("PODCAST", "output_dir", FAIL,
-                                       "%s missing -- mkdir failed: %s" % (
-                                           PODCAST_OUTPUT_DIR, str(e)[:60])))
-    else:
-        results.append(CheckResult("PODCAST", "output_dir", FAIL,
-                                   "%s missing" % PODCAST_OUTPUT_DIR,
-                                   fix_cmd="mkdir"))
-
-    # 5. Interview scripts: 10 episodes (int_ep01..int_ep10)
-    interview_dir = ROOT / PODCAST_INTERVIEW_DIR
-    if interview_dir.is_dir():
-        scripts = sorted(interview_dir.glob("int_ep*.md"))
-        if len(scripts) >= PODCAST_EPISODE_COUNT:
-            results.append(CheckResult("PODCAST", "interview_scripts", OK,
-                                       "interview scripts: %d found" % len(scripts)))
+    for c in payload.get("checks", []):
+        # Translate cex_podcast_setup statuses (OK/WARN/FAIL) into setup-validator
+        # statuses (OK/INFO/FAIL). Severity 'warning' maps to INFO so the global
+        # validator does not fail the whole run on a missing optional plugin.
+        sev = c.get("severity", "info")
+        status_in = c.get("status", "OK")
+        if status_in == OK:
+            status_out = OK
+        elif status_in == FAIL and sev == "error":
+            status_out = FAIL
         else:
-            results.append(CheckResult("PODCAST", "interview_scripts", FAIL,
-                                       "interview scripts: %d found (need >= %d)" % (
-                                           len(scripts), PODCAST_EPISODE_COUNT)))
-    else:
-        results.append(CheckResult("PODCAST", "interview_scripts", FAIL,
-                                   "%s missing" % PODCAST_INTERVIEW_DIR))
-
-    # 6. Lex Fridman style guide
-    style = ROOT / PODCAST_STYLE_GUIDE
-    if style.exists():
-        results.append(CheckResult("PODCAST", "style_guide", OK,
-                                   "style guide present"))
-    else:
-        results.append(CheckResult("PODCAST", "style_guide", FAIL,
-                                   "%s missing" % PODCAST_STYLE_GUIDE))
-
-    # 7. podcast_config.yaml (runtime config)
-    cfg = ROOT / PODCAST_CONFIG_YAML
-    if cfg.exists():
-        # Light parse to confirm episode count
-        try:
-            import yaml as _yaml
-            data = _yaml.safe_load(cfg.read_text(encoding="utf-8"))
-            ep_count = len(data.get("episodes", []))
-            if ep_count >= PODCAST_EPISODE_COUNT:
-                results.append(CheckResult("PODCAST", "podcast_config", OK,
-                                           "podcast_config.yaml: %d episodes" % ep_count))
-            else:
-                results.append(CheckResult("PODCAST", "podcast_config", FAIL,
-                                           "podcast_config.yaml: %d episodes (need >= %d)" % (
-                                               ep_count, PODCAST_EPISODE_COUNT)))
-        except ImportError:
-            results.append(CheckResult("PODCAST", "podcast_config", OK,
-                                       "podcast_config.yaml present (pyyaml not installed -- skipped parse)"))
-        except Exception as e:
-            results.append(CheckResult("PODCAST", "podcast_config", FAIL,
-                                       "podcast_config.yaml parse error: %s" % str(e)[:60]))
-    else:
-        results.append(CheckResult("PODCAST", "podcast_config", FAIL,
-                                   "%s missing" % PODCAST_CONFIG_YAML))
-
-    # 8. Typed batch_config artifact
-    bc = ROOT / PODCAST_BATCH_CONFIG
-    if bc.exists():
-        results.append(CheckResult("PODCAST", "batch_config_artifact", OK,
-                                   "p09_bc_podcast_cexai.md present"))
-    else:
-        results.append(CheckResult("PODCAST", "batch_config_artifact", FAIL,
-                                   "%s missing" % PODCAST_BATCH_CONFIG))
-
-    # 9. ffmpeg (optional, for audio post-processing)
-    ffmpeg = shutil.which("ffmpeg")
-    if ffmpeg:
-        results.append(CheckResult("PODCAST", "ffmpeg", OK,
-                                   "ffmpeg: %s (audio post-processing available)" % ffmpeg))
-    else:
-        results.append(CheckResult("PODCAST", "ffmpeg", INFO,
-                                   "ffmpeg not on PATH (optional for normalize/trim)"))
-
+            status_out = INFO
+        results.append(CheckResult(
+            "PODCAST", c.get("name", "unknown"), status_out,
+            c.get("detail", ""), fix_cmd=c.get("fix_cmd"),
+        ))
     return results
 
 

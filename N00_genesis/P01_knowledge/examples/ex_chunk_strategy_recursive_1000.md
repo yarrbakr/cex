@@ -97,10 +97,10 @@ Cada chunk herda metadata do documento original:
 - `ex_rag_source_brain_faiss_index.md` — indice FAISS onde os chunks sao armazenados
 
 ## Related Artifacts
-| Artifact | Relationship | Score |
-|----------|-------------|-------|
-| [[p01_kc_rag_chunking_strategies]] | related | 0.45 |
-| [[kno_chunk_strategy_n03]] | sibling | 0.44 |
-| [[kno_chunk_strategy_n05]] | sibling | 0.38 |
-| [[bld_knowledge_card_chunk_strategy]] | related | 0.38 |
-| [[p01_kc_chunk_strategy]] | related | 0.38 |
+| Artifact                              | Relationship | Score |
+| ------------------------------------- | ------------ | ----- |
+| [[p01_kc_rag_chunking_strategies]]    | related      | 0.45  |
+| [[kno_chunk_strategy_n03]]            | sibling      | 0.44  |
+| [[kno_chunk_strategy_n05]]            | sibling      | 0.38  |
+| [[bld_knowledge_card_chunk_strategy]] | related      | 0.38  |
+| [[p01_kc_chunk_strategy]]             | related      | 0.38  |
