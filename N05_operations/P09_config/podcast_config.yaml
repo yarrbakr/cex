@@ -1,0 +1,105 @@
+# Podcast Production Configuration
+# Companion to: N05_operations/P09_config/p09_bc_podcast_cexai.md (typed batch_config artifact)
+# Run-state tracker: _output/podcast/notebook_tracker.md
+# Spec: _docs/specs/spec_notebooklm_chrome_cdp.md
+
+mission: CEXAI_INFOPRODUCT_W6
+provider: notebooklm_pro_browser
+account: financeiro@gatoaocubo3.com
+output_dir: _output/podcast
+
+# Sources uploaded to every notebook (in addition to per-episode interview script)
+shared_sources:
+  - _courses/video_series/seeds/podcast_style_lex_fridman.md
+
+# Per-episode interview script template (NN = 01..10, zero-padded)
+episode_source_template: _courses/video_series/interview/int_ep{NN}_*.md
+
+# Studio outputs triggered per notebook
+studio_outputs:
+  audio:
+    label: "Resumo em Audio (Deep Dive PT-BR)"
+    settings: "Analise detalhada, idioma PT-BR, duracao Padrao"
+    custom_focus_prompt: true        # Per-episode philosophical anchor (see episodes table)
+    output_filename: "ep{NN}_audio.mp3"
+    download_method: "audio card -> 3-dot menu -> Fazer download"
+  slides:
+    label: "Apresentacao de slides"
+    settings: "default"
+    custom_focus_prompt: false
+    output_filename: "ep{NN}_slides.pptx"
+    download_method: "slides card -> open viewer -> export"
+  infographic:
+    label: "Infografico"
+    settings: "default"
+    custom_focus_prompt: false
+    output_filename: "ep{NN}_infographic.png"
+    download_method: "right-click image -> Save image as..."
+
+# 10 podcast episodes (matches _courses/video_series/INDEX.md episode map)
+episodes:
+  - n: 1
+    topic: "What is CEXAI"
+    notebook_id: 3b3458f5-4c93-4355-9eaa-0c21c1233b3f
+    audio_focus_prompt: "Memoria, conhecimento permanente, soberania digital"
+  - n: 2
+    topic: "8F Pipeline"
+    notebook_id: 0da9915f-7014-4514-8729-806093d954ef
+    audio_focus_prompt: "Criatividade pode ser estruturada? Metodo cientifico para IA"
+  - n: 3
+    topic: "12 Pillars"
+    notebook_id: e620f1dd-624a-4fba-a1d6-7c267c114578
+    audio_focus_prompt: "Categorizar - entender ou controlar? Aristoteles"
+  - n: 4
+    topic: "Kinds (300+)"
+    notebook_id: 52a4e5ff-47ce-448f-aa4f-4c8c18c805f6
+    audio_focus_prompt: "O que faz algo ser um tipo? Formas de Platao para IA"
+  - n: 5
+    topic: "Nuclei + Sins"
+    notebook_id: a6b88341-eeb4-4cba-8bf2-dcaf4b4d9cb1
+    audio_focus_prompt: "Especializacao sem ego? Colmeia. 7 pecados como lentes"
+  - n: 6
+    topic: "CLI Tools"
+    notebook_id: 6bc88bc6-23c2-43f6-a160-26311c8d4629
+    audio_focus_prompt: "Terminal e a interface mais honesta? Texto > GUI para AI"
+  - n: 7
+    topic: "Git=Intelligence"
+    notebook_id: d83c1491-8fef-45ab-95be-73e7d9755ff2
+    audio_focus_prompt: "Inteligencia: processo ou ativo? Biblioteca de Alexandria"
+  - n: 8
+    topic: "Exchange"
+    notebook_id: e924c2ad-9500-4d1a-83ef-61d0bab62e7c
+    audio_focus_prompt: "Conhecimento como moeda. Economia de cognicao"
+  - n: 9
+    topic: "Multi-Runtime"
+    notebook_id: 50314bcc-d1c4-424b-82a6-188bcaa1c5ec
+    audio_focus_prompt: "Soberania: feature tecnica ou direito humano?"
+  - n: 10
+    topic: "Build Your JARVIS"
+    notebook_id: cf18215b-4a1c-4ffc-86f0-7c5a0cab1983
+    audio_focus_prompt: "Relacao humano <-> AI. Cerebro digital. (mais filosofico)"
+
+# Browser automation runtime requirements
+runtime:
+  chrome_cdp:
+    boot_script: boot/chrome_cdp.ps1
+    port: 9222
+    profile: user_data_dir          # Uses logged-in NotebookLM session
+  playwright_mcp:
+    server_name: playwright
+    cdp_endpoint: http://localhost:9222
+    config_file: .mcp.json
+  notebooklm_url: https://notebooklm.google.com/
+
+# Quality gates
+quality:
+  min_audio_length_minutes: 5
+  expected_studio_outputs_per_notebook: 3
+  max_episodes_per_session: 10
+
+# Known limitations
+limitations:
+  - "NotebookLM has no download API; all artifacts downloaded manually from UI."
+  - "Chrome profile must already be logged into the NotebookLM Pro account."
+  - "Generation is async; expect 5-30 min per artifact after trigger."
+  - "Audio retry policy: on failure, retry once with default settings (no custom focus prompt)."

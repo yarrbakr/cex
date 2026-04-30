@@ -589,6 +589,160 @@ def _check_gpu() -> list[CheckResult]:
 
 
 # ---------------------------------------------------------------------------
+# Category: PODCAST
+# ---------------------------------------------------------------------------
+
+PODCAST_INTERVIEW_DIR = "_courses/video_series/interview"
+PODCAST_STYLE_GUIDE = "_courses/video_series/seeds/podcast_style_lex_fridman.md"
+PODCAST_CONFIG_YAML = "N05_operations/P09_config/podcast_config.yaml"
+PODCAST_BATCH_CONFIG = "N05_operations/P09_config/p09_bc_podcast_cexai.md"
+PODCAST_OUTPUT_DIR = "_output/podcast"
+PODCAST_CHROME_CDP_BOOT = "boot/chrome_cdp.ps1"
+PODCAST_MCP_FILE = ".mcp.json"
+PODCAST_EPISODE_COUNT = 10
+
+
+def check_podcast(fix_mode: bool = False) -> list[CheckResult]:
+    """Validate the podcast production pipeline preconditions."""
+    results = []
+
+    # 1. Chrome CDP boot script
+    cdp_boot = ROOT / PODCAST_CHROME_CDP_BOOT
+    if cdp_boot.exists():
+        results.append(CheckResult("PODCAST", "chrome_cdp_boot", OK,
+                                   "%s present" % PODCAST_CHROME_CDP_BOOT))
+    else:
+        results.append(CheckResult("PODCAST", "chrome_cdp_boot", FAIL,
+                                   "%s missing (Chrome CDP launcher)" % PODCAST_CHROME_CDP_BOOT))
+
+    # 2. Chrome binary discoverable (Windows-aware)
+    chrome_paths = [
+        Path(os.environ.get("ProgramFiles", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
+        Path(os.environ.get("ProgramFiles(x86)", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
+        Path(os.environ.get("LOCALAPPDATA", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
+    ]
+    chrome_found = next((str(p) for p in chrome_paths if p.exists()), None)
+    if not chrome_found:
+        which_chrome = shutil.which("chrome") or shutil.which("google-chrome") or shutil.which("chromium")
+        chrome_found = which_chrome
+    if chrome_found:
+        results.append(CheckResult("PODCAST", "chrome_binary", OK,
+                                   "Chrome: %s" % chrome_found))
+    else:
+        results.append(CheckResult("PODCAST", "chrome_binary", FAIL,
+                                   "Chrome binary not found (install Chrome for NotebookLM browser automation)"))
+
+    # 3. Playwright MCP server entry in .mcp.json (disabled flag is informational)
+    mcp_path = ROOT / PODCAST_MCP_FILE
+    if mcp_path.exists():
+        try:
+            data = json.loads(mcp_path.read_text(encoding="utf-8"))
+            servers = data.get("mcpServers", {})
+            if "playwright" in servers:
+                disabled = servers["playwright"].get("disabled", False)
+                state = "disabled (run boot/chrome_cdp.ps1, then flip)" if disabled else "enabled"
+                results.append(CheckResult("PODCAST", "playwright_mcp", OK,
+                                           "playwright MCP server registered (%s)" % state))
+            else:
+                results.append(CheckResult("PODCAST", "playwright_mcp", FAIL,
+                                           "playwright server entry missing in %s" % PODCAST_MCP_FILE))
+        except Exception as e:
+            results.append(CheckResult("PODCAST", "playwright_mcp", FAIL,
+                                       "%s parse error: %s" % (PODCAST_MCP_FILE, str(e)[:60])))
+    else:
+        results.append(CheckResult("PODCAST", "playwright_mcp", FAIL,
+                                   "%s missing" % PODCAST_MCP_FILE))
+
+    # 4. _output/podcast/ writable (auto-created on demand if --fix)
+    out_dir = ROOT / PODCAST_OUTPUT_DIR
+    if out_dir.is_dir():
+        results.append(CheckResult("PODCAST", "output_dir", OK,
+                                   "%s exists" % PODCAST_OUTPUT_DIR))
+    elif fix_mode:
+        try:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            results.append(CheckResult("PODCAST", "output_dir", OK,
+                                       "%s created" % PODCAST_OUTPUT_DIR))
+        except Exception as e:
+            results.append(CheckResult("PODCAST", "output_dir", FAIL,
+                                       "%s missing -- mkdir failed: %s" % (
+                                           PODCAST_OUTPUT_DIR, str(e)[:60])))
+    else:
+        results.append(CheckResult("PODCAST", "output_dir", FAIL,
+                                   "%s missing" % PODCAST_OUTPUT_DIR,
+                                   fix_cmd="mkdir"))
+
+    # 5. Interview scripts: 10 episodes (int_ep01..int_ep10)
+    interview_dir = ROOT / PODCAST_INTERVIEW_DIR
+    if interview_dir.is_dir():
+        scripts = sorted(interview_dir.glob("int_ep*.md"))
+        if len(scripts) >= PODCAST_EPISODE_COUNT:
+            results.append(CheckResult("PODCAST", "interview_scripts", OK,
+                                       "interview scripts: %d found" % len(scripts)))
+        else:
+            results.append(CheckResult("PODCAST", "interview_scripts", FAIL,
+                                       "interview scripts: %d found (need >= %d)" % (
+                                           len(scripts), PODCAST_EPISODE_COUNT)))
+    else:
+        results.append(CheckResult("PODCAST", "interview_scripts", FAIL,
+                                   "%s missing" % PODCAST_INTERVIEW_DIR))
+
+    # 6. Lex Fridman style guide
+    style = ROOT / PODCAST_STYLE_GUIDE
+    if style.exists():
+        results.append(CheckResult("PODCAST", "style_guide", OK,
+                                   "style guide present"))
+    else:
+        results.append(CheckResult("PODCAST", "style_guide", FAIL,
+                                   "%s missing" % PODCAST_STYLE_GUIDE))
+
+    # 7. podcast_config.yaml (runtime config)
+    cfg = ROOT / PODCAST_CONFIG_YAML
+    if cfg.exists():
+        # Light parse to confirm episode count
+        try:
+            import yaml as _yaml
+            data = _yaml.safe_load(cfg.read_text(encoding="utf-8"))
+            ep_count = len(data.get("episodes", []))
+            if ep_count >= PODCAST_EPISODE_COUNT:
+                results.append(CheckResult("PODCAST", "podcast_config", OK,
+                                           "podcast_config.yaml: %d episodes" % ep_count))
+            else:
+                results.append(CheckResult("PODCAST", "podcast_config", FAIL,
+                                           "podcast_config.yaml: %d episodes (need >= %d)" % (
+                                               ep_count, PODCAST_EPISODE_COUNT)))
+        except ImportError:
+            results.append(CheckResult("PODCAST", "podcast_config", OK,
+                                       "podcast_config.yaml present (pyyaml not installed -- skipped parse)"))
+        except Exception as e:
+            results.append(CheckResult("PODCAST", "podcast_config", FAIL,
+                                       "podcast_config.yaml parse error: %s" % str(e)[:60]))
+    else:
+        results.append(CheckResult("PODCAST", "podcast_config", FAIL,
+                                   "%s missing" % PODCAST_CONFIG_YAML))
+
+    # 8. Typed batch_config artifact
+    bc = ROOT / PODCAST_BATCH_CONFIG
+    if bc.exists():
+        results.append(CheckResult("PODCAST", "batch_config_artifact", OK,
+                                   "p09_bc_podcast_cexai.md present"))
+    else:
+        results.append(CheckResult("PODCAST", "batch_config_artifact", FAIL,
+                                   "%s missing" % PODCAST_BATCH_CONFIG))
+
+    # 9. ffmpeg (optional, for audio post-processing)
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        results.append(CheckResult("PODCAST", "ffmpeg", OK,
+                                   "ffmpeg: %s (audio post-processing available)" % ffmpeg))
+    else:
+        results.append(CheckResult("PODCAST", "ffmpeg", INFO,
+                                   "ffmpeg not on PATH (optional for normalize/trim)"))
+
+    return results
+
+
+# ---------------------------------------------------------------------------
 # Fix mode
 # ---------------------------------------------------------------------------
 
@@ -600,13 +754,19 @@ def apply_fixes(all_results: list[CheckResult]) -> int:
             continue
 
         if r.fix_cmd == "mkdir":
-            # Reconstruct path
+            # Reconstruct path based on category + name
+            target = None
             if "runtime/" in r.name:
                 subdir = r.name.split("runtime/")[1]
-                p = ROOT / ".cex" / "runtime" / subdir
-                p.mkdir(parents=True, exist_ok=True)
-                print("  [FIXED] created %s" % p.relative_to(ROOT))
+                target = ROOT / ".cex" / "runtime" / subdir
+            elif r.category == "PODCAST" and r.name == "output_dir":
+                target = ROOT / PODCAST_OUTPUT_DIR
+            if target is not None:
+                target.mkdir(parents=True, exist_ok=True)
+                print("  [FIXED] created %s" % target.relative_to(ROOT))
                 fixed += 1
+            else:
+                print("  [SKIP] mkdir target unknown for %s/%s" % (r.category, r.name))
         elif r.fix_cmd.startswith("pip install"):
             rc, out, err = run_cmd(
                 [sys.executable, "-m", "pip", "install", r.fix_cmd.split()[-1]],
@@ -640,7 +800,7 @@ def apply_fixes(all_results: list[CheckResult]) -> int:
 
 CATEGORIES_ORDER = [
     "RUNTIME", "PACKAGES", "MCP_SERVERS", "ENV_VARS",
-    "STRUCTURE", "GIT_HOOKS", "SYSTEM", "OLLAMA"
+    "STRUCTURE", "GIT_HOOKS", "SYSTEM", "OLLAMA", "PODCAST"
 ]
 
 
@@ -708,7 +868,7 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="Machine-readable JSON output")
     parser.add_argument("--fix", action="store_true", help="Attempt auto-fix for FAIL items")
     parser.add_argument("--category", type=str, default=None,
-                        help="Check only one category (runtime, packages, mcp_servers, env_vars, structure, git_hooks, system)")
+                        help="Check only one category (runtime, packages, mcp_servers, env_vars, structure, git_hooks, system, ollama, podcast)")
     args = parser.parse_args()
 
     category_filter = args.category.upper() if args.category else None
@@ -728,6 +888,7 @@ def main() -> None:
         "GIT_HOOKS": lambda: check_git_hooks(fix_mode=args.fix),
         "SYSTEM": check_system,
         "OLLAMA": check_ollama,
+        "PODCAST": lambda: check_podcast(fix_mode=args.fix),
     }
 
     for cat in CATEGORIES_ORDER:
