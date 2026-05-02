@@ -7,7 +7,7 @@ nucleus: N06
 domain: edtech
 title: "EdTech Vertical — LMS Market Analysis"
 version: "1.0.0"
-quality: 8.5
+quality: null
 tags: [edtech, lms, ferpa, coppa, vertical, market_analysis]
 author: N06_contrib_stress_test
 created: "2026-04-19"
@@ -117,7 +117,7 @@ Platform (LMS) → OIDC Connect → Tool Provider (CEX)
 | `scoring_rubric-builder` | MEDIUM | Standards-aligned assessment |
 | `db_connector-builder` | MEDIUM | SIS/OneRoster integration |
 
-## Moat Assessment (N06 Lens — Strategic Greed)
+## Moat Assessment (N06 Lens -- Strategic Greed)
 
 | Factor | Score | Rationale |
 |--------|-------|-----------|
@@ -126,6 +126,37 @@ Platform (LMS) → OIDC Connect → Tool Provider (CEX)
 | CEX differentiation | 8/10 | Typed guardrails beat generic AI |
 | Switching cost | 7/10 | LMS deeply embedded in institutions |
 | Revenue model fit | 8/10 | SaaS per-student pricing, district deals |
+
+## CEXAI EdTech Pricing Model (Strategic Greed)
+
+| Tier | Annual price | Target buyer | Volume metric |
+|------|-------------:|--------------|---------------|
+| EdTech Starter | $4,900/yr | K-12 single school (<2,000 students) | up to 2,000 student records |
+| EdTech Growth | $24,000/yr | District (10-50 schools) | up to 50,000 student records |
+| EdTech District | $96,000/yr | Large district (100+ schools) | up to 500,000 student records |
+| EdTech State/Higher Ed | Custom ($250K+/yr) | State agencies, R1 universities | Unlimited + dedicated CSM + FERPA attestation |
+
+### Pricing Rationale (every $ has a WHY)
+- $4,900 floor: matches Schoology Essentials ($5,000) but bundles FERPA-attested AI; below the $5K procurement threshold for purchase orders without committee.
+- $24,000 mid-tier: per-student equivalent of $0.48/student/year -- lower than ClassDojo Plus per-student ($1/student/yr) but higher unit value via AI artifacts.
+- $96,000 district tier: matches Canvas district floor ($75K-150K) within range; 30% margin even after 3PAO pen-test annual cost ($25K).
+- Custom state tier: GSA Schedule eligible after FedRAMP Moderate ATO (12-18mo investment); state contracts averaging $250K-$2M/yr.
+
+### Competitive Pricing Matrix (EdTech)
+
+| Vendor | Free | Mid-tier | Enterprise | AI Compliance Premium |
+|--------|------|---------|-----------|----------------------|
+| Canvas (Instructure) | None | $75K-$150K/yr (district) | $500K+/yr | +15-20% for AI features |
+| Moodle | OSS | $30K-$80K/yr (hosting) | Custom | None (community-driven) |
+| Google Classroom | Free | Workspace EDU $5/user/yr | Custom | $0 incremental |
+| Schoology (PowerSchool) | None | $5K-$50K/yr | $500K+/yr | +10-15% for AI |
+| **CEXAI EdTech** | **MIT repo + FREE tier** | **$4,900-$96,000/yr** | **$250K+/yr** | **Bundled in tier** |
+
+### Per-Student Unit Economics
+- District tier: $96,000 / 50,000 students = $1.92/student/yr
+- CAC target: $12,000 (district sales cycle 4-6 months) -> 8x LTV/CAC at 4-yr retention
+- Renewal rate target: 92% (FERPA switching cost is high; legal review = 6 months)
+- Expansion: +15%/yr via per-student attach + AI premium add-ons
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

@@ -7,7 +7,7 @@ nucleus: N06
 domain: fintech
 title: "FinTech Vertical — Payment Compliance Analysis"
 version: "1.0.0"
-quality: 8.3
+quality: null
 tags: [fintech, payment, pci_dss, aml, kyc, vertical, compliance]
 author: N06_contrib_stress_test
 created: "2026-04-19"
@@ -106,7 +106,7 @@ related:
 | `financial_message` | ISO 20022 message schema variant | MEDIUM |
 | `regulatory_report` | SAR/CTR/FBAR template with e-file format | MEDIUM |
 
-## Moat Assessment (N06 Lens — Strategic Greed)
+## Moat Assessment (N06 Lens -- Strategic Greed)
 
 | Factor | Score | Rationale |
 |--------|-------|-----------|
@@ -115,6 +115,39 @@ related:
 | Market size | 9/10 | $112B payments, $38B compliance tech |
 | CEX differentiation | 9/10 | Typed compliance artifacts beat manual audit |
 | Revenue model fit | 9/10 | Per-transaction SaaS, compliance-as-a-service |
+
+## CEXAI FinTech Pricing Model (Strategic Greed)
+
+| Tier | Annual price | Target buyer | Volume metric |
+|------|-------------:|--------------|---------------|
+| FinTech Starter | $12,000/yr ($1K/mo) | Small fintech / neobank pilot | up to 100K transactions/mo |
+| FinTech Growth | $60,000/yr ($5K/mo) | Series A-B fintech | up to 1M transactions/mo |
+| FinTech Scale | $240,000/yr ($20K/mo) | PSP/acquirer, neobank | up to 10M transactions/mo |
+| FinTech Enterprise | Custom ($500K+/yr) | Stripe-tier, banks, card networks | Unlimited + dedicated AML team |
+
+### Pricing Rationale (every $ has a WHY)
+- $12K floor: covers PCI-DSS SAQ A audit fees ($3K-5K) + base AML rule library ($2K) -- positioned 30% below Alloy starter ($18K-25K).
+- $60K mid-tier: matches ComplyAdvantage Growth ($50K-100K) but bundles 3 compliance artifacts (PCI checklist + AML rules + KYC workflows) at parity pricing.
+- $240K scale tier: 1/8th the cost of NICE Actimize ($2M+ enterprise minimum) -- strategic positioning to capture mid-market.
+- Custom enterprise: PSP/bank deals typical $500K-$5M/yr; per-transaction SaaS at $0.001-$0.005/txn for high-volume.
+
+### Competitive Pricing Matrix (FinTech)
+
+| Vendor | Starter | Growth | Enterprise | Compliance Coverage |
+|--------|--------|--------|-----------|--------------------|
+| Stripe Radar | 5 cents/txn (pay-as-you-go) | 5 cents/txn | Custom | AML, PCI baseline |
+| Alloy | $18K-25K/yr | $50K-150K/yr | $500K+/yr | KYC + AML |
+| ComplyAdvantage | $35K/yr starter | $50K-100K/yr | $250K+/yr | AML, PEP, sanctions |
+| NICE Actimize | (no SMB) | (no mid) | $2M+/yr | Full AML + fraud + AML investigations |
+| Sift Science | Pay-per-API call | $50K-100K/yr | $300K+/yr | Fraud + chargeback |
+| **CEXAI FinTech** | **$12K/yr** | **$60K/yr** | **$240K-$500K+/yr** | **PCI + AML + KYC + PSD2 SCA** |
+
+### Per-Transaction Unit Economics
+- Growth tier: $60K / 12M txns/yr = $0.005/transaction (vs Stripe Radar 5c/txn = 10x cheaper)
+- CAC target: $24,000 (FinTech enterprise sales cycle 6-9mo)
+- LTV target at 6% annual churn: $60K / 0.06 = $1M
+- LTV:CAC = 1,000,000 / 24,000 = 41.7x (target >=3.0)
+- Net Revenue Retention target: 130% (compliance scope expansion is natural)
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

@@ -8,7 +8,7 @@ version: 3.1.0
 created: 2026-03-30
 updated: 2026-04-07
 author: n06_commercial
-quality: 9.1
+quality: null
 tags: [prompt_template, commercial, N06, pricing, courses, funnels, brand]
 tldr: "7 prompt templates for N06 commercial outputs: pricing page, course outline, sales page, upsell sequence, brand-aligned copy. All parametric with {{variables}}."
 keywords: [commercial nucleus prompt templates, five reusable n, pricing strategy, course outline, funnel build, upsell sequence, and revenue model, prompt_template, commercial, pricing]
@@ -266,10 +266,49 @@ Deliverables:
 These templates chain naturally for a product launch:
 
 ```
-Template 2 (Course Outline) → Template 1 (Pricing Strategy) → Template 5 (Revenue Model) → Template 3 (Funnel Build) → Template 4 (Upsell Sequence)
+Template 2 (Course Outline) -> Template 1 (Pricing Strategy) -> Template 5 (Revenue Model) -> Template 3 (Funnel Build) -> Template 4 (Upsell Sequence)
 ```
 
 Run in sequence or dispatch to N06 via grid for parallel execution.
+
+## Conversion Benchmark Defaults (use as anchors)
+
+When the LLM fills `[X%]` placeholders, anchor against these benchmark defaults (Strategic Greed: never invent rates without source):
+
+| Funnel stage | Conservative | Realistic | Aggressive | Source |
+|--------------|-------------:|----------:|-----------:|--------|
+| Cold ad CTR | 0.5% | 1.5% | 3.0% | Meta Ads avg 2024 |
+| Landing page opt-in | 8% | 18% | 30% | Unbounce 2024 average |
+| Email open rate | 22% | 35% | 50% | Mailchimp B2C avg |
+| Email CTR | 1.5% | 3.5% | 8% | Mailchimp benchmark |
+| Sales page conversion | 1% | 3% | 6% | DigitalMarketer 2024 |
+| Order bump take rate | 12% | 25% | 40% | Hotmart BR 2024 |
+| OTO1 take rate | 5% | 12% | 25% | ClickFunnels 2024 |
+| OTO2 take rate | 2% | 5% | 12% | ClickFunnels 2024 |
+| Downsell after OTO decline | 8% | 18% | 30% | ClickFunnels 2024 |
+| Free->paid SaaS | 2% | 5% | 10% | OpenView 2024 |
+| Trial->paid SaaS | 15% | 30% | 50% | Profitwell 2024 |
+
+## Default Price Ranges (BR market reference)
+
+| Product type | Tripwire | Core | Premium | High-ticket |
+|--------------|---------:|-----:|--------:|------------:|
+| Mini-course (2-4h) | R$19-47 | R$97-197 | -- | -- |
+| Full course (10-40h) | -- | R$297-997 | R$1,497-2,997 | -- |
+| Live cohort (4 wks) | -- | R$997-1,997 | R$2,997-4,997 | -- |
+| Group mentoring (3 mos) | -- | -- | R$3,000-7,500 | R$7,500-15,000 |
+| 1:1 coaching (3 mos) | -- | -- | -- | R$10,000-50,000 |
+| SaaS subscription | R$19-49/mo | R$147/mo | R$497/mo | R$1,997+/mo |
+
+## Default LTV/CAC Targets (apply Template 5)
+
+| Metric | Floor | Healthy | Strong |
+|--------|------:|--------:|-------:|
+| LTV/CAC ratio | 1:1 | 3:1 | 5:1+ |
+| CAC payback (months) | <12 | <6 | <3 |
+| Gross margin | 30% | 70% | 80%+ |
+| Net Revenue Retention | 80% | 100% | 110%+ |
+| Annual contract share | 0% | 30% | 45%+ |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

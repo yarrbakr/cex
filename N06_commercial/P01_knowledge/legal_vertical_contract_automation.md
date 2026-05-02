@@ -7,7 +7,7 @@ nucleus: N06
 domain: legal
 title: "Legal Vertical — Contract Automation Analysis"
 version: "1.0.0"
-quality: 8.3
+quality: null
 tags: [legal, contract, clm, legaltech, automation, vertical]
 author: N06_contrib_stress_test
 created: "2026-04-19"
@@ -117,7 +117,7 @@ related:
 | `matter` | Legal matter aggregate root with party, docs, deadlines | MEDIUM |
 | `esign_workflow` | eSign event chain with ESIGN Act compliance record | MEDIUM |
 
-## Moat Assessment (N06 Lens — Strategic Greed)
+## Moat Assessment (N06 Lens -- Strategic Greed)
 
 | Factor | Score | Rationale |
 |--------|-------|-----------|
@@ -126,6 +126,39 @@ related:
 | CEX differentiation | 9/10 | Typed playbooks + immutable audit trail |
 | Risk sensitivity | 10/10 | Legal errors = liability; buyers pay premium |
 | Revenue model fit | 9/10 | Per-matter SaaS, law firm subscription |
+
+## CEXAI Legal Pricing Model (Strategic Greed)
+
+| Tier | Annual price | Target buyer | Volume metric |
+|------|-------------:|--------------|---------------|
+| Legal Solo | $2,400/yr ($200/mo) | Solo practitioner / boutique firm | up to 100 contracts/yr |
+| Legal Practice | $14,400/yr ($1,200/mo) | Small firm (5-25 attorneys) or in-house counsel | up to 1,000 contracts/yr |
+| Legal Firm | $72,000/yr ($6,000/mo) | Mid-size firm (25-200 attorneys) or Fortune 1000 in-house | up to 10,000 contracts/yr |
+| Legal Enterprise | Custom ($250K+/yr) | AmLaw 100, Fortune 500 in-house, CLM resellers | Unlimited + dedicated SLA + white-label |
+
+### Pricing Rationale (every $ has a WHY)
+- $2,400 floor: 60% below Ironclad Starter ($6K-10K) -- positioned as "first paid CLM" for solos transitioning from manual.
+- $14,400 mid-tier: parity with Docusign CLM Starter ($12K-18K/yr) but bundles AI redline + playbook engine.
+- $72K firm tier: matches Ironclad Business ($60K-100K) and ContractPodAi ($75K-150K); positioned as price-leader in the AI redline category.
+- Custom enterprise: AmLaw 100 deals typical $250K-$2M/yr (Harvey AI $300K+/yr starting; Hotshot Legal $500K+/yr).
+
+### Competitive Pricing Matrix (Legal)
+
+| Vendor | Starter | Mid-tier | Enterprise | AI Redline Coverage |
+|--------|--------|----------|-----------|---------------------|
+| Ironclad | $6K-10K/yr | $60K-100K/yr | $250K-1M/yr | AI redline + workflows |
+| Docusign CLM | $12K-18K/yr | $50K-100K/yr | $200K+/yr | AI extraction + workflows |
+| ContractPodAi | (no SMB) | $75K-150K/yr | $300K+/yr | GPT-4 redline |
+| Luminance | (no SMB) | $80K-120K/yr | $400K+/yr | LLM-native review |
+| Harvey AI | (waitlist) | (waitlist) | $300K+/yr starting | Claude-powered drafting |
+| **CEXAI Legal** | **$2,400/yr** | **$14,400-$72,000/yr** | **$250K+/yr** | **Typed playbooks + redline + immutable audit + privilege guardrail** |
+
+### Per-Contract Unit Economics
+- Practice tier: $14,400 / 1,000 contracts/yr = $14.40/contract (vs manual review $250-1,500/contract)
+- CAC target: $4,800 (mid-market legal sales cycle 3-5mo, single-stakeholder typical)
+- LTV target at 4% annual churn: $14,400 / 0.04 = $360,000
+- LTV:CAC = 360,000 / 4,800 = 75x (legal vertical pays premium for risk reduction)
+- Save case: 1 prevented litigation = $50K-$500K+ in legal fees -> ROI obvious at any tier
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

@@ -7,7 +7,7 @@ nucleus: N06
 domain: commercial
 title: "Partner Listing — CEX Ecosystem"
 version: "1.0.0"
-quality: 8.5
+quality: null
 tags: [partners, ecosystem, integrations, commercial]
 author: N06_contrib_stress_test
 created: "2026-04-19"
@@ -25,12 +25,23 @@ related:
 
 ## Tier Structure
 
-| Tier | Criteria | Benefits |
-|------|----------|---------|
-| Platinum | >$500K ARR referred, certified, co-sell | Co-marketing, dedicated SE, roadmap access |
-| Gold | >$100K ARR referred, certified | Joint case studies, partner portal |
-| Silver | Active integration, <$100K ARR | Directory listing, technical support |
-| Technology | Native integration, no revenue share | Docs co-authoring, badge |
+| Tier | Criteria | Revenue share | Annual partner fee | Benefits |
+|------|----------|--------------:|-------------------:|---------|
+| Platinum | >$500K ARR referred, certified, co-sell | 30% rev share on referred deals (3 yrs) | $0 (mutual) | Co-marketing, dedicated SE, roadmap access, joint events |
+| Gold | >$100K ARR referred, certified | 25% rev share (2 yrs) | $0 (mutual) | Joint case studies, partner portal, beta access |
+| Silver | Active integration, <$100K ARR | 15% rev share (1 yr) | $1,200/yr | Directory listing, technical support, MDF eligibility |
+| Technology | Native integration, no revenue share | 0% (cross-promotion only) | $0 | Docs co-authoring, badge, technical integration support |
+| Affiliate | Individual referrer, no integration | 25% commission on first-year revenue | $0 | Tracking link, quarterly payouts, leaderboard |
+
+### Partner Tier Economics (CEXAI Side)
+
+| Tier | Avg deal value/yr | Rev share | Net to CEXAI/deal | Target deal count Y1 | Total Net Y1 |
+|------|------------------:|----------:|------------------:|---------------------:|-------------:|
+| Platinum | $250,000 | -30% | $175,000 | 4 | $700,000 |
+| Gold | $50,000 | -25% | $37,500 | 12 | $450,000 |
+| Silver | $15,000 | -15% | $12,750 | 30 | $382,500 |
+| Affiliate | $1,800 | -25% | $1,350 | 200 | $270,000 |
+| **TOTAL Y1 partner revenue (net)** | | | | **246 deals** | **$1.8M** |
 
 ---
 

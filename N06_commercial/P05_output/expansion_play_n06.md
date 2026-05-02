@@ -6,7 +6,7 @@ pillar: P03
 nucleus: n06
 title: "Expansion Play -- Upsell and Cross-Sell Trigger Conditions"
 version: 1.0.0
-quality: 9.0
+quality: null
 tags: [expansion, upsell, cross-sell, revenue, upgrade, commercial, growth]
 keywords: [expansion, upsell, cross-sell, revenue, upgrade, commercial, growth, expansion play, sell trigger conditions, strategic intent
 
@@ -130,6 +130,35 @@ Timeline: CSM contact within 24 hours (business hours)
 | Trigger-to-upgrade rate | upgrades / trigger_events | >15% |
 | Time-from-trigger-to-upgrade | avg days from trigger to upgrade | <7 days |
 | Feature-gate conversion | upgrades from feature gates / total gates | >8% |
+
+## Trigger -> Revenue Calculator (Strategic Greed)
+
+Expected ARR uplift assuming 100,000 monthly active users (M12 target):
+
+| Trigger category | Eligible % | Conversion | Net ARR uplift / month |
+|------------------|-----------:|-----------:|----------------------:|
+| Quota threshold (FREE 80%) | 8% (8,000) | 18% | $70,560 (1,440 STARTER upgrades x $49) |
+| Quota threshold (STARTER 80%) | 12% (1,200 paid users) | 22% | $39,336 (264 PRO upgrades x $149 delta) |
+| Feature gate (API) | 6% of paid (60) | 35% | $4,452 (21 PRO upgrades x $212) |
+| Seat invite over limit | 3% of PRO base (33) | 38% | $5,920 (12 ENT moves x $493) |
+| Login streak 7 days | 25% of FREE (17,500) | 4% | $34,300 (700 STARTER upgrades x $49) |
+| NPS 9-10 prompt | 8% of paid (80) | 12% (annual switch) | $4,704 (10 annual conversions x $470) |
+| Power user 5 builds/day | 4% of paid (40) | 28% | $19,712 (11 PRO upgrades x $1,788/yr / 12) |
+| Sales touchpoint (SSO/SLA) | 1% of paid (10) | 45% | $108,000 (5 ENT closes x $24K/yr / 12) |
+| **TOTAL** | | | **$286,984/mo expansion ARR** |
+
+**Annualized expansion ARR target**: $3.4M from triggers alone (no new logo acquisition).
+
+## Industry Benchmark Comparison
+
+| Metric | CEXAI target | Industry SaaS avg | Source |
+|--------|-------------:|------------------:|--------|
+| Net Revenue Retention (NRR) | 115% | 110% (median public SaaS) | Bessemer 2024 |
+| Gross Revenue Retention (GRR) | 92% | 87% (median PRO/ENT) | Pacific Crest 2024 |
+| Expansion as % of new ARR | 35% | 28% (median) | OpenView 2024 |
+| Time-from-trigger-to-upgrade | 5-7 days | 14-21 days (avg) | Gainsight 2024 |
+| Feature-gate conversion rate | 8-12% | 4-6% (avg) | OpenView 2024 |
+| Annual contract share | 45% | 30-40% | Bessemer 2024 |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

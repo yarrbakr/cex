@@ -6,7 +6,7 @@ pillar: P03
 nucleus: n06
 title: "Sales Playbook -- Commercial Conversation Protocol"
 version: 1.0.0
-quality: 9.1
+quality: null
 tags: [sales, playbook, conversion, qualification, objection, commercial]
 keywords: [sales, playbook, conversion, qualification, objection, commercial, ## demo sequence (30 minutes), sales playbook, commercial conversation protocol, strategic frame
 
@@ -126,13 +126,37 @@ What would you need to move forward this week?"
 ## Qualification Disqualifiers (Exit Politely)
 
 ```
-PASS if any of:
-- Team < 1 person (solo hobbyist, not commercial buyer)
-- Budget < $50/month firm (below STARTER, no upgrade path)
-- Timeline > 6 months (no urgency)
-- Not the decision maker AND no champion identified
-- Use case is pure content generation (better fit: Jasper, Copy.ai)
+EXIT if any of:
+- Team < 1 person (solo hobbyist, not commercial buyer): expected ACV < $588/yr
+- Budget < $50/month firm (below STARTER, no upgrade path): max ACV $588/yr
+- Timeline > 6 months (no urgency): CAC payback delays past 8mo, kills LTV/CAC
+- Not the decision maker AND no champion identified: 73% close rate drops to 8%
+- Use case is pure content generation (better fit: Jasper $49/mo, Copy.ai $49/mo)
 ```
+
+## Deal Sizing Calculator (use during qualification)
+
+| Team size | Recommended tier | Annual contract | Expected close cycle | Expected CAC |
+|-----------|-----------------|-----------------|---------------------|--------------|
+| 1 (solo) | STARTER | $588/yr | 7-14 days | $50-90 |
+| 2-5 | PRO | $1,788/yr | 14-30 days | $150-300 |
+| 5-15 | PRO + addons | $1,788-$3,576/yr | 30-60 days | $300-600 |
+| 15-50 | ENTERPRISE entry | $24,000/yr | 60-120 days | $2,400-4,800 |
+| 50-200 | ENTERPRISE growth | $60,000-$120,000/yr | 90-180 days | $6,000-12,000 |
+| 200+ | ENTERPRISE strategic | $200K-$1M+/yr | 180-365 days | $20K-100K |
+
+**Strategic Greed rule**: every 1% qualification accuracy uplift = ~6% revenue uplift due to compounding payback effects. Disqualify ruthlessly.
+
+## Conversion Rate Targets per Stage
+
+| Stage | Conversion Target | Industry Benchmark |
+|-------|------------------:|-------------------:|
+| Lead -> Demo booked | 25% | 15-20% |
+| Demo booked -> Demo attended | 75% | 60-70% |
+| Demo attended -> Trial/Pilot | 60% | 40-50% |
+| Trial -> Paid | 35% | 20-30% |
+| Paid -> Annual upgrade | 45% (within 90d) | 25-35% |
+| Paid -> Tier upgrade | 30% (within 12mo) | 15-25% |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

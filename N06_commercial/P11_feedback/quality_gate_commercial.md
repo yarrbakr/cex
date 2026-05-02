@@ -9,9 +9,9 @@ created: 2026-03-30
 updated: 2026-04-01
 author: n06_commercial
 domain: brand-identity-monetization
-gate_count: 14
-pass_threshold: 12
-quality: 9.1
+gate_count: 24
+pass_threshold: 20
+quality: null
 updated: 2026-04-07
 tags: [quality_gate, commercial, N06, brand, monetization]
 tldr: "14-check quality gate for N06 dual-role: 8 brand checks (config, archetype, voice, positioning, naming, book, consistency, propagation) + 6 revenue checks (pricing, funnel, transformation, platform, LTV, compliance)."
@@ -71,12 +71,16 @@ python _tools/brand_propagate.py --dry-run # Gate 12
 
 | # | Gate | Threshold | Description |
 |---|------|-----------|-------------|
-| R1 | pricing_rationale | present | Every price has a WHY section, not just WHAT |
-| R2 | tier_structure | 2-4 tiers | At least 2 pricing tiers defined |
-| R3 | transformation_arc | present | Course/product has clear before → after arc |
-| R4 | platform_specified | named | Deployment platform explicitly named (Hotmart, Stripe, etc.) |
-| R5 | ltv_path | defined | Every offer has upsell/downsell path for LTV |
-| R6 | compliance_br | checked | Brazilian market: BRL, PIX, parcelamento, CONAR compliance |
+| R1 | pricing_rationale | present + numeric WHY | Every price has a WHY section with specific dollar comparison (e.g., "Below $300 psychological threshold; matches LangSmith Plus at $149/mo"). Generic "premium pricing" FAILS. |
+| R2 | tier_structure | 2-4 tiers; >=25% adjacent uplift | At least 2 pricing tiers; adjacent tiers differ by >=25% in price AND distinct value metric. STARTER->PRO: $49->$149 = +204% (PASS). PRO->ENTERPRISE: $149->$500 = +236% (PASS). |
+| R3 | transformation_arc | present + measurable | Course/product has clear before -> after with measurable delta (e.g., "92 hrs/mo manual -> 5 hrs/mo with CEX = $6,900/mo saved at $75/hr"). |
+| R4 | platform_specified | named + fee disclosed | Deployment platform explicitly named with fee % (Hotmart 9.9% + R$1, Kiwify 4.99%, Stripe 2.9% + $0.30, MercadoPago 4.99%). |
+| R5 | ltv_path | defined + numeric | Every offer has upsell/downsell path for LTV. Required: starting tier price + LTV target (e.g., FREE -> STARTER ($49) -> PRO ($149) -> ENTERPRISE ($500+); blended LTV target $2,900). |
+| R6 | compliance_br | checked + listed | Brazilian market: BRL price stated, PIX discount % stated (default 5-10%), parcelamento limit (1-12x) stated, CONAR compliance flagged for course pages. |
+| R7 | ltv_cac_ratio | >=3:1 | LTV / CAC must be >= 3.0. CEXAI blended target: $2,900 / $150 = 19.3:1. Below 3:1 BLOCKS publication. |
+| R8 | payback_period | <12 months | Months to recover CAC. CEXAI STARTER target: $90 CAC / $49 MRR = 1.8 mo. Above 12 mo BLOCKS publication. |
+| R9 | margin_floor | >=30% gross margin | Per-tier gross margin must be >=30%. STARTER: 82% margin, PRO: 74%, ENTERPRISE: 70%+. Below 30% BLOCKS publication. |
+| R10 | conversion_target | named + % | Free-to-paid conversion target stated as %. CEXAI target: 8% (vs industry 2-5%). Missing % FAILS. |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

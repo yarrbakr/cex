@@ -6,7 +6,7 @@ pillar: P10
 nucleus: n06
 title: "Entity Memory -- Customer Entity Schema and ICP Attributes"
 version: 1.0.0
-quality: 8.9
+quality: null
 tags: [entity-memory, customer, icp, health-score, churn-risk, commercial, memory]
 keywords: [entity-memory, customer, health-score, churn-risk, commercial, memory, entity memory, customer entity schema, purpose
 
@@ -186,6 +186,78 @@ update_on:
   - cancel_intent_detected # churn risk escalated
   - upgrade_completed      # tier and MRR updated
 ```
+
+## LTV / CAC Math Examples (Strategic Greed)
+
+### Example 1: STARTER Solo Consultant
+```
+ARPU monthly:           $49
+Gross margin:           82%   (cost: $8.82/user/mo)
+Gross profit/user/mo:   $40.18
+Monthly churn rate:     6%    (typical solo consultant)
+LTV = ARPU x margin / churn
+    = 49 x 0.82 / 0.06
+    = $670 lifetime value
+
+CAC target:             $90   (paid social + content)
+Payback period (months) = CAC / (ARPU x margin)
+                       = 90 / 40.18
+                       = 2.24 months
+LTV/CAC ratio:          $670 / $90 = 7.4x  (target >=3.0)  PASS
+```
+
+### Example 2: PRO Marketing Team (4 people)
+```
+ARPU monthly:           $149
+Gross margin:           74%   (cost: $38.74/user/mo)
+Gross profit/user/mo:   $110.26
+Monthly churn rate:     4%    (team adoption is sticky)
+LTV = 149 x 0.74 / 0.04 = $2,757
+
+CAC target:             $300  (sales + marketing)
+Payback period:         300 / 110.26 = 2.72 months
+LTV/CAC ratio:          $2,757 / $300 = 9.2x  PASS
+```
+
+### Example 3: ENTERPRISE Marketing Department (20+ users)
+```
+ARPU monthly:           $2,000  (avg deal size at scale)
+Gross margin:           70%
+Gross profit/user/mo:   $1,400
+Monthly churn rate:     1.5%   (annual contracts + SSO lock-in)
+LTV = 2000 x 0.70 / 0.015 = $93,333
+
+CAC target:             $3,000   (CSM + sales engineering)
+Payback period:         3000 / 1400 = 2.14 months
+LTV/CAC ratio:          $93,333 / $3,000 = 31.1x  PASS
+```
+
+### Health-Score-Adjusted LTV (Strategic Greed)
+
+LTV is not static -- adjust by health_score band:
+
+| Health band | Score | Effective churn | Effective LTV (PRO $149) |
+|-------------|-------|----------------:|-------------------------:|
+| Promoter | 80-100 | 2% | $5,513 |
+| Healthy | 60-79 | 4% | $2,757 |
+| At-risk | 40-59 | 8% | $1,378 |
+| Critical | 0-39 | 18% | $612 |
+
+Action: when an account's effective LTV drops below CAC ($300), trigger PLAY 1 (reactivation) from churn_prevention_playbook_n06 within 24h.
+
+## Tier Migration Triggers (Auto-Recommend)
+
+| Customer current tier | Health > 70 + builds > 80% quota | Action |
+|-----------------------|----------------------------------|--------|
+| FREE -> STARTER | 8 builds in last 30d | Show upgrade modal at 9th build |
+| STARTER -> PRO | 80+ builds + 2nd seat invite | In-app banner; CSM alert if >5 builds/day |
+| PRO -> ENTERPRISE | 5 seats at capacity + SSO requested | Sales touchpoint within 24h, $500+/mo deal |
+
+| Customer churn risk | Trigger condition | Action |
+|---------------------|-------------------|--------|
+| LOW -> MEDIUM | 1+ behavioral signal in 14 days | Tag for monitoring |
+| MEDIUM -> HIGH | health_score < 50 OR 2+ signals | PLAY 1 reactivation email |
+| HIGH -> CRITICAL | cancel_intent OR churn_risk_signals >= 3 | CSM call within 24h + save offer |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

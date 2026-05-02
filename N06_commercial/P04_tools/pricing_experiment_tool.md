@@ -9,7 +9,7 @@ version: 1.0.0
 created: 2026-04-07
 author: n06_commercial
 domain: pricing_experiments
-quality: 9.0
+quality: null
 tags: [tool, pricing, experiment, A/B, N06, testing]
 tldr: "Structured experiment design for pricing changes: hypothesis → test → measure → decide. Prevents gut-feel pricing adjustments."
 keywords: [pricing experiment tool, b testing framework, prevents gut-feel pricing adjustments, tool, pricing, experiment, testing, ### step 2: design test, ### step 3: run & measure, ### step 4: decide]
@@ -160,23 +160,44 @@ result:
 
 ## Common Experiments to Run First
 
-### Experiment 1: Price Sensitivity
-**Hypothesis**: Current price is within 20% of optimal.
-**Method**: Sequential test at -20%, current, +20%.
-**Metric**: Revenue per visitor (not just conversion).
-**Expected duration**: 3 weeks.
+### Experiment 1: Price Sensitivity (STARTER tier)
+**Hypothesis**: Raising STARTER from $49 to $59 (+20%) maintains conversion above -10% threshold.
+**Method**: A/B with 50/50 split, min sample 1,000/variant.
+**Variants**: A=$49 (control); B=$59 (test).
+**Metric**: Revenue per visitor (RPV) primary; conversion rate secondary.
+**Decision rule**: Adopt B if RPV uplift >=8% AND conversion drop <=15%, p<0.05.
+**Expected duration**: 14 days at 5,000 visitors/day = 70K visitors total.
+**Expected revenue impact if win**: +$120K ARR/yr at 1,000 STARTER conversions.
 
 ### Experiment 2: Annual Discount Impact
-**Hypothesis**: Offering 20% annual discount increases annual plan adoption.
-**Method**: A/B (show/hide annual toggle).
-**Metric**: Annual plan adoption rate, 12-month revenue projection.
-**Expected duration**: 2 weeks.
+**Hypothesis**: Offering 20% annual discount increases annual plan adoption from 25% to 45%.
+**Method**: A/B (show vs hide annual toggle).
+**Variants**: A=monthly default; B=annual default with "$98 saved" highlighted.
+**Metric**: Annual adoption rate; 12mo retention; cash collected at signup.
+**Decision rule**: Adopt B if annual adoption >=40% AND M3 churn <=baseline, p<0.05.
+**Expected duration**: 14 days.
+**Expected revenue impact if win**: +$240K cash collected annually + churn -35% on annual cohort.
 
-### Experiment 3: Free Tier Conversion Gate
-**Hypothesis**: Moving feature X behind paywall increases free→pro conversion.
-**Method**: A/B (feature available vs. gated).
-**Metric**: Free→pro upgrade rate, churn impact.
-**Expected duration**: 30 days.
+### Experiment 3: Free Tier Conversion Gate (brand_config feature)
+**Hypothesis**: Gating brand_config behind STARTER increases FREE->STARTER conversion from 5% to 8%.
+**Method**: A/B (feature available on FREE vs gated).
+**Variants**: A=brand_config available on FREE; B=brand_config gated to STARTER.
+**Metric**: FREE->STARTER conversion rate; 30-day churn delta on STARTER cohort.
+**Decision rule**: Adopt B if conversion >=7.5% AND churn delta <=+1pp, p<0.05.
+**Expected duration**: 30 days at 2,000 FREE signups/day = 60K visitors.
+**Expected revenue impact if win**: +$80K/mo MRR (1,800 STARTER upgrades x $49) = +$960K ARR.
+
+## Sample Size Calculator (table)
+
+| Baseline conversion | Detectable lift | Min sample/variant | Min duration (at 1,000/day) |
+|---------------------|----------------:|-------------------:|----------------------------:|
+| 2% | +20% (to 2.4%) | ~13,000 | 13 days |
+| 5% | +15% (to 5.75%) | ~6,500 | 7 days |
+| 10% | +10% (to 11%) | ~5,000 | 5 days |
+| 15% | +8% (to 16.2%) | ~4,500 | 5 days |
+| 25% | +5% (to 26.25%) | ~6,000 | 6 days |
+
+(formulas: 95% confidence, 80% power, two-tailed)
 
 ---
 

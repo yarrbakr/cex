@@ -6,7 +6,7 @@ pillar: P03
 nucleus: n06
 title: "Action Prompt -- Upsell Trigger and Upgrade Conversation"
 version: 1.0.0
-quality: 8.9
+quality: null
 tags: [upsell, upgrade, action-prompt, conversion, expansion, commercial]
 keywords: [upsell, upgrade, action-prompt, conversion, expansion, commercial, **example output:**, action prompt, upsell trigger, upgrade conversation]
 density_score: 0.96
@@ -166,6 +166,28 @@ temperature: 0.3          # low variance for commercial messaging
 max_tokens: 300           # upsell messages stay short
 system_note: "Strategic Greed: maximize conversion per message, zero wasted words"
 ```
+
+## Trigger Condition Defaults (Strategic Greed)
+
+| Template | Trigger condition | Trigger threshold | Cool-down |
+|----------|-------------------|-------------------|-----------|
+| T1 Quota threshold | builds_used / quota | >=80% in current period | 7 days between sends |
+| T2 Feature gate | locked feature attempted | First attempt | 0 (in-app instant) |
+| T3 Seat expansion | invite > seats_allowed | First over-limit invite | 14 days |
+| T4 CSM upsell | builds_last_30d + size + features_used | builds >= 80, team >= 10, features >= 4/6 | Next QBR cycle (90d) |
+| T5 Annual upgrade | months_active + usage_trend | >=3mo active, MoM growth >=5% | 30 days |
+
+## Expected Conversion Rates per Template
+
+| Template | Expected upgrade conversion | Expected lift vs no-touch | Revenue impact (at 1000 triggers) |
+|----------|----------------------------:|--------------------------:|----------------------------------:|
+| T1 Quota threshold | 18% | +14pp | $9,800/mo (180 PRO upgrades x $49 delta) |
+| T2 Feature gate | 12% | +9pp | $14,640/mo (120 PRO upgrades x $122 delta avg) |
+| T3 Seat expansion | 38% | +28pp | $13,600/mo (380 upgrades x $36 ARPU delta) |
+| T4 CSM upsell | 22% (PRO->ENT) | +18pp | $77,000/mo (220 ENT moves x $350 ARPU delta) |
+| T5 Annual upgrade | 28% | +14pp | $14,700/mo (280 annual conversions x $52.50 cash delta) |
+
+**Total monthly expansion ARR target**: $129,740/mo at 1000 triggers per template per month = $1.56M ARR uplift annualized.
 
 ## Quality Gates for Generated Messages
 

@@ -7,7 +7,7 @@ nucleus: N06
 domain: healthcare
 title: "Healthcare Vertical — FHIR Workflows Analysis"
 version: "1.0.0"
-quality: 8.5
+quality: null
 tags: [healthcare, fhir, hipaa, hl7, interoperability, vertical]
 author: N06_contrib_stress_test
 created: "2026-04-19"
@@ -111,7 +111,7 @@ Client (app/CEX) → SMART on FHIR auth → EHR FHIR server
 
 Note: `fhir_agent_capability` builder already exists in CEX — leverage for N08_healthcare.
 
-## Moat Assessment (N06 Lens — Strategic Greed)
+## Moat Assessment (N06 Lens -- Strategic Greed)
 
 | Factor | Score | Rationale |
 |--------|-------|-----------|
@@ -120,6 +120,39 @@ Note: `fhir_agent_capability` builder already exists in CEX — leverage for N08
 | CEX differentiation | 9/10 | Typed PHI guardrails + audit logs native |
 | Switching cost | 10/10 | EHR integrations are multi-year commitments |
 | Revenue model fit | 8/10 | Per-API-call SaaS, compliance attestation fees |
+
+## CEXAI Healthcare Pricing Model (Strategic Greed)
+
+| Tier | Annual price | Target buyer | Volume metric |
+|------|-------------:|--------------|---------------|
+| Health Starter | $18,000/yr ($1.5K/mo) | Single clinic / specialty practice | up to 5,000 patient records |
+| Health Growth | $96,000/yr ($8K/mo) | Multi-site practice or small EHR vendor | up to 100,000 patient records |
+| Health Enterprise | $360,000/yr ($30K/mo) | Hospital system, payer, large EHR vendor | up to 5M patient records |
+| Health Strategic | Custom ($1M+/yr) | Epic/Cerner-tier, national payers, ACO networks | Unlimited + BAA + HITRUST attestation + SLA |
+
+### Pricing Rationale (every $ has a WHY)
+- $18K floor: covers HIPAA BAA legal review ($5K) + 1 SMART on FHIR API setup ($3K) -- 40% below Redox Starter ($30K) but with full PHI guardrails included.
+- $96K mid-tier: matches Particle Health Growth ($75K-150K) and 1Up Health ($80K-120K); positioned mid-market with compliance bundle.
+- $360K enterprise: 60% below Innovaccer ($600K-1.5M minimum); hospital-tier deals via GPO contract vehicle (Vizient, Premier).
+- Custom strategic: ONC certification ($75K-200K cycle) + HITRUST CSF Common ($120K-300K) is recouped within 9-12mo at this tier.
+
+### Competitive Pricing Matrix (Healthcare)
+
+| Vendor | Starter | Growth | Enterprise | FHIR + HIPAA Coverage |
+|--------|--------|--------|-----------|----------------------|
+| Redox | $30K-60K/yr | $100K-300K/yr | $500K+/yr | FHIR R4 + HL7 v2 routing |
+| 1Up Health | $24K/yr | $80K-120K/yr | $300K+/yr | FHIR R4 + Patient Access API |
+| Particle Health | $30K/yr | $75K-150K/yr | $400K+/yr | TEFCA + FHIR + records exchange |
+| Innovaccer | (no SMB) | $300K/yr | $600K-1.5M/yr | FHIR + ML + analytics |
+| Smile Digital Health | $15K-30K/yr | $80K-200K/yr | $400K+/yr | FHIR R4 server + apps |
+| **CEXAI Healthcare** | **$18K/yr** | **$96K/yr** | **$360K-$1M+/yr** | **FHIR + HL7 v2 + HIPAA + ONC + CDS Hooks** |
+
+### Per-Patient Unit Economics
+- Growth tier: $96K / 100K patients/yr = $0.96/patient/year (industry avg $1.50-3.00)
+- CAC target: $36,000 (healthcare enterprise sales cycle 9-12mo, BAA legal review adds 2-3mo)
+- LTV target at 4% annual churn: $96K / 0.04 = $2.4M
+- LTV:CAC = 2,400,000 / 36,000 = 66.7x (sticky vertical)
+- Net Revenue Retention target: 125% (PHI volume grows + new specialties added)
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

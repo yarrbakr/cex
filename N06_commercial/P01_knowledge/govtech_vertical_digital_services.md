@@ -7,7 +7,7 @@ nucleus: N06
 domain: govtech
 title: "GovTech Vertical — Digital Services Analysis"
 version: "1.0.0"
-quality: 8.5
+quality: null
 tags: [govtech, digital_government, fedramp, accessibility, vertical]
 author: N06_contrib_stress_test
 created: "2026-04-19"
@@ -118,7 +118,7 @@ CEX role: audit_log + alert_rule kinds for continuous monitoring artifacts
 | OTA (Other Transaction) | R&D prototype, non-FAR | 3-6 months | $500K-$50M |
 | SBIR/STTR | Small business R&D grants | 6-12 months | $150K-$2M |
 
-## Moat Assessment (N06 Lens — Strategic Greed)
+## Moat Assessment (N06 Lens -- Strategic Greed)
 
 | Factor | Score | Rationale |
 |--------|-------|-----------|
@@ -127,6 +127,44 @@ CEX role: audit_log + alert_rule kinds for continuous monitoring artifacts
 | CEX differentiation | 8/10 | Typed audit trails + NIST control mapping |
 | Revenue stability | 10/10 | Multi-year government contracts |
 | Competition | 7/10 | Established players, but AI gap is real |
+
+## CEXAI GovTech Pricing Model (Strategic Greed)
+
+| Tier | Annual price | Target buyer | Volume metric |
+|------|-------------:|--------------|---------------|
+| Civic Starter | $36,000/yr ($3K/mo) | Small city / county agency, NGO, civic-tech vendor | StateRAMP Low equivalent |
+| Civic Growth | $180,000/yr ($15K/mo) | State agency, large county, federal pilot | StateRAMP/FedRAMP Moderate |
+| Civic Federal | $720,000/yr ($60K/mo) | Federal agency, ATO holder, GSA Schedule | FedRAMP Moderate authorized |
+| Civic Strategic | Custom ($1.5M+/yr) | DoD, intel community, multi-agency platform | FedRAMP High + DoD IL5/IL6 |
+
+### Pricing Rationale (every $ has a WHY)
+- $36K floor: 70% below Palantir Foundry SMB ($120K-300K) -- positioned for civic-tech vendors and state pilot phase.
+- $180K growth tier: matches Tyler Technologies state implementations ($150K-500K); below Salesforce Government Cloud floor ($200K).
+- $720K federal tier: ATO-authorized vendors typically charge $500K-$2M/yr; positioned as price-disrupter for AI-augmented compliance.
+- Custom strategic: DoD IL5/IL6 deals routinely $1M-$50M/yr (Palantir USAF $130M, Anduril $100M+); CEXAI captures 1-3% of those budgets.
+
+### Procurement-Aligned Pricing
+- GSA Schedule add-on: 7.5% IFF (Industrial Funding Fee) baked into list price.
+- FAR 52.215-21 Pricing terms: "best price" obligation across federal customers; CEXAI standardizes pricing per procurement vehicle.
+- Multi-year contract discount: 5% off Year 2, 10% off Year 3 (incentivizes long-term commitment for budget predictability).
+
+### Competitive Pricing Matrix (GovTech)
+
+| Vendor | SMB | Mid-tier | Federal | Compliance Coverage |
+|--------|-----|---------|---------|---------------------|
+| Palantir Foundry | $120K-300K/yr | $500K-2M/yr | $5M-50M/yr | FedRAMP High + DoD IL5 |
+| Salesforce Government Cloud | $200K/yr | $500K-1.5M/yr | $2M+/yr | FedRAMP High |
+| Microsoft Azure Government | (consumption) | (consumption) | $5M+/yr commit | FedRAMP High + IL6 |
+| Tyler Technologies | $50K-150K/yr | $150K-500K/yr | (no federal) | StateRAMP |
+| Booz Allen / Carahsoft | (consulting) | $500K-2M/yr | $5M+/yr | Full federal stack |
+| **CEXAI GovTech** | **$36K/yr** | **$180K-$720K/yr** | **$1.5M+/yr** | **FedRAMP + NIST 800-53 + Section 508** |
+
+### Per-User Unit Economics (federal pilot)
+- Federal tier: $720K / 200 federal users/agency = $3,600/seat/year (vs Palantir $5K-15K/seat/yr)
+- CAC target: $144,000 (federal sales cycle 12-24mo, SAM.gov + GSA registration)
+- LTV target at 2% annual churn (multi-year contracts): $720K / 0.02 = $36M
+- LTV:CAC = 36,000,000 / 144,000 = 250x (long government contracts dominate)
+- Net Revenue Retention target: 110% via task order expansion within IDIQ vehicles
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

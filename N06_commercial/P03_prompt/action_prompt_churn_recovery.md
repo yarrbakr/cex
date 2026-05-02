@@ -6,7 +6,7 @@ pillar: P03
 nucleus: n06
 title: "Action Prompt -- Churn Recovery and Win-Back Messaging"
 version: 1.0.0
-quality: 8.9
+quality: null
 tags: [churn, recovery, win-back, action-prompt, retention, commercial]
 keywords: [churn, recovery, win-back, action-prompt, retention, commercial, action prompt, churn recovery, back messaging, purpose
 
@@ -180,6 +180,43 @@ FAIL if:
   - Multiple competing offers in one message
   - Discount offered in Day 30 email (premature)
   - Exclamation marks
+```
+
+## Trigger Condition Thresholds (Strategic Greed)
+
+| Template | Trigger | Threshold | Save Value Target |
+|----------|---------|-----------|-------------------|
+| T1 Cancel intent | exit_survey_completed | First completion | $245-$1,500 saved per send (avg STARTER MRR x 5mo) |
+| T2 Soft cancel confirm | cancel_at_period_end | Within 1h of cancel | $0 (no upsell) -- preserves trust for win-back |
+| T3 Win-back D30 | days_since_churn == 30 | Single send | $0 -- awareness only |
+| T4 Win-back D60 offer | days_since_churn == 60 AND D30 opened | After D30 open + no return | $36-$298 per reactivation (50% off first month) |
+| T5 CSM save call | ARR > $500 + cancel_intent | Same-day CSM dispatch | $1,500-$36,000 per save (annual contract preservation) |
+
+## Expected Save / Win-Back Rates per Template
+
+| Template | Expected save/win-back rate | Industry benchmark | ARR preserved (at 1000 sends) |
+|----------|---------------------------:|-------------------:|------------------------------:|
+| T1 Cancel intent | 22% | 8-15% | $52,800/mo ARR preserved (220 saves x $240 avg ARR) |
+| T2 Soft cancel confirm | 5% reactivation in window | 2-5% | $11,000 (light reactivation) |
+| T3 Win-back D30 | 8% click-through, 0% reactivation | 3-5% CTR | Preparatory only |
+| T4 Win-back D60 offer | 12% reactivation (offer driven) | 5-10% | $28,800 (120 reactivations x $240 avg ARR) |
+| T5 CSM save call | 45% save rate | 30-45% | $108,000 saved per 1000 calls (high-value cohort) |
+
+**Total monthly retention impact**: at 1000 triggers per template, ~$200K/mo ARR preserved or recaptured = $2.4M annualized.
+
+## Cool-Down and Suppression Rules
+
+```yaml
+suppress_if:
+  - last_send_within: 14 days       # avoid email fatigue
+  - opted_out: true                  # respect unsubscribe
+  - bounce_count: >= 2               # invalid email
+  - reactivated: true                # don't continue win-back if customer returned
+
+escalate_if:
+  - arr_value: >= 5000               # > $5K ARR triggers exec touchpoint
+  - tenure_months: >= 24             # legacy customers get special handling
+  - is_case_study: true              # never lose a case study customer silently
 ```
 
 ## Related Artifacts

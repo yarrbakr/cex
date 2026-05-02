@@ -6,7 +6,7 @@ pillar: P11
 nucleus: n06
 title: "Subscription Tier Architecture -- Revenue Model and Upgrade Logic"
 version: 1.0.0
-quality: 9.1
+quality: null
 tags: [subscription, tier, pricing, revenue, saas, upgrade, expansion]
 keywords: [subscription, tier, pricing, revenue, saas, upgrade, expansion, subscription tier architecture, tier revenue architecture, monthly price]
 density_score: 1.0
@@ -129,6 +129,30 @@ STARTER ($49) must NOT feel "good enough" for power users:
   - N03 locked (no artifact construction)
   - 1 seat (no team use)
 ```
+
+## Per-Tier Expansion Path (Strategic Greed)
+
+| From -> To | ARR delta per upgrade | Trigger condition | Expected timeline |
+|-----------|----------------------:|-------------------|-------------------|
+| FREE -> STARTER (monthly) | +$588/yr | 10 builds in 30d OR brand_config attempted | Day 0-30 of FREE usage |
+| STARTER (monthly) -> STARTER (annual) | +$0 (cash $470 upfront) | 90 days active, MoM growth >=5% | Day 60-90 |
+| STARTER -> PRO | +$1,200/yr ($149 vs $49) | API request OR 2nd seat OR N03 access | 90-180 days post-STARTER |
+| PRO (monthly) -> PRO (annual) | +$0 (cash $1,430 upfront) | 90 days active | Day 60-90 of PRO |
+| PRO -> ENTERPRISE | +$22,212/yr (avg $24K vs $1,788) | 5 seats hit OR SSO requested OR SLA needed | 6-12 months post-PRO |
+| ENTERPRISE renewal | +$3,600/yr (avg 15% expansion) | NRR play activates (seat add or feature add) | At year 1 renewal |
+
+## Cross-Sell Plays per Tier
+
+| Tier | Cross-sell offer | Price | Conversion target | Annual revenue at 1000 customers |
+|------|------------------|------:|------------------:|---------------------------------:|
+| STARTER | Brand audit one-shot | $99 | 8% | $7,920 |
+| STARTER | Template pack (5 industries) | $49 | 12% | $5,880 |
+| PRO | Custom pricing strategy session | $299 | 5% | $14,950 |
+| PRO | Quarterly business review (CSM) | $499 | 4% | $19,960 |
+| PRO | Premium support (24/7) | $99/mo | 18% | $213,840 |
+| ENTERPRISE | Custom nucleus bootstrap | $5,000 | 25% | $1,250,000 |
+| ENTERPRISE | On-site training (2 days) | $7,499 | 15% | $1,124,850 |
+| ENTERPRISE | Dedicated CSM | $24,000/yr | 40% | $9,600,000 |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |
