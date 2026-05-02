@@ -10,10 +10,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from cex_intent_resolver import (
     VERB_TABLE,
     KIND_PATTERNS,
+    _PREFIX_MAP,
     normalize,
     resolve_intent,
     tokenize,
     _exact_match,
+    _extract_id_token,
+    _resolve_id_prefix,
     _resolve_verb,
 )
 
@@ -136,3 +139,115 @@ class TestResolveIntent:
         result = resolve_intent("criar agente de pesquisa")
         assert result["kind"] == "agent" or result["kind"] == "research_pipeline"
         assert result["confidence"] > 0
+
+
+class TestPrefixAwareClassifier:
+    """Bug C regression suite (PODCAST_OSS_V2_STRESSTEST 2026-05-02).
+
+    The substring classifier mis-routed snake_case ID tokens whose suffix
+    collided with another kind's keyword. Example: ``kc_decompose_smoke_test``
+    matched the ``smoke test`` substring and resolved to ``smoke_eval``
+    instead of ``knowledge_card``. The prefix-aware classifier inspects
+    ID-shaped tokens FIRST before falling through to substring search.
+    """
+
+    def test_kc_prefix_resolves_knowledge_card(self):
+        result = resolve_intent("create kc_decompose_smoke_test_2026_05_03")
+        assert result["kind"] == "knowledge_card"
+        assert result["pillar"] == "P01"
+        assert result["nucleus"] == "N04"
+
+    def test_kc_short_id(self):
+        result = resolve_intent("create kc_test")
+        assert result["kind"] == "knowledge_card"
+
+    def test_smoke_test_prose_still_resolves_smoke_eval(self):
+        # Pure prose without an ID token must still hit the smoke_eval
+        # substring pattern (regression baseline for Bug C fix).
+        result = resolve_intent("smoke test the eval")
+        assert result["kind"] == "smoke_eval"
+
+    def test_agent_card_compound_prefix(self):
+        result = resolve_intent("update agent_card_n03")
+        assert result["kind"] == "agent_card"
+        assert result["pillar"] == "P08"
+
+    def test_system_prompt_prefix(self):
+        result = resolve_intent("write system_prompt_n05_operations")
+        assert result["kind"] == "system_prompt"
+        assert result["pillar"] == "P03"
+
+    def test_nucleus_def_prefix(self):
+        result = resolve_intent("create nucleus_def_n08_healthcare")
+        assert result["kind"] == "nucleus_def"
+
+    def test_dispatch_rule_prefix(self):
+        result = resolve_intent("create dispatch_rule_grid")
+        assert result["kind"] == "dispatch_rule"
+        assert result["pillar"] == "P12"
+
+    def test_component_map_prefix(self):
+        result = resolve_intent("write component_map_n07")
+        assert result["kind"] == "component_map"
+
+    def test_pillar_code_peeled(self):
+        # p01_kc_foo: pillar code is peeled, kc maps to knowledge_card.
+        result = resolve_intent("update p01_kc_orchestration")
+        assert result["kind"] == "knowledge_card"
+
+    def test_p03_sp_pillar_prefix(self):
+        result = resolve_intent("update p03_sp_n03_creation_nucleus")
+        assert result["kind"] == "system_prompt"
+        assert result["pillar"] == "P03"
+
+    def test_bld_prefix_resolves_target_kind(self):
+        # Builder ISO IDs follow `bld_<iso>_<kind>` -- the trailing kind
+        # is the semantic target.
+        result = resolve_intent("update bld_architecture_agent")
+        assert result["kind"] == "agent"
+
+    def test_bld_prefix_with_compound_kind(self):
+        # The remainder after `bld_<iso>` may itself have a prefix.
+        result = resolve_intent("create bld_model_agent_card")
+        # bld_ peels iso -> remainder = agent_card -> agent_card kind
+        assert result["kind"] == "agent_card"
+
+    def test_kind_library_prefix(self):
+        # `kind_*.md` (kind library KCs) routes to knowledge_card.
+        result = resolve_intent("create kind_chunk_strategy")
+        assert result["kind"] == "knowledge_card"
+
+    def test_skill_prefix(self):
+        result = resolve_intent("update skill_guided_decisions")
+        assert result["kind"] == "skill"
+        assert result["pillar"] == "P04"
+
+    def test_extract_id_token_picks_id_over_prose(self):
+        # Mixed input: prose verb + ID token. ID token wins.
+        token = _extract_id_token("create kc_my_artifact please")
+        assert token == "kc_my_artifact"
+
+    def test_extract_id_token_returns_none_for_prose(self):
+        assert _extract_id_token("create an agent") is None
+        assert _extract_id_token("smoke test the eval") is None
+
+    def test_resolve_id_prefix_unknown_returns_none(self):
+        # A snake_case token that doesn't match any prefix map entry.
+        assert _resolve_id_prefix("zzz_unknown_thing") is None
+
+    def test_prefix_map_has_required_entries(self):
+        # Audit hard-requires these prefixes.
+        for prefix in (
+            "kc",
+            "kind",
+            "agent",
+            "agent_card",
+            "system_prompt",
+            "dispatch_rule",
+            "nucleus_def",
+            "component_map",
+            "skill",
+        ):
+            assert prefix in _PREFIX_MAP, (
+                "Prefix '%s' missing from _PREFIX_MAP" % prefix
+            )

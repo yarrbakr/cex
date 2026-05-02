@@ -326,6 +326,143 @@ KIND_PATTERNS = {
 
 
 # ---------------------------------------------------------------------------
+# Prefix-aware ID classifier (Bug C fix, 2026-05-02)
+# ---------------------------------------------------------------------------
+#
+# CEX artifact IDs follow conventional prefixes. Substring matching can
+# misclassify IDs whose suffix collides with another kind's keyword (e.g.
+# `kc_decompose_smoke_test` was mapped to smoke_eval because "smoke_test"
+# is a substring). The prefix map is consulted FIRST and only when an ID
+# token is detected; pure prose still falls through to substring matching.
+#
+# PREFIX_MAP maps the FIRST 1-2 underscore-separated segments of an ID
+# token to a canonical kind. Tuple value = (kind, pillar, nucleus).
+#
+# `bld_*` is a special case: the registry has no "builder" kind, so the
+# prefix map peels `bld_<iso>_<rest>` and re-resolves the remaining tokens
+# (e.g. `bld_architecture_agent` -> kind=agent). See _resolve_id_prefix.
+
+_PREFIX_MAP: dict[str, tuple[str, str, str]] = {
+    # Direct kind prefixes (single segment)
+    "kc": ("knowledge_card", "P01", "N04"),
+    "kind": ("knowledge_card", "P01", "N04"),  # kind library KCs (kind_*.md)
+    "agent": ("agent", "P02", "N03"),
+    # Multi-segment prefixes (checked before single)
+    "agent_card": ("agent_card", "P08", "N03"),
+    "system_prompt": ("system_prompt", "P03", "N03"),
+    "dispatch_rule": ("dispatch_rule", "P12", "N03"),
+    "nucleus_def": ("nucleus_def", "P02", "N03"),
+    "component_map": ("component_map", "P08", "N03"),
+    "skill": ("skill", "P04", "N03"),
+    # Short artifact-ID codes (p0X_<code>_<name> convention)
+    "sp": ("system_prompt", "P03", "N03"),
+    "ag": ("agent", "P02", "N03"),
+    "ac": ("agent_card", "P08", "N03"),
+    "cm": ("component_map", "P08", "N03"),
+    "nd": ("nucleus_def", "P02", "N03"),
+    "dr": ("dispatch_rule", "P12", "N03"),
+    "mc": ("model_card", "P02", "N03"),
+    "wf": ("workflow", "P12", "N03"),
+    "ct": ("crew_template", "P12", "N03"),
+    "ra": ("role_assignment", "P02", "N03"),
+    "se": ("smoke_eval", "P07", "N05"),
+    "ue": ("unit_eval", "P07", "N05"),
+    "ee": ("e2e_eval", "P07", "N05"),
+    "gt": ("golden_test", "P07", "N05"),
+    "bm": ("benchmark", "P07", "N05"),
+    "pt": ("prompt_template", "P03", "N03"),
+    "rs": ("rag_source", "P01", "N04"),
+    "pc": ("prompt_compiler", "P03", "N03"),
+}
+
+# Pillar codes (p01..p12) -- used to peel the leading pillar segment from
+# IDs like p01_kc_foo and re-resolve from the remainder.
+_PILLAR_CODES: frozenset[str] = frozenset(
+    "p%02d" % i for i in range(1, 13)
+)
+
+
+def _extract_id_token(text: str) -> str | None:
+    """Return the first token that looks like a snake_case ID, else None.
+
+    An ID token contains at least one underscore AND only alphanumerics and
+    underscores. Prose words like "create" or "agent" without underscores
+    are rejected so they fall through to substring matching.
+    """
+    norm = text.strip().lower()
+    # Strip surrounding punctuation but keep underscores and dots in IDs
+    for raw in re.split(r"[\s,;:]+", norm):
+        # IDs are alphanumeric + underscore, must contain at least one _
+        if "_" in raw and re.fullmatch(r"[a-z0-9_]+", raw):
+            # Reject empty / leading-underscore noise
+            if raw and not raw.startswith("_") and not raw.endswith("_"):
+                return raw
+    return None
+
+
+def _resolve_id_prefix(id_token: str) -> tuple[str, str, str, float] | None:
+    """Resolve a snake_case ID via prefix map.
+
+    Returns (kind, pillar, nucleus, confidence) or None.
+
+    Strategy:
+      1. Peel a leading p01..p12 pillar code if present (p01_kc_foo -> kc_foo).
+      2. Try the FIRST TWO segments as a compound prefix (e.g. "agent_card").
+      3. Try the FIRST segment as a single prefix (e.g. "kc").
+      4. Special-case "bld_*": peel bld + ISO segment, recurse on remainder
+         to find the target kind (e.g. bld_architecture_agent -> agent).
+    """
+    if not id_token or "_" not in id_token:
+        return None
+
+    parts = id_token.split("_")
+
+    # Peel leading pillar code: p01_kc_foo -> kc_foo
+    if parts and parts[0] in _PILLAR_CODES and len(parts) >= 2:
+        parts = parts[1:]
+
+    if not parts:
+        return None
+
+    # Try compound (first two segments) prefix first -- more specific wins
+    if len(parts) >= 2:
+        compound = parts[0] + "_" + parts[1]
+        if compound in _PREFIX_MAP:
+            kind, pillar, nucleus = _PREFIX_MAP[compound]
+            return kind, pillar, nucleus, 0.92
+
+    # Try single-segment prefix
+    head = parts[0]
+    if head in _PREFIX_MAP:
+        kind, pillar, nucleus = _PREFIX_MAP[head]
+        return kind, pillar, nucleus, 0.90
+
+    # Special case: bld_<iso>_<target_kind...> -- peel and recurse.
+    # Builder ISOs follow `bld_{iso}_{kind}` (e.g. bld_architecture_agent).
+    # The semantic target is the trailing kind; the artifact lives under
+    # the agent-builder folder, so we resolve to that kind.
+    if head == "bld" and len(parts) >= 3:
+        remainder = "_".join(parts[2:])
+        # Recurse on remainder as if it were a fresh ID token
+        nested = _resolve_id_prefix(remainder)
+        if nested:
+            kind, pillar, nucleus, _ = nested
+            return kind, pillar, nucleus, 0.88
+        # Fall back: try the remainder as a literal kind name
+        kinds_meta = _load_kinds_meta()
+        if remainder in kinds_meta:
+            entry = kinds_meta[remainder]
+            return (
+                remainder,
+                entry.get("pillar", "P01"),
+                _infer_nucleus(entry),
+                0.88,
+            )
+
+    return None
+
+
+# ---------------------------------------------------------------------------
 # Kinds meta loader
 # ---------------------------------------------------------------------------
 
@@ -367,7 +504,22 @@ def _exact_match(text):
     """Try direct pattern match against KIND_PATTERNS.
 
     Returns (kind, pillar, nucleus, confidence) or None.
+
+    Resolution order:
+      0. Prefix-aware ID classification (Bug C fix). If the input contains
+         a snake_case ID token (e.g. `kc_foo`, `p03_sp_bar`), try the
+         prefix map FIRST so suffix collisions don't misroute. Pure prose
+         (no underscores) skips this step.
+      1. Multi-word KIND_PATTERNS substring match (existing behaviour).
+      2. Token-set match against kinds_meta keys (existing fallback).
     """
+    # Phase 0: prefix-aware ID classification
+    id_token = _extract_id_token(text)
+    if id_token:
+        prefix_hit = _resolve_id_prefix(id_token)
+        if prefix_hit:
+            return prefix_hit
+
     norm = normalize(text)
 
     # Try multi-word patterns first (longer = more specific)
