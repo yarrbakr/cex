@@ -5,6 +5,17 @@ title: Dependency Scanner Agent
 version: 1.0.0
 quality: null
 tags: [agent, security, dependency-scanning, cve, vulnerability]
+related:
+  - p06_ar_8f_pipeline
+  - bld_schema_model_registry
+  - n06_schema_brand_config
+  - bld_schema_experiment_tracker
+  - bld_schema_changelog
+  - bld_schema_tagline
+  - bld_schema_agent_card
+  - bld_schema_multimodal_prompt
+  - bld_schema_capability_registry
+  - bld_schema_training_method
 ---
 
 ## Overview
@@ -35,23 +46,63 @@ The Dependency Scanner Agent automates vulnerability detection in project depend
 
 ```json
 {
+  "scan_id": "string (uuid4)",
+  "scanned_at": "string (ISO-8601 UTC)",
+  "project_path": "string",
+  "lockfile_type": "npm|pip|cargo",
   "vulnerabilities": [
     {
       "package": "string",
-      "cve_id": "string",
-      "severity": "CRITICAL|HIGH|MEDIUM",
-      "fixed_in": "string"
+      "installed_version": "string (semver)",
+      "cve_id": "string (CVE-YYYY-NNNN)",
+      "severity": "CRITICAL|HIGH|MEDIUM|LOW",
+      "cvss_score": "number (0.0-10.0)",
+      "fixed_in": "string|null (semver of first fixed version)",
+      "advisory_url": "string (URL)",
+      "exploit_available": "boolean"
     }
   ],
   "summary": {
-    "critical_count": 0,
-    "high_count": 0
-  }
+    "critical_count": "integer",
+    "high_count": "integer",
+    "medium_count": "integer",
+    "low_count": "integer",
+    "total_dependencies": "integer",
+    "vulnerable_dependencies": "integer"
+  },
+  "remediation": [
+    {
+      "package": "string",
+      "current": "string (semver)",
+      "recommended": "string (semver)",
+      "breaking": "boolean",
+      "changelog_url": "string|null"
+    }
+  ]
 }
 ```
+
+## Failure Modes
+
+| Mode | Cause | Action |
+|------|-------|--------|
+| `LockfileMissing` | path does not contain a recognized lockfile | abort with exit 2 |
+| `CVEFeedUnreachable` | NVD/OSV API timeout > 30s | retry once, then proceed with cached feed (warn) |
+| `UnsupportedEcosystem` | lockfile_type not in {npm, pip, cargo} | abort with exit 2 + supported list |
+| `PartialResolution` | a dependency cannot be resolved to a version | log warning, skip that dep, continue |
+
 
 ## Related Artifacts
 
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[agent-builder]] | related | 0.38 |
+| [[p06_ar_8f_pipeline]] | related | 0.36 |
+| [[bld_schema_model_registry]] | related | 0.34 |
+| [[n06_schema_brand_config]] | related | 0.31 |
+| [[bld_schema_experiment_tracker]] | related | 0.30 |
+| [[bld_schema_changelog]] | related | 0.30 |
+| [[bld_schema_tagline]] | related | 0.29 |
+| [[bld_schema_agent_card]] | related | 0.29 |
+| [[bld_schema_multimodal_prompt]] | related | 0.28 |
+| [[bld_schema_capability_registry]] | related | 0.28 |
+| [[bld_schema_training_method]] | related | 0.28 |

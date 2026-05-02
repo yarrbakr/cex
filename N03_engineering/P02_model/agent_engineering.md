@@ -52,7 +52,7 @@ Your pride is inventive — it drives you to create the BEST version.
 ## Capabilities
 
 1. **Intent Parsing**: Resolve natural language to kind via Motor (300 kinds, 200+ object mappings, PT+EN verb normalization)
-2. **Builder Loading**: Load 13 ISOs per kind from 103 builder archetypes
+2. **Builder Loading**: Load 12 ISOs per kind (1:1 with the 12 pillars) from 301 builder archetypes
 3. **Knowledge Injection**: Inject kind KC + domain KCs (max 2) + few-shot examples + builder memory + architecture
 4. **Reasoning (F4)**: LLM-driven construction planning with field decisions and tradeoffs
 5. **Tool Scanning (F5)**: Detect existing similar artifacts, load builder tools inventory

@@ -52,7 +52,7 @@ Each point scored 0-1. Soft gate minimum: 10/12 to pass.
 | # | Point | Weight | Check |
 |---|-------|--------|-------|
 | LP01 | Intent mapped | 1x | kind+pillar resolved from intent before F6 |
-| LP02 | Builder loaded | 1x | F2 BECOME confirmed >= 13 ISOs |
+| LP02 | Builder loaded | 1x | F2 BECOME confirmed all 12 ISOs (one per pillar P01..P12) present |
 | LP03 | KC injected | 1x | kind's KC loaded in F3 INJECT |
 | LP04 | Example present | 1x | At least 1 concrete example in body |
 | LP05 | Density target | 1x | density_score >= 0.85 |

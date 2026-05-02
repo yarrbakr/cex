@@ -59,7 +59,7 @@ Model: opus + xthinking. Time: 10-30 min.
 
 The following patterns form the engineering backbone of CEX artifact construction:
 
-- **Builder-ISO pattern**: 13 ISOs per kind ensure complete artifact specification without scope drift
+- **Builder-ISO pattern**: 12 ISOs per kind (1:1 with the 12 pillars) ensure complete artifact specification without scope drift -- pillar identity IS the ISO identity
 - **Signal-based coordination**: filesystem signals enable async nucleus communication without shared memory
 - **Frontmatter-first design**: YAML frontmatter serves as machine-readable API for every artifact
 - **Quality gate pipeline**: hard gates block, soft dimensions score, semantic layer validates depth

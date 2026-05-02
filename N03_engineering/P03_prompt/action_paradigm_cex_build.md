@@ -59,7 +59,7 @@ Before any build action, these must hold. Violation = reject at F1.
 | Step | Input | Output |
 |------|-------|--------|
 | F1 CONSTRAIN | raw intent | {kind, pillar, schema, constraints} |
-| F2 BECOME | kind | builder_identity, 13 ISOs loaded |
+| F2 BECOME | kind | builder_identity, 12 ISOs loaded (one per pillar P01..P12) |
 | F2b SPEAK | nucleus | vocabulary KC loaded, drift guard active |
 
 **Decision:** if confidence < 60% → GDP pause. Otherwise proceed.

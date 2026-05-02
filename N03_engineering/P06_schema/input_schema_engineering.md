@@ -41,20 +41,29 @@ The builder accepts natural language intent. The Motor resolves it to kind(s).
 
 ## Validation Rules
 
-1. intent OR kind must be provided (at least one)
-2. If kind provided, must exist in kinds_meta.json
-3. context trimmed to 5000 chars if longer
-4. output_dir must be writable
-5. model override only affects F4 REASON and F6 PRODUCE
+| # | Rule | Pass condition | Failure mode |
+|---|------|----------------|--------------|
+| V1 | intent OR kind required | `intent is not None OR kind is not None` | reject at F1 with `MissingInputError` |
+| V2 | kind must be canonical | `kind in kinds_meta.json` | reject with `UnknownKindError` + suggest top-3 via TF-IDF |
+| V3 | context length cap | `len(context) <= 5000` | truncate to 5000 chars + log warning |
+| V4 | output_dir writable | `os.access(output_dir, os.W_OK)` | reject with `PathNotWritableError` |
+| V5 | pillar matches kind | `pillar == kinds_meta[kind]["pillar"]` if both provided | reject with `PillarMismatchError` |
+| V6 | model tier valid | `model in {"haiku", "sonnet", "opus"}` | reject with `UnknownModelError` |
+| V7 | model affects F4+F6 only | model override is consumed at F4 REASON and F6 PRODUCE; F1-F3 always run on the orchestrator's tier | (informational) |
+
+> **Inventive Pride rule:** validation failures must surface the exact field, exact value,
+> and the rule ID (V1..V7). Vague errors like "invalid input" cost minutes of debugging
+> and accumulate as technical debt across thousands of build runs.
 
 ## Examples
 
-| Intent | Resolved Kind | Model |
-|--------|--------------|-------|
-| create an agent for research | agent | sonnet |
-| build workflow for deploy pipeline | workflow | opus |
-| scaffold KC about embeddings | knowledge_card | sonnet |
-| register new kind called metric | (kind_register tool) | N/A |
+| Intent | Resolved Kind | Pillar | Model | Notes |
+|--------|--------------|--------|-------|-------|
+| "create an agent for research" | agent | P02 | sonnet | matches V2; pillar auto-derived |
+| "build workflow for deploy pipeline" | workflow | P12 | opus | opus chosen for multi-step reasoning |
+| "scaffold KC about embeddings" | knowledge_card | P01 | sonnet | template-first match likely high |
+| "register new kind called metric" | (kind_register tool) | -- | N/A | bypasses 8F; uses kind_register CLI |
+| "create agent" with `pillar: P05` | -- | -- | -- | rejects at V5: `PillarMismatchError` (agent is P02) |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

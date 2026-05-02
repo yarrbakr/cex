@@ -57,10 +57,11 @@ related:
    └────────────────────────────────────────────────┘
 ```
 
-**300 artifact kinds** · **107 builder archetypes** · **8 nuclei** · **12 pillars**
+**301 artifact kinds** · **301 builder archetypes** · **8 nuclei** · **12 pillars**
 
-Each builder loads 13 ISOs (manifest, instruction, system prompt, schema, examples, quality gates, etc.)
-and produces validated artifacts through the 8F pipeline with 18-gate quality enforcement.
+Each builder loads 12 ISOs (one per pillar: knowledge, model, prompt, tools, output, schema,
+eval, architecture, config, memory, feedback, orchestration) and produces validated artifacts
+through the 8F pipeline with 18-gate quality enforcement.
 
 ---
 
@@ -90,7 +91,7 @@ claude                          # opens Claude Code
 
 ```
 cex/
-├── archetypes/builders/    # 107 builder archetypes (13 ISOs each)
+├── archetypes/builders/    # 301 builder archetypes (12 ISOs each, 1:1 with pillars)
 ├── P01-P12_*/              # 12 pillars — artifact storage by domain
 ├── N00_genesis/            # Template nucleus (fractal mold)
 ├── N01-N07_*/              # 7 nuclei — each mirrors 12 pillars
@@ -104,8 +105,8 @@ cex/
 
 | Layer | Count | Purpose |
 |-------|-------|---------|
-| Kinds | 114 | Typed artifact categories |
-| Builders | 107 | Specialized artifact factories |
+| Kinds | 301 | Typed artifact categories |
+| Builders | 301 | Specialized artifact factories |
 | Pillars | 12 | Domain-organized storage |
 | Nuclei | 8 | Autonomous agent clusters |
 | Tools | 25 | Pipeline, quality, indexing |

@@ -10,7 +10,7 @@ updated: "2026-04-19"
 author: n03_engineering
 quality: 8.7
 tags: [kind, type_def, taxonomy, meta, P06, architecture, schema]
-tldr: "Meta-definition of 'kind': the atomic artifact type in CEX. 300 kinds, 12 pillars, 1 builder per kind, 13 ISOs per builder."
+tldr: "Meta-definition of 'kind': the atomic artifact type in CEX. 301 kinds, 12 pillars, 1 builder per kind, 12 ISOs per builder (1:1 with pillars)."
 keywords: [knowledge_card, chunk_strategy, embedding_config, rag_source, agent, model_provider, prompt_template, system_prompt, cli_tool, browser_tool]
 density_score: 0.92
 related:
@@ -23,7 +23,7 @@ related:
 
 ## Definition
 
-A **kind** is the atomic unit of CEX's typed knowledge system. Every artifact produced by any nucleus has exactly one kind. The kind determines the artifact's schema (required frontmatter fields, body structure), its pillar assignment (P01-P12), its builder (13 ISOs that teach an LLM how to produce it), and its quality gates (HARD pass/fail checks + SOFT scoring dimensions).
+A **kind** is the atomic unit of CEX's typed knowledge system. Every artifact produced by any nucleus has exactly one kind. The kind determines the artifact's schema (required frontmatter fields, body structure), its pillar assignment (P01-P12), its builder (12 ISOs mapped 1:1 to the 12 pillars that teach an LLM how to produce it), and its quality gates (HARD pass/fail checks + SOFT scoring dimensions).
 
 A kind is to CEX what a class is to object-oriented programming: it defines structure, behavior, and constraints. An artifact is an instance of a kind. A builder is the factory that produces instances.
 
@@ -65,31 +65,32 @@ Every kind belongs to exactly one pillar. Pillars group kinds by domain:
 
 ## Kind-Builder Relationship
 
-Every kind has exactly one builder. A builder is a directory of 13 ISOs (Isolated Specification Objects) at `archetypes/builders/{kind}-builder/`:
+Every kind has exactly one builder. A builder is a directory of 12 ISOs (Isolated Specification Objects) at `archetypes/builders/{kind}-builder/`. The 12 ISOs map 1:1 to the 12 pillars -- the pillar IS the ISO identity:
 
-| ISO | File Pattern | 8F Function | Purpose |
-|-----|-------------|-------------|---------|
-| Manifest | bld_manifest_{kind}.md | BECOME | Builder identity, capabilities, routing |
-| Schema | bld_schema_{kind}.md | CONSTRAIN | Formal schema (source of truth) |
-| System Prompt | bld_system_prompt_{kind}.md | BECOME | Agent persona and rules |
-| Instruction | bld_instruction_{kind}.md | REASON | Step-by-step production process |
-| Output Template | bld_output_template_{kind}.md | PRODUCE | Fill-in template with {{vars}} |
-| Examples | bld_examples_{kind}.md | GOVERN | Golden + anti-example for few-shot |
-| Memory | bld_memory_{kind}.md | INJECT | Learned patterns and anti-patterns |
-| Tools | bld_tools_{kind}.md | CALL | Available tools and data sources |
-| Quality Gate | bld_quality_gate_{kind}.md | GOVERN | HARD gates + SOFT scoring |
-| Knowledge Card | bld_knowledge_card_{kind}.md | INJECT | Domain knowledge and references |
-| Architecture | bld_architecture_{kind}.md | GOVERN | Component map and boundaries |
-| Collaboration | bld_collaboration_{kind}.md | COLLABORATE | Crew roles and handoff protocol |
-| Config | bld_config_{kind}.md | CONSTRAIN | Naming, paths, size limits |
+| ISO File Pattern              | Pillar | LLM Function | Purpose                                    |
+|-------------------------------|--------|--------------|--------------------------------------------|
+| `bld_knowledge_{kind}.md`     | P01    | INJECT       | Domain knowledge + references              |
+| `bld_model_{kind}.md`         | P02    | BECOME       | Builder agent identity (persona + rules)   |
+| `bld_prompt_{kind}.md`        | P03    | BECOME       | Builder system prompt                      |
+| `bld_tools_{kind}.md`         | P04    | CALL         | Available tools and data sources           |
+| `bld_output_{kind}.md`        | P05    | PRODUCE      | Output template with `{{vars}}`            |
+| `bld_schema_{kind}.md`        | P06    | CONSTRAIN    | Formal schema (source of truth)            |
+| `bld_eval_{kind}.md`          | P07    | GOVERN       | Golden + anti-examples + scoring rubric    |
+| `bld_architecture_{kind}.md`  | P08    | CONSTRAIN    | Component map + boundary contract          |
+| `bld_config_{kind}.md`        | P09    | CONSTRAIN    | Naming, paths, size limits                 |
+| `bld_memory_{kind}.md`        | P10    | INJECT       | Learned patterns + anti-patterns           |
+| `bld_feedback_{kind}.md`      | P11    | GOVERN       | HARD gates + SOFT scoring dimensions       |
+| `bld_orchestration_{kind}.md` | P12    | COLLABORATE  | Crew roles + handoff protocol              |
 
 The builder-kind relationship is 1:1. No builder produces multiple kinds. No kind is produced by multiple builders.
+
+> Historical note: pre-2026-04-18 builders shipped 13 ISO filenames (split `bld_quality_gate` from `bld_examples`, separate `bld_knowledge_card` from a `bld_kc`, etc.). The current canonical contract is the 12-ISO list above. Any audit report still referencing "13 ISOs" predates the consolidation.
 
 ## Kind Lifecycle
 
 ```
 1. DEFINE    kinds_meta.json entry (pillar, boundary, naming, max_bytes)
-2. BUILD     13 ISOs at archetypes/builders/{kind}-builder/
+2. BUILD     12 ISOs at archetypes/builders/{kind}-builder/ (1:1 with pillars)
 3. REGISTER  .claude/agents/{kind}-builder.md (sub-agent for dispatch)
 4. DOCUMENT  N00_genesis/P01_knowledge/library/kind/kc_{kind}.md
 5. PRODUCE   Nucleus uses builder to create artifact instances
@@ -115,7 +116,7 @@ The builder-kind relationship is 1:1. No builder produces multiple kinds. No kin
 | Concept | What It Is | Relationship to Kind |
 |---------|-----------|---------------------|
 | Pillar | Domain grouping (P01-P12) | A kind belongs to one pillar |
-| Builder | 13-ISO factory for a kind | A kind has one builder |
+| Builder | 12-ISO factory for a kind (1:1 with pillars) | A kind has one builder |
 | Artifact | Instance of a kind | An artifact IS-A kind |
 | Schema | Formal field specification | A kind's schema defines its structure |
 | Sub-agent | LLM agent configured with builder ISOs | A sub-agent produces instances of one kind |
@@ -138,7 +139,7 @@ The builder-kind relationship is 1:1. No builder produces multiple kinds. No kin
 |--------|-------|
 | Total kinds | 293 |
 | Total builders | 295 (includes meta-builders) |
-| Total ISOs | 3,835 (301 builders x 13 ISOs) |
+| Total ISOs | 3,612 (301 builders x 12 ISOs) |
 | Core kinds | ~85 (core: true in kinds_meta.json) |
 | Domain-specific kinds | ~208 |
 | Deprecated kinds | 0 (no deprecations yet) |

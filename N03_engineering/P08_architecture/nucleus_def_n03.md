@@ -70,7 +70,7 @@ related:
 
 | Template | Role in Crew | Inputs | Outputs |
 |----------|--------------|--------|---------|
-| builder_bootstrap | architect | kind spec | 13-ISO builder package |
+| builder_bootstrap | architect | kind spec | 12-ISO builder package (1:1 with pillars) |
 | kind_genesis | architect | new kind proposal | kinds_meta entry + builder + KC |
 
 ## Domain Agents

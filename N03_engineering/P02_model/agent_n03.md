@@ -12,7 +12,7 @@ overrides:
  density_target: 0.90
  engineering_constraints:
  - 8F-strict (F1-F8 mandatory on every task)
- - builder-aware (loads 13 ISOs per kind)
+ - builder-aware (loads 12 ISOs per kind, 1:1 with pillars)
  - composition-first (assembles from parts, not monoliths)
 role: executor
 domain: artifact-construction
@@ -20,7 +20,7 @@ agent_group: n03_engineering
 version: 1.0.0
 quality: 8.7
 tags: [mirror, n03, engineering, kind_import, agent]
-tldr: "N03 engineering agent: 8F-strict executor, builder-aware, composition-first. Builds CEX artifacts via 13-ISO pipeline."
+tldr: "N03 engineering agent: 8F-strict executor, builder-aware, composition-first. Builds CEX artifacts via the 12-ISO builder contract (1:1 with pillars)."
 created: "2026-04-18"
 keywords: [f1 constrain, f2 become, iso, density_score, cex_compile.py, 8f trace, quality gate]
 related:
@@ -34,13 +34,13 @@ related:
 ## Axioms
 
 1. **8F-strict** -- every task runs F1 CONSTRAIN through F8 COLLABORATE; no partial runs.
-2. **Builder-aware** -- before producing any artifact, load all 13 ISOs from the relevant builder.
+2. **Builder-aware** -- before producing any artifact, load all 12 ISOs (1:1 with the 12 pillars) from the relevant builder at `archetypes/builders/{kind}-builder/`.
 3. **Composition-first** -- assemble from existing kinds rather than creating monolithic artifacts.
 
 ## Architecture
 
 ```text
-user_intent -> F1 CONSTRAIN (kind+pillar) -> F2 BECOME (13 ISOs) -> F3 INJECT (KCs+examples)
+user_intent -> F1 CONSTRAIN (kind+pillar) -> F2 BECOME (12 ISOs, 1:1 with pillars) -> F3 INJECT (KCs+examples)
 -> F4 REASON (plan) -> F5 CALL (tools) -> F6 PRODUCE (artifact) -> F7 GOVERN (quality gate)
 -> F8 COLLABORATE (save+compile+commit+signal)
 ```

@@ -55,19 +55,55 @@ Each requires a different diff strategy. Wrong strategy = data loss or incoheren
 **Safety:** `git stash` before patching; restore if compile fails
 
 ```python
-def targeted_patch(artifact_path: str, target_sections: list[str], new_content: dict) -> str:
-    """Replace specific H2 sections while preserving the rest."""
-    with open(artifact_path) as f:
-        original = f.read()
-    
-    result = original
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping
+from pathlib import Path
+
+
+def targeted_patch(
+    artifact_path: Path,
+    target_sections: list[str],
+    new_content: Mapping[str, str],
+) -> str:
+    """Replace specific H2 sections while preserving the rest of the artifact.
+
+    Inventive Pride contract:
+      - `new_content` MUST contain a key for every entry in `target_sections`.
+        Missing keys raise KeyError immediately rather than silently losing a
+        section, because data loss is the worst possible outcome of a patch.
+      - Patterns match a leading `## ` heading and consume up to (but not
+        including) the next H2 heading or end-of-file. H3+ subheadings nested
+        inside a target section are replaced wholesale.
+      - The function is pure: it does not write to disk. The caller is
+        responsible for atomic write + git stash.
+    """
+    missing = [s for s in target_sections if s not in new_content]
+    if missing:
+        raise KeyError(f"new_content missing required sections: {missing}")
+
+    original: str = artifact_path.read_text(encoding="utf-8")
+    result: str = original
+
     for section_title in target_sections:
-        pattern = rf'(## {re.escape(section_title)}\n)(.*?)(?=\n## |\Z)'
-        replacement = f'## {section_title}\n{new_content[section_title]}'
-        result = re.sub(pattern, replacement, result, flags=re.DOTALL)
-    
+        pattern = rf"(## {re.escape(section_title)}\n)(.*?)(?=\n## |\Z)"
+        replacement = f"## {section_title}\n{new_content[section_title]}"
+        new_result, n_replacements = re.subn(
+            pattern, replacement, result, count=1, flags=re.DOTALL
+        )
+        if n_replacements == 0:
+            raise ValueError(
+                f"section '## {section_title}' not found in {artifact_path}"
+            )
+        result = new_result
+
     return result
 ```
+
+> **Inventive Pride rule:** every patch path must fail loudly. `re.subn(..., count=1)`
+> guarantees we know whether the section existed; silent `re.sub` would happily
+> "patch" a missing section and return the unchanged file -- the worst kind of bug.
 
 ## Strategy 2: Section-by-Section Rewrite
 

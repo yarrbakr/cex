@@ -42,8 +42,10 @@ Quality floor is absolute. If F7 returns < 8.0 after 2 retries, the artifact is 
 It is logged as failed with the quality score and issues.
 
 ## G05: Never Modify Builder ISOs Automatically
-The 13 ISOs per builder are hand-crafted. No automated process may modify them.
-Feedback on builders goes through cex_feedback.py for human review.
+The 12 ISOs per builder (1:1 with the 12 pillars) are hand-crafted. No automated process
+may modify them in place. Feedback on builders goes through `cex_feedback.py`, which
+queues changes for human review and writes diffs to `.cex/runtime/feedback/` rather than
+overwriting the source ISOs.
 
 ## G06: Never Build Without Schema Check
 Before F6 PRODUCE, F1 MUST have loaded the schema constraints.

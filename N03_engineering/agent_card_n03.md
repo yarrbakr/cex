@@ -77,7 +77,7 @@ N03 can build ALL 300 kinds in the CEX registry via 123 builder archetypes (in `
 | P11 Lifecycle | 6 | bugloop, guardrail, lifecycle_rule, optimizer, quality_gate, reward_signal |
 | P12 Orchestration | 9 | checkpoint, dag, dispatch_rule, handoff, schedule, signal, spawn_config, workflow, workflow_primitive |
 
-**300 kinds. 12 pillars. 123 builder archetypes. Each builder has 13 ISOs.**
+**301 kinds. 12 pillars. 301 builder archetypes. Each builder has 12 ISOs (1:1 with the 12 pillars).**
 
 ## Tools Available
 
@@ -91,7 +91,7 @@ N03 can build ALL 300 kinds in the CEX registry via 123 builder archetypes (in `
 | Forge | cex_forge.py | Universal prompt generator from LP schemas |
 | Pipeline | cex_pipeline.py | 5-stage build (CAPTURE>DECOMPOSE>HYDRATE>COMPILE>ENVELOPE) |
 | Compile | cex_compile.py | .md to .yaml/.json compilation (mandatory F8) |
-| Skill Loader | cex_skill_loader.py | Load 13 ISOs per kind + shared skills |
+| Skill Loader | cex_skill_loader.py | Load 12 ISOs per kind + shared skills |
 | Prompt Layers | cex_prompt_layers.py | Load 15+ pillar artifacts into prompts |
 | Schema Hydrate | cex_schema_hydrate.py | Hydrate ISOs with universal patterns |
 
@@ -155,7 +155,7 @@ Config: `.mcp-n03.json`
 3. **Pattern Mastery**: 6 architecture patterns (construction triad, crew dispatch, consultant model, 3-phase build) codify how to build anything.
 4. **Rich Knowledge Base**: 6 knowledge artifacts including construction laws, tooling master KC, and meta-builder recipes.
 5. **Full Pipeline Tooling**: 30 tools from intent parsing to compilation to signaling -- complete build lifecycle.
-6. **119 Builder Archetypes**: Each with 13 ISOs (manifest, instruction, system_prompt, few_shot, knowledge_card, input_schema, quality_gate, scoring_rubric, response_format, pattern, constraint, guardrail, mental_model).
+6. **301 Builder Archetypes**: Each with 12 ISOs mapped 1:1 to the 12 pillars (`bld_knowledge`/P01, `bld_model`/P02, `bld_prompt`/P03, `bld_tools`/P04, `bld_output`/P05, `bld_schema`/P06, `bld_eval`/P07, `bld_architecture`/P08, `bld_config`/P09, `bld_memory`/P10, `bld_feedback`/P11, `bld_orchestration`/P12). Pillar identity is the ISO identity -- no separate "manifest" or "instruction" file beyond what a pillar already names.
 7. **121 Sub-Agents**: Every kind has a dedicated builder agent definition in `.claude/agents/`.
 8. **Multi-Workflow**: 3 specialized workflows (code review, spec-to-code, general engineering) + DAG orchestration via cex_crew_runner.py.
 9. **Self-Healing**: cex_auto.py + cex_evolve.py enable autonomous improvement cycles without human intervention.

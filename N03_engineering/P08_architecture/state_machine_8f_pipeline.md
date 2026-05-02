@@ -37,7 +37,7 @@ Every nucleus (N01-N07) that processes a task transitions through these states i
 |-------|------|-------------|
 | IDLE | initial | No active task. Awaiting TASK_RECEIVED event. |
 | F1_CONSTRAIN | intermediate | Resolving kind, pillar, schema from kinds_meta.json. |
-| F2_BECOME | intermediate | Loading builder identity: all 13 ISOs from archetypes/builders/{kind}-builder/. |
+| F2_BECOME | intermediate | Loading builder identity: all 12 ISOs (1:1 with pillars) from archetypes/builders/{kind}-builder/. |
 | F3_INJECT | intermediate | Assembling context: KC, examples, brand config, memory, similar artifacts. |
 | F4_REASON | intermediate | Planning: sections, approach, dependency check, GDP gate if subjective. |
 | F5_CALL | intermediate | Executing tools: retriever, compiler pre-flight, sub-agent spawn if needed. |
@@ -72,7 +72,7 @@ Every nucleus (N01-N07) that processes a task transitions through these states i
 |-------|-----------|-------|
 | taskValid() | intent != null AND kind resolvable | Rejects empty or unresolvable inputs at entry |
 | schemaLoaded() | pillar/_schema.yaml exists | Guarantees schema constraints are available for F2 |
-| isosLoaded() | count(ISOs in builder dir) == 13 | Enforces complete builder identity before F3 |
+| isosLoaded() | count(ISOs in builder dir) == 12 | Enforces complete builder identity before F3 (canonical 12, 1:1 with pillars) |
 | qualityAbove8() | score >= 8.0 | CEX quality floor; artifacts below 8.0 retry or fail |
 | retryAllowed() | retry_count < 2 | Max 2 F7->F6 retries per 8F run |
 | retryExhausted() | retry_count >= 2 | Triggers terminal FAILED after exhausted retries |
@@ -83,7 +83,7 @@ Every nucleus (N01-N07) that processes a task transitions through these states i
 |--------|---------|--------|
 | loadKindsMetaJson() | IDLE -> F1_CONSTRAIN | Opens .cex/kinds_meta.json, resolves kind tuple |
 | recordKindPillar() | F1 -> F2 | Writes {kind, pillar, max_bytes, naming} to run context |
-| loadBuilderISOs() | F2 -> F3 | Reads all 13 ISOs from archetypes/builders/{kind}-builder/ |
+| loadBuilderISOs() | F2 -> F3 | Reads all 12 ISOs (bld_knowledge..bld_orchestration; one per pillar) from archetypes/builders/{kind}-builder/ |
 | assembleContextSources() | F3 -> F4 | Pulls KC + examples + brand + memory into context window |
 | writePlanSection() | F4 -> F5 | Emits 8F trace header: "F4: Plan -- N sections, approach=X" |
 | executePreflightTools() | F5 -> F6 | Runs retriever + similar-artifact scan + sub-agent check |

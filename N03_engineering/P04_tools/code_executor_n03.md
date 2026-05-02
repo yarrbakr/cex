@@ -101,36 +101,91 @@ python _tools/cex_score.py {artifact_path} --nucleus n03
 ## Execution Protocol
 
 ```python
-def execute_build_validation(artifact_path: str, context: str) -> ExecutionResult:
-    """Execute all tools for the given context."""
-    tools = CONTEXT_TOOLS[context]
-    results = []
-    
+from __future__ import annotations
+
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Final, Literal, Sequence
+
+ContextName = Literal["post_produce", "govern", "post_f8", "bugloop", "regression"]
+ToolName = Literal[
+    "cex_compile.py",
+    "cex_doctor.py",
+    "cex_sanitize.py",
+    "cex_score.py",
+    "cex_retriever.py",
+]
+
+STDOUT_CAP: Final[int] = 4096
+STDERR_CAP: Final[int] = 2048
+REPO_ROOT: Final[Path] = Path(__file__).resolve().parents[1]
+
+
+@dataclass(frozen=True, slots=True)
+class ToolResult:
+    tool: ToolName
+    exit_code: int
+    stdout: str
+    stderr: str
+    passed: bool
+
+
+@dataclass(frozen=True, slots=True)
+class ExecutionResult:
+    context: ContextName
+    artifact_path: Path
+    tools: tuple[ToolResult, ...]
+    all_passed: bool
+    failure_count: int
+
+
+def execute_build_validation(
+    artifact_path: Path,
+    context: ContextName,
+) -> ExecutionResult:
+    """Run every tool registered for `context` against `artifact_path`.
+
+    Each tool runs in a subprocess with a context-scoped timeout. stdout/stderr
+    are truncated to bounded windows so a runaway tool cannot blow the caller's
+    log budget. The returned tuple is immutable -- callers must not mutate it.
+    """
+    tools: Sequence[ToolName] = CONTEXT_TOOLS[context]
+    timeout: int = CONTEXT_TIMEOUTS[context]
+    results: list[ToolResult] = []
+
     for tool in tools:
-        cmd = build_command(tool, artifact_path)
-        proc = subprocess.run(
+        cmd: list[str] = build_command(tool, artifact_path)
+        proc: subprocess.CompletedProcess[str] = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
-            timeout=CONTEXT_TIMEOUTS[context],
-            cwd=REPO_ROOT
+            timeout=timeout,
+            cwd=REPO_ROOT,
+            check=False,
         )
-        results.append(ToolResult(
-            tool=tool,
-            exit_code=proc.returncode,
-            stdout=proc.stdout[:4096],   # truncate excessive output
-            stderr=proc.stderr[:2048],
-            passed=proc.returncode == 0
-        ))
-    
+        results.append(
+            ToolResult(
+                tool=tool,
+                exit_code=proc.returncode,
+                stdout=proc.stdout[:STDOUT_CAP],
+                stderr=proc.stderr[:STDERR_CAP],
+                passed=proc.returncode == 0,
+            )
+        )
+
     return ExecutionResult(
         context=context,
         artifact_path=artifact_path,
-        tools=results,
+        tools=tuple(results),
         all_passed=all(r.passed for r in results),
-        failure_count=sum(1 for r in results if not r.passed)
+        failure_count=sum(1 for r in results if not r.passed),
     )
 ```
+
+> **Inventive Pride note:** `frozen=True, slots=True` dataclasses are deliberate.
+> A `ToolResult` is an immutable record of *what happened*; mutating it after the fact
+> would corrupt the audit trail. A precise type contract is cheaper than a defensive copy.
 
 ## Error Classification
 

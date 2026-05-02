@@ -11,7 +11,7 @@ author: builder_agent
 domain: meta-construction
 quality: 9.0
 tags: [axiom, builder, N03, invariants]
-tldr: "10 axioms: AX01 frontmatter=identity, AX02 one-kind-one-pillar, AX03 one-kind-one-function, AX04 quality floor 8.0, AX05 compiled derives from source, AX06 8F is sequential, AX07 builders=13 ISOs complete, AX08 no proprietary refs, AX09 constructor specifies never executes, AX10 kinds_meta.json is truth."
+tldr: "10 axioms: AX01 frontmatter=identity, AX02 one-kind-one-pillar, AX03 one-kind-one-function, AX04 quality floor 8.0, AX05 compiled derives from source, AX06 8F is sequential, AX07 builders=12 ISOs (1:1 with pillars), AX08 no proprietary refs, AX09 constructor specifies never executes, AX10 kinds_meta.json is truth."
 keywords: [cex, kind, pillar, llm function, iso, frontmatter, yaml, compiled]
 density_score: 0.95
 related:
@@ -45,7 +45,24 @@ Minimum for publication is 8.0. Below = redo. Golden = 9.5. Not negotiable.
 8F runs F1-F8 in order. Skip is allowed. Reorder is not. F7 GOVERN always follows F6 PRODUCE.
 
 ## AX07: Builders are Complete
-Each builder = 13 ISOs. None optional: manifest, quick_start, prime, instructions, architecture, output_template, examples, error_handling, upload_kit, system_instruction, schema, knowledge_card, collaboration.
+Each builder = 12 ISOs, mapped 1:1 to the 12 pillars. None optional. Canonical filenames at `archetypes/builders/{kind}-builder/`:
+
+| ISO file                      | Pillar | LLM function |
+|-------------------------------|--------|--------------|
+| `bld_knowledge_{kind}.md`     | P01    | INJECT       |
+| `bld_model_{kind}.md`         | P02    | BECOME       |
+| `bld_prompt_{kind}.md`        | P03    | BECOME       |
+| `bld_tools_{kind}.md`         | P04    | CALL         |
+| `bld_output_{kind}.md`        | P05    | PRODUCE      |
+| `bld_schema_{kind}.md`        | P06    | CONSTRAIN    |
+| `bld_eval_{kind}.md`          | P07    | GOVERN       |
+| `bld_architecture_{kind}.md`  | P08    | CONSTRAIN    |
+| `bld_config_{kind}.md`        | P09    | CONSTRAIN    |
+| `bld_memory_{kind}.md`        | P10    | INJECT       |
+| `bld_feedback_{kind}.md`      | P11    | GOVERN       |
+| `bld_orchestration_{kind}.md` | P12    | COLLABORATE  |
+
+A directory missing any of the 12 files is not a builder -- it is a partial scaffold.
 
 ## AX08: No Proprietary References
 No artifact references a specific company, product, or framework. CEX is universal. Generic terms only.

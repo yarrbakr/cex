@@ -122,7 +122,7 @@ python cex_sdk/cex_8f_runner.py --dry-run \
 ```
 === 8F PIPELINE ===
 F1 CONSTRAIN: kind=input_schema, pillar=P06, max=3072B
-F2 BECOME: input-schema-builder loaded (13 ISOs)
+F2 BECOME: input-schema-builder loaded (12 ISOs, one per pillar)
 F2b SPEAK: vocabulary loaded (20 terms). Drift prevention: active.
 F3 INJECT: kc_input_schema.md + 2 examples. Match: 72%
 F4 REASON: 5 sections, approach=template (adapt from match)

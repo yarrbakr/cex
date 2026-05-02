@@ -43,7 +43,7 @@ F1: kind=type_def, pillar=P06, nucleus=N03
     schema: N00_genesis/P06_schema/_schema.yaml
     max_bytes: 2048
 
-F2: type-def-builder loaded (13 ISOs)
+F2: type-def-builder loaded (12 ISOs, one per pillar P01..P12)
     sin_lens: Inventive Pride (precision of types reflects pride in contracts)
 
 F3: template match -> type_def_cex_types.md (similarity: 78%)
@@ -128,7 +128,7 @@ Context: N03_engineering, pillar P06
 F1: kind=input_schema, pillar=P06, nucleus=N03
     max_bytes: 4096
 
-F2: input-schema-builder loaded (13 ISOs)
+F2: input-schema-builder loaded (12 ISOs, one per pillar P01..P12)
 
 F3: partial match -> input_schema_engineering.md (similarity: 52%)
     approach: Hybrid (30-60% match)

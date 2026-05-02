@@ -10,7 +10,7 @@ author: n03_engineering
 domain: artifact-construction
 quality: 9.1
 tags: [interface, builder, protocol, contract, 8F, N03, interoperability]
-tldr: "Bilateral contract defining what every builder (any of the 259 builder agents) must EXPOSE and what every caller (N03, N07, grid dispatch) must PROVIDE. Enables LLM-to-LLM interoperability across all 4 runtimes."
+tldr: "Bilateral contract defining what every builder (any of the 301 builder agents) must EXPOSE and what every caller (N03, N07, grid dispatch) must PROVIDE. Enables LLM-to-LLM interoperability across all 4 runtimes."
 keywords: [builder protocol, build task, build result, pillar, nucleus id, iso count, sin lens, validation result, token budget]
 density_score: 0.92
 updated: "2026-04-17"
@@ -42,14 +42,14 @@ interface Builder {
   pillar: Pillar;            // canonical pillar for this kind
   nucleus: NucleusId;        // owning nucleus (usually n03)
   builder_id: string;        // "{kind}-builder"
-  iso_count: number;         // number of builder ISOs loaded (must be 13)
+  iso_count: 12;             // canonical contract: exactly 12 ISOs (1:1 with pillars)
   sin_lens: SinLens;         // cultural filter applied to F6 PRODUCE
 
   // --- EXECUTION (runtime, per build invocation) ---
   execute(task: BuildTask): BuildResult;
 
   // --- REQUIRED CAPABILITIES ---
-  loadISOs(): BuilderContext;          // F2 BECOME: load all 13 ISOs
+  loadISOs(): BuilderContext;          // F2 BECOME: load all 12 ISOs (P01..P12)
   injectContext(kind: string): void;   // F3 INJECT: load KCs + examples + brand
   validateOutput(artifact: string): ValidationResult;  // F7 GOVERN
   saveAndSignal(artifact: string, score: number): void;  // F8 COLLABORATE
@@ -109,7 +109,7 @@ type BuildResult = {
 
 | Obligation | Description |
 |-----------|-------------|
-| B-01 | Load ALL 13 ISOs before F6 PRODUCE (F2 BECOME) |
+| B-01 | Load ALL 12 ISOs (1:1 with pillars) before F6 PRODUCE (F2 BECOME) |
 | B-02 | Load KC for the kind before producing (F3 INJECT) |
 | B-03 | Set `quality: null` in frontmatter (never self-score) |
 | B-04 | Write artifact to the exact `output_path` provided |
@@ -118,25 +118,26 @@ type BuildResult = {
 | B-07 | Output complete 8F trace to stdout |
 | B-08 | Retry F6 up to 2 times if F7 fails before raising |
 
-## 13 Required ISOs (F2 BECOME)
+## 12 Required ISOs (F2 BECOME)
 
-Every builder loads exactly 13 ISOs from `archetypes/builders/{kind}-builder/`:
+Every builder loads exactly 12 ISOs from `archetypes/builders/{kind}-builder/`. The 12 ISOs map 1:1 to the 12 pillars -- pillar identity IS ISO identity:
 
-| ISO | File Pattern | F-Function |
-|-----|-------------|-----------|
-| 1 | bld_manifest_{kind}.md | F1 |
-| 2 | bld_instruction_{kind}.md | F4 |
-| 3 | bld_system_prompt_{kind}.md | F2 |
-| 4 | bld_schema_{kind}.md | F1 |
-| 5 | bld_template_{kind}.md | F6 |
-| 6 | bld_quality_gates_{kind}.md | F7 |
-| 7 | bld_examples_{kind}.md | F3 |
-| 8 | bld_anti_examples_{kind}.md | F3 |
-| 9 | bld_knowledge_{kind}.md | F3 |
-| 10 | bld_prompt_cache_{kind}.md | F5 |
-| 11 | bld_compiler_{kind}.md | F8 |
-| 12 | bld_scorer_{kind}.md | F7 |
-| 13 | bld_memory_{kind}.md | F3b |
+| # | ISO File                       | Pillar | F-Function   |
+|---|--------------------------------|--------|--------------|
+| 1 | `bld_knowledge_{kind}.md`      | P01    | F3 INJECT    |
+| 2 | `bld_model_{kind}.md`          | P02    | F2 BECOME    |
+| 3 | `bld_prompt_{kind}.md`         | P03    | F2 BECOME    |
+| 4 | `bld_tools_{kind}.md`          | P04    | F5 CALL      |
+| 5 | `bld_output_{kind}.md`         | P05    | F6 PRODUCE   |
+| 6 | `bld_schema_{kind}.md`         | P06    | F1 CONSTRAIN |
+| 7 | `bld_eval_{kind}.md`           | P07    | F7 GOVERN    |
+| 8 | `bld_architecture_{kind}.md`   | P08    | F1 CONSTRAIN |
+| 9 | `bld_config_{kind}.md`         | P09    | F1 CONSTRAIN |
+| 10| `bld_memory_{kind}.md`         | P10    | F3 INJECT    |
+| 11| `bld_feedback_{kind}.md`       | P11    | F7 GOVERN    |
+| 12| `bld_orchestration_{kind}.md`  | P12    | F8 COLLABORATE |
+
+A directory missing any of these files is not a valid builder; it fails B-01 and the builder is rejected before F6.
 
 ## Runtime Interoperability
 

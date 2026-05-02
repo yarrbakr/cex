@@ -62,24 +62,23 @@ Depended on by: ALL other layers
 
 ## Layer 2: Builder Runtime (archetypes/)
 
-The builders are the execution engine. 301 builders, each with 13 ISOs.
+The builders are the execution engine. 301 builders, each with 12 ISOs mapped 1:1 to the 12 pillars (pillar identity IS ISO identity).
 
 ```
 archetypes/builders/
-  {kind}-builder/                    (259 directories)
-    |-- bld_manifest_{kind}.md       (F1: kind constraints)
-    |-- bld_instruction_{kind}.md    (F4: production instructions)
-    |-- bld_system_prompt_{kind}.md  (F2: builder identity)
-    |-- bld_schema_{kind}.md         (F1: validation schema)
-    |-- bld_template_{kind}.md       (F6: output template)
-    |-- bld_quality_gates_{kind}.md  (F7: quality gates)
-    |-- bld_examples_{kind}.md       (F3: positive examples)
-    |-- bld_anti_examples_{kind}.md  (F3: anti-examples)
-    |-- bld_knowledge_{kind}.md      (F3: domain knowledge)
-    |-- bld_prompt_cache_{kind}.md   (F5: cached context)
-    |-- bld_compiler_{kind}.md       (F8: compilation rules)
-    |-- bld_scorer_{kind}.md         (F7: scoring rubric)
-    `-- bld_memory_{kind}.md         (F3b: memory injection)
+  {kind}-builder/                       (301 directories)
+    |-- bld_knowledge_{kind}.md         (P01 / F3 INJECT)     domain knowledge
+    |-- bld_model_{kind}.md             (P02 / F2 BECOME)     builder identity
+    |-- bld_prompt_{kind}.md            (P03 / F2 BECOME)     builder system prompt
+    |-- bld_tools_{kind}.md             (P04 / F5 CALL)       tools + data sources
+    |-- bld_output_{kind}.md            (P05 / F6 PRODUCE)    output template
+    |-- bld_schema_{kind}.md            (P06 / F1 CONSTRAIN)  formal schema
+    |-- bld_eval_{kind}.md              (P07 / F7 GOVERN)     examples + anti-examples
+    |-- bld_architecture_{kind}.md      (P08 / F1 CONSTRAIN)  component map + boundaries
+    |-- bld_config_{kind}.md            (P09 / F1 CONSTRAIN)  naming, paths, size limits
+    |-- bld_memory_{kind}.md            (P10 / F3 INJECT)     learned patterns
+    |-- bld_feedback_{kind}.md          (P11 / F7 GOVERN)     hard gates + scoring
+    `-- bld_orchestration_{kind}.md     (P12 / F8 COLLABORATE) crew roles + handoff
 
 Dependencies: P06 schema layer (contracts), N00_genesis (archetypes)
 ```
@@ -151,7 +150,7 @@ cex_8f_motor.py (intent -> kind + plan)
 .cex/kinds_meta.json + P06 type_def + P06 enum_def
     |
     v [F2 BECOME]
-archetypes/builders/{kind}-builder/ (13 ISOs)
+archetypes/builders/{kind}-builder/ (12 ISOs, 1:1 with pillars)
     |
     v [F3 INJECT]
 P01_knowledge/kc_{kind}.md + examples + brand_config
@@ -176,7 +175,7 @@ N03_engineering/P{xx}/{kind}_{name}.md (saved artifact)
 |-------|---------------|-------|
 | L0 | Identity artifacts | 3 |
 | L1 | Schema contracts | 6+ |
-| L2 | Builder ISOs (13 per builder) | 301 builders x 13 = 3367 |
+| L2 | Builder ISOs (12 per builder, 1:1 with pillars) | 301 builders x 12 = 3,612 |
 | L3 | SDK Python tools | 78 |
 | L4 | Quality infrastructure artifacts | 7 |
 | L5 | Knowledge cards | 424+ |
