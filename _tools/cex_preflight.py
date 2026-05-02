@@ -32,6 +32,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -388,8 +389,40 @@ def run_local_phase(
 # Phase 2: CLOUD (Haiku semantic rerank -- only when confidence < 0.7)
 # ---------------------------------------------------------------------------
 
+def _track_preflight_call(provider: str, model: str, prompt: str,
+                          response_text: str,
+                          input_tokens: int = 0,
+                          output_tokens: int = 0) -> None:
+    """Best-effort cost tracking for preflight calls (Phase 2 / Phase 3)."""
+    if os.environ.get("CEX_TRACK_COST", "1") == "0":
+        return
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from cex_cost_tracker import record as _cost_record  # type: ignore
+        if input_tokens <= 0:
+            input_tokens = max(1, len(prompt) // 4)  # char/4 fallback
+        if output_tokens <= 0:
+            output_tokens = max(1, len(response_text or "") // 4)
+        ctx = os.environ.get("CEX_COST_CONTEXT", "preflight")
+        _cost_record(
+            provider=provider,
+            model=model,
+            input_tokens=int(input_tokens),
+            output_tokens=int(output_tokens),
+            mission=os.environ.get("CEX_MISSION", "") or ctx,
+            nucleus=os.environ.get("CEX_NUCLEUS", "n07"),
+            preflight_used=True,
+        )
+    except Exception:
+        pass
+
+
 def call_ollama(prompt: str, config: dict[str, Any]) -> str | None:
-    """Call Ollama via OpenAI-compatible API. Returns response text or None."""
+    """Call Ollama via OpenAI-compatible API. Returns response text or None.
+
+    Emits cost_log.jsonl event on success (Ollama is free, but the call is
+    still measured for ROI rollups in cex_cost_tracker).
+    """
     local_cfg = config.get("local", {})
     base_url = local_cfg.get("base_url", "http://localhost:11434/v1")
     model = local_cfg.get("model", "qwen3:14b")
@@ -404,7 +437,20 @@ def call_ollama(prompt: str, config: dict[str, Any]) -> str | None:
             temperature=0.1,
             timeout=timeout,
         )
-        return response.choices[0].message.content
+        text = response.choices[0].message.content
+        # Best-effort: real tokens if SDK exposes usage
+        usage = getattr(response, "usage", None)
+        in_tok = int(getattr(usage, "prompt_tokens", 0) or 0) if usage else 0
+        out_tok = int(getattr(usage, "completion_tokens", 0) or 0) if usage else 0
+        _track_preflight_call(
+            provider="ollama",
+            model=f"ollama/{model}",
+            prompt=prompt,
+            response_text=text or "",
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+        )
+        return text
     except Exception:
         # Try fallback model
         fallback = local_cfg.get("fallback_model")
@@ -417,20 +463,44 @@ def call_ollama(prompt: str, config: dict[str, Any]) -> str | None:
                     temperature=0.1,
                     timeout=timeout,
                 )
-                return response.choices[0].message.content
+                text = response.choices[0].message.content
+                usage = getattr(response, "usage", None)
+                in_tok = int(getattr(usage, "prompt_tokens", 0) or 0) if usage else 0
+                out_tok = int(getattr(usage, "completion_tokens", 0) or 0) if usage else 0
+                _track_preflight_call(
+                    provider="ollama",
+                    model=f"ollama/{fallback}",
+                    prompt=prompt,
+                    response_text=text or "",
+                    input_tokens=in_tok,
+                    output_tokens=out_tok,
+                )
+                return text
             except Exception:
                 pass
     return None
 
 
 def call_haiku(prompt: str, config: dict[str, Any]) -> str | None:
-    """Call Claude Haiku for semantic reranking. Returns response text or None."""
+    """Call Claude Haiku for semantic reranking. Returns response text or None.
+
+    Emits cost_log.jsonl event with char/4 fallback tokens (chat() does not
+    return usage). Tagged provider='claude-cli' to match _CHARS_PER_TOKEN.
+    """
     cloud_cfg = config.get("cloud", {})
     model = cloud_cfg.get("model", _get_preflight_cloud_model())
 
     try:
         from cex_sdk.models.chat import chat
-        return chat(prompt, model=model, max_tokens=1024)
+        text = chat(prompt, model=model, max_tokens=1024)
+        if text:
+            _track_preflight_call(
+                provider="claude-cli",
+                model=model,
+                prompt=prompt,
+                response_text=text,
+            )
+        return text
     except Exception:
         return None
 

@@ -20,6 +20,9 @@ Environment variables:
   CEX_DECOMPOSE_STAGE2_MODEL -- override Stage 2 model
   CEX_NUCLEUS                -- target nucleus id (n01..n07)
   CEX_SESSION_ID             -- inherited from dispatch.sh
+  CEX_TRACK_COST             -- "1" (default) emits cost_log.jsonl events
+  CEX_COST_CONTEXT           -- set per stage (decompose_stage_1 / _stage_2)
+                                so cex_cost_tracker.py rolls up Stage 1 vs 2
 
 Exit codes:
   0 -- success
@@ -33,6 +36,7 @@ Usage examples:
   python _tools/cex_decompose.py --nucleus n04 --task "..." --dry-run
   python _tools/cex_decompose.py --nucleus n05 --task "..." \
       --stage-1-model claude-opus-4-7 --stage-2-model claude-haiku-4-5-20251001
+  python _tools/cex_decompose.py --nucleus n03 --task "..." --no-track-cost
 """
 from __future__ import annotations
 
@@ -130,8 +134,14 @@ def _find_latest_package(nucleus: str) -> Path | None:
     return candidates[0] if candidates else None
 
 
-def stage_1(nucleus: str, task: str, model: str, dry_run: bool) -> tuple[int, Path | None]:
-    """Run Stage 1: Opus reasoning -> prompt_package."""
+def stage_1(nucleus: str, task: str, model: str, dry_run: bool,
+            track_cost: bool = True) -> tuple[int, Path | None]:
+    """Run Stage 1: Opus reasoning -> prompt_package.
+
+    When track_cost=True (default), sets CEX_COST_CONTEXT=decompose_stage_1
+    so cex_intent.execute_prompt() tags emitted cost_log entries with the
+    stage. Pass --no-track-cost to disable for CI/sandbox runs.
+    """
     cmd = [
         sys.executable, str(RUNNER),
         "--stage", "1",
@@ -144,7 +154,10 @@ def stage_1(nucleus: str, task: str, model: str, dry_run: bool) -> tuple[int, Pa
         "CEX_DECOMPOSE_STAGE": "1",
         "CEX_NUCLEUS": nucleus.upper(),
         "CEX_MODEL_OVERRIDE": model,
+        "CEX_TRACK_COST": "1" if track_cost else "0",
     }
+    if track_cost:
+        env_extra["CEX_COST_CONTEXT"] = "decompose_stage_1"
     code = _spawn(cmd, env_extra, dry_run, "STAGE-1")
     if code != 0:
         return code, None
@@ -156,8 +169,12 @@ def stage_1(nucleus: str, task: str, model: str, dry_run: bool) -> tuple[int, Pa
 
 
 def stage_2(nucleus: str, model: str, fallback: list[str], pkg: Path | None,
-            dry_run: bool) -> int:
-    """Run Stage 2: cheap model F6 from prompt_package."""
+            dry_run: bool, track_cost: bool = True) -> int:
+    """Run Stage 2: cheap model F6 from prompt_package.
+
+    When track_cost=True (default), sets CEX_COST_CONTEXT=decompose_stage_2
+    so emitted cost events can be rolled up per stage in cex_cost_tracker.
+    """
     pkg_arg = str(pkg) if pkg else "<package_from_stage_1>"
     cmd = [
         sys.executable, str(RUNNER),
@@ -172,7 +189,10 @@ def stage_2(nucleus: str, model: str, fallback: list[str], pkg: Path | None,
         "CEX_DECOMPOSE_STAGE": "2",
         "CEX_NUCLEUS": nucleus.upper(),
         "CEX_MODEL_OVERRIDE": model,
+        "CEX_TRACK_COST": "1" if track_cost else "0",
     }
+    if track_cost:
+        env_extra["CEX_COST_CONTEXT"] = "decompose_stage_2"
     code = _spawn(cmd, env_extra, dry_run, "STAGE-2")
     if code == 0 or dry_run:
         return code
@@ -232,6 +252,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="Print intended subprocess calls; do not spawn")
     parser.add_argument("--skip-stage-3", action="store_true",
                         help="Stop after Stage 2 (debug use)")
+    parser.add_argument("--track-cost", dest="track_cost",
+                        action="store_true", default=True,
+                        help="Emit cost_log.jsonl events per stage (default: on)")
+    parser.add_argument("--no-track-cost", dest="track_cost",
+                        action="store_false",
+                        help="Disable cost tracking (CI/sandbox runs)")
     args = parser.parse_args(argv)
 
     nucleus = args.nucleus.lower()
@@ -255,13 +281,15 @@ def main(argv: list[str] | None = None) -> int:
 
     t0 = time.perf_counter()
 
-    code, pkg = stage_1(nucleus, args.task, s1_model, args.dry_run)
+    code, pkg = stage_1(nucleus, args.task, s1_model, args.dry_run,
+                        track_cost=args.track_cost)
     if code != EXIT_OK:
         return EXIT_STAGE1
     print("[decompose] Stage 1 OK%s" %
           (": " + str(pkg) if pkg else " (dry-run)"))
 
-    code = stage_2(nucleus, s2_model, fallback, pkg, args.dry_run)
+    code = stage_2(nucleus, s2_model, fallback, pkg, args.dry_run,
+                   track_cost=args.track_cost)
     if code != EXIT_OK:
         return EXIT_STAGE2
     print("[decompose] Stage 2 OK")

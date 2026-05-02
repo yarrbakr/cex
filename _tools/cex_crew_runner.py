@@ -71,6 +71,38 @@ FORK_OUTPUT_DIR = CEX_ROOT / ".cex" / "temp" / "fork_outputs"
 _FM_RE = re.compile(r"^---\n(.*?)\n---", re.DOTALL)
 
 
+def _track_crew_call(provider: str, model: str, prompt: str,
+                     response_text: str, builder_id: str = "",
+                     input_tokens: int = 0, output_tokens: int = 0) -> None:
+    """Best-effort cost tracking for crew fork calls (Bug D fix).
+
+    Char/4 fallback when usage is not surfaced. Honors CEX_TRACK_COST=0.
+    """
+    if os.environ.get("CEX_TRACK_COST", "1") == "0":
+        return
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from cex_cost_tracker import record as _cost_record  # type: ignore
+        if input_tokens <= 0:
+            input_tokens = max(1, len(prompt) // 4)
+        if output_tokens <= 0:
+            output_tokens = max(1, len(response_text or "") // 4)
+        ctx = os.environ.get("CEX_COST_CONTEXT", "crew") or "crew"
+        if builder_id:
+            ctx = f"crew:{builder_id}"
+        _cost_record(
+            provider=provider,
+            model=model,
+            input_tokens=int(input_tokens),
+            output_tokens=int(output_tokens),
+            mission=os.environ.get("CEX_MISSION", "") or ctx,
+            nucleus=os.environ.get("CEX_NUCLEUS", "n07"),
+            preflight_used=False,
+        )
+    except Exception:
+        pass
+
+
 def _parse_md_frontmatter(text: str) -> dict:
     """YAML frontmatter parser.
 
@@ -1038,6 +1070,13 @@ class CrewRunner:
                 )
                 if result.returncode == 0 and result.stdout.strip():
                     content = result.stdout
+                    _track_crew_call(
+                        provider="claude-cli",
+                        model=model,
+                        prompt=prompt,
+                        response_text=content,
+                        builder_id=bid,
+                    )
             except FileNotFoundError:
                 pass  # CLI not available, try SDK
 
@@ -1057,6 +1096,17 @@ class CrewRunner:
                         usage = response.response_usage
                         if usage:
                             print(f"  [SDK-API] {bid}: in={usage.input_tokens} out={usage.output_tokens}", file=sys.stderr)
+                        in_tok = int(getattr(usage, "input_tokens", 0) or 0) if usage else 0
+                        out_tok = int(getattr(usage, "output_tokens", 0) or 0) if usage else 0
+                        _track_crew_call(
+                            provider="anthropic-api",
+                            model=model,
+                            prompt=prompt,
+                            response_text=content,
+                            builder_id=bid,
+                            input_tokens=in_tok,
+                            output_tokens=out_tok,
+                        )
                 except Exception:
                     pass
 

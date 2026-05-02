@@ -245,6 +245,54 @@ def list_kinds():
 # ---------------------------------------------------------------------------
 
 
+# Approximate chars-per-token for fallback estimates (industry rule of thumb).
+# Used when the provider does not return real token counts (e.g. Claude CLI,
+# subprocess wraps that swallow usage). Documented in cex_cost_tracker.py.
+_CHARS_PER_TOKEN = 4
+
+
+def _track_call(provider: str, model: str, prompt: str, response_text: str,
+                input_tokens: int = 0, output_tokens: int = 0,
+                preflight_used: bool = False) -> None:
+    """Append a cost event to cost_log.jsonl via cex_cost_tracker.record().
+
+    If real token counts are not provided (input_tokens=0 or output_tokens=0),
+    falls back to char/4 estimate -- the documented approximation when the
+    provider does not surface usage (Claude CLI subprocess is the main case).
+
+    Tags the event with CEX_NUCLEUS, CEX_MISSION, CEX_COST_CONTEXT (decompose
+    sets these to attribute Stage 1 vs Stage 2 vs solo runs).
+
+    Best-effort: any failure is silent so cost-tracking never blocks execution.
+    """
+    try:
+        if input_tokens <= 0:
+            input_tokens = max(1, len(prompt) // _CHARS_PER_TOKEN)
+        if output_tokens <= 0:
+            output_tokens = max(1, len(response_text) // _CHARS_PER_TOKEN)
+
+        # Optional context tag (e.g. decompose_stage_1 / decompose_stage_2)
+        context = os.environ.get("CEX_COST_CONTEXT", "")
+        mission = os.environ.get("CEX_MISSION", "") or context
+        nucleus = os.environ.get("CEX_NUCLEUS", "")
+
+        # Defer import to keep cex_intent independent for callers that lazy-load
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from cex_cost_tracker import record as _cost_record  # type: ignore
+        _cost_record(
+            provider=provider,
+            model=model,
+            input_tokens=int(input_tokens),
+            output_tokens=int(output_tokens),
+            mission=mission,
+            nucleus=nucleus,
+            preflight_used=preflight_used,
+        )
+    except Exception:
+        # Never let tracking failures break the LLM call path.
+        pass
+
+
 def execute_prompt(prompt: str, model_override: str = "") -> str:
     """Send composed prompt to LLM via available provider.
 
@@ -264,12 +312,18 @@ def execute_prompt(prompt: str, model_override: str = "") -> str:
       CEX_USE_API=1     -- allow paid API calls as last resort
       CEX_OLLAMA_MODEL  -- default Ollama model (default: qwen3:8b)
       CEX_FORCE_OLLAMA=1 -- skip Claude CLI, go straight to Ollama
+      CEX_TRACK_COST=0  -- disable cost_log.jsonl emission (default: enabled)
+      CEX_COST_CONTEXT  -- tag for cost rollups (e.g. decompose_stage_1)
+
+    Every return path emits a cost_log.jsonl event via _track_call() so
+    cex_cost_tracker.py can roll up calls + USD across providers.
 
     Returns the LLM response text.
     """
     errors = {}
     allow_paid_api = os.environ.get("CEX_USE_API", "0") == "1"
     force_ollama = os.environ.get("CEX_FORCE_OLLAMA", "0") == "1"
+    track_cost = os.environ.get("CEX_TRACK_COST", "1") != "0"
 
     # --- [0] Model override (explicit routing) ---
     if model_override:
@@ -277,7 +331,18 @@ def execute_prompt(prompt: str, model_override: str = "") -> str:
             ollama_model = model_override[7:]  # strip "ollama/" prefix
             try:
                 from cex_ollama import execute_via_ollama
-                return execute_via_ollama(prompt, model=ollama_model, structured=True)
+                # execute_via_ollama returns text only; estimate tokens from chars
+                response_text = execute_via_ollama(
+                    prompt, model=ollama_model, structured=True
+                )
+                if track_cost:
+                    _track_call(
+                        provider="ollama",
+                        model=f"ollama/{ollama_model}",
+                        prompt=prompt,
+                        response_text=response_text,
+                    )
+                return response_text
             except SystemExit:
                 raise
             except Exception as e:
@@ -293,6 +358,13 @@ def execute_prompt(prompt: str, model_override: str = "") -> str:
                     timeout=120, encoding="utf-8",
                 )
                 if result.returncode == 0 and result.stdout.strip():
+                    if track_cost:
+                        _track_call(
+                            provider="claude-cli",
+                            model=model_override,
+                            prompt=prompt,
+                            response_text=result.stdout,
+                        )
                     return result.stdout
                 errors["CLI-Claude-Override"] = f"exit {result.returncode}"
             except Exception as e:
@@ -313,6 +385,13 @@ def execute_prompt(prompt: str, model_override: str = "") -> str:
                 timeout=120, encoding="utf-8",
             )
             if result.returncode == 0 and result.stdout.strip():
+                if track_cost:
+                    _track_call(
+                        provider="claude-cli",
+                        model=_cli_model,
+                        prompt=prompt,
+                        response_text=result.stdout,
+                    )
                 return result.stdout
             errors["CLI-Claude"] = f"exit {result.returncode}: {result.stderr[:200]}"
         except FileNotFoundError:
@@ -336,6 +415,16 @@ def execute_prompt(prompt: str, model_override: str = "") -> str:
                     f"{resp.tokens_per_second:.1f} tok/s",
                     file=sys.stderr,
                 )
+                if track_cost:
+                    # Ollama returns real eval_count for output; estimate input
+                    _track_call(
+                        provider="ollama",
+                        model=f"ollama/{ollama_model}",
+                        prompt=prompt,
+                        response_text=resp.content,
+                        input_tokens=0,  # estimate from prompt
+                        output_tokens=int(resp.tokens_generated or 0),
+                    )
                 return resp.content
             if not resp.success:
                 errors["Ollama"] = resp.error
@@ -363,6 +452,18 @@ def execute_prompt(prompt: str, model_override: str = "") -> str:
                 response = model.invoke([SDKMessage(role="user", content=prompt)])
                 if response.content:
                     _log_sdk_metrics(response, "Anthropic-API")
+                    if track_cost:
+                        usage = getattr(response, "response_usage", None)
+                        in_tok = int(getattr(usage, "input_tokens", 0) or 0) if usage else 0
+                        out_tok = int(getattr(usage, "output_tokens", 0) or 0) if usage else 0
+                        _track_call(
+                            provider="anthropic-api",
+                            model=_cli_model,
+                            prompt=prompt,
+                            response_text=response.content,
+                            input_tokens=in_tok,
+                            output_tokens=out_tok,
+                        )
                     return response.content
             except Exception as e:
                 errors["API-Anthropic"] = str(e)[:120]
@@ -374,6 +475,18 @@ def execute_prompt(prompt: str, model_override: str = "") -> str:
                 response = model.invoke([SDKMessage(role="user", content=prompt)])
                 if response.content:
                     _log_sdk_metrics(response, "OpenAI-API")
+                    if track_cost:
+                        usage = getattr(response, "response_usage", None)
+                        in_tok = int(getattr(usage, "input_tokens", 0) or 0) if usage else 0
+                        out_tok = int(getattr(usage, "output_tokens", 0) or 0) if usage else 0
+                        _track_call(
+                            provider="openai-api",
+                            model="gpt-4o",
+                            prompt=prompt,
+                            response_text=response.content,
+                            input_tokens=in_tok,
+                            output_tokens=out_tok,
+                        )
                     return response.content
             except Exception as e:
                 errors["API-OpenAI"] = str(e)[:120]
