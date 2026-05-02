@@ -111,7 +111,7 @@ api_key_env: "ANTHROPIC_API_KEY"
 models:
   fast: "claude-haiku-3.5"
   balanced: "claude-sonnet-4-6"
-  quality: "claude-opus-4-6"
+  quality: "claude-opus-4-7"
 rate_limit_rpm: 1000
 rate_limit_tpm: 80000
 max_retries: 3

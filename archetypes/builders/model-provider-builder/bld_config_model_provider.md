@@ -42,7 +42,7 @@ related:
 | Builder directory | kebab-case | `model-provider-builder/` |
 | Frontmatter fields | snake_case | `rate_limit_rpm`, `api_key_env` |
 | Provider values | lowercase single word | `anthropic`, `openai`, `google` |
-| Model IDs | exact provider identifier | `claude-opus-4-6`, `gpt-4o-2024-08-06` |
+| Model IDs | exact provider identifier | `claude-opus-4-7`, `gpt-4o-2024-08-06` |
 Rule: id MUST equal filename stem (validator checks this).
 ## File Paths
 1. Output: `cex/P02_model/examples/p02_mp_{provider}.yaml`

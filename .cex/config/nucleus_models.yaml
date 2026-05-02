@@ -371,7 +371,7 @@ tiers:
     mode: A
     description: "Full autonomous 8F pipeline. Model handles all reasoning + generation."
     min_score: 9.0
-    models: [claude-opus-4-7, claude-opus-4-6, claude-sonnet-4-6, claude-haiku-4-5-20251001]
+    models: [claude-opus-4-7, claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5-20251001]
   f6_generation:
     stages: [F6]
     mode: B

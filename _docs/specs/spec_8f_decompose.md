@@ -130,7 +130,7 @@ tags: [react, patterns, frontend]
 # .cex/config/nucleus_models.yaml additions
 tiers:
   full_8f:
-    models: [claude-opus-4-6, claude-sonnet-4-6]
+    models: [claude-opus-4-7, claude-sonnet-4-6]
     capabilities: [F1, F2, F3, F4, F5, F6, F7, F8]
     use_for: autonomous end-to-end dispatch (solo, grid)
 

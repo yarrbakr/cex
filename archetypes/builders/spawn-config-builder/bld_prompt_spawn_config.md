@@ -40,7 +40,7 @@ The spawn-config-builder produces a `spawn_config` artifact — a structured YAM
 **Input contract**:
 - `director`: string — canonical director name (e.g. `builder_agent`, `research_agent`, `marketing_agent`)
 - `mode`: enum — `solo` | `grid` | `continuous`
-- `model`: string — LLM model identifier (e.g. `claude-opus-4-6`, `claude-sonnet`)
+- `model`: string — LLM model identifier (e.g. `claude-opus-4-7`, `claude-sonnet`)
 - `task_description`: string — what the director must accomplish (used to size the prompt)
 - `handoff_file`: string or null — relative path to handoff `.md` file if task exceeds 200 chars
 - `mcp_profile`: string or null — path to `.mcp-{sat}.json` if director requires MCP tools

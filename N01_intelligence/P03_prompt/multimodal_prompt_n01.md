@@ -133,7 +133,7 @@ Output as JSON:
 screenshot = browser_tool_n01.capture(url, selector=".pricing-table")
 prompt = MULTIMODAL_PROMPTS["MP-01"]
 result = claude.messages.create(
-    model="claude-opus-4-6",
+    model="claude-opus-4-7",
     messages=[{
         "role": "user",
         "content": [

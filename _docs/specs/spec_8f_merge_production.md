@@ -130,7 +130,7 @@ Ollama CPU-only is impractical (all models timeout at 600s). qwen3:14b is dead f
 | # | File | Lines | What Changes | Effort | Test |
 |---|------|-------|-------------|--------|------|
 | 6 | `.cex/config/nucleus_models.yaml` | ~360 | Add formal `tiers:` section at top (full_8f, f6_generation, preflight_aux, local_f6, unsupported). Ensure every fallback_chain entry has `tier:` field. Add `default_mode:` per nucleus. | LOW | `python -c "import yaml; d=yaml.safe_load(open('.cex/config/nucleus_models.yaml')); assert 'tiers' in d"` |
-| 7 | `_tools/cex_router_v2.py` | ~400 | Add `get_mode(model_name) -> str` function that returns "A" or "B" based on tier lookup. Already tier-aware -- this is a thin wrapper. | LOW | `get_mode("claude-opus-4-6")` = "A". `get_mode("gemini-2.5-flash")` = "B". |
+| 7 | `_tools/cex_router_v2.py` | ~400 | Add `get_mode(model_name) -> str` function that returns "A" or "B" based on tier lookup. Already tier-aware -- this is a thin wrapper. | LOW | `get_mode("claude-opus-4-7")` = "A". `get_mode("gemini-2.5-flash")` = "B". |
 
 #### Wave 4: Boot Scripts (LOW -- mechanical, same change x35)
 
@@ -295,7 +295,7 @@ Parallel batch sits BETWEEN solo and grid:
 |------|------|--------------|
 | T-W1-1 | `python _tools/cex_8f_runner.py "create KC" --mode B --dry-run` | Outputs prompt_package to `.cex/runtime/packages/`, does not call LLM |
 | T-W1-2 | `python _tools/cex_8f_runner.py "create KC" --mode B --execute --model ollama/llama3.1:8b` | Produces artifact at correct path, structural_score >= 7 |
-| T-W1-3 | `python _tools/cex_8f_runner.py "create KC" --mode auto --execute --model claude-opus-4-6` | Auto-detects full_8f, runs monolithic (unchanged behavior) |
+| T-W1-3 | `python _tools/cex_8f_runner.py "create KC" --mode auto --execute --model claude-opus-4-7` | Auto-detects full_8f, runs monolithic (unchanged behavior) |
 | T-W2-1 | `python _tools/cex_score.py --structural <committed_file>` | Returns 10/10 |
 | T-W2-2 | `python _tools/cex_score.py --structural <uncommitted_file>` | Returns 9/10 (check 10 fails) |
 | T-W2-3 | `python _tools/cex_doctor.py` with fake signal + missing deliverable | Returns FAIL (BLOCKING) |

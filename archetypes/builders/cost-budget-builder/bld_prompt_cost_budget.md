@@ -41,7 +41,7 @@ related:
 # Instructions: How to Produce a cost_budget
 ## Phase 1: RESEARCH
 1. Identify the scope: global (all providers), a named provider (anthropic, openai, google),
-   or a specific model slug (claude-opus-4-6, gpt-4o, gemini-2.5-pro)
+   or a specific model slug (claude-opus-4-7, gpt-4o, gemini-2.5-pro)
 2. Catalog all providers and models that need budget governance -- include current or projected
    monthly spend and token volumes
 3. Determine the currency unit: USD (monetary) or token_units (raw token count)

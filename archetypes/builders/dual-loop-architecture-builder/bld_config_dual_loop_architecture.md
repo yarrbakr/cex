@@ -59,7 +59,7 @@ P08_architecture/
 | Tier | Loop | Suggested models | Why |
 |------|------|------------------|-----|
 | fast | inner | claude-sonnet-4-6, claude-haiku, gpt-4o-mini, llama-3-8b | Low latency, cheap, deterministic |
-| reasoning | outer | claude-opus-4-6 (+ extended thinking), gpt-o1, gpt-o3, deepseek-r1 | Slow, deep, revises strategy |
+| reasoning | outer | claude-opus-4-7 (+ extended thinking), gpt-o1, gpt-o3, deepseek-r1 | Slow, deep, revises strategy |
 
 ## Bridge Topics
 

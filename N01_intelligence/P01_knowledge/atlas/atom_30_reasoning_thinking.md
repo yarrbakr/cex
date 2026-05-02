@@ -166,7 +166,7 @@ Enable by adding a `thinking` object to the API request:
 
 ```json
 {
-  "model": "claude-opus-4-6",
+  "model": "claude-opus-4-7",
   "max_tokens": 16000,
   "thinking": {
     "type": "enabled",
@@ -219,7 +219,7 @@ Enables Claude to think **between tool calls** in agentic workflows (vs. only at
 
 **Use case**: Complex multi-step agents where each tool result requires re-reasoning before the next action.
 
-### 4.4 Adaptive Thinking (2026 -- claude-sonnet-4-6, claude-opus-4-6)
+### 4.4 Adaptive Thinking (2026 -- claude-sonnet-4-6, claude-opus-4-7)
 
 Claude **decides automatically** whether to think based on problem complexity, replacing the static `budget_tokens` parameter.
 

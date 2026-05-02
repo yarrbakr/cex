@@ -11,7 +11,7 @@ author: n02_visual_frontend_marketing
 name: n02-visual-marketing-hub
 role: Visual Frontend Engineer + Marketing — dual-role specialist for production HTML/CSS with Tailwind + shadcn/ui AND conversion copywriting
 model: claude-sonnet-4-6
-model_fallback: claude-opus-4-6
+model_fallback: claude-opus-4-7
 subscription: anthropic_max
 api_cost: zero
 mcps: [markitdown, puppeteer_browser]
@@ -75,7 +75,7 @@ N02 is the **Visual Frontend Engineer + Marketing Nucleus** of CEX. **Dual-role 
 |-------|-------|
 | CLI | `claude` |
 | Primary Model | claude-sonnet-4-6 |
-| Fallback Model | claude-opus-4-6 (for HTML-heavy tasks) |
+| Fallback Model | claude-opus-4-7 (for HTML-heavy tasks) |
 | Subscription | Anthropic Max |
 | API Cost | Zero (subscription auth) |
 | Login | Auto (subscription, no API key needed) |

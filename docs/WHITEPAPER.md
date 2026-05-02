@@ -464,7 +464,7 @@ fallback chain:
 
 ```yaml
 n03:
-  model: claude-opus-4-6
+  model: claude-opus-4-7
   fallback_chain: [claude, gemini, codex, ollama]
 ```
 

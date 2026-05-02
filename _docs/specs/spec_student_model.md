@@ -429,7 +429,7 @@ student_model:
   fallback_chain:
     - claude-haiku-4-5-20251001   # Fast, cheap
     - claude-sonnet-4-6            # Capable
-    - claude-opus-4-6              # Last resort
+    - claude-opus-4-7              # Last resort
 
   performance:
     max_tokens: 4096

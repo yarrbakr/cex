@@ -8,7 +8,7 @@ role: builder
 sin_lens: "Inventive Pride"
 cli_binding: claude
 model_tier: opus
-model_specific: claude-opus-4-6
+model_specific: claude-opus-4-7
 context_tokens: 1000000
 boot_script: boot/n03.ps1
 agent_card_path: N03_engineering/agent_card_n03.md
@@ -52,7 +52,7 @@ related:
 | Sin Lens | Inventive Pride |
 | CLI Binding | claude |
 | Model Tier | opus |
-| Model | claude-opus-4-6 |
+| Model | claude-opus-4-7 |
 | Context | 1M tokens |
 | Boot Script | `boot/n03.ps1` |
 | Agent Card | `N03_engineering/agent_card_n03.md` |

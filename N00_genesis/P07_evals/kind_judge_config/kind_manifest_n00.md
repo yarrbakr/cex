@@ -34,7 +34,7 @@ P07 -- Evals
 | title | string | yes | Judge name + "Config" |
 | version | semver | yes | Artifact version |
 | quality | float\|null | yes | Peer-review score (null until reviewed) |
-| judge_model | string | yes | Model used as judge (e.g., claude-opus-4-6) |
+| judge_model | string | yes | Model used as judge (e.g., claude-opus-4-7) |
 | judge_prompt_id | string | yes | ID of the prompt_template artifact used for judging |
 | scoring_dimensions | list | yes | Dimensions judged with weights |
 | calibration_dataset_id | string | yes | Eval dataset used to calibrate judge |
@@ -68,7 +68,7 @@ title: "CEX Quality Gate Judge Config"
 version: 1.0
 quality: null
 ---
-judge_model: claude-opus-4-6
+judge_model: claude-opus-4-7
 confidence_threshold: 0.85
 position_bias_mitigation: true
 scoring_dimensions:

@@ -66,7 +66,7 @@ enum:
       api_base: "https://api.anthropic.com/v1"
       auth_type: api_key
       env_var: ANTHROPIC_API_KEY
-      models: [claude-opus-4-6, claude-sonnet-4-6, claude-haiku-4-5-20251001]
+      models: [claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5-20251001]
       billing: per_token
       status: active  # PRIMARY provider for organization
 
@@ -133,7 +133,7 @@ routing_table:
     model: claude-haiku-4-5-20251001
   complex_tasks:
     provider: anthropic        # VALID enum value
-    model: claude-opus-4-6
+    model: claude-opus-4-7
   fallback:
     provider: openai           # VALID enum value
     model: gpt-4o

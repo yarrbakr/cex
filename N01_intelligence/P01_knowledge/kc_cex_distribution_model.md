@@ -165,7 +165,7 @@ CEX Repo (git clone)
 
 Each boot script calls:
 ```cmd
-claude --model claude-opus-4-6 --append-system-prompt "N0X_*/agent_card_n0X.md" ...
+claude --model claude-opus-4-7 --append-system-prompt "N0X_*/agent_card_n0X.md" ...
 ```
 
 No PI. No extensions. No themes. Just Claude Code + repo structure.

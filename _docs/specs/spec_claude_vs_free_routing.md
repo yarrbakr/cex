@@ -94,7 +94,7 @@ def pick_backend(task):
 
     if task.requires_citation_accuracy:       # KC, spec, decision_record
         if anthropic_credit_ok():
-            return "claude-opus-4-6"          # fabrication-sensitive
+            return "claude-opus-4-7"          # fabrication-sensitive
         return "ollama/qwen3:14b + human review"
 
     if task.grid_size >= 4:                   # parallelism pays

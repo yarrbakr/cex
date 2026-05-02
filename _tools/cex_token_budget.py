@@ -24,7 +24,7 @@ from pathlib import Path
 MODEL_ENCODINGS = {
     # Anthropic (use cl100k_base as closest approximation)
     "claude-sonnet-4-6": "cl100k_base",
-    "claude-opus-4-6": "cl100k_base",
+    "claude-opus-4-7": "cl100k_base",
     "claude-opus-4-7": "cl100k_base",
     "claude-haiku-4-5-20251001": "cl100k_base",
     # OpenAI
@@ -36,7 +36,7 @@ MODEL_ENCODINGS = {
 # Model -> max output tokens (static fallback)
 MODEL_MAX_TOKENS = {
     "claude-sonnet-4-6": 64000,
-    "claude-opus-4-6": 128000,
+    "claude-opus-4-7": 128000,
     "claude-opus-4-7": 128000,
     "claude-haiku-4-5-20251001": 64000,
     "gpt-4o": 16384,

@@ -3,7 +3,7 @@ id: p02_mc_claude_opus_4
 kind: model_card
 8f: F2_become
 pillar: P02
-model_name: claude-opus-4-6520
+model_name: claude-opus-4-7520
 provider: anthropic
 context_window: 200000
 pricing:
@@ -33,7 +33,7 @@ related:
 ## Specifications
 | Spec | Value |
 |------|-------|
-| Model | claude-opus-4-6520 |
+| Model | claude-opus-4-7520 |
 | Provider | Anthropic |
 | Context Window | 200K tokens |
 | Max Output | 32K tokens |

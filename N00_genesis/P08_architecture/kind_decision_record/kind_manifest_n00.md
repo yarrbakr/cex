@@ -71,7 +71,7 @@ quality: null
 ---
 status: accepted
 context: Sensitive code generation; quality regressions observed with Sonnet
-decision: All N01-N07 default to claude-opus-4-6 at 1M context
+decision: All N01-N07 default to claude-opus-4-7 at 1M context
 consequences: Higher cost per dispatch; quality ceiling raised
 ```
 

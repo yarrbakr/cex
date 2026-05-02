@@ -72,7 +72,7 @@ quality: null
 # Spawn Config: Grid / Claude Opus
 dispatch_mode: grid
 cli: claude
-model: claude-opus-4-6
+model: claude-opus-4-7
 max_concurrent: 6
 session_isolation: true
 pid_tracking: true

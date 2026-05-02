@@ -42,7 +42,7 @@ Enforces Anthropic API Tier 2 rate limits across all organization agent_groups. 
 
 | Model | Input (per 1M) | Output (per 1M) | Typical Request Cost |
 |-------|----------------|-----------------|---------------------|
-| claude-opus-4-6 | $15.00 | $75.00 | $0.12 (3K in, 1K out) |
+| claude-opus-4-7 | $15.00 | $75.00 | $0.12 (3K in, 1K out) |
 | claude-sonnet-4-6 | $3.00 | $15.00 | $0.024 (3K in, 1K out) |
 | claude-haiku-4-5 | $0.80 | $4.00 | $0.0064 (3K in, 1K out) |
 
@@ -150,7 +150,7 @@ class AnthropicRateLimiter:
 
     def _estimate_cost(self, tokens: int, model: str) -> float:
         rates = {
-            "claude-opus-4-6": 0.045,    # ~$45 per 1M tokens blended
+            "claude-opus-4-7": 0.045,    # ~$45 per 1M tokens blended
             "claude-sonnet-4-6": 0.009,   # ~$9 per 1M tokens blended
             "claude-haiku-4-5": 0.0024,   # ~$2.4 per 1M tokens blended
         }

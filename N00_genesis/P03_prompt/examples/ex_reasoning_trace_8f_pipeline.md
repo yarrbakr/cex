@@ -36,7 +36,7 @@ related:
 | Agent | n03-agent-builder |
 | Intent | "create sales agent for SaaS onboarding" |
 | Trigger | User request via /build |
-| Model | claude-opus-4-6 |
+| Model | claude-opus-4-7 |
 | Timestamp | 2026-04-06T14:30:00-03:00 |
 
 ## Steps

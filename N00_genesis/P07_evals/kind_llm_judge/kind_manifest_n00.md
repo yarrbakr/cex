@@ -68,7 +68,7 @@ version: 1.0
 quality: null
 ---
 judge_config_id: judge_config_cex_quality_gate
-judge_model: claude-opus-4-6
+judge_model: claude-opus-4-7
 invoke_at: F7_govern
 output_schema:
   score: {type: float, range: [0, 10]}

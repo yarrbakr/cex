@@ -71,7 +71,7 @@ It handles brand identity discovery and codification (Phase 1) and revenue-facin
 
 ## Model & Subscription
 
-- **Model**: `claude-opus-4-6` (1M context) -- all nuclei upgraded 2026-04-06
+- **Model**: `claude-opus-4-7` (1M context) -- all nuclei upgraded 2026-04-06
 - **Subscription**: Anthropic Max (zero API cost, subscription-based)
 - **Runtime**: Claude Code native (git clone + Claude Code, no wrapper)
 

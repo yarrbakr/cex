@@ -59,7 +59,7 @@ The 8F pipeline (F1 CONSTRAIN -> F2 BECOME -> F3 INJECT -> F4 REASON -> F5 CALL 
 
 ### Gap 3: Boot path is hardcoded
 
-The boot scripts that launch each nucleus (`boot/n07.ps1`, `boot/n01.ps1`, ...) were originally written with hardcoded model strings (`--model claude-opus-4-6`). The yaml-driven router ([[n07-orchestrator]]) existed but was bypassed for N07. Pre-flight tools -- intent resolver, secretariat compression, MCP preflight, router v2 -- existed but never ran in the boot path. So even when a nucleus had perfect runtime hooks, its launch was opaque: a fixed model, no context compression, no quota check, no router resolution. Whatever quota the user had on Claude Opus, that was what every spawn consumed, regardless of whether the task needed it.
+The boot scripts that launch each nucleus (`boot/n07.ps1`, `boot/n01.ps1`, ...) were originally written with hardcoded model strings (`--model claude-opus-4-7`). The yaml-driven router ([[n07-orchestrator]]) existed but was bypassed for N07. Pre-flight tools -- intent resolver, secretariat compression, MCP preflight, router v2 -- existed but never ran in the boot path. So even when a nucleus had perfect runtime hooks, its launch was opaque: a fixed model, no context compression, no quota check, no router resolution. Whatever quota the user had on Claude Opus, that was what every spawn consumed, regardless of whether the task needed it.
 
 These three gaps share a root: the system **knew how to do the right thing but never did it without being asked**. Autowire is the answer.
 
@@ -219,7 +219,7 @@ $model    = $resolved.model
 $flags    = $resolved.flags
 ```
 
-instead of hardcoding `--model claude-opus-4-6`. The same pattern applies to all seven nucleus boot scripts; the diff is a net negative in lines because the boilerplate moves to one orchestrator.
+instead of hardcoding `--model claude-opus-4-7`. The same pattern applies to all seven nucleus boot scripts; the diff is a net negative in lines because the boilerplate moves to one orchestrator.
 
 ## 7. Cron Workflows -- Periodic Maintenance
 
@@ -299,7 +299,7 @@ The autowire's purpose is to make CEX trustworthy without supervision. A trust c
 |-----------------|----------------|
 | User memorizes tool names | User types intent |
 | 84/154 tools (55%) sit unused | All 154 tools have a layer assignment |
-| Boot hardcodes `--model claude-opus-4-6` | Boot pipeline reads `nucleus_models.yaml` |
+| Boot hardcodes `--model claude-opus-4-7` | Boot pipeline reads `nucleus_models.yaml` |
 | 8F is a rule LLMs may skip | 8F is a tracked metric in `.cex/runtime/8f_compliance.log` |
 | Quality gate fires sometimes | Fires on every Write/Edit |
 | 4 skills auto-fire | 16 skills auto-fire (4 existing + 12 new) |

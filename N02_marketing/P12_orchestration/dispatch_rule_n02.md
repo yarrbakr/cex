@@ -16,7 +16,7 @@ scope: visual_frontend_and_marketing_creative
 keywords: [html, frontend, landing, visual, design, tailwind, component, css, responsive, a11y, dark_mode, typography, copy, copywriting, ad, ads, headline, CTA, campaign, email, brand_voice, social_media, anuncio, campanha, redacao]
 agent_group: n02-visual-marketing-hub
 model: claude-sonnet-4-6
-model_fallback: claude-opus-4-6
+model_fallback: claude-opus-4-7
 cli: claude
 priority: 8
 confidence_threshold: 0.70
@@ -168,7 +168,7 @@ Keywords cover:
 If `n02-visual-marketing-hub` is unavailable: escalate to `n07-orchestrator` with task description.
 N07 will either retry N02 or provide manual handoff instructions.
 
-For Opus fallback (HTML-heavy tasks): N02 automatically escalates to claude-opus-4-6 when task complexity exceeds Sonnet capabilities.
+For Opus fallback (HTML-heavy tasks): N02 automatically escalates to claude-opus-4-7 when task complexity exceeds Sonnet capabilities.
 
 ## Dispatch Command
 

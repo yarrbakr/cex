@@ -120,7 +120,7 @@ by `cex_boot_gen.py` from two YAML sources:
 | 6 | 77-81 | Set env: `CEX_NUCLEUS=N07`, `CEX_ROOT`, `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` |
 | 7 | 84 | Source `load_dotenv.ps1` (secrets for MCP/providers) |
 | 8 | 88-90 | Build system prompt with sin identity |
-| 9 | 98-104 | Construct CLI args: `--model claude-opus-4-6`, `--append-system-prompt agent_card_n07.md` |
+| 9 | 98-104 | Construct CLI args: `--model claude-opus-4-7`, `--append-system-prompt agent_card_n07.md` |
 | 10 | 108 | Launch: `& claude @cliArgs` |
 
 **N03 Builder (`boot/n03.ps1`, 108 lines):**
@@ -129,7 +129,7 @@ Same sequence with three differences:
 
 | Difference | N07 (cex.ps1) | N03 (n03.ps1) |
 |-----------|---------------|---------------|
-| Model | `claude-opus-4-6` | `claude-sonnet-4-6` |
+| Model | `claude-opus-4-7` | `claude-sonnet-4-6` |
 | System prompt | "You NEVER build directly. You dispatch." | "Every artifact must be worthy of your signature." |
 | Initial message | "Ready. What do you need?" | "Read n03_task.md and execute. If no handoff, report ready." |
 | Background color | Black | DarkBlue |

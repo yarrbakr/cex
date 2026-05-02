@@ -95,7 +95,7 @@ Enforced by cex_token_budget.py at each LLM call; breach triggers hard block.
 | Provider | Model | Token Limit | USD Limit | Alert % | Reset | Overage Action |
 |----------|-------|-------------|-----------|---------|-------|----------------|
 | anthropic | * | null | 300 | 80% | monthly | block |
-| anthropic | claude-opus-4-6 | 5000000 | 200 | 75% | monthly | block |
+| anthropic | claude-opus-4-7 | 5000000 | 200 | 75% | monthly | block |
 | openai | * | null | 200 | 80% | monthly | warn |
 | openai | gpt-4o | 3000000 | 150 | 75% | monthly | warn |
 ## Alert Policy

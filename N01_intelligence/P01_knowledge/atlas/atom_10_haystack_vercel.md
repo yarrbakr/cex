@@ -863,7 +863,7 @@ interface LanguageModelV4 {
 | Provider | Factory | Models |
 |----------|---------|--------|
 | OpenAI | `openai()` | gpt-4.1, gpt-4o, o3, o4-mini |
-| Anthropic | `anthropic()` | claude-opus-4-6, claude-sonnet-4, etc |
+| Anthropic | `anthropic()` | claude-opus-4-7, claude-sonnet-4, etc |
 | Google GenAI | `google()` | gemini-2.5-pro, gemini-2.5-flash |
 | Azure OpenAI | `azure()` | gpt-4.1 via Azure |
 | Amazon Bedrock | `bedrock()` | Claude, Llama, etc via AWS |
@@ -1147,7 +1147,7 @@ Used for: logging, caching, rate limiting, prompt injection, reasoning extractio
 import { wrapLanguageModel, type LanguageModelMiddleware } from "ai";
 
 const wrappedModel = wrapLanguageModel({
-  model: anthropic("claude-opus-4-6"),
+  model: anthropic("claude-opus-4-7"),
   middleware: myMiddleware,   // single middleware
   // OR
   middleware: [mw1, mw2],    // array -- applied left to right

@@ -19,7 +19,7 @@ The theory says CEX is "an AI brain that compounds". The practice says: only 12%
 | **Manual-only** (slash commands / rules / docs) | 51 | 33% | cex_bootstrap, cex_crew, cex_evolve, cex_e2e_test |
 | **Fully UNWIRED** (zero refs in operational layer) | **84** | **55%** | cex_council, cex_intent_resolver, cex_router_v2, cex_compress, cex_quota_check |
 
-**Concrete gap**: when N07 boots, it does NOT call cex_intent_resolver (free), cex_preflight (could use cex-student for ~70% reduction), or cex_router_v2 (pick CLI/model). It hardcodes `claude --model claude-opus-4-6` in `boot/n07.ps1` and starts.
+**Concrete gap**: when N07 boots, it does NOT call cex_intent_resolver (free), cex_preflight (could use cex-student for ~70% reduction), or cex_router_v2 (pick CLI/model). It hardcodes `claude --model claude-opus-4-7` in `boot/n07.ps1` and starts.
 
 ## Vision: 5-Layer Autonomous Wiring
 

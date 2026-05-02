@@ -285,7 +285,7 @@ A 3-tier model strategy cuts cost 70%+ without quality loss:
 
 | Tier | Model | Context | Cost/M | Use for |
 |------|-------|---------|--------|---------|
-| **T1 Reasoning** | claude-opus-4-6 | 1M | $15 | Complex builds, architecture, research |
+| **T1 Reasoning** | claude-opus-4-7 | 1M | $15 | Complex builds, architecture, research |
 | **T2 Execution** | claude-sonnet-4-6, gemini-2.5-pro | 200K-1M | $3-5 | Standard ISOs, KCs, templates |
 | **T3 Mechanical** | claude-haiku-4-5, gemini-flash, ollama/qwen3 | 128K-200K | $0-0.25 | Renames, format fixes, compilation |
 

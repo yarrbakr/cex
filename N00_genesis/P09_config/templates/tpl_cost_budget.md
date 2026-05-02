@@ -43,7 +43,7 @@ density_score: {{0.80_TO_1.00}}
 
 | Provider | Model | Input $/MTok | Output $/MTok | Cache Read $/MTok |
 |----------|-------|--------------|---------------|-------------------|
-| anthropic | claude-opus-4-6 | 15.00 | 75.00 | 1.50 |
+| anthropic | claude-opus-4-7 | 15.00 | 75.00 | 1.50 |
 | anthropic | claude-sonnet-4-6 | 3.00 | 15.00 | 0.30 |
 | anthropic | claude-haiku-4-5 | 1.00 | 5.00 | 0.10 |
 | openai | gpt-4.1 | {{X}} | {{Y}} | -- |

@@ -28,7 +28,7 @@ related:
 
 | Priority | Provider | Model | Context | Cost | When |
 |----------|----------|-------|---------|------|------|
-| 1 | Anthropic | claude-opus-4-6 | 200K | 1939$ | Complex construction, orchestration |
+| 1 | Anthropic | claude-opus-4-7 | 200K | 1939$ | Complex construction, orchestration |
 | 2 | Anthropic | claude-sonnet | 200K | $ | Creative, content, standard builds |
 | 3 | Google | gemini-2.5-pro | 1M | /usr/bin/bash | Knowledge, research (subscription) |
 | 4 | OpenAI | codex/GPT-5.4 | 192K | 1939 | Code review, testing |

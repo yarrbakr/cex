@@ -107,7 +107,7 @@ providers:
     api_key_env: ANTHROPIC_API_KEY
     cost_per_1k: 0.015
     models:
-      opus: claude-opus-4-6
+      opus: claude-opus-4-7
       sonnet: claude-sonnet-4-6
       haiku: claude-haiku-4-5-20251001
   

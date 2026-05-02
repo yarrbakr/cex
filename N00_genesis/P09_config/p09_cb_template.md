@@ -50,7 +50,7 @@ related:
 
 | Provider / Model | Input | Output | Cache read | Batch discount |
 |------------------|-------|--------|------------|-----------------|
-| `anthropic/claude-opus-4-6` | {{15.00}} | {{75.00}} | {{1.50}} | 50% |
+| `anthropic/claude-opus-4-7` | {{15.00}} | {{75.00}} | {{1.50}} | 50% |
 | `anthropic/claude-sonnet-4-6` | {{3.00}} | {{15.00}} | {{0.30}} | 50% |
 | `openai/gpt-4o` | {{2.50}} | {{10.00}} | {{1.25}} | 50% |
 | `{{OTHER_PROVIDER}}` | {{X}} | {{Y}} | -- | -- |

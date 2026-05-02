@@ -13,7 +13,7 @@ api_key_env: ANTHROPIC_API_KEY
 models:
   fast: claude-haiku-4-5-20251001
   balanced: claude-sonnet-4-6
-  quality: claude-opus-4-6
+  quality: claude-opus-4-7
 rate_limit_rpm: 60
 rate_limit_tpm: 100000
 fallback: google
@@ -40,7 +40,7 @@ related:
 |------|-------|---------|-----------|------------|----------|
 | fast | claude-haiku-4-5 | 200K | $0.25 | $1.25 | Classification, formatting, simple tasks |
 | balanced | claude-sonnet-4-6 | 200K | $3.00 | $15.00 | Research, analysis, code review |
-| quality | claude-opus-4-6 | 200K | $15.00 | $75.00 | Architecture, multi-file refactor, orchestration |
+| quality | claude-opus-4-7 | 200K | $15.00 | $75.00 | Architecture, multi-file refactor, orchestration |
 
 ## Rate Limits
 | Limit | Value | Scope |

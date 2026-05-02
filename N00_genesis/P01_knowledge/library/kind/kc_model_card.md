@@ -52,7 +52,7 @@ A model card is a structured specification of an LLM's capabilities, pricing tie
 | DSPy | `dspy.LM` configuration | `dspy.LM("provider/model", temperature=...)` |
 | Haystack | `OpenAIGenerator` / `OpenAIChatGenerator` params | Model name and generation params at component init |
 | OpenAI | Model object in API (`gpt-4o`, etc.) | Model ID, pricing, context window as platform specs |
-| Anthropic | Model field (`claude-opus-4-6`, etc.) | Model ID + pricing + max_tokens in API docs |
+| Anthropic | Model field (`claude-opus-4-7`, etc.) | Model ID + pricing + max_tokens in API docs |
 
 ## Key Parameters
 | Parameter | Type | Default | Tradeoff |

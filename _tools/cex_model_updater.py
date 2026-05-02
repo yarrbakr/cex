@@ -62,7 +62,7 @@ FAMILIES = [
         provider="anthropic", prefix="claude-opus", tier="opus",
         api_env="ANTHROPIC_API_KEY",
         discover_url="https://api.anthropic.com/v1/models",
-        known_versions=["claude-opus-4-7", "claude-opus-4-6", "claude-opus-4-20250514"],
+        known_versions=["claude-opus-4-7", "claude-opus-4-7", "claude-opus-4-20250514"],
     ),
     ModelFamily(
         provider="anthropic", prefix="claude-sonnet", tier="sonnet",

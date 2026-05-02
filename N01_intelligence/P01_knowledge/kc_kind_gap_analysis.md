@@ -243,7 +243,7 @@ artifact came to be (provenance, traceability). Different time orientation (poin
 
 **Example use case:** `lineage_kc_competitive_matrix_n06.md` -- records that this artifact
 was produced from: [source: crunchbase_scrape, transformed_by: N01 8F pipeline, model:
-claude-opus-4-6, parent: kc_edtech_market_2026].
+claude-opus-4-7, parent: kc_edtech_market_2026].
 
 ---
 

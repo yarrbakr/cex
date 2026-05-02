@@ -82,7 +82,7 @@ auth_method: "api-key"
 models:
   fast: "claude-haiku-3.5"
   balanced: "claude-sonnet-4-6"
-  quality: "claude-opus-4-6"
+  quality: "claude-opus-4-7"
 rate_limit_rpm: 4000
 rate_limit_tpm: 400000
 max_retries: 3
@@ -117,7 +117,7 @@ model_provider IS NOT: model_card, embedder_provider, agent, boot_config.
 |------|----------|---------|---------|----------|----------|
 | fast | claude-haiku-3.5 | 200K | $0.80 | $4.00 | Classification, formatting, simple Q&A |
 | balanced | claude-sonnet-4-6 | 200K | $3.00 | $15.00 | Research, analysis, general coding |
-| quality | claude-opus-4-6 | 200K | $15.00 | $75.00 | Complex architecture, multi-file refactors |
+| quality | claude-opus-4-7 | 200K | $15.00 | $75.00 | Complex architecture, multi-file refactors |
 ## Fallback Chain
 1. Primary: anthropic (claude-sonnet-4-6)
 2. Fallback 1: openai (gpt-4o) — trigger: anthropic 429 or 5xx for > 30s

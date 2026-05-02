@@ -681,7 +681,7 @@ CONSTITUTION = (
 )
 client = anthropic.Anthropic()
 response = client.messages.create(
-    model='claude-opus-4-6', max_tokens=1024,
+    model='claude-opus-4-7', max_tokens=1024,
     system=CONSTITUTION,
     messages=[{'role': 'user', 'content': 'user message'}]
 )

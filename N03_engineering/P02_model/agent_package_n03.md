@@ -11,7 +11,7 @@ domain: artifact-construction
 quality: 9.1
 tags: [agent-package, N03, packaging, deployment, configuration, 8F, opus]
 tldr: "Complete packaged configuration for the N03 Engineering nucleus. Bundles identity, model config, capability registry, tool list, boot parameters, and runtime constraints into a deployable agent unit."
-keywords: [claude-opus-4-6, context_window, temperature, max_tokens, thinking_budget, fallback_model, boot_script, task_file, interactive, auto_accept]
+keywords: [claude-opus-4-7, context_window, temperature, max_tokens, thinking_budget, fallback_model, boot_script, task_file, interactive, auto_accept]
 density_score: 0.90
 updated: "2026-04-17"
 related:
@@ -40,7 +40,7 @@ related:
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| model | claude-opus-4-6 | High-effort builds require maximum reasoning |
+| model | claude-opus-4-7 | High-effort builds require maximum reasoning |
 | context_window | 1_000_000 | Full repo context for architectural decisions |
 | temperature | default | Deterministic structure; creativity within constraints |
 | max_tokens | 8192 | Sufficient for any single artifact (max ~5120B) |

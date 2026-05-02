@@ -81,7 +81,7 @@ related:
 
 | Tier | Models | Capabilities | Status |
 |------|--------|-------------|--------|
-| full_8f | claude-opus-4-6, claude-sonnet-4-6 | F1-F8 autonomous | ACTIVE |
+| full_8f | claude-opus-4-7, claude-sonnet-4-6 | F1-F8 autonomous | ACTIVE |
 | f6_generation | claude-haiku-4-5, gemini-2.5-flash | F6 only (reads package) | ACTIVE |
 | preflight_aux | gemini-2.5-pro, codex | web_fetch, code_scan, read-only | ACTIVE |
 | local_f6 | ollama-finetuned | F6 from trained patterns | DEFERRED |

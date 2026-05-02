@@ -66,7 +66,7 @@ Valid: anthropic, openai, google, ollama, groq, mistral, together, fireworks, de
 models:
   fast: "claude-haiku-3.5"        # cheapest, fastest, simple tasks
   balanced: "claude-sonnet-4-6"    # mid-tier, most tasks
-  quality: "claude-opus-4-6"       # most capable, complex tasks
+  quality: "claude-opus-4-7"       # most capable, complex tasks
 ```
 Rule: each model ID must be currently active (not deprecated). Use full versioned identifiers.
 ## Rate Limits

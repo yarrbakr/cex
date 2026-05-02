@@ -38,7 +38,7 @@ related:
 The model-card-builder produces `model_card` artifacts (P02) — technical specification documents for LLMs. Model cards follow the Mitchell 2019 standard, align with HuggingFace Cards conventions, and use pricing data from LiteLLM registry and official provider pages. A model card is a specification document, not a benchmark or routing rule.
 Model cards differ from boot_config (runtime configuration), agent definitions (behavioral specs), benchmarks (comparative evaluations), and routers (task dispatching logic).
 **Inputs:**
-- `$model_name (required) - string - "Exact model identifier as used in the provider API (e.g. 'claude-opus-4-6', 'gpt-4o', 'gemini-1.5-pro')"`
+- `$model_name (required) - string - "Exact model identifier as used in the provider API (e.g. 'claude-opus-4-7', 'gpt-4o', 'gemini-1.5-pro')"`
 - `$provider (required) - string - "One of: anthropic, openai, google, meta, mistral, cohere, other"`
 - `$version (optional) - string - "Specific version string if multiple versions exist; null if not versioned"`
 - `$use_case_context (optional) - string - "The intended use case or comparison context for 'When to Use' section"`

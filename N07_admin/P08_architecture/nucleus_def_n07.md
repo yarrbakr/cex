@@ -8,7 +8,7 @@ role: orchestrator
 sin_lens: "Orchestrating Sloth"
 cli_binding: claude
 model_tier: opus
-model_specific: claude-opus-4-6
+model_specific: claude-opus-4-7
 context_tokens: 1000000
 boot_script: boot/cex.ps1
 agent_card_path: N07_admin/agent_card_n07.md
@@ -49,7 +49,7 @@ related:
 | Sin Lens | Orchestrating Sloth |
 | CLI Binding | claude |
 | Model Tier | opus |
-| Model | claude-opus-4-6 |
+| Model | claude-opus-4-7 |
 | Context | 1M tokens |
 | Boot Script | `boot/cex.ps1` |
 | Agent Card | `N07_admin/agent_card_n07.md` |

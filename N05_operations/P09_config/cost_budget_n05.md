@@ -43,7 +43,7 @@ Enforced by `cex_token_budget.py` at each LLM call boundary.
 | Provider | Model | Token Limit | USD Limit | Alert % | Reset | Overage Action |
 |----------|-------|-------------|-----------|---------|-------|----------------|
 | anthropic | claude-sonnet-4-6 | 6000000 | null | 80% | rolling_30d | block |
-| anthropic | claude-opus-4-6 | 500000 | null | 75% | rolling_30d | block |
+| anthropic | claude-opus-4-7 | 500000 | null | 75% | rolling_30d | block |
 | google | gemini-2.5-flash-lite | 4000000 | null | 80% | rolling_30d | warn |
 | ollama | * | 20000000 | null | 90% | rolling_30d | log |
 

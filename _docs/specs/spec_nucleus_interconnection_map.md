@@ -207,7 +207,7 @@ signal flow across a multi-wave mission.
 |----------|-------|
 | Role | Artifact construction: agents, schemas, components, diagrams |
 | Sin Lens | Inventive Pride |
-| Model | claude-opus-4-6 (1M) |
+| Model | claude-opus-4-7 (1M) |
 | Primary Pillar | P02, P05, P06, P08 |
 
 ### Pillars Owned
@@ -452,7 +452,7 @@ signal flow across a multi-wave mission.
 |----------|-------|
 | Role | Orchestrator: dispatch, mission planning, wave management, consolidation |
 | Sin Lens | Orchestrating Sloth |
-| Model | claude-opus-4-6 (1M) |
+| Model | claude-opus-4-7 (1M) |
 | Primary Pillar | P12 |
 
 ### Pillars Owned

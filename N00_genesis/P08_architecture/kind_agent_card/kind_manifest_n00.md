@@ -71,7 +71,7 @@ version: 1.0
 quality: null
 ---
 # N03 Engineering
-model: claude-opus-4-6
+model: claude-opus-4-7
 sin_lens: Inventive Pride
 tools: [cex_compile, cex_doctor, cex_8f_runner]
 boot_script: boot/n03.ps1

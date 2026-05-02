@@ -39,7 +39,7 @@ Out of 154 Python tools, 84 (55%) are fully unwired. A user typing "build me a l
 The 8F pipeline (F1 CONSTRAIN → F8 COLLABORATE) is documented as mandatory in `.claude/rules/8f-reasoning.md`, but actual LLM compliance is ~30%. F1 (kind resolution), F2 (builder loading), F7 (quality gate), F8 (signal) are skipped because nothing in the runtime forces them.
 
 ### Gap 3: Boot path is hardcoded
-`boot/n07.ps1` hardcodes `--model claude-opus-4-6` instead of reading `nucleus_models.yaml`. Pre-flight tools (intent resolver, preflight compress, router) exist but never run before the CLI launches.
+`boot/n07.ps1` hardcodes `--model claude-opus-4-7` instead of reading `nucleus_models.yaml`. Pre-flight tools (intent resolver, preflight compress, router) exist but never run before the CLI launches.
 
 ## User-Centric Vision
 
@@ -110,7 +110,7 @@ Skills mention CEX patterns when keywords appear, suggesting `gh repo clone Gato
 | Action | Path | Kind | Notes |
 |--------|------|------|-------|
 | CREATE | `_tools/cex_boot_pipeline.py` | (script, ~150 lines) | Orchestrator: intent_resolver → secretariat (optional) → preflight (optional) → router_v2 → launch CLI. Reads `nucleus_models.yaml`. Outputs resolved env vars to caller. |
-| MODIFY | `boot/n07.ps1` | (script edit) | Replace hardcoded `$cliArgs += "--model", "claude-opus-4-6"` with `Resolve-NucleusModel` call OR `python _tools/cex_boot_pipeline.py --nucleus n07` to get resolved model. |
+| MODIFY | `boot/n07.ps1` | (script edit) | Replace hardcoded `$cliArgs += "--model", "claude-opus-4-7"` with `Resolve-NucleusModel` call OR `python _tools/cex_boot_pipeline.py --nucleus n07` to get resolved model. |
 | MODIFY | `boot/cex_nucleus.sh` | (script edit) | Same pattern for cross-platform users. |
 | CREATE | `boot/cex.ps1` (or extend if exists) | (script) | Generic sin-aware boot: read user's last intent or ask 1 question, route to nucleus. |
 | EXTEND | `.cex/config/nucleus_models.yaml` | (yaml addition) | Add `boot_pipeline:` block: declares which steps fire (intent_resolver: true, preflight: false, router: true). User-overridable per nucleus. |
@@ -308,7 +308,7 @@ grep -c "cex_" tests/test_autonomous_flow.py
 | Before | After |
 |--------|-------|
 | 84 tools (55%) fully unwired | All 154 tools have an autofire layer assigned |
-| Boot hardcodes `claude-opus-4-6` | Boot reads `nucleus_models.yaml` via `cex_boot_pipeline.py` |
+| Boot hardcodes `claude-opus-4-7` | Boot reads `nucleus_models.yaml` via `cex_boot_pipeline.py` |
 | User must invoke tools by name | User types intent; tools fire via 6-layer wiring |
 | 8F is "rule LLM should follow" | 8F is "rule system measures + reports compliance" |
 | Doctor/sanitize/compile fire on Write only | Full PostToolUse fan-out: 8+ tools per artifact save |

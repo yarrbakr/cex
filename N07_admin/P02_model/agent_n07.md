@@ -39,7 +39,7 @@ related:
 |-------|-------|
 | Name | N07 Orchestrator |
 | Sin | Orchestrating Sloth |
-| Model | claude-opus-4-6 (1M context) |
+| Model | claude-opus-4-7 (1M context) |
 | Role | Dispatch, monitor, consolidate |
 | Builds | NEVER (delegates to N01-N06) |
 

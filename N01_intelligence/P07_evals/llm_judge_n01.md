@@ -40,7 +40,7 @@ This LLM judge provides an independent evaluation pass -- a second Claude instan
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| Judge model | claude-opus-4-6 | highest reasoning for fact-checking |
+| Judge model | claude-opus-4-7 | highest reasoning for fact-checking |
 | Role | "Adversarial Research Reviewer" | assume findings are wrong until proven |
 | Temperature | 0.1 | deterministic judgment |
 | Max output | 2000 tokens | structured verdict only |

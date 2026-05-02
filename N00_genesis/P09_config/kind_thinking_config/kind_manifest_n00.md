@@ -71,7 +71,7 @@ quality: null
 enabled: true
 budget_tokens: 8000
 min_budget_tokens: 1000
-thinking_model: claude-opus-4-6
+thinking_model: claude-opus-4-7
 stream_thinking: false
 apply_to: [F4, F7]
 ```

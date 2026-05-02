@@ -101,7 +101,7 @@ density_score: 0.90
 ## Chain
 | Position | Model | Provider | Timeout (ms) | Quality Min | Cost/1M tokens (USD) | Retry |
 |----------|-------|----------|-------------|-------------|---------------------|-------|
-| 1 | claude-opus-4-6 | anthropic | 30000 | 8.0 | 15.00 | 1 |
+| 1 | claude-opus-4-7 | anthropic | 30000 | 8.0 | 15.00 | 1 |
 | 2 | claude-sonnet-4-6 | anthropic | 20000 | 7.0 | 3.00 | 1 |
 | 3 | claude-haiku-4-5 | anthropic | 10000 | 5.0 | 0.25 | 2 |
 ## Degradation Logic

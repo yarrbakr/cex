@@ -85,7 +85,7 @@ Model selection tiers used in BuildTask and nucleus routing.
 |-------|-------|---------|---------|
 | haiku | claude-haiku-4-5 | 200K | fast classification, preflight |
 | sonnet | claude-sonnet-4-6 | 200K | N01, N02, N04, N05, N06 standard |
-| opus | claude-opus-4-6 | 1M | N03, N07 high-effort builds |
+| opus | claude-opus-4-7 | 1M | N03, N07 high-effort builds |
 
 **Open set:** new model tiers added when new models become available.
 

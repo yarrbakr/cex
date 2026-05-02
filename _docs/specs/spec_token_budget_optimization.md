@@ -185,7 +185,7 @@ cex_crew_runner.py
 
 | Model | Provider | Context window | Effective input budget | Recommended tier | Max KCs |
 |-------|----------|---------------|----------------------|------------------|---------|
-| claude-opus-4-6 | Anthropic | 200K tokens (~800 KB) | 250 KB | T3 Full | 30-50 |
+| claude-opus-4-7 | Anthropic | 200K tokens (~800 KB) | 250 KB | T3 Full | 30-50 |
 | claude-sonnet-4 | Anthropic | 200K tokens (~800 KB) | 150 KB | T2 Balanced | 20-30 |
 | claude-haiku-3.5 | Anthropic | 200K tokens (~800 KB) | 55 KB | T1 Minimal | 3-5 |
 | gemini-2.5-pro | Google | 1M tokens (~4 MB) | 300 KB | T3 Full | 50+ |

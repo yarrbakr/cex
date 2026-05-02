@@ -43,7 +43,7 @@ related:
 | Frontmatter fields | snake_case | `reset_policy`, `overage_action` |
 | Name slug | snake_case, lowercase, no hyphens | `anthropic`, `global`, `claude_opus` |
 | Provider names | lowercase, official slug | `anthropic`, `openai`, `google`, `ollama` |
-| Model slugs | lowercase with hyphens | `claude-opus-4-6`, `gpt-4o`, `gemini-2.5-pro` |
+| Model slugs | lowercase with hyphens | `claude-opus-4-7`, `gpt-4o`, `gemini-2.5-pro` |
 
 Rule: id MUST equal filename stem. Hyphens in id = HARD FAIL (use underscores in id).
 

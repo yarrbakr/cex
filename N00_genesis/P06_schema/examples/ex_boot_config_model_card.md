@@ -71,7 +71,7 @@ author: "{{quem PRODUZIU}}"             # quem escreveu, NAO quem roteou
 # MODEL IDENTITY (6) — REQUIRED
 # Sources: Mitchell 2019 (model name, developers), HF (model_name, pipeline_tag),
 #          LiteLLM (litellm_provider, mode), Anthropic SDK (id, display_name, created_at)
-model_name: "{{id oficial do provider}}"         # ex: claude-opus-4-6520, gpt-4o-2024-08-06
+model_name: "{{id oficial do provider}}"         # ex: claude-opus-4-7520, gpt-4o-2024-08-06
 provider: "{{anthropic|openai|google|meta|mistral|cohere|deepseek|other}}"
 model_type: "{{text-generation|embedding|image-generation|audio|multimodal}}"  # HF pipeline_tag
 status: "{{active|deprecated|sunset}}"           # CEX-extension: lifecycle tracking (justified by 90d freshness)

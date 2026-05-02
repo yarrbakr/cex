@@ -253,7 +253,7 @@ model_list:
 
 ```
 cex-n03:
-  1. anthropic/claude-opus-4-6      (cloud, best quality)
+  1. anthropic/claude-opus-4-7      (cloud, best quality)
   2. gemini/gemini-2.5-flash         (cloud, fast fallback)
   3. openai/cex-n03 @ localhost:8000  (local, vLLM + LoRA)
   4. ollama/qwen3:14b                 (local, no LoRA)

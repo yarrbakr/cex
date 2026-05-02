@@ -71,7 +71,7 @@ quality: null
 nucleus: n03
 provider: claude
 cli_command: "claude"
-model_flag: "--model claude-opus-4-6"
+model_flag: "--model claude-opus-4-7"
 env_vars:
   CEX_NUCLEUS: n03
   CEX_CONTEXT: 1000000

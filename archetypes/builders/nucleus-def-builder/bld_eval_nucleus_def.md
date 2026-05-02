@@ -144,7 +144,7 @@ model_tier: sonnet
 ```
 ## Why it fails:
 N03 role is "builder" (Inventive Pride sin), not "operations".
-The model_tier should be "opus" (N03 uses claude-opus-4-6).
+The model_tier should be "opus" (N03 uses claude-opus-4-7).
 Role must match the nucleus identity -- this would cause N07 to mis-route tasks to N03
 thinking it is an operations nucleus.
 ---

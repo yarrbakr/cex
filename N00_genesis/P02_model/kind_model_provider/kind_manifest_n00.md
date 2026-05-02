@@ -73,7 +73,7 @@ provider_name: anthropic
 base_url: https://api.anthropic.com
 auth_method: api_key
 rate_limit_rpm: 50
-available_models: [claude-opus-4-6, claude-sonnet-4-6, claude-haiku-4-5]
+available_models: [claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5]
 local: false
 ```
 
