@@ -80,6 +80,52 @@ sandbox_config_ref: sandbox_config_n03
 - Referenced by: `session_state_n03` (P10) active_backend field
 - Boot: `cex_hooks_native.py session-start` reads active backend from `.cex/config/`
 
+## Worked Example
+
+### Switching from local to docker for a multi-language build
+
+```yaml
+# N03_engineering/P10_memory/session_state_n03.md (snippet)
+active_backend:
+  type: docker
+  image: python:3.12-slim
+  cpu_cores: 4
+  memory_gb: 8
+  timeout_seconds: 3600
+  sandbox_config_ref: sandbox_config_n03
+```
+
+Boot script reads `session_state.active_backend.type`, then resolves to one
+of the rows in the supported-backends table. Falls through to `local` if the
+key is missing or the named backend is not installed:
+
+```python
+def resolve_backend(state: dict) -> dict:
+    requested = state.get("active_backend", {}).get("type", "local")
+    if requested == "docker" and not shutil.which("docker"):
+        return {"type": "local", "fallback_reason": "docker not on PATH"}
+    return state["active_backend"]
+```
+
+## Edge Cases
+
+| Edge case | Behavior |
+|-----------|----------|
+| `cpu_cores` or `memory_gb` set to `null` | Boot rejects (Axiom 2: Explicit resource limits); never silently default |
+| Docker requested but Docker daemon down | Fall back to `local` with `fallback_reason` recorded; emit a WARN signal |
+| Multiple backends configured for one nucleus | Only the first listed in `preferred_backends` activates; others are reserve options |
+| Backend allows network egress but `sandbox_config_n03.network=deny` | Sandbox config wins; backend network is forced off (defense in depth) |
+| `timeout_seconds` exceeded mid-build | Backend kills the process tree; F8 is skipped; nucleus signals `status="failed"` |
+| Devcontainer chosen but `.devcontainer/devcontainer.json` missing | Boot rejects -- devcontainer requires a spec file checked into the repo |
+
+## Invariants
+
+1. Every backend MUST declare `cpu_cores`, `memory_gb`, and `timeout_seconds` -- no `null` values are legal.
+2. `serverless: true` is FORBIDDEN for interactive build backends (latency budget violation).
+3. Code-execution backends MUST reference a `sandbox_config_*` (defense in depth: backend resource limits + sandbox isolation).
+4. Backend changes are recorded in `session_state_n03.history[]`; rollback is always possible.
+5. Local backend is the canonical fallback when any other backend resolves to unavailable.
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|

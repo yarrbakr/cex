@@ -77,6 +77,51 @@ revision_loop:
  priority_order: [quality, tests, implementation]
 ```
 
+## Worked Example
+
+### A schema_breaking_change build that goes through 4 cycles
+
+```
+Cycle 1: F6 produces type_def with new required field "owner_nucleus"
+         F7: H05 fails (callers in 3 places do not pass owner_nucleus)
+         => quality=7.2, retry with feedback
+
+Cycle 2: F6 adds default value "n03" to owner_nucleus
+         F7: H05 passes; H08 (custom) fails -- migration not documented
+         => quality=7.8, retry
+
+Cycle 3: F6 adds migration script + deprecation note
+         F7: all gates pass; quality=8.6
+         BUT priority_order says quality > tests; tests not yet run
+         => run tests, all pass; quality=8.6
+
+Cycle 4: would have run, but quality already >= 8.5 floor
+         => COMPLETE at cycle 3 (within 4-cycle scenario_override)
+```
+
+Without `scenario_overrides.schema_breaking_change=4`, the standard 3-cycle
+limit would have rejected this artifact at cycle 3 even though F7 passed --
+because tests had not yet been added.
+
+## Edge Cases
+
+| Edge case | Behavior |
+|-----------|----------|
+| Same gate fails 3 times in a row (no progress) | Anti-pattern detected: revision_loop emits `escalate_no_progress` to user; halts |
+| Quality oscillates around 8.5 (cycle1=8.6, cycle2=8.4, cycle3=8.5) | Each cycle MUST change approach (Axiom 1); detected by hashing the F6 output -- if hash unchanged, the cycle is rejected |
+| F7 reports score=NaN (LLM judge error) | Treated as below floor; cycle counts; if 3 NaN in a row, escalate to user with "judge unstable" |
+| `documentation` scenario hits cycle 2 with quality=7.5 | Scenario floor is 2; cycle 2 is the LAST chance; result: artifact REJECTED with `escalate_below_floor` |
+| User sets `max_iterations: 99` inline (anti-pattern) | Pre-commit hook in `cex_doctor.py --policy` flags it; build is allowed but logs a warning to user audit trail |
+| Quality floor is met at cycle 1 | Loop exits immediately; remaining iterations are NOT consumed -- they are not a budget to spend |
+
+## Invariants
+
+1. **Each cycle MUST change strategy** (template-first -> hybrid -> fresh, or different builder ISOs); identical re-runs are prohibited.
+2. **Escalation always carries the failing-gates list** -- silent escalation is a guardrail violation (G04 cousin).
+3. **`max_iterations` is a CEILING, not a target** -- the loop exits the moment quality_floor is met.
+4. **Scenario overrides apply ONLY to the cycle ceiling**, never to the priority_order or quality_floor (those are global).
+5. **Priority order is enforced top-down**: a quality fix in cycle N+1 may NOT regress a test that passed in cycle N.
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|

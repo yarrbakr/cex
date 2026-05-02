@@ -63,6 +63,57 @@ related:
 5. Load mental_model
 6. Ready
 
+## Worked Example
+
+### Bootstrapping a build session from a fresh shell
+
+```bash
+# Operator side
+export CEX_ROOT="$(git rev-parse --show-toplevel)"
+export ANTHROPIC_API_KEY="sk-ant-..."
+export CEX_MODEL=opus
+export CEX_QUALITY_MIN=8.5
+export CEX_MAX_RETRIES=2
+
+# N03 boot script reads these and validates
+python _tools/cex_boot_pipeline.py \
+    --nucleus n03 \
+    --handoff .cex/runtime/handoffs/n03_task.md
+```
+
+Equivalent PowerShell startup:
+
+```powershell
+$env:CEX_ROOT      = (git rev-parse --show-toplevel)
+$env:CEX_MODEL     = "opus"
+$env:CEX_QUALITY_MIN = "8.5"
+$env:CEX_MAX_RETRIES = "2"
+& python _tools/cex_boot_pipeline.py --nucleus n03 `
+    --handoff ".cex/runtime/handoffs/n03_task.md"
+```
+
+This realizes Pattern: Handoff-File Dispatch (`p08_pn_handoff_file_dispatch`) --
+the boot config wires environment, the handoff file carries the task.
+
+## Edge Cases
+
+| Edge case | Behavior |
+|-----------|----------|
+| `ANTHROPIC_API_KEY` unset AND `CEX_DRY_RUN=true` | Boot succeeds (dry-run skips API auth); F6 produces stub artifacts |
+| `ANTHROPIC_API_KEY` unset AND `CEX_DRY_RUN=false` | Boot fails fast with `MissingCredentialError`; never partial-init |
+| `CEX_QUALITY_MIN` set to value outside [0.0, 10.0] | Boot rejects with `InvalidConfigError` (floor must be a float in range) |
+| `CEX_ROOT` points to a non-CEX directory (no `.cex/kinds_meta.json`) | Boot exits with code 2 (missing dependency); operator must re-run from a real CEX checkout |
+| `CEX_MAX_RETRIES` set to 0 | Allowed -- single-shot mode; F7 failure means publication is rejected, no retry |
+| `CEX_MODEL=ollama-qwen3` but local Ollama not running | Boot warns; falls back to fallback_chain (claude/gemini next) |
+
+## Invariants
+
+1. Boot startup is **side-effect free** until step 4 (API key check) -- detection and validation never write to disk.
+2. `kinds_meta.json` MUST exist and parse; an unreadable kind registry is a fatal boot error.
+3. `feature_flags` are read once at boot; runtime mutation does not propagate to F6 or F7 (deterministic builds).
+4. Boot MUST emit a `signal_n03_boot_<ts>.json` to `.cex/runtime/signals/` on success (Pattern: Signal-Emit-On-Complete) so the orchestrator knows the nucleus is ready.
+5. If `CEX_DRY_RUN=true`, no LLM calls are made -- F6 produces stubs from templates only.
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|

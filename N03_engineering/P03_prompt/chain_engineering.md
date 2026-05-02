@@ -78,6 +78,68 @@ Each step receives the previous step's output as context:
 - VALIDATE output (issues list) is injected as `{{issues}}` into RETRY
 - No step has access to raw user input -- only the Motor-resolved kind and constraints
 
+## Worked Example
+
+### Building one knowledge_card end-to-end (no retry path)
+
+```
+INPUT (from F1 + F3):
+  kind        = knowledge_card
+  constraints = max_bytes=8192, density>=0.85
+  kc_summary  = "embedding strategies for retrieval"
+  full_kc     = <KC body, ~3KB>
+  tools       = [retriever, compile, doctor]
+
+Step 1 CLASSIFY (Opus, temp=0.3, 500 max-tokens)
+  Output: "Plan: 4 sections (Definition, Strategies, Tradeoffs,
+           When-to-Use), 2 tables, density target 0.88, ~6KB total"
+
+Step 2 BUILD (Opus, temp=0.7, 4000 max-tokens)
+  Output: <full markdown artifact, ~5800 bytes, density 0.89>
+
+Step 3 VALIDATE (Haiku, temp=0.0, 500 max-tokens)
+  Output: {pass: true, score: 9.0, gates_passed: 6/6, gates_failed: 0}
+
+Step 4 RETRY: SKIPPED (validate passed)
+
+TOTAL TOKENS: 11,800  (no retry path)
+```
+
+### Retry path (validate fails)
+
+```
+Step 3 VALIDATE returns:
+  {pass: false, score: 7.6, gates_failed: ["H05_density_below_floor"]}
+
+Step 4 RETRY (Opus, temp=0.5, 4000 max-tokens)
+  Input: original artifact + issue: "density 0.78 < 0.85 floor"
+  Output: <revised artifact, density 0.87>
+
+Step 3 VALIDATE (re-run): {pass: true, score: 8.7}
+
+TOTAL TOKENS: 21,800  (one retry)
+```
+
+## Edge Cases
+
+| Edge case | Behavior |
+|-----------|----------|
+| BUILD step exceeds 4000 token budget mid-stream | Truncate at 4000; VALIDATE will catch incomplete frontmatter (H01) and trigger RETRY |
+| VALIDATE returns score=8.05 (just above floor) | PASS -- no retry; floor is 8.0 inclusive |
+| Same gate fails twice in a row (RETRY then re-VALIDATE fails again) | Hand off to `revision_loop_policy_n03` -- 3-cycle limit; if exhausted, escalate per G04 |
+| `kind` resolved to a kind without builder ISOs | F2 BECOME fails before chain runs; chain is never invoked |
+| Network failure between Step 2 and Step 3 | Step 3 is idempotent -- safe to retry the validate call without re-building |
+| RETRY budget hit but score now equals 7.99 | Below floor; G04 BLOCK; artifact NOT saved; nucleus signals `status="failed"`, `score=7.99` |
+
+## Invariants
+
+1. **Steps 1-3 always run; Step 4 is conditional**. Skipping Step 3 (VALIDATE) is forbidden -- it is the quality gate.
+2. **Each step has a strict token budget**; no step is allowed to exceed its declared `max_tokens`.
+3. **Step 3 (VALIDATE) MUST use a different/cheaper model than Step 2** (BUILD) -- structural validation does not need full reasoning capacity.
+4. **No step receives raw user input** -- the Motor + F3 INJECT have already resolved everything.
+5. **Step output is the next step's input** -- no shared mutable state; each call is referentially transparent.
+6. **Total token budget is bounded by `max_retries`**: at most `~12K + max_retries * 10K` per artifact (with current settings: max 32K with 2 retries).
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|

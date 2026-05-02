@@ -91,6 +91,81 @@ validation:
 | Tables | Parseable, aligned pipes | Warn and flag |
 | Code blocks | Language tag present | Auto-detect language |
 
+## Worked Example
+
+### Minimal valid CEX artifact (knowledge_card kind)
+
+```markdown
+---
+id: p01_kc_example_topic
+kind: knowledge_card
+pillar: P01
+title: "Knowledge Card -- Example Topic"
+version: 1.0.0
+created: "2026-05-02"
+updated: "2026-05-02"
+author: n04_knowledge
+quality: null
+tags: [knowledge_card, example, p01]
+tldr: "One-sentence summary, max 120 chars."
+---
+
+# Knowledge Card: Example Topic
+
+## Definition
+
+Tables for structured data:
+
+| Term | Meaning |
+|------|---------|
+| X    | Y       |
+
+## When to Use
+
+- Use case 1
+- Use case 2
+
+## Related Artifacts
+| Artifact | Relationship | Score |
+|----------|--------------|-------|
+| [[other_artifact]] | upstream | 0.40 |
+```
+
+This artifact:
+- Has 11 frontmatter fields (all required present)
+- File path realizes `{pillar_lower}_{kind}_{topic}.md` => `p01_kc_example_topic.md`
+- Body has ordered H2 sections, no H1->H3 skip
+- Both tables have aligned pipes and a header separator row
+- Density estimate: ~0.88 (sparse prose; mostly tables)
+
+## Edge Cases
+
+| Edge case | Behavior |
+|-----------|----------|
+| Frontmatter has duplicate `quality:` key | YAML parser raises; H01 fails; build is rejected (this WAS observed in the wild on `value_object_quality_score.md` before Role 1 fix) |
+| `tldr` is 121 characters | H05 (tldr length cap) fails; auto-fix attempts to shorten; if can't, retry with feedback |
+| Body has H1 (top-level title) but pillar template expects H2 only | Auto-fix demotes H1 to H2; downstream toc-builder is unaffected |
+| Code block missing language tag (` ``` ` instead of ` ```python `) | Auto-detect runs; if 80% confident, fixes; else flag and pass-through |
+| Artifact size = 51 KB (just over max) | Reject -- not a soft warn; oversized artifacts pollute search & retrieval |
+| `quality: 9.5` set by the producing nucleus (self-scoring) | Policy violation (raci-matrix N03 NEVER scores its own); peer nucleus must overwrite via `cex_score.py --apply` |
+| `{{open_variable}}` placeholder shipped to consumer | Allowed and expected -- consumer's runtime substitutes; F7 does NOT treat as missing data |
+
+## Invariants
+
+1. **Frontmatter is mandatory** -- AX01: an artifact without valid frontmatter is not an artifact.
+2. **`quality` is `null` or float in [0.0, 10.0]** -- never a string, never out of range, never set by the producer.
+3. **Filename matches `{pillar_lower}_{kind_abbrev}_{topic}.md`** -- enforced by H02 (id matches naming pattern from `_schema.yaml`).
+4. **Density >= 0.80 (default) or >= 0.85 (strict)** -- prose without information is rejected.
+5. **Tables MUST have a header separator row** -- markdown specifies it; parsers depend on it.
+6. **Code blocks MUST tag their language** -- enables syntax highlighting and `cex_doctor.py --code-check`.
+7. **Size MUST be in [1KB, 50KB]** -- under = stub; over = pollution.
+
+This response_format pairs with the strictness contracts in
+`N03_engineering/P06_schema/strictness_contract_summary.md` -- frontmatter
+fields are the on-disk projection of the value-object `Frontmatter`, and
+the `quality: null` rule is enforced by the `Artifact` aggregate root's
+Invariant 1.
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
