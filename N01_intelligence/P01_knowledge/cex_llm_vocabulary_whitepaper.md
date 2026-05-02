@@ -34,7 +34,7 @@ This whitepaper consolidates 32 parallel research atoms (~940KB, ~17,330 lines) 
 
 - **14 frameworks**: A2A, MCP, OpenAI Agents SDK, DSPy, Semantic Kernel, LangChain/LangGraph, LlamaIndex, CrewAI, AutoGen/AG2, Haystack, AgentScope, Dify, MetaGPT/ChatDev, Coze/XAgent
 - **4 global ecosystems**: Chinese (Qwen-Agent, DeepSeek, MiniMax, Kimi, GLM, AgentScope, MetaGPT, Coze, Dify), Japanese (Sakana AI, NEC, NTT, Fujitsu), Korean (Kakao, Naver, Upstage, SK Telecom), Indian (Sarvam, Krutrim)
-- **8 academic survey domains**: Agent taxonomy, prompt engineering, RAG, memory systems, multi-agent protocols, safety/guardrails, evaluation/benchmarks, reasoning/thinking
+- **8 academic survey domains**: Agent taxonomy, prompt engineering, [[p01_gl_rag]], memory systems, multi-agent protocols, safety/guardrails, evaluation/benchmarks, reasoning/thinking
 - **6 standards/ontologies**: NIST AI 100-3 (511 terms), W3C ML Schema, MetaAutoML Ontology, AIO, MLCommons Croissant, HuggingFace pipeline_tags
 - **6 vendor glossaries**: Google ML (500+), Google ADK (85), AWS Bedrock (45), Azure ML (25), Anthropic Claude (12), HuggingFace smolagents (60)
 - **3 specialized domains**: Computer/browser agents, code agents, voice/realtime agents

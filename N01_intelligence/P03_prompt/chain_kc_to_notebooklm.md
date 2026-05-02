@@ -28,7 +28,7 @@ related:
 
 ## Purpose
 
-Transforms raw CEX knowledge cards into text optimized for NotebookLM's source indexing.
+Transforms raw CEX [[p01_kc_knowledge_card]] artifacts into text optimized for NotebookLM's source indexing.
 NotebookLM processes plain text differently from structured markdown -- it excels with
 narrative prose and clear headings but struggles with complex tables, YAML frontmatter,
 and cross-references to other files.

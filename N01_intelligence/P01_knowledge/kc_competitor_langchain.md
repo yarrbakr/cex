@@ -140,7 +140,7 @@ LangChain is a multi-layer platform: an OSS framework (LangChain) + a stateful g
 - 200+ LLM integrations
 - Chain abstraction: sequences of steps, each producing structured output
 - LCEL (LangChain Expression Language): composable chain syntax
-- Supports RAG patterns, tool use, structured output parsing
+- Supports [[p01_gl_rag]] patterns, tool use, structured output parsing
 - Python-first with near-parity JS implementation
 
 ### Layer 2: LangGraph (Stateful Graph Runtime)

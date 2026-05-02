@@ -37,7 +37,7 @@ Across 15+ research sessions (competitive grids, SWOT analyses, market snapshots
 2. **Triangulate early** — find 3 independent sources for the core claim within the first 15 minutes. If only 1-2 sources exist after 15 min, flag the claim as "low-confidence" rather than stretching.
 3. **Use structured output templates** — competitive grids, SWOT quadrants, and trend tables produce higher-density artifacts than narrative prose. Density score averages 0.92 with templates vs 0.78 without.
 4. **MCP pipeline order matters** — brave-search → firecrawl → markitdown → structure. Reversing or skipping steps produces incomplete data. Specifically, firecrawl after brave-search catches 40% more detail than fetch alone.
-5. **Chunk large documents first** — for papers >20 pages, apply embedding_config chunking (512 tokens, 64 overlap) before analysis. Reading monolithically causes context drift and missed details.
+5. **Chunk large documents first** — for papers >20 pages, apply [[p01_kc_embedding_config]] chunking (512 tokens, 64 overlap) before analysis. Reading monolithically causes context drift and missed details.
 6. **Compare against N01's own prior outputs** — use `cex_retriever.py` to find related past research before starting. Prevents duplication and enables delta-only updates.
 7. **Tag freshness explicitly** — every data point gets a `[YYYY-MM]` freshness tag. Claims older than 90 days get `[STALE]` flag automatically.
 

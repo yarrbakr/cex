@@ -93,7 +93,7 @@ This pattern is the engine behind CEX's claim of 9.0 average quality across 3,61
 
 ## Boundary
 
-This is a knowledge card -- distilled, static, versioned. NOT an instruction, template, or configuration. Implementation lives in `_tools/cex_evolve.py`. Schedule lives in `overnight.ps1` and `overnight_h1.cmd`.
+This is a [[p01_kc_knowledge_card]] -- distilled, static, versioned. NOT an instruction, template, or configuration. Implementation lives in `_tools/cex_evolve.py`. Schedule lives in `overnight.ps1` and `overnight_h1.cmd`.
 
 ## Sources
 

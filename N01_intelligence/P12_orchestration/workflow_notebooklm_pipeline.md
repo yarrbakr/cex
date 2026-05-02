@@ -34,7 +34,7 @@ related:
 
 ## Purpose
 
-Transforms CEX knowledge cards into human-consumable content (podcasts, flashcards, quizzes)
+Transforms CEX [[p01_kc_knowledge_card]] artifacts into human-consumable content (podcasts, flashcards, quizzes)
 via Google NotebookLM. Since NotebookLM has no public API, all write operations use
 Playwright browser automation against the NotebookLM UI.
 

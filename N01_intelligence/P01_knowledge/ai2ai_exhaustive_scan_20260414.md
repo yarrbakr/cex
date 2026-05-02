@@ -203,7 +203,7 @@ New in Nov 2025 spec vs existing coverage:
 | GenAI metrics (token count, latency) | `eval_metric` | No gap |
 
 **New in 2026**: Agent span semantic conventions extended to cover:
-- Tool classification: Extension (external API), Function (client-side), Datastore (RAG)
+- Tool classification: Extension (external API), Function (client-side), Datastore ([[p01_gl_rag]])
 - Multi-agent span linking via `gen_ai.agent.id`
 - `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` for latest draft
 
