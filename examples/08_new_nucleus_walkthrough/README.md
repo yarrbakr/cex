@@ -247,4 +247,4 @@ Total time: ~30 minutes (most of it customizing vocabulary + rule file).
 - `.claude/rules/new-nucleus-bootstrap.md` -- canonical 9-asset bootstrap spec
 - `examples/05_grid_mission/` -- once N08 exists, dispatch it as part of a grid
 - `examples/03_multi_nucleus_crew/` -- compose N08 with existing nuclei via crew_template
-- `_docs/UPGRADING.md` -- pull-model conflict handling for `nucleus_models.yaml`
+- `docs/upgrading.md` -- pull-model conflict handling for `nucleus_models.yaml`

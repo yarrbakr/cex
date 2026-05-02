@@ -269,7 +269,7 @@ See [QUICKSTART.md](QUICKSTART.md) for a 5-minute walkthrough, or browse the ful
 
 | Demo | Command | What it shows |
 |------|---------|---------------|
-| Narrated podcast tour | `/podcast play ep01 --tour` | Ten-episode CEXAI walkthrough with edge-tts narration + Obsidian Advanced URI deep-links into companion KCs and storyboards. See [`QUICKSTART.md`](QUICKSTART.md#try-the-podcast-5-minutes), the full walkthrough at [`examples/07_podcast_walkthrough/`](examples/07_podcast_walkthrough/README.md), and update mechanics in [`_docs/UPGRADING.md`](_docs/UPGRADING.md). |
+| Narrated podcast tour | `/podcast play ep01 --tour` | Ten-episode CEXAI walkthrough with edge-tts narration + Obsidian Advanced URI deep-links into companion KCs and storyboards. See [`QUICKSTART.md`](QUICKSTART.md#try-the-podcast-5-minutes), the full walkthrough at [`examples/07_podcast_walkthrough/`](examples/07_podcast_walkthrough/README.md), and update mechanics in [`docs/upgrading.md`](docs/upgrading.md). |
 | Cross-provider council | `python _tools/cex_8f_runner.py "..." --council` | F7c sub-step: same rubric scored by Claude + Gemini + Ollama; consensus + dissent surfaced. |
 | Grid-of-crews launch | `bash _spawn/dispatch.sh grid PRODUCT_LAUNCH` | Multi-nucleus dispatch with handoff coordination; up to 6 parallel builders. |
 
@@ -517,7 +517,7 @@ python _tools/cex_doctor.py
 python _tools/cex_hooks.py validate-all
 ```
 
-For fork workflows, conflict handling on user-customized files (`brand_config.yaml`, `nucleus_models.yaml`), tag pinning for production stability, and rollback procedures, see [`_docs/UPGRADING.md`](_docs/UPGRADING.md).
+For fork workflows, conflict handling on user-customized files (`brand_config.yaml`, `nucleus_models.yaml`), tag pinning for production stability, and rollback procedures, see [`docs/upgrading.md`](docs/upgrading.md).
 
 Releases are announced on the [GitHub releases page](https://github.com/GatoaoCubo/cex/releases). The lab repo (active development) lives at [`cex-lab`](https://github.com/GatoaoCubo/cex-lab); the public repo here ships only stable tags.
 

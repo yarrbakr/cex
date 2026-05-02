@@ -118,7 +118,7 @@ python _tools/cex_hooks.py validate-all
 python _tools/cex_flywheel_audit.py audit
 ```
 
-If any check fails, see `_docs/UPGRADING.md` for conflict handling (most common: `brand_config.yaml` keeps yours, `compiled/*.yaml` rebuilds automatically).
+If any check fails, see `docs/upgrading.md` for conflict handling (most common: `brand_config.yaml` keeps yours, `compiled/*.yaml` rebuilds automatically).
 
 For production stability, pin to a tag instead of tracking `main`:
 
@@ -136,7 +136,7 @@ git checkout v1.5.0
 | Autonomous improvement | `python _tools/cex_auto.py cycle --max 5` |
 | Launch multi-nucleus grid | `bash _spawn/dispatch.sh grid MISSION_NAME` |
 | Full system diagnostic | `python _tools/cex_system_test.py --quick` |
-| Stay updated cleanly | See `_docs/UPGRADING.md` |
+| Stay updated cleanly | See `docs/upgrading.md` |
 
 ## Folder map
 

@@ -249,7 +249,7 @@ LAB                            (manual git push)              PUBLIC
 | CREATE | `_spawn/release_to_public.sh` | script | ~30 lines | Bash wrapper invoking cex_release.py for cross-platform N07 dispatch. |
 | CREATE | `.github/workflows/release.yml` | ci | ~40 lines | Trigger on `push: tags: [v*]` -- runs cex_release_check, creates GitHub Release with auto-generated notes from CHANGELOG. |
 | CREATE | `.github/workflows/cron_sync.yml` | ci | ~25 lines | Daily check: fetch lab, compare commit count to public, open issue if delta > 5 commits or any tag missing. |
-| CREATE | `_docs/UPGRADING.md` | guide | ~3KB | "Staying Updated" guide for OSS cloners: `git pull`, conflict handling for user-modified configs, `cex_doctor.py` post-check, version pinning via tags. |
+| CREATE | `docs/upgrading.md` | guide | ~3KB | "Staying Updated" guide for OSS cloners: `git pull`, conflict handling for user-modified configs, `cex_doctor.py` post-check, version pinning via tags. (Originally `_docs/UPGRADING.md`; relocated to canonical `docs/` per gapfill_r8.) |
 | EDIT | `README.md` | doc | +20 lines | Add "Staying Updated" section linking to UPGRADING.md. Update version badge to current. |
 | EDIT | `QUICKSTART.md` | doc | +10 lines | Add `git pull origin main` to the "First-week ritual" step. |
 | EDIT | `CONTRIBUTING.md` | doc | +15 lines | Document the lab->public sync flow for contributors who fork from public. |
@@ -266,7 +266,7 @@ LAB                            (manual git push)              PUBLIC
 - [ ] Public repo README displays current version
 - [ ] `gh release list --repo GatoaoCubo/cex` shows v1.4.0 and v1.5.0
 - [ ] `bash _spawn/release_to_public.sh --dry-run` runs without error
-- [ ] `_docs/UPGRADING.md` exists and is linked from README
+- [ ] `docs/upgrading.md` exists and is linked from README
 - [ ] `cron_sync.yml` is wired and has run at least once
 
 ---
