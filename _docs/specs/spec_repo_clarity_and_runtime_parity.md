@@ -186,7 +186,7 @@ Implicit decisions confirmed in conversation:
 | CREATE | `N03_engineering/P02_model/p02_ra_council_judges.md` | role_assignment | ~50 lines | INSTANCE of existing `role_assignment` kind. Binds the 4 judge roles to specific agents/providers. |
 | CREATE | `_tools/cex_council.py` | (script) | ~150 lines | Thin convenience wrapper around `_tools/cex_crew.py run cross_provider_council`. Adds a `--auto` mode that reads target artifact, picks rubric automatically, prints consensus + divergence + dissent rationale. NO new orchestration logic — just convenience CLI surface. |
 | APPEND | `.claude/rules/8f-reasoning.md` | runtime_rule | ~25 lines | Add F7c COUNCIL sub-step: optional, opt-in via `--council` flag or `requires_council: true` in artifact frontmatter. Triggers after F7 GOVERN passes within-model, invokes the `cross_provider_council` crew, blocks publication if divergence_score > 0.3 (configurable). |
-| CREATE | `examples/07_council_review/README.md` + 2 traces | crew_template (instance) + reasoning_trace (×2) | ~150 lines total | E2E demo: take an artifact intentionally containing sycophancy ("this is excellent!") + a hallucinated API path. Show within-model self-score (9.0) vs council score (4.5/5.0/9.0/4.0 → divergence 0.6 → FAIL with rationale). All artifacts use existing kinds; no new types introduced. |
+| CREATE | `examples/09_council_review/README.md` + 2 traces | crew_template (instance) + reasoning_trace (×2) | ~150 lines total | E2E demo: take an artifact intentionally containing sycophancy ("this is excellent!") + a hallucinated API path. Show within-model self-score (9.0) vs council score (4.5/5.0/9.0/4.0 → divergence 0.6 → FAIL with rationale). All artifacts use existing kinds; no new types introduced. |
 
 **Honesty mechanic** (the actual anti-sugarcoat lever):
 
@@ -228,7 +228,7 @@ Implicit decisions confirmed in conversation:
 - `cross_provider_council` crew_template INSTANCE exists in N03_engineering/P12_orchestration/
 - `_tools/cex_council.py` is a thin wrapper over `cex_crew.py` (no parallel orchestration logic duplicated)
 - F7c COUNCIL sub-step documented in `.claude/rules/8f-reasoning.md` (opt-in semantics)
-- `examples/07_council_review/` demonstrates sycophancy detection using ONLY existing kinds
+- `examples/09_council_review/` demonstrates sycophancy detection using ONLY existing kinds
 - Taxonomy hygiene: `.cex/kinds_meta.json` count unchanged at 300 (no new kinds added)
 - Council E2E test: known-bad artifact (sycophantic + hallucinated path) flagged by divergence_score
 - Both remotes pushed (public + origin)
