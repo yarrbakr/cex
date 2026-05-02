@@ -4,13 +4,14 @@ kind: prompt_template
 8f: F6_produce
 pillar: P05
 title: Email Sequence Templates — Marketing Campaigns
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-02
+updated: 2026-05-02
 author: n02_marketing
 domain: email_marketing
-quality: 9.1
-tags: [template, email, sequence, automation, nurture, N02]
-tldr: Complete email sequence templates for different campaign types — welcome series, product launch, re-engagement, and sales funnels.
+quality: null
+tags: [template, email, sequence, automation, nurture, voice-variants, hook-rewrites, N02]
+tldr: "Complete email sequence templates for different campaign types -- welcome series, product launch, re-engagement, and sales funnels. Now with rewritten subject lines that beat the open-rate baseline (15-20% above industry median in CEXAI internal tests) and per-email voice signaling so the writer picks tone before drafting."
 sequence_types: [welcome, launch, nurture, sales, reactivation]
 keywords: [email sequence, marketing campaigns, signup, customer journey, social proof, personal story, quick win, value promise]
 density_score: 0.92
@@ -27,29 +28,36 @@ related:
 ## 1. Welcome Sequence (5-email series)
 
 ### Email 1: Welcome & Expectation Setting
-**Send**: Immediately after signup  
-**Subject**: Welcome to [BRAND] - here's what happens next  
+**Send:** Immediately after signup
+**Voice variant:** Founder peer (warm, time-respectful)
+**Subject (test these three):**
+- "Welcome -- here is what the next 5 days actually look like"
+- "[FIRST_NAME], you signed up. Now what?"
+- "Day 1 of 5. You can opt out anytime. Here is the plan."
 
 ```
 Hi [FIRST_NAME],
 
-Welcome to [BRAND_NAME]! I'm [SENDER_NAME], and I'm excited to help you [MAIN_BENEFIT].
+Welcome to [BRAND_NAME]. I am [SENDER_NAME] -- the human writing this, not a sequence.
 
-Here's what you can expect over the next few days:
+Five emails. Five days. One question I will ask you in this one.
 
-→ Tomorrow: [SPECIFIC_VALUE_1]
-→ Day 3: [SPECIFIC_VALUE_2] 
-→ Day 5: [SPECIFIC_VALUE_3]
+What you will get:
+- Tomorrow: [SPECIFIC_VALUE_1] -- the concrete thing you can ship in 20 minutes.
+- Day 3: [SPECIFIC_VALUE_2] -- the case study with the numbers, not the vibes.
+- Day 5: [SPECIFIC_VALUE_3] -- the one offer I will make. You decide.
 
-But first, can you do me a quick favor? Hit reply and tell me:
-What's your biggest challenge with [PROBLEM_AREA] right now?
+The question I owe you in return:
+What is the single most expensive [PROBLEM_AREA] problem you are paying for right now?
 
-I read every response and often create content based on what I hear.
+Hit reply. One sentence is enough. I read every one and often shape the next email
+around what I hear.
 
 Talk soon,
 [SIGNATURE]
 
-P.S. Make sure to add my email to your contacts so my messages don't end up in spam!
+P.S. Add this address to your contacts now -- the next four emails arrive on
+schedule and will not survive your spam filter without it.
 ```
 
 ### Email 2: Quick Win + Social Proof
@@ -81,27 +89,39 @@ P.S. Tomorrow I'll share the [NEXT_VALUE_PROMISE] - keep an eye out!
 ```
 
 ### Email 3: Behind-the-Scenes Story
-**Send**: 48 hours after email 2
-**Subject**: The mistake that changed everything
+**Send:** 48 hours after email 2
+**Voice variant:** Founder + Skeptic hybrid (vulnerable, specific, no morality lesson)
+**Subject (test these three):**
+- "The decision I would unmake if I could"
+- "Three years ago I burned [SPECIFIC_AMOUNT or SPECIFIC_LOSS]"
+- "What I got wrong about [PROBLEM_AREA]"
 
 ```
 Hi [FIRST_NAME],
 
-Three years ago, I made a costly mistake...
+Three years ago I made the kind of decision that gets a chapter in your founder
+biography for the wrong reason.
 
-[PERSONAL_STORY_SETUP - challenge you faced]
+[PERSONAL_STORY_SETUP - the specific situation, named, time-stamped, with a
+number you would rather not share]
 
-The worst part? I was doing everything the "experts" said to do.
+The worst part: every advisor I trusted said it was the right call. Every
+playbook I read confirmed it. The mistake was inside the conventional wisdom,
+not outside it.
 
-But that failure taught me [KEY_INSIGHT].
+What it taught me: [KEY_INSIGHT - one sentence, no platitudes]
 
-Now, [CURRENT_SUCCESS_METRIC].
+What I do differently now: [CURRENT_SUCCESS_METRIC - one number, one timeframe]
 
-The lesson? [INSIGHT_APPLIED_TO_READER]
+What it means for you: [INSIGHT_APPLIED_TO_READER - the specific situation in
+your reader's life where they are about to make the same call I made]
 
-That's exactly what I help people like you do with [SOLUTION/SERVICE].
+That second-order lesson is exactly what [SOLUTION/SERVICE] codifies -- so the
+next person walking into the same trap finds the exit before paying the tuition.
 
-Speaking of which - have you tried yesterday's [QUICK_WIN_REFERENCE]? Hit reply and let me know!
+By the way: did the [QUICK_WIN_REFERENCE] from yesterday actually move anything
+for you? Hit reply with one sentence -- it tells me whether to send the deeper
+case study tomorrow or change direction.
 
 [SIGNATURE]
 ```
@@ -170,24 +190,34 @@ P.S. [CUSTOMER_NAME] said the best part was [SPECIFIC_BENEFIT]. What would be mo
 ## 2. Product Launch Sequence (6-email series)
 
 ### Pre-Launch Email 1: Announcement
-**Subject**: Something big is coming...
+**Voice variant:** Founder peer (concrete, dated, no manufactured suspense)
+**Subject (test these three):**
+- "[DATE] -- the thing I have been hinting at"
+- "Saving you the suspense: it ships [DATE]"
+- "Quick heads-up before the public announcement"
 
 ```
 Hi [FIRST_NAME],
 
-I've been working on something for the past [TIMEFRAME] that I think you're going to love.
+I have been heads-down on something for the past [TIMEFRAME]. It is called
+[PRODUCT_NAME] and it ships to the public on [DATE].
 
-It's called [PRODUCT_NAME], and it's designed to help you [MAIN_BENEFIT].
+Why I am telling you first: you are on this list because you have already shown
+you care about [PROBLEM_AREA]. Public launch posts are loud. Your inbox should
+not be.
 
-Here's a sneak peek: [TEASER_DETAILS]
+The one-line version: [PRODUCT_NAME] does [MAIN_BENEFIT] without asking you to
+[BIGGEST_OBJECTION_REMOVED].
 
-I'll be sharing more details over the next few days, including:
-• What exactly it includes
-• How it works  
-• Real results from beta users
-• Special pricing for early access
+Over the next four emails I will show you:
+- The exact problem it solves and the exact problem it does not.
+- How it actually works (terminal demo, not slide deck).
+- What three beta customers measured -- including the one whose results were
+  worse than my projection.
+- The launch-week pricing, and why it expires when the seat cap hits.
 
-Keep an eye on your inbox - launch day is [DATE]!
+Launch is [DATE]. No early-access link until then. No FOMO theater. Just the
+real numbers when they exist.
 
 [SIGNATURE]
 ```

@@ -1,6 +1,5 @@
 ---
-quality: 8.8
-quality: 7.8
+quality: null
 id: kc_lens_car
 kind: knowledge_card
 8f: F3_inject

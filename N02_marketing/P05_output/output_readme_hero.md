@@ -3,15 +3,15 @@ id: n02_readme_hero
 kind: output_template
 8f: F6_produce
 pillar: P05
-title: "CEX README Hero Section — Landing Copy"
+title: "CEXAI README Hero Section -- Landing Copy"
 nucleus: N02
 sin: Creative Lust
-version: 2.0.0
-quality: 9.0
+version: 2.1.0
+quality: null
 created: 2026-04-02T12:00:00-03:00
-updated: 2026-04-07T15:44:00-03:00
-tags: [readme, hero, landing-copy, marketing, n02, open-source]
-keywords: [typed knowledge schemas, mandatory quality validation, 8f pipeline, 300 typed kinds, specialized nuclei, quality gates, gdp protocol, memory system]
+updated: 2026-05-02T00:00:00-03:00
+tags: [readme, hero, landing-copy, marketing, two-line-pitch, n02, open-source]
+keywords: [typed knowledge schemas, mandatory quality validation, 8f pipeline, 300 typed kinds, specialized nuclei, quality gates, gdp protocol, memory system, exchange]
 density_score: 1.0
 related:
   - p01_ctx_cex_project
@@ -21,26 +21,28 @@ related:
   - ctx_cex_new_dev_guide
 ---
 
-# CEX — Typed Knowledge System for LLM Agents
+# CEXAI -- The Typed Knowledge System for LLM Agents
 
-## Your AI agents ship half-baked outputs. CEX makes every artifact pass 8 mandatory gates before it exists.
+## Your AI agents ship half-baked outputs. CEXAI makes every artifact pass 8 mandatory gates before it exists.
+
+> **Two-line pitch:** Most agent frameworks orchestrate a runtime. CEXAI is the typed knowledge layer beneath them -- 300 schemas, mandatory quality gates, 7 sin-driven specialists, and a brand-injected output. Open source, MIT, runs on Claude or Gemini or local Ollama -- and every artifact lives in YOUR git history forever.
 
 ![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)
 ![300 Kinds](https://img.shields.io/badge/kinds-300-green.svg)
-![305 Builders](https://img.shields.io/badge/builders-305-blue.svg)
+![301 Builders](https://img.shields.io/badge/builders-301-blue.svg)
 
-**300 kinds** · **305 builders** · **12 pillars** · **8 nuclei** · **8F pipeline** · **153 tools**
+**300 kinds** -- **301 builders** -- **12 pillars** -- **8 nuclei** -- **8F pipeline** -- **156 tools**
 
 ---
 
 ### The Problem
 
-LLM agents produce inconsistent, unstructured outputs. No validation. No schema enforcement. No quality floor. You're shipping vibes, not artifacts.
+LLM agents produce inconsistent, unstructured outputs. No validation. No schema enforcement. No quality floor. You are shipping vibes, not artifacts -- and the team that wrote the good prompts last quarter is gone, the prompts are gone, and the institutional memory is a Slack thread no one will ever search.
 
 ### The Solution
 
-CEX transforms LLM chaos into deterministic agent workflows through **typed knowledge schemas** and **mandatory quality validation**. Every artifact passes through an 8-stage pipeline (8F) that enforces structure, validates output, compiles to YAML, and blocks anything below the quality threshold.
+CEXAI transforms LLM chaos into deterministic agent workflows through **typed knowledge schemas** and **mandatory quality validation**. Every artifact passes through an 8-function pipeline (8F) that enforces structure, validates output, compiles to YAML, blocks anything below the quality threshold, and commits the result to YOUR git history. Six months from now, the artifact is still there. So is the reasoning. So is the brand voice. That is the asset. The runtime is just the producer.
 
 ### What You Get
 
@@ -78,19 +80,20 @@ User Intent
 
 ### Who Uses This
 
-- **Solo developers** building AI-powered products who want structured agent output
-- **AI teams** needing reproducible, quality-gated artifact pipelines
-- **Content operations** requiring multi-format, brand-consistent generation
+- **Solo founders** who want their AI work to compound across products instead of evaporating per project.
+- **AI engineering teams** that need reproducible, quality-gated artifact pipelines a junior can ship through on day one.
+- **Agencies and consultancies** delivering AI work for clients who want a typed contract behind the deliverable, not just a transcript.
+- **Content operations** that publish across formats and channels and need brand-consistent generation without a senior reviewer in every loop.
 
 ### Core Philosophy
 
-> Quality is not optional. Structure is not overhead. Every shortcut you skip today becomes technical debt tomorrow.
+> Quality is not optional. Structure is not overhead. Every shortcut you skip today becomes the question your future self cannot answer.
 
-CEX enforces this through typed schemas (300 kinds), mandatory frontmatter, compilation gates, and peer-review scoring. The system trusts no single nucleus to judge its own work.
+CEXAI enforces this through typed schemas (300 kinds), mandatory frontmatter, compilation gates, and peer-review scoring. The system trusts no single nucleus to judge its own work -- because the moment you let an LLM grade its own homework, the floor disappears and the artifacts that pass tomorrow look nothing like the artifacts that passed today.
 
 ---
 
-*Stop wrestling with inconsistent AI outputs. Start shipping reliable agents.*
+*Stop wrestling with inconsistent AI outputs. Start shipping reliable agents whose output you can search in six months and recognize as your own.*
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

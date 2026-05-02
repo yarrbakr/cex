@@ -3,11 +3,12 @@ id: case_studies_intent_resolution
 kind: context_doc
 8f: F3_inject
 title: "Intent Resolution Case Studies: 3 Transformations That Shouldn't Be Possible"
-version: 1.0.0
+version: 1.1.0
 pillar: P01
 created: 2026-04-08
+updated: 2026-05-02
 author: n02_marketing
-quality: 8.9
+quality: null
 tags: [case-study, intent-resolution, 8F, before-after, onboarding, landing-page, mcp-server, pricing]
 keywords: [landing page builder, dual mode, aida framework, tailwind css, semantic html5, wcag aa, mobile-first, breakpoints]
 density_score: 0.91
@@ -265,7 +266,10 @@ That's intent resolution. That's the product.
 
 ## Boundary
 
-Contexto de dominio para hidratar prompts. NAO eh knowledge_card (sem density gate) nem glossary_entry (nao define termo).
+Domain context used to hydrate prompts at F3 INJECT. NOT a `knowledge_card`
+(this kind has no density gate). NOT a `glossary_entry` (this kind does not
+define a term). It is a narrative reference -- read once, applied across many
+builds whenever a marketer needs to explain "what does CEXAI actually do for me".
 
 
 ## 8F Pipeline Function

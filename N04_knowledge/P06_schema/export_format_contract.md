@@ -4,15 +4,16 @@ kind: schema
 8f: F1_constrain
 pillar: P06
 title: "Export Format Contract"
-version: 1.0.0
+version: 1.1.0
 created: 2026-03-31
+updated: "2026-05-02"
 author: n07_orchestrator
 domain: knowledge-management
-quality: 9.0
-tags: [schema, n04, export, jsonl, sql, csv, fine-tuning, ml]
-tldr: "4 export formats: YAML (CEX), JSONL (fine-tuning), SQL (Supabase), CSV (ML). Schema per format."
-keywords: [export format contract, export formats, schema per format, schema, export, jsonl, fine-tuning, ### jsonl (fine-tuning), ### csv (ml datasets), format specs]
-density_score: 0.93
+quality: null
+tags: [schema, n04, export, jsonl, sql, csv, fine-tuning, ml, contract]
+tldr: "4 export formats: YAML (CEX), JSONL (fine-tuning), SQL (Supabase), CSV (ML). Schema, validation, and field mapping per format."
+keywords: [export format contract, export formats, schema per format, schema, export, jsonl, fine-tuning, csv ml datasets, format specs, round-trip, field mapping, validation, pipeline]
+density_score: null
 related:
   - p10_out_finetune_dataset
   - p10_out_sql_migration
@@ -24,6 +25,10 @@ related:
   - p02_card_knowledge
   - p11_qg_knowledge
   - p06_schema_kc_structure
+  - freshness_contract
+  - taxonomy_contract
+  - embedding_contract
+  - database_schema_contract
 ---
 
 # Export Format Contract
@@ -76,10 +81,45 @@ p01_kc_example,knowledge_card,P01,domain,Title,"tag1;tag2",0.92,null,350,2026-03
 
 | Format | Test Command | Expected Output |
 |--------|--------------|-----------------|
-| **YAML** | `python _tools/cex_compile.py --validate P01/` | "✅ 12 artifacts compiled" |
+| **YAML** | `python _tools/cex_compile.py --validate P01/` | "[OK] 12 artifacts compiled" |
 | **JSONL** | `jq -c . export.jsonl \| head -1` | Valid JSON with instruction/input/output |
 | **SQL** | `psql -d test -f export.sql` | No syntax errors, rows inserted |
 | **CSV** | `python -c "import pandas as pd; pd.read_csv('export.csv')"` | No parsing errors |
+
+## Field Mapping per Format
+
+| CEX Frontmatter | YAML | JSONL | SQL | CSV |
+|-----------------|------|-------|-----|-----|
+| `id` | id | (key prefix) | id (PRIMARY KEY) | id |
+| `kind` | kind | (filter) | kind (INDEXED) | kind |
+| `pillar` | pillar | (filter) | pillar | pillar |
+| `domain` | domain | (filter) | domain | domain |
+| `title` | title | (header context) | title | title |
+| `tldr` | tldr | instruction | tldr | tldr |
+| `tags` | tags (list) | (filter facets) | tags TEXT[] | tags (semicolon-joined) |
+| `keywords` | keywords | input | (denormalized) | keywords |
+| body | body | output | body TEXT | (truncated to 32KB) |
+| frontmatter `quality` | quality | (excluded) | quality NUMERIC | quality |
+| `density_score` | density_score | (excluded) | density_score | density |
+| created/updated | created/updated | (timestamp metadata) | created/updated TIMESTAMPTZ | created |
+
+## Round-Trip Guarantees
+
+| Format | Lossless? | Reverse direction |
+|--------|-----------|-------------------|
+| YAML | YES | YAML -> .md via `cex_compile.py --reverse` |
+| JSONL | NO | by design -- only training-relevant fields |
+| SQL | YES (with body intact) | `cex_export.py --import-sql` (planned) |
+| CSV | NO | metadata-only, body truncated |
+
+## Common Pipelines
+
+| Pipeline | Steps | Output |
+|----------|-------|--------|
+| Daily KC backup | YAML compile -> SQL push -> S3 archive | `kcs_YYYYMMDD.sql` |
+| Weekly fine-tune dataset | JSONL export -> dedup -> shuffle -> split 90/10 | `train.jsonl`, `eval.jsonl` |
+| Analyst report | CSV export -> pandas -> Jupyter notebook | `cex_metrics.ipynb` |
+| Vector index rebuild | YAML -> chunk -> embed -> SQL upsert | pgvector table |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |
@@ -93,4 +133,8 @@ p01_kc_example,knowledge_card,P01,domain,Title,"tag1;tag2",0.92,null,350,2026-03
 | [[response-format-builder]] | upstream | 0.21 |
 | [[p02_card_knowledge]] | upstream | 0.21 |
 | [[p11_qg_knowledge]] | downstream | 0.20 |
-| [[p06_schema_kc_structure]] | sibling | 0.20 |
+| [[p06_schema_kc_structure]] | sibling | 0.40 |
+| [[freshness_contract]] | sibling | 0.30 |
+| [[taxonomy_contract]] | sibling | 0.30 |
+| [[embedding_contract]] | sibling | 0.28 |
+| [[database_schema_contract]] | upstream | 0.32 |

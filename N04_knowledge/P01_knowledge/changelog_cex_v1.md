@@ -1,6 +1,5 @@
 ---
-quality: 8.7
-quality: 8.0
+quality: null
 id: p01_ch_cex_v1
 kind: changelog
 8f: F8_collaborate

@@ -4,13 +4,14 @@ kind: prompt_template
 8f: F6_produce
 pillar: P03
 title: Brand Voice Templates — Tone & Messaging Calibration
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-02
+updated: 2026-05-02
 author: n02_marketing
 domain: brand_voice_copywriting
-quality: 9.0
-tags: [prompt_template, brand_voice, tone, messaging, audience, N02]
-tldr: Brand voice calibration templates for different audiences, channels, and funnel stages — ensures consistent brand personality across all marketing copy.
+quality: null
+tags: [prompt_template, brand_voice, tone, messaging, audience, forbidden-words, voice-diff-matrix, N02]
+tldr: Brand voice calibration templates for different audiences, channels, and funnel stages -- now includes forbidden-word lists per audience segment and a voice-diff matrix showing how the same offer mutates across founder / developer / VP / marketer / skeptic readers. Ensures consistent brand personality without flattening five different conversations into one.
 voice_dimensions: [tone, formality, personality, energy, perspective]
 keywords: [brand voice, tone calibration, personality, energy level, audience-specific adaptations, b2b professional, industry terminology, roi-focused, data-driven, case studies]
 density_score: 1.0
@@ -368,6 +369,92 @@ dynamic_personalization:
 ```
 
 This brand voice template system ensures consistent, audience-appropriate messaging across all marketing touchpoints while maintaining the flexibility to optimize for different contexts and objectives.
+
+---
+
+## 7. Forbidden-Word List (per audience segment)
+
+Words that score "professional" in a tone audit but read as filler to the actual reader. Strip them before delivery.
+
+### Founder / solo operator
+| Forbidden | Why | Replace with |
+|-----------|-----|--------------|
+| "leverage" (verb) | management-speak filler | "use", "apply", "turn into" |
+| "scale" (intransitive) | undefined what is scaling | "grow revenue 3x", "double customers" |
+| "synergy" | meeting jargon | drop entirely or name the specific overlap |
+| "stakeholders" | hides who actually decides | "investors", "your two co-founders", "the customer" |
+| "ecosystem" | vague | "5 tools you already use", "your stack" |
+
+### Developer / engineer reading docs
+| Forbidden | Why | Replace with |
+|-----------|-----|--------------|
+| "powerful" | empty marketing word | concrete capability ("handles 10K req/s") |
+| "easy" | makes the reader doubt difficulty | "documented", "two commands", "one config" |
+| "revolutionary" | triggers eye-roll | drop entirely |
+| "AI-powered" | banal in 2026 | name the model or pipeline |
+| any emoji | breaks the trust contract in technical copy | nothing |
+
+### VP / Director (budget holder)
+| Forbidden | Why | Replace with |
+|-----------|-----|--------------|
+| "best-in-class" | uncheckable claim | named ranking + source |
+| "innovative" | conveys nothing about ROI | "first to combine X and Y" with dates |
+| "world-class" | vacuous | benchmark + median percentile |
+| "unlock" | metaphor instead of mechanism | "release", "increase", "convert" |
+| "thought leadership" | aspirational fluff | publication count + reach |
+
+### Marketer / operator (campaign owner)
+| Forbidden | Why | Replace with |
+|-----------|-----|--------------|
+| "engagement" | unmeasurable noun phrase | CTR, save rate, reply rate, named metric |
+| "optimize" (vague) | hides which lever | "raise CTR by", "cut bounce by" |
+| "audience-first" | tautology | name the segment |
+| "content strategy" | category, not action | the actual deliverable (cadence, formats, channels) |
+| "next-level" | empty escalator | the specific metric and delta |
+
+### Skeptic / fence-sitter
+| Forbidden | Why | Replace with |
+|-----------|-----|--------------|
+| "amazing", "incredible" | reads as hype, increases doubt | the specific result or median outcome |
+| "you'll love it" | presumptuous | "if you have ever wished for X, this does X" |
+| "trusted by" | proof-by-namedrop without context | name + role + specific outcome |
+| "limited time" | feels manipulative | the actual deadline + actual reason |
+| "game-changer" | overused since 2018 | the specific change in the specific game |
+
+---
+
+## 8. Voice Diff Matrix (one offer, five voices)
+
+Same product. Same hero benefit. Five rewrites the reader actually trusts.
+
+| Element | Founder voice | Developer voice | VP voice | Marketer voice | Skeptic voice |
+|---------|--------------|-----------------|----------|----------------|---------------|
+| Hook | Time as scarcity | Stack credibility | Quarterly metric | Institutional memory | Disarm with honesty |
+| Tone | Respectful peer | Terse, technical | Boardroom blunt | Warm peer | Candid + slight self-deprecation |
+| Sentence length | 8-15 words | 5-12 words | 12-20 words | 10-18 words | 14-25 words (one long, then short) |
+| Proof type | Other founder named | Architecture detail | Public case study | Named CMO + delta | Named limitation first, then result |
+| CTA pressure | Soft ("Start now") | Information ("View on GitHub") | Direct ("Book the call") | Concrete ("See the demo") | Inverted ("Read the limitations page") |
+| Acceptable emoji count | 0-1 | 0 | 0 | 0-2 | 0 |
+| Acceptable claim grandeur | Medium | Low | High but sourced | Medium with metric | Low + caveat |
+| Length budget | 50-90 words | 30-70 words | 70-120 words | 60-100 words | 80-140 words (the doubt costs words) |
+
+Use this matrix as a pre-publish checklist: pick one column, validate every row matches.
+
+---
+
+## 9. Mode Switching Triggers
+
+When to switch voice within a single asset:
+
+| Asset section | Default voice | Switch to | Trigger |
+|---------------|--------------|-----------|---------|
+| Hero | Founder OR Skeptic | Developer | Audience is technical IC |
+| Body | Match hero | Marketer | Showing campaign mechanics |
+| Proof block | Marketer | VP | Audience contains decision-makers |
+| CTA | Match hero | Skeptic | Below average CTR on prior variant |
+| Footer / fine print | Always Skeptic | -- | Always (compliance reality) |
+
+Mixing voices within an asset is allowed only when each section is clearly demarcated (heading, divider, distinct typography). Mixing within a paragraph is forbidden -- the reader feels the seams and trust drops.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

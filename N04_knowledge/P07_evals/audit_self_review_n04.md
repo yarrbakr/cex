@@ -1,6 +1,5 @@
 ---
-quality: 8.2
-quality: 7.8
+quality: null
 id: audit_self_review_n04
 kind: audit_report
 8f: F7_govern
