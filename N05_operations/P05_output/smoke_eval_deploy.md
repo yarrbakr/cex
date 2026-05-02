@@ -44,21 +44,21 @@ considered successful until the smoke eval passes.
 
 ## Smoke Checks
 
-### Critical (blocking — failure triggers rollback)
+### Critical (BLOCKING -- failure triggers automatic rollback within 60s)
 
-| check_id | endpoint | method | expected | timeout |
-|----------|----------|--------|----------|---------|
-| SMOKE01 | /health | GET | 200 + HealthResponse JSON | 20s |
-| SMOKE02 | /pipeline/health | GET | 200 | 5s |
-| SMOKE03 | /api/v1/auth/login | POST | 200 or 401 (not 500) | 3s |
-| SMOKE04 | /docs | GET | 200 (OpenAPI schema loads) | 3s |
+| check_id | endpoint | method | expected | timeout | FAIL action |
+|----------|----------|--------|----------|---------|-------------|
+| SMOKE01 | /health | GET | HTTP 200 + HealthResponse JSON | 20s | rollback + S0 incident |
+| SMOKE02 | /pipeline/health | GET | HTTP 200 | 5s | rollback + S1 incident |
+| SMOKE03 | /api/v1/auth/login | POST | HTTP 200 or 401 (NOT 500) | 3s | rollback + S0 incident |
+| SMOKE04 | /docs | GET | HTTP 200 + OpenAPI schema parses | 3s | rollback + S2 incident |
 
-### Important (warning — logged but does not block)
+### Important (BLOCKING after 2 consecutive fails -- not silent warnings)
 
-| check_id | endpoint | method | expected | timeout |
-|----------|----------|--------|----------|---------|
-| SMOKE05 | /api/v1/list | GET | 200 + valid JSON array | 3s |
-| SMOKE06 | /api/v1/search | POST | 200 + results structure | 3s |
+| check_id | endpoint | method | expected | timeout | FAIL action |
+|----------|----------|--------|----------|---------|-------------|
+| SMOKE05 | /api/v1/list | GET | HTTP 200 + valid JSON array | 3s | log; if 2 deploys in a row FAIL -> block next deploy |
+| SMOKE06 | /api/v1/search | POST | HTTP 200 + results structure schema | 3s | log; if 2 deploys in a row FAIL -> block next deploy |
 
 ### Middleware Verification
 
@@ -113,15 +113,19 @@ else
 fi
 ```
 
-## Rollback Trigger
+## Rollback Trigger (HARD GATES with SLAs)
 
 If any critical smoke check (SMOKE01-04) fails:
 
-1. Log failure evidence (response code, timing, error body)
-2. Signal N07 with `smoke_failed` status
-3. Execute `railway rollback` to previous known-good deploy
-4. Verify rollback health within 30s
-5. Write incident report with failure evidence
+| Step | Action | SLA (HARD) | FAIL Condition |
+|------|--------|------------|----------------|
+| 1 | Log failure evidence (response code, timing, error body) | <= 5s | log not written within 5s -> page on-call |
+| 2 | Signal N07 with `smoke_failed` status + check_id | <= 10s | signal not received -> page on-call |
+| 3 | Execute `railway rollback` to previous known-good deploy | <= 30s | rollback exit != 0 -> manual escalation |
+| 4 | Verify rollback health (SMOKE01-04 PASS on rolled-back state) | <= 30s | rollback unhealthy -> page primary on-call + incident |
+| 5 | Write incident report with failure evidence | <= 5min | report missing -> auto-create stub + flag |
+
+Total budget: <= 80s from FAIL detection to verified rollback. Anything beyond 80s = S0 incident escalated to user.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

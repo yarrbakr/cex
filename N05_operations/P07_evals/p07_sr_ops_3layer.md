@@ -64,8 +64,9 @@ Applies to all N05-owned kinds: config (P09), tools (P04), quality gates (P11), 
 eval artifacts (P07). Does NOT apply to knowledge_card (N04), agent design (N02/N03), or
 orchestration artifacts (N07).
 
-L1 and L2 are partially automated via `cex_score.py` + `cex_doctor.py`. L3 requires
-human or LLM-as-judge evaluation (recommended: only when L1+L2 >= 8.5).
+L1 and L2 are partially automated via `cex_score.py` + `cex_doctor.py`. L3 REQUIRES
+human or LLM-as-judge evaluation. HARD: L3 evaluation MUST NOT run unless L1+L2 >= 8.5
+(skipping this gate wastes LLM cost on artifacts that fail structural checks).
 
 ## Dimensions
 

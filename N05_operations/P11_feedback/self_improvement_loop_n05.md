@@ -97,17 +97,18 @@ python _tools/cex_compile.py <artifact_path>
 
 Gate: artifact must pass all three. If `cex_doctor.py` reports structural issues, return to EVOLVE.
 
-### CALIBRATE
+### CALIBRATE (HARD)
 
-Update SLO thresholds based on empirical failure rates from the last 30 days.
+Update SLO thresholds based on empirical failure rates from the last 30 days. ANY threshold change MUST be approved by N07 (no autonomous SLO drift).
 
-| Metric | Calculation | Action |
-|--------|-------------|--------|
-| Failure rate | `count(quality < 8.5) / total_artifacts` | If < 5%, raise SLO to 9.0 |
-| Regression rate | `count(quality_decreased)` / `total_scored` | If > 10%, investigate root cause |
-| Evolve success rate | `count(improved) / count(attempted)` | If < 50%, review evolve prompts |
+| Metric | Calculation | Action | FAIL trigger |
+|--------|-------------|--------|--------------|
+| Failure rate | `count(quality < 8.5) / total_artifacts` | If < 5% AND F7c COUNCIL confirms (no sycophancy), raise SLO to 9.0; else hold | autonomous SLO change without N07 approval -> revert |
+| Regression rate | `count(quality_decreased) / total_scored` | If > 10%, investigate root cause within 24h; if > 25%, halt /evolve sweeps until cause identified | regression > 25% without halt -> S1 incident |
+| Evolve success rate | `count(improved) / count(attempted)` | If < 50%, halt /evolve and review prompts; if < 30%, escalate to N07 | < 30% with no halt -> waste of LLM budget; cap at 0 budget for 24h |
+| Sycophancy detection | `count(quality_increased_without_diff_churn)` | If > 0, force F7c COUNCIL revalidation on those artifacts | revalidation skipped -> reject quality scores from current cycle |
 
-Threshold updates written to: `.cex/config/quality_slo.yaml`
+Threshold updates written to: `.cex/config/quality_slo.yaml` AND audit-logged to `.cex/runtime/audit/slo_changes.jsonl`. FAIL = audit entry missing -> revert change.
 
 ### SHIFT_LEFT
 

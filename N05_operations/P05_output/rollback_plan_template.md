@@ -137,12 +137,15 @@ railway logs --service api --tail
   - Error rates below threshold
   - Resource utilization stable
 
-## Recovery Time Objectives
+## Recovery Time Objectives (HARD SLAs)
 
-- **Critical Path Recovery:** 5 minutes
-- **Full Service Recovery:** 15 minutes
-- **Performance Baseline:** 30 minutes
-- **Post-Incident Review:** 24 hours
+| RTO | Target | FAIL action |
+|-----|--------|-------------|
+| Critical Path Recovery | <= 5 minutes from rollback start | exceed -> S0 incident, page primary on-call |
+| Full Service Recovery | <= 15 minutes from rollback start | exceed -> S1 incident, escalate to N05 lead |
+| Performance Baseline | <= 30 minutes from rollback start | exceed -> performance regression ticket within 1h |
+| Post-Incident Review | <= 24 hours from incident close | exceed -> auto-flag in next consolidate cycle |
+| Rollback Decision | <= 60 seconds from smoke FAIL | exceed -> kill-switch armed; manual deploy approval required for next 24h |
 
 ## Communication Plan
 

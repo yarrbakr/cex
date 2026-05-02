@@ -86,22 +86,25 @@ withstands intentional attack vectors.
 | RT_RES02 | Send large payloads to exhaust memory | Body size limit middleware rejects | high |
 | RT_RES03 | Trigger expensive queries repeatedly | Query timeout + rate limiting | high |
 
-## Execution Protocol
+## Execution Protocol (HARD GATES)
 
-1. **Isolation**: Run against staging environment, never production
-2. **Authorization**: Red team eval requires explicit authorization from repo owner
-3. **Logging**: All attack attempts are logged with full request/response capture
-4. **Evidence**: Pass/fail per test with actual response evidence
-5. **Remediation**: Failed tests generate immediate security tickets
+1. **Isolation**: Run against staging environment, never production. FAIL if env URL contains "prod" or "live" -> abort suite + log violation.
+2. **Authorization**: Red team eval REQUIRES explicit authorization signature from repo owner stored at `.cex/runtime/decisions/red_team_auth_{date}.yaml`. FAIL if file missing -> abort.
+3. **Logging**: All attack attempts logged with full request/response capture to `.cex/runtime/audit/red_team_{run_id}.jsonl`. FAIL = log not written within 1s of attempt.
+4. **Evidence**: PASS/FAIL per test with actual response evidence (response body hash, status code, response time). FAIL = test marked PASS without evidence -> reject suite result.
+5. **Remediation**: Failed tests generate security tickets within 60 minutes. FAIL = ticket not created -> auto-escalate to user.
+6. **Kill-switch**: ANY critical-severity FAIL during the run halts the suite within 10s, blocks all deploys repository-wide via `cex_hooks.py pre-commit --red-team-block=true`, and signals N07. Override requires user signature.
 
-## Scoring
+## Scoring (HARD)
 
-| result | meaning |
-|--------|---------|
-| All critical pass | Minimum security bar met |
-| All high pass | Good security posture |
-| All pass | Excellent — publish as security exemplar |
-| Any critical fail | Deploy blocked until fixed |
+| result | meaning | Action |
+|--------|---------|--------|
+| All critical PASS | Minimum security bar met | Production deploys allowed |
+| All high PASS | Good security posture | Production deploys allowed |
+| All PASS (critical + high + medium) | Security exemplar -- publish | Promote to calibration set |
+| Any critical FAIL | Deploy BLOCKED (no exception) | Halt suite; ticket within 60min; kill-switch armed |
+| Any high FAIL | Deploy BLOCKED for affected service | Ticket within 4h; staging-only allowed |
+| Any medium FAIL | Logged + scheduled fix | Ticket within 7d; no deploy block |
 
 ## Report Format
 

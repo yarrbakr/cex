@@ -33,39 +33,45 @@ related:
 
 ## Railway Deployment Gates
 
+| gate_id | description | threshold | block | FAIL action |
+|---------|-------------|-----------|-------|-------------|
+| G01 | Deploy smoke test passes within 30 seconds | <= 30s | true | rollback within 60s |
+| G02 | Rollback plan documented for 4 services (api/frontend/dashboard/gateway) | 100% | true | abort deploy |
+| G03 | Database migrations tested for backward compatibility | 100% | true | block migration |
+| G04 | Environment contract validated (63 variables present) | 63/63 | true | abort startup |
+| G05 | Health endpoints return 200 with HealthResponse JSON | 100% | true | rollback within 60s |
+| G06 | Middleware stack integrity verified (8 layers ordered correctly) | 8/8 ordered | true | abort deploy |
+| G07 | Startup sequence completes all 14 checks (pass or fallback) | 14/14 | true | abort startup |
+| G08 | API response latency p95 under threshold | < 500ms | true | flag + auto-scale; if persists >5min -> block next deploy |
+| G09 | CORS origins whitelist includes all 4 production domains | 4 origins | true | abort deploy |
+| G10 | Rate limiting active with X-RateLimit headers in responses | 3 headers present | true | abort deploy |
+
+## Artifact Hard Gates (companion to deployment gates)
+
 | gate_id | description | threshold | block |
 |---------|-------------|-----------|-------|
-| G01 | Deploy smoke test passes within 30 seconds | 30s | true |
-| G02 | Rollback plan documented for 4 services (api/frontend/dashboard/gateway) | 100% | true |
-| G03 | Database migrations tested for backward compatibility | 100% | true |
-| G04 | Environment contract validated (63 variables present) | 100% | true |
-| G05 | Health endpoints return 200 with HealthResponse JSON | 100% | true |
-| G06 | Middleware stack integrity verified (8 layers ordered correctly) | 100% | true |
-| G07 | Startup sequence completes all 14 checks (pass or fallback) | 14/14 | true |
-| G08 | API response latency p95 under threshold | < 500ms | false |
-| G09 | CORS origins whitelist includes all 4 production domains | 4 origins | true |
-| G10 | Rate limiting active with X-RateLimit headers in responses | headers present | true |
-
-## Validation Criteria
-
-- **Deploy Smoke (G01)**: `/health` endpoint responds 200 within 30s of `railway up`
-- **Rollback Plan (G02)**: Blast radius assessment + recovery steps for each affected service
-- **Migration Safety (G03)**: SQL migrations tested with rollback compatibility
-- **Environment Contract (G04)**: All 63 required variables (DATABASE_URL, API keys, pool settings) validated
-- **Health Full (G05)**: HealthResponse includes status, version, uptime, database{}, cache{}
-- **Middleware Intact (G06)**: CORS→TenantRateLimit→APIKey→RLS→EndpointLimit→BodySize→Exceptions→RequestID order confirmed
-- **Startup Clean (G07)**: All 14 lifespan checks pass or gracefully fallback; no silent failures
-- **API Latency (G08)**: p95 response time < 500ms under normal load (soft gate, non-blocking)
-- **CORS Valid (G09)**: localhost, *.railway.app, *.codexa.com.br, staging origin whitelisted
-- **Rate Limit Active (G10)**: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset headers present on all responses
+| H01 | Frontmatter parses as valid YAML | 100% | true |
 | H02 | `kind` matches the artifact file type | 100% | true |
 | H03 | `quality` is `null` in source artifact frontmatter | 100% | true |
-| H04 | Output is domain-specific to operations/devops, not generic filler | 100% | true |
+| H04 | Output is domain-specific to operations/devops, not generic filler | density >= 0.85 | true |
 | H05 | Findings or fixes are tied to concrete evidence, or the evidence gap is explicitly stated | 100% | true |
 | H06 | Validation commands or review basis are reproducible in repo context | 100% | true |
 | H07 | Release-affecting output includes rollback or explains why rollback is not relevant | 100% | true |
 | H08 | Deploy, CI, or infra guidance does not ignore environment/config assumptions | 100% | true |
 | H09 | Output does not claim completion while known failing signals remain unaddressed | 100% | true |
+
+## Validation Criteria
+
+- **Deploy Smoke (G01)**: `/health` endpoint MUST respond 200 within 30s of `railway up`. FAIL = rollback executed by deploy_smoke.sh exit 1.
+- **Rollback Plan (G02)**: Blast radius assessment + recovery steps for each affected service. FAIL = file rollback_plan_*.md missing or no `Recovery Time Objectives` section.
+- **Migration Safety (G03)**: SQL migrations tested with rollback compatibility. FAIL = no companion DOWN migration script.
+- **Environment Contract (G04)**: All 63 required variables (DATABASE_URL, API keys, pool settings) validated. FAIL = env_contract_schema validation exits != 0.
+- **Health Full (G05)**: HealthResponse includes status, version, uptime, database{}, cache{}. FAIL = JSON schema validation against health_check_schema.md fails.
+- **Middleware Intact (G06)**: CORS->TenantRateLimit->APIKey->RLS->EndpointLimit->BodySize->Exceptions->RequestID order confirmed. FAIL = order mismatch detected.
+- **Startup Clean (G07)**: All 14 lifespan checks pass or explicit documented fallback; no silent failures. FAIL = stdout shows "WARN" without explicit fallback path.
+- **API Latency (G08)**: p95 response time < 500ms under normal load. FAIL = wrk/hey reports p95 >= 500ms over 60s sample.
+- **CORS Valid (G09)**: localhost, *.railway.app, project domain, staging origin whitelisted. FAIL = wildcard `*` detected in production config.
+- **Rate Limit Active (G10)**: X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset headers present on all responses. FAIL = curl -I omits any header.
 
 ## Soft Gates
 

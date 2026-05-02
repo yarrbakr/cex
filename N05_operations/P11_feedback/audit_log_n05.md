@@ -40,19 +40,32 @@ related:
 
 ## Entry Schema (JSONL)
 
-Required fields per line:
+Required fields per line (REJECTED if missing):
 
-| field      | type   | notes                           |
-|------------|--------|---------------------------------|
-| timestamp  | string | ISO 8601 ms UTC                 |
-| event_type | string | enum from catalog               |
-| actor      | string | nucleus_id or tool              |
-| resource   | string | path, PID, or config key        |
-| action     | string | dispatch/create/signal/score    |
-| result     | string | success / fail / crash          |
-| trace_id   | string | uuid4 links events in 8F run    |
+| field      | type   | notes                           | required |
+|------------|--------|---------------------------------|----------|
+| timestamp  | string | ISO 8601 ms UTC                 | true |
+| event_type | string | enum from catalog               | true |
+| actor      | string | nucleus_id or tool              | true |
+| resource   | string | path, PID, or config key        | true |
+| action     | string | dispatch/create/signal/score    | true |
+| result     | string | success / fail / crash          | true |
+| trace_id   | string | uuid4 links events in 8F run    | true |
+| reproduction_evidence | string | command + git SHA + input hash to reproduce the event | true for fail/crash results |
+| rollback_plan | string | command sequence to revert state OR "not_applicable: <reason>" | true for git_event/config_event/build_event with result=fail |
+| approver | string | nucleus_id or user signature for high-risk actions | true for bypass/escalate events |
 
-Optional: score, wave, session_id, exit_code, files_count.
+Optional: score, wave, session_id, exit_code, files_count, blast_radius_estimate.
+
+## FAIL Conditions for Audit Log Entries
+
+| FAIL trigger | Detection | Action |
+|--------------|-----------|--------|
+| Missing required field | `cex_doctor.py --audit-validate` | reject entry, halt nucleus, escalate to N07 |
+| `result=fail` without reproduction_evidence | jsonl scan post-write | flag entry, queue for fix in next consolidate |
+| `result=fail` without rollback_plan (for mutating event_type) | jsonl scan post-write | block next dispatch from same actor until added |
+| Bypass/escalate event without approver | jsonl scan post-write | revoke bypass effect retroactively, alert user |
+| Hash chain broken (SHA-256 footer mismatch) | daily integrity check | freeze writes, full audit by N07 |
 
 ## Storage Policy
 

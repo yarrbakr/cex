@@ -108,17 +108,19 @@ Tracked by: F7b LEARN + `cex_quality_monitor.py`.
 
 ---
 
-## Execution Modes
+## Execution Modes (HARD)
 
 | Mode | Trigger | Blocking | Failure Action |
 |------|---------|----------|----------------|
-| CI | git pre-commit hook | Yes -- blocks push | Reject commit; log to `.cex/learning_records/` |
-| Manual | `python _tools/cex_system_test.py` | No -- advisory | Print report; no block |
-| Overnight | `cex_evolve.py` sweep | No -- batch | Archive results; re-queue below-threshold |
+| CI | git pre-commit hook | Yes -- blocks push | Reject commit; log to `.cex/learning_records/`; FAIL = bypass via --no-verify is a violation |
+| Manual | `python _tools/cex_system_test.py` | Advisory for dev iteration; BLOCKING for any commit-prep run | Print report; if commit pending and FAIL -> halt commit |
+| Overnight | `cex_evolve.py` sweep | Batch; BLOCKING per artifact (no global block) | Archive results; re-queue below-threshold; if 3 cycles without improvement -> mark artifact as REJECT |
 
-CI mode enforces: ascii_compliance=true, compile_success=true, quality >= 8.0.
-Manual mode surfaces all scores for developer review.
-Overnight mode targets quality >= 9.0; applies heuristic fix then agent retry.
+CI mode enforces: ascii_compliance=true, compile_success=true, quality >= 8.0. ANY of these FAIL = commit rejected. `--no-verify` bypass is BLOCKED unless user explicitly authorizes via `.cex/runtime/decisions/no_verify_auth_{date}.yaml`.
+
+Manual mode is "advisory" ONLY for in-progress development; if invoked from a session about to commit (detected via uncommitted N05 changes + recent system_test exit code), it auto-promotes to blocking.
+
+Overnight mode targets quality >= 9.0 per artifact; applies heuristic fix THEN agent retry. Hard cap: 2 retries per artifact per cycle. If quality not >= 8.0 after 3 cycles total, artifact is permanently flagged REJECT and excluded from future /evolve until manual review.
 
 ---
 

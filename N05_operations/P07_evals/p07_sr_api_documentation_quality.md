@@ -7,6 +7,17 @@ title: Scoring Rubric - API Documentation Quality
 version: 1.0
 quality: null
 tags: [api, documentation, quality-gate, developer-experience]
+related:
+  - p11_qg_scoring-rubric
+  - p07_sr_engineering_quality
+  - bld_knowledge_card_scoring_rubric
+  - p06_qg_api_reference
+  - p07_sr_creation_evaluation
+  - bld_memory_scoring_rubric
+  - p03_ins_scoring_rubric_builder
+  - p07_eval_dataset
+  - p01_qg_changelog
+  - p10_lr_api_reference_builder
 ---
 
 ## Overview
@@ -83,13 +94,21 @@ Score = (8 * 0.25) + (7 * 0.25) + (8 * 0.20) + (9 * 0.20) + (8 * 0.10)
       = 7.95
 ```
 
-## Pass/Fail Thresholds
+## Pass/Fail Thresholds (HARD)
 
-| Score | Status | Action |
-|-------|--------|--------|
-| 8.0+ | PASS | Approve for publication |
-| 7.0-7.9 | MARGINAL | Review + one revision cycle required |
-| <7.0 | FAIL | Substantial rework required; see feedback |
+| Score | Status | Action | FAIL trigger |
+|-------|--------|--------|--------------|
+| 8.0+ | PASS | Approve for publication | D2 (Accuracy) < 7 forces REJECT regardless of total |
+| 7.0-7.9 | MARGINAL | Review + one revision cycle (max 48h) | revision SLA missed -> auto-FAIL |
+| <7.0 | FAIL | Substantial rework required; see per-dimension feedback | block publication; queue for /evolve |
+
+## Hard Override (Gating Wrath)
+
+D2 (Accuracy) < 7 forces REJECT regardless of weighted total. Rationale: documentation that misleads readers (broken examples, wrong types) is worse than no documentation at all.
+
+## Anti-Sycophancy
+
+Author MUST NOT be the reviewer. If author == reviewer (git blame match), gate FAILS automatically. When score >= 9.0 from a single reviewer: REQUIRE F7c COUNCIL with N=2 additional reviewers; block merge if `divergence_score > 0.5`. Stripe-level scores (>= 8.5) MUST be cross-validated against working code examples auto-tested in CI.
 
 ## Example: Stripe API Docs
 
@@ -101,8 +120,18 @@ Score = (8 * 0.25) + (7 * 0.25) + (8 * 0.20) + (9 * 0.20) + (8 * 0.10)
 
 **Overall: (9×0.25) + (9×0.25) + (8×0.20) + (10×0.20) + (8×0.10) = 8.85** ✓ PASS
 
+
 ## Related Artifacts
 
-[[bld_collaboration_scoring_rubric]] -- Rubric design patterns
-[[p01_kc_scoring_rubric]] -- Scoring rubric best practices
-[[p11_qg_scoring-rubric]] -- Quality gate configuration
+| Artifact | Relationship | Score |
+|----------|-------------|-------|
+| [[p11_qg_scoring-rubric]] | downstream | 0.20 |
+| [[p07_sr_engineering_quality]] | sibling | 0.19 |
+| [[bld_knowledge_card_scoring_rubric]] | upstream | 0.19 |
+| [[p06_qg_api_reference]] | downstream | 0.19 |
+| [[p07_sr_creation_evaluation]] | sibling | 0.18 |
+| [[bld_memory_scoring_rubric]] | downstream | 0.17 |
+| [[p03_ins_scoring_rubric_builder]] | upstream | 0.17 |
+| [[p07_eval_dataset]] | related | 0.17 |
+| [[p01_qg_changelog]] | downstream | 0.16 |
+| [[p10_lr_api_reference_builder]] | downstream | 0.16 |

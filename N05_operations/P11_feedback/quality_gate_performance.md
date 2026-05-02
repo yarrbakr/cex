@@ -76,15 +76,29 @@ related:
 
 `performance_score = (SP01 * 0.25) + (SP02 * 0.20) + (SP03 * 0.20) + (SP04 * 0.20) + (SP05 * 0.15)`
 
-Pass condition: all hard gates pass AND `performance_score >= 0.85`
+Pass condition: all 7 hard gates PERF01-PERF07 PASS AND `performance_score >= 0.85`. ANY hard-gate FAIL forces total = 0.
+
+## Regression Requirement (HARD)
+
+Every PUBLISH-tier deploy MUST have a baseline snapshot recorded within the last 7 days. If baseline is older than 7 days at deploy time, gate FAILS regardless of absolute score (forces fresh baseline before promotion).
+
+`baseline_age = (now - last_snapshot_timestamp).days`. FAIL if `baseline_age > 7`.
+
+## Bypass Policy
+
+- **Allowed by**: N07 Orchestrator only (operator override).
+- **Valid only for**: time-critical incident response or measurement infrastructure outage.
+- **Required record**: bypass_reason, evidence of incident, blast radius, rollback path, timestamp, approver. Recorded to `.cex/runtime/audit/safety_events.jsonl`.
+- **Auto-revocation**: bypass expires within 60 minutes regardless of incident state.
+- **FAIL**: bypass without complete record OR after expiry -> deploy blocked + N07 escalation.
 
 ## Actions
-| Score | Tier | Action |
-|-------|------|--------|
-| >= 9.5 | GOLDEN | Performance exemplar — publish baselines |
-| >= 8.0 | PUBLISH | Ready for production |
-| >= 7.0 | REVIEW | Performance optimization recommended |
-| < 7.0  | REJECT | Performance rework required |
+| Score | Tier | Action | FAIL trigger |
+|-------|------|--------|--------------|
+| >= 9.5 | GOLDEN | Performance exemplar -- publish baselines | regression > 10% in next snapshot -> downgrade |
+| >= 8.0 | PUBLISH | Ready for production | hard gate FAIL or baseline_age > 7d -> REJECT |
+| >= 7.0 | REVIEW | Performance optimization required (NOT recommended) | 2 cycles without improvement -> REJECT |
+| < 7.0  | REJECT | Performance rework required | block deploy until score >= 8.0 |
 
 ## Boundary
 

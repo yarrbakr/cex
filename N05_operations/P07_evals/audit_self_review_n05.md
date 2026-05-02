@@ -1,6 +1,4 @@
 ---
-quality: 8.4
-quality: 8.0
 id: audit_self_review_n05
 kind: audit_report
 8f: F7_govern
@@ -8,12 +6,13 @@ pillar: P07
 nucleus: n05
 mission: SELF_AUDIT
 title: "N05 Operations Self-Audit: Eval, Config, Tools, Quality Gates"
-version: 1.0.0
+version: 1.1.0
+quality: null
 tags: [self-audit, operations, eval, config, tools, quality-gates]
 created: 2026-04-18
+updated: "2026-05-02"
 keywords: [operations self-audit, quality gates, self-audit, operations, eval, config, tools, quality-gates, llm_evaluation_scenario, operations self]
 density_score: 1.0
-updated: "2026-04-22"
 related:
   - n00_p07_kind_index
   - n00_p09_kind_index
