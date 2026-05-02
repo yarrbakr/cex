@@ -1,13 +1,21 @@
 ---
-quality: 8.6
-quality: 8.2
+quality: null
 id: p06_ar_artifact
 kind: aggregate_root
 8f: F4_reason
 pillar: P06
 title: "Aggregate Root: Artifact"
-version: 0.1.0
+version: 0.2.0
 bounded_context: "KnowledgeProduction"
+strictness:
+  cluster_member_value_objects:
+    frozen: true
+    slots: true
+    kw_only: true
+  root_entity:
+    identity_field_immutable: true
+    optimistic_concurrency: true
+  rationale: "Inventive Pride -- the aggregate root protects 4 invariants. Cluster value objects (Frontmatter, Body, QualityScore, Tag) MUST be frozen so the root can rebuild from any serialized state without trusting in-place edits"
 invariants:
   - "quality MUST be null until peer review assigns a numeric score via cex_score.py"
   - "id MUST match the naming pattern defined in the kind's pillar _schema.yaml"
@@ -120,6 +128,54 @@ Implementation: file system under `N{nucleus}/P{xx}_{domain}/` + `.cex/kinds_met
 
 **Inside cluster**: Frontmatter, Body, QualityScore, Tag collection
 **Outside (referenced by ID only)**: Builder (lives in archetypes/builders/), Nucleus (lives in N0X_domain/)
+
+## Strictness Contract (Inventive Pride)
+
+The aggregate root protects 4 invariants -- it cannot do that if its cluster
+members can be mutated out from under it. Every cluster value object MUST be:
+
+| Flag | Setting | Why |
+|------|---------|-----|
+| `frozen=true` | dataclass / Pydantic `frozen=True` | Members hashed into root identity; mutation = corrupted root |
+| `slots=true` | dataclass(slots=True) | No surprise attributes leak into the aggregate boundary |
+| `kw_only=true` | dataclass(kw_only=True) | Cluster construction is keyword-only; positional args at this boundary are a code smell |
+
+**Reference Python (cluster-aware):**
+
+```python
+from dataclasses import dataclass
+from typing import Sequence
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Frontmatter:
+    id: str
+    kind: str
+    pillar: str
+    version: str
+    quality: float | None    # null until peer review (Invariant 1)
+    tags: tuple[str, ...]    # tuple, NOT list -- immutable
+    tldr: str
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Artifact:                       # the aggregate root
+    frontmatter: Frontmatter
+    body: "Body"
+    quality_score: "QualityScore | None"
+    tags: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        # Invariant 1: quality is null until peer review
+        if self.quality_score is not None and self.frontmatter.quality is None:
+            raise ValueError("quality_score set but frontmatter.quality is null")
+        # Invariant 4: required frontmatter fields
+        for f in ("id", "kind", "pillar", "version", "tldr"):
+            if not getattr(self.frontmatter, f):
+                raise ValueError(f"frontmatter.{f} required")
+```
+
+**Refactor invariant:** to "update" an Artifact, you build a new instance and
+assign it. The repository pattern handles persistence; mutation in place is
+a domain rule violation enforced by `frozen=True`.
 
 ## References
 

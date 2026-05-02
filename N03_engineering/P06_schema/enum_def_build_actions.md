@@ -4,12 +4,18 @@ kind: enum_def
 8f: F1_constrain
 pillar: P06
 title: "Enum Definitions -- Build Actions and CEX Constants"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-17
+updated: "2026-05-02"
 author: n03_engineering
 domain: artifact-construction
-quality: 9.1
-tags: [enum-def, build-actions, N03, constants, pillar, nucleus, verb]
+quality: null
+strictness:
+  closed_set: true
+  immutable: true
+  python_realization: "enum.StrEnum + typing.Literal mirrors for type-narrowing in callers"
+  rationale: "Inventive Pride -- BUILD_ACTION, PILLAR, NUCLEUS, SIGNAL_EVENT are deterministic dispatch keys. A typo MUST fail at parse time, not at the orchestrator. Closed sets + StrEnum + Literal aliases = three layers of strictness"
+tags: [enum-def, build-actions, N03, constants, pillar, nucleus, verb, closed-set, immutable, strenum]
 tldr: "Canonical enumerations for all CEX build-time constants: BUILD_ACTION, PILLAR, NUCLEUS, MODEL_TIER, SIGNAL_EVENT, QUALITY_TIER, PIPELINE_FUNCTION. Machine-parseable source of truth for all 301 builders."
 keywords: [build action, artifact path, schema migration, quality gate, domain group, operational agent, sin lens, archetype]
 density_score: 0.93
@@ -137,6 +143,46 @@ The 8 (plus sub-steps) functions in the CEX reasoning pipeline.
 | F8 | COLLABORATE | yes | Save, compile, commit, signal |
 
 **Closed set:** F1-F8 are fixed; sub-steps (F2b, F3b, F3c, F7b) are optional extensions.
+
+## Strictness Contract (Inventive Pride)
+
+Every closed-set enum on this page MUST be realized as `StrEnum` plus a
+parallel `typing.Literal` alias for callers that need keyword-argument
+type narrowing without importing the enum. Open sets (`MODEL_TIER`) MUST
+use a `Protocol` / runtime registry rather than a Literal.
+
+```python
+from enum import StrEnum
+from typing import Literal
+
+class BuildAction(StrEnum):
+    CREATE   = "CREATE"
+    REWRITE  = "REWRITE"
+    MIGRATE  = "MIGRATE"
+    IMPROVE  = "IMPROVE"
+    VALIDATE = "VALIDATE"
+
+# Literal alias mirrors enum -- forced 1:1 by mypy --strict
+BuildActionLiteral = Literal["CREATE", "REWRITE", "MIGRATE", "IMPROVE", "VALIDATE"]
+
+class SignalEvent(StrEnum):
+    COMPLETE = "complete"
+    ERROR    = "error"
+    PARTIAL  = "partial"
+    READY    = "ready"
+
+SignalEventLiteral = Literal["complete", "error", "partial", "ready"]
+```
+
+| Flag | Setting | Why |
+|------|---------|-----|
+| `closed_set=true` | StrEnum + parallel Literal | Three layers: language closure, runtime closure, type checker closure |
+| `frozen` (member) | StrEnum members are singletons | Cannot be reassigned; identity comparison is the fast path |
+| `kw_only=true` (callers) | callers consuming these enums use kw-only signatures | `dispatch(action=BuildAction.CREATE, nucleus=Nucleus.N03)` is unambiguous |
+
+**Refactor invariant:** add a value -> bump version (additive); remove a value
+-> create v2 enum + migrate; rename a value -> never. Open `MODEL_TIER` is
+the deliberate exception.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

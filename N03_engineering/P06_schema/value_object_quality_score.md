@@ -1,12 +1,11 @@
 ---
-quality: 8.0
-quality: 7.6
+quality: null
 id: p06_vo_quality_score
 kind: value_object
 8f: F4_reason
 pillar: P06
 title: "Value Object: QualityScore"
-version: 0.1.0
+version: 0.2.0
 attributes:
   - name: "value"
     type: "float"
@@ -18,13 +17,18 @@ attributes:
     type: "str"
     constraint: "non-empty; identifies the scoring agent or tool (e.g., 'n04_peer', 'cex_score.py')"
 equality: structural
+strictness:
+  frozen: true
+  slots: true
+  kw_only: true
+  rationale: "Inventive Pride -- a value object MUST be immutable; any post-construction mutation breaks domain equality and audit lineage"
 used_in:
   - "Artifact (aggregate_root -- N03_engineering/P06_schema/aggregate_root_artifact.md)"
 transformations:
   - "withDimension(dim: str, score: float) -> QualityScore: returns new instance with updated dimension score and recalculated value"
   - "normalize() -> QualityScore: returns new instance with value clamped to [0.0, 10.0] if float precision drift occurred"
 hashable: true
-tags: [value_object, quality_score, P06, ddd, cex, scoring]
+tags: [value_object, quality_score, P06, ddd, cex, scoring, immutable, frozen, slots, kw_only]
 tldr: "QualityScore: immutable value defined by value(float) + dimensions(D1-D5) + scored_by, structural equality, used in Artifact aggregate root."
 keywords: [qualityscore, peer review, artifact, dimension map, weight, rubric compliance, semantic density, cross-reference accuracy, domain correctness]
 density_score: 1.0
@@ -68,6 +72,44 @@ A QualityScore instance is NEVER produced by the artifact's own nucleus (no self
 Two `QualityScore` instances are equal if and only if all three attributes are equal:
 `value`, `dimensions` (all 5 keys with identical float values), and `scored_by`.
 No identity field. Reference equality is NOT domain equality.
+
+## Strictness Contract (Inventive Pride)
+
+This value object is built under **maximum strictness**. Any code reference
+materializing this object MUST honor:
+
+| Flag | Setting | Why |
+|------|---------|-----|
+| `frozen=true` | dataclass / Pydantic `model_config = ConfigDict(frozen=True)` | Mutation invalidates `__hash__` and audit lineage; QualityScore is the lineage anchor |
+| `slots=true` | dataclass(slots=True) / `__slots__` | Prevents accidental attribute injection; bytes saved compound across millions of scores |
+| `kw_only=true` | dataclass(kw_only=True) / Pydantic v2 default | `value=9.0, dimensions={...}, scored_by="n04"` is unambiguous; positional `(9.0, {...}, "n04")` is a maintenance trap |
+
+**Reference Python:**
+
+```python
+from dataclasses import dataclass, field
+from typing import Mapping
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class QualityScore:
+    value: float
+    dimensions: Mapping[str, float]   # immutable view; pass MappingProxyType in callers
+    scored_by: str
+
+    def __post_init__(self) -> None:
+        # Immutability discipline: validate at construction, never mutate after
+        if not (0.0 <= self.value <= 10.0):
+            raise ValueError(f"value={self.value} outside [0.0, 10.0]")
+        required = {"D1", "D2", "D3", "D4", "D5"}
+        if set(self.dimensions) != required:
+            raise ValueError(f"dimensions keys {set(self.dimensions)} != {required}")
+        if not self.scored_by:
+            raise ValueError("scored_by must be non-empty")
+```
+
+**Refactor invariant:** any caller mutating `score.value = X` triggers
+`FrozenInstanceError` -- this is *desired* behavior. Use the `withDimension`
+transformation to produce a new instance instead.
 
 ## Validation
 

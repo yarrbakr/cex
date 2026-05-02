@@ -5,10 +5,17 @@ kind: type_def
 pillar: P06
 nucleus: n03
 title: Engineering Artifact Type
-version: 1.0
-quality: 9.0
-tags: [schema, type, engineering, contract, n03]
-keywords: [type_def, schema, lifecycle, evidence, serialization, versioning, reuse_threshold]
+version: 1.1
+updated: "2026-05-02"
+quality: null
+strictness:
+  frozen: true
+  slots: true
+  kw_only: true
+  immutable_fields: [artifact_id, artifact_kind, artifact_pillar, owner_nucleus]
+  rationale: "Inventive Pride -- engineering_artifact_record is the durable shape across nuclei; identity trio (id/kind/pillar) plus owner_nucleus are write-once. Mutation post-creation is a governance smell"
+tags: [schema, type, engineering, contract, n03, immutable, frozen, slots, kw_only]
+keywords: [type_def, schema, lifecycle, evidence, serialization, versioning, reuse_threshold, immutable, frozen]
 density_score: 1.0
 related:
   - bld_schema_dataset_card
@@ -76,6 +83,53 @@ related:
 | R4 | `evidence_paths` may be empty only when `control_state=planned` | Execution states require receipts |
 | R5 | `review_required=true` unless explicitly waived by a downstream policy | Human signature remains visible |
 | R6 | Optional fields never carry secrets or runtime values | Type contracts must stay clean and reusable |
+| R7 | Identity trio (`artifact_id`, `artifact_kind`, `artifact_pillar`) and `owner_nucleus` are write-once | Frozen+kw_only enforces it at the type level |
+
+## Strictness Contract (Inventive Pride)
+
+This type is built under maximum strictness. Reference Python:
+
+```python
+from dataclasses import dataclass, field
+from typing import Sequence
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class EngineeringArtifactRecord:
+    # identity trio + owner -- WRITE-ONCE
+    artifact_id: str
+    artifact_kind: str
+    artifact_pillar: str
+    owner_nucleus: str = "n03"
+
+    # mandatory metadata
+    title: str
+    control_state: str       # one of engineering_control_state literals
+    inputs_used: tuple[str, ...]
+    design_rationale: str
+    evidence_paths: tuple[str, ...]
+    review_required: bool = True
+
+    # optional
+    last_validated_at: str | None = None
+    compatibility_note: str | None = None
+
+    def __post_init__(self) -> None:
+        # R1: identity trio together
+        if not (self.artifact_id and self.artifact_kind and self.artifact_pillar):
+            raise ValueError("identity trio (id/kind/pillar) MUST be set together")
+        # R2: approved requires validation timestamp
+        if self.control_state == "approved" and not self.last_validated_at:
+            raise ValueError("control_state=approved requires last_validated_at")
+        # R3: inputs_used must be non-empty
+        if not self.inputs_used:
+            raise ValueError("inputs_used must contain >= 1 reference path")
+```
+
+| Flag | Setting | Why |
+|------|---------|-----|
+| `frozen=true` | dataclass(frozen=True) | Records are facts; once built, the audit trail must be inviolable |
+| `slots=true` | dataclass(slots=True) | No surprise attributes leak through type contracts |
+| `kw_only=true` | dataclass(kw_only=True) | 12 fields make positional args ambiguous; keyword-only forces self-documenting calls |
 
 ## Rationale
 

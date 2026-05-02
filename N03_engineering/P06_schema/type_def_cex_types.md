@@ -4,12 +4,18 @@ kind: type_def
 8f: F1_constrain
 pillar: P06
 title: "Type Definitions -- CEX Core Types"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-17
+updated: "2026-05-02"
 author: n03_engineering
 domain: artifact-construction
-quality: 9.1
-tags: [type-def, CEX, core-types, kind, pillar, nucleus, quality, pipeline, N03]
+quality: null
+strictness:
+  frozen: true
+  slots: true
+  kw_only: true
+  rationale: "Inventive Pride -- core CEX types (Kind, Pillar, Nucleus, Quality, Pipeline, Signal) are structural ground truth; any mutation post-construction breaks the 257-kind taxonomy contract"
+tags: [type-def, CEX, core-types, kind, pillar, nucleus, quality, pipeline, N03, immutable, frozen, slots, kw_only]
 tldr: "Canonical type definitions for the CEX typed knowledge system: Kind, Pillar, Nucleus, Quality, Pipeline, BuildAction, Signal. The source of truth for structural contracts across all 8 nuclei."
 keywords: [typescript, kind, pillar, nucleus, schema_id, sin_lens, context_window, builder]
 density_score: 0.92
@@ -186,6 +192,40 @@ CEX System
 3. Quality.score is null until explicitly assigned by a peer nucleus (never self-assigned)
 4. Pipeline.functions execute in strict order F1->F2->F3->F4->F5->F6->F7->F8
 5. Signal.nucleus must match the nucleus that produced the artifact
+
+## Strictness Contract (Inventive Pride)
+
+These types are structural ground truth for 257 kinds. Mutation = taxonomy drift.
+Every Python or TypeScript materialization MUST honor:
+
+| Flag | TS equivalent | Python (dataclass) | Python (Pydantic v2) |
+|------|---------------|--------------------|-----------------------|
+| `frozen=true` | `Readonly<T>` + `as const` | `@dataclass(frozen=True)` | `model_config = ConfigDict(frozen=True)` |
+| `slots=true` | (n/a -- TS interfaces) | `@dataclass(slots=True)` | (n/a -- Pydantic uses __slots__ via config) |
+| `kw_only=true` | named-arg call only | `@dataclass(kw_only=True)` | Pydantic v2 default |
+
+**Reference Python (Kind):**
+
+```python
+from dataclasses import dataclass
+from typing import Sequence
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Kind:
+    id: str
+    name: str
+    pillar: str            # P01..P12
+    description: str
+    max_bytes: int
+    naming_pattern: str    # regex
+    builder: str
+    schema_id: str
+    tags: tuple[str, ...]  # immutable -- NOT list
+```
+
+**Refactor invariant:** any code that does `kind.id = "new_id"` raises
+`FrozenInstanceError`. The kinds_meta.json registry is the only authority
+that may rebuild a Kind -- and only by emitting a new instance.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

@@ -1,19 +1,24 @@
 ---
-quality: 8.6
-quality: 8.1
+quality: null
 id: p06_evs_nucleus_signal
 kind: event_schema
 8f: F8_collaborate
 pillar: P06
-version: "1.0.0"
+version: "1.1.0"
 created: "2026-04-19"
-updated: "2026-04-19"
+updated: "2026-05-02"
 author: "n03_engineering"
 event_type: "cex.nucleus.signalEmitted.v1"
 schema_version: "1.0.0"
 source: "/nucleus/{nucleus_id}"
 datacontenttype: "application/json"
-tags: [event_schema, nucleus_signal, P06, cex, a2a]
+strictness:
+  immutable: true
+  frozen: true
+  slots: true
+  kw_only: true
+  rationale: "Inventive Pride -- emitted events are facts; once written they MUST never be edited. Frozen+slots+kw_only forbid accidental in-flight mutation across the orchestration bus"
+tags: [event_schema, nucleus_signal, P06, cex, a2a, immutable, frozen, slots, kw_only]
 tldr: "NucleusSignalEmitted v1: nucleus_id + status + score + artifacts[]. CloudEvents 1.0. Source: /nucleus/{id}. Consumed by N07 consolidation and signal_watch."
 keywords: [nucleus_id, status, score, f8 collaborate, cex signal watch, cex mission runner, rfc3339 timestamp, cloud events]
 density_score: 1.0
@@ -117,6 +122,39 @@ Stored at: `.cex/runtime/signals/signal_{nucleus}_{mission}_{timestamp}.json`
   }
 }
 ```
+
+## Strictness Contract (Inventive Pride)
+
+A domain event is a **fact in time**. Mutation after emission is forgery. Every
+materialization MUST satisfy:
+
+| Flag | Setting | Why |
+|------|---------|-----|
+| `frozen=true` | Pydantic `model_config = ConfigDict(frozen=True)` | An emitted event is immutable; receivers must trust serialized bytes |
+| `slots=true` | Python dataclass `slots=True` | No surprise attributes; the wire format is the model |
+| `kw_only=true` | enforced at constructor | `nucleus_id="n03", status="complete", score=9.0` is the only legal call shape |
+
+**Reference Python (Pydantic v2):**
+
+```python
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Literal, Sequence
+
+class NucleusSignalEmittedV1(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid", str_strip_whitespace=True)
+
+    nucleus_id: Literal["n00", "n01", "n02", "n03", "n04", "n05", "n06", "n07"]
+    status: Literal["complete", "failed", "error"]
+    score: float = Field(ge=0.0, le=10.0)
+    mission: str | None = None
+    artifacts: Sequence[str] = ()
+    session_id: str | None = None
+    wave: int | None = Field(default=None, ge=1)
+```
+
+**Refactor invariant:** N07's signal_watch reads `signal_*.json` and treats
+the file as canonical. Re-emitting with different fields creates a new
+event id (UUID v4); the original event remains immutable.
 
 ## Versioning
 

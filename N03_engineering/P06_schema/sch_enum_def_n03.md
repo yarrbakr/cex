@@ -5,9 +5,16 @@ kind: enum_def
 pillar: P06
 nucleus: n03
 title: Engineering Control Enum
-version: 1.0
-quality: 9.0
-tags: [schema, enum, engineering, governance, n03]
+version: 1.1
+updated: "2026-05-02"
+quality: null
+strictness:
+  closed_set: true
+  immutable: true
+  cardinality: 8
+  python_realization: "enum.StrEnum (Python 3.11+) -- frozen-by-design via class statement; kw_only N/A for enums"
+  rationale: "Inventive Pride -- enums are CLOSED. Drift via 'string status fields' destroys deterministic checks; StrEnum forbids extension at runtime"
+tags: [schema, enum, engineering, governance, n03, closed-set, immutable, strenum]
 keywords: [enum_def, schema, cardinality, mutability, compat_policy, reference_mode, snake_case, backward_additive]
 density_score: 0.97
 related:
@@ -105,6 +112,39 @@ values:
     label: Retired
     description: Historical only
 ```
+
+## Strictness Contract (Inventive Pride)
+
+This is a CLOSED set. Add a literal -> bump schema version (backward additive).
+Remove a literal -> create a v2 enum and migrate consumers. Mutate a literal
+in place -> never. The Python realization MUST be `StrEnum`, not a plain string:
+
+```python
+from enum import StrEnum
+
+class EngineeringControlState(StrEnum):
+    PLANNED      = "planned"
+    DESIGNING    = "designing"
+    IMPLEMENTING = "implementing"
+    VALIDATING   = "validating"
+    APPROVED     = "approved"
+    BLOCKED      = "blocked"
+    DEPRECATED   = "deprecated"
+    RETIRED      = "retired"
+
+# Usage -- compile-time + runtime guarantees
+state: EngineeringControlState = EngineeringControlState.PLANNED
+assert state == "planned"   # StrEnum interops with raw strings for YAML/JSON
+```
+
+| Flag | Setting | Why |
+|------|---------|-----|
+| `closed_set=true` | StrEnum class | Adding values requires an explicit version bump (`backward_additive` policy) |
+| `frozen` (enum) | StrEnum is frozen by language | Members cannot be reassigned after definition |
+| `immutable` | enum members are singletons | Comparison is identity-fast; no allocation cost |
+
+**Refactor invariant:** any caller using a raw string instead of the enum
+is a code smell. Type-check with mypy --strict will flag mismatches.
 
 ## Reference Use
 
