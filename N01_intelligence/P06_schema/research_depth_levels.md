@@ -3,31 +3,36 @@ id: p06_schema_research_depth
 kind: schema
 8f: F1_constrain
 pillar: P06
-title: "Research Depth Levels"
-version: 1.0.0
+nucleus: n01
+title: "Research Depth Levels (L1/L2/L3 with Token + Wall-Clock Budgets)"
+version: 2.0.0
 created: 2026-03-31
-author: n07_orchestrator
+updated: 2026-05-02
+author: n01_intelligence
 domain: research-intelligence
-quality: 9.0
-tags: [schema, n01, depth, levels, scope]
-tldr: "3 research depth levels: L1 Scan (5min, 3-5 sources), L2 Analysis (15min, 10-20), L3 Deep-Dive (30min+, 20-50)."
-keywords: [market size, competitive landscape, patent analysis, funding rounds, trend projections, risk assessment, roi models, triangulation]
-density_score: 0.92
+quality: null
+tags: [schema, n01, depth, levels, scope, token-budget, wall-clock]
+tldr: "3 research depth levels with explicit budgets: L1 Scan (30 min wall-clock / 50K tokens / 3-5 sources), L2 Analysis (1-3 hours / 200K tokens / 5-15), L3 Deep-Dive (1-3 days / 1M tokens / 15-50). Used by N01 for triage and budget enforcement."
+keywords: [research depth, token budget, wall-clock, source target, triangulation, l1 scan, l2 analysis, l3 deep-dive]
+density_score: 0.94
 related:
   - p12_wf_intelligence
   - p07_rubric_intelligence
   - p03_sp_intelligence_nucleus
   - n01_agent_intelligence
   - p10_out_research_brief
+  - p11_qg_intelligence
 ---
 
 # Research Depth Levels
 
-| Level | Name | Time | Sources | Output | When |
-|-------|------|------|---------|--------|------|
-| L1 | Scan | 5 min | 3-5 web | Bullet-point snapshot | Quick check, context for other tasks |
-| L2 | Analysis | 15 min | 10-20 mixed | Structured report with grids | Standard research request |
-| L3 | Deep-Dive | 30+ min | 20-50 multi-type | Full dossier with projections | Strategic decisions, market entry |
+| Level | Name | Wall-clock | Token budget | Sources | Source types | Triangulation | Output | Cost (est) |
+|-------|------|-----------|--------------|---------|--------------|---------------|--------|-----------|
+| L1 | Scan | < 30 min | <= 50K | 3-5 | web only | optional | Bullet-point snapshot | $0.05-0.50 |
+| L2 | Analysis | 1-3 hours | 50K-200K | 5-15 | web + industry + 1 academic | 2+ sources per claim | Structured report with grids | $0.50-5 |
+| L3 | Deep-Dive | 1-3 days | 200K-1M | 15-50 | all 5 types | 3+ sources per claim | Multi-section dossier with projections | $5-50 |
+
+Costs assume Haiku for L1, Sonnet for L2, Opus for L3 reasoning + Ollama for retrieval reranking.
 
 ## L1 Scan Spec
 - Sources: web only (first page results)
@@ -67,6 +72,30 @@ related:
 *Market Analysis*: 15-page section with trend projections
 *Competitive Intelligence*: Patent analysis, funding rounds, team moves
 *Strategic Recommendations*: 3 market entry scenarios with ROI models
+
+## Selection Heuristic
+
+| User signal | Recommended level |
+|-------------|-------------------|
+| "Quick question", "ballpark", "rough estimate" | L1 |
+| "Compare X to Y", "what are the options" | L2 |
+| "Should we enter market X", "investor presentation", "annual planning" | L3 |
+| "Verify this fact" | L1 |
+| "Audit", "regulatory review" | L3 |
+
+## Anti-Patterns
+
+| Anti-Pattern | Why It Fails | Correction |
+|-------------|--------------|------------|
+| Skipping depth selection | No budget; research drifts | L1/L2/L3 mandatory at intake |
+| Choosing L3 for L1 question | Wastes 100x budget | Match level to decision stakes |
+| Choosing L1 for strategic decision | False confidence on cheap data | Escalate to L2-L3 for high-stakes |
+| Mixing levels mid-task | Inconsistent rigor | Re-scope and restart at correct level |
+
+## Sources
+
+- US IC Production Plan format -- L1/L2/L3 inspired by IC's Quick / Standard / Comprehensive intel cycles
+- N01 measured costs from 2026-Q2 batch runs (logged in `.cex/learning_records/`)
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

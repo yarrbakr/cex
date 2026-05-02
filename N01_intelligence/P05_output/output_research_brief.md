@@ -3,25 +3,38 @@ id: p10_out_research_brief
 kind: output
 8f: F6_produce
 pillar: P10
-title: "Output: Research Brief"
-version: 1.0.0
+nucleus: n01
+title: "Output: Research Brief (3-Depth Levels with Time + Cost Budget)"
+version: 2.0.0
 created: 2026-03-31
-author: n07_orchestrator
+updated: 2026-05-02
+author: n01_intelligence
 domain: research-intelligence
-quality: 9.1
-tags: [output, n01, research, brief, request]
-tldr: "Research request document — what to research, at what depth, for whom."
-keywords: [saas, fintech, smb, pricing models, competitor intelligence, market trend analysis]
-density_score: 0.91
+quality: null
+tags: [output, n01, research, brief, request, depth-levels, scoping]
+tldr: "Research scoping template with 3 explicit depth levels (L1 quick, L2 standard, L3 deep), time + cost budgets, source-type preferences, and brand-context requirement. Adapted from the IC's Production Plan format."
+keywords: [research brief, depth levels, time budget, cost budget, source types, brand context, scoping, ic production plan]
+density_score: 0.94
 related:
   - p06_schema_research_brief
   - p12_wf_intelligence
   - bld_collaboration_research_pipeline
   - p03_sp_intelligence_nucleus
   - p10_out_market_snapshot
+  - p11_qg_intelligence
 ---
 
 # Output: Research Brief
+
+## Depth Levels (Mandatory Selection)
+
+| Level | Wall-clock | Token budget (est) | Source target | Use case |
+|-------|-----------|--------------------|--------------|----------|
+| L1 (quick) | < 30 min | <= 50K tokens | 3-5 sources | Fact verification, named-entity lookup |
+| L2 (standard) | 1-3 hours | 50K - 200K tokens | 5-15 sources | Competitive scan, single-segment market sizing |
+| L3 (deep) | 1-3 days | 200K - 1M tokens | 15-50 sources | Strategic landscape, multi-segment market, regulatory |
+
+Pick L1, L2, or L3 explicitly. "TBD" or "as needed" rejected per H05 of `quality_gate_intelligence`.
 
 ## Template
 ```markdown
@@ -100,9 +113,33 @@ What pricing strategies do fintech SaaS companies use for SMB customers, and how
 | **Quick Facts** | Use Google directly | "Find the CEO of Stripe" | Too simple for research brief |
 
 ## Anti-Patterns
-- Vague questions: "Research competitors" → Specify which aspects, geography, timeframe
-- Impossible scope: "All AI companies worldwide" → Define market segment
-- No constraints: Missing deadlines, source preferences, or output format
+
+| Anti-Pattern | Why It Fails | Correction |
+|-------------|--------------|------------|
+| Vague questions ("Research competitors") | Generates 100x scope creep | Specify aspects, geography, timeframe up-front |
+| Impossible scope ("All AI companies worldwide") | Cannot complete in any reasonable budget | Define segment, geo, timeframe |
+| No deadlines | Research drifts indefinitely | Hard deadline + interim checkpoints |
+| No source preferences | Returns Reddit-tier evidence | Specify minimum IC grade (A or B) |
+| Missing brand context | Generic output requires re-work | Always include brand_config snapshot |
+| Missing depth level | Cannot scope budget | L1 / L2 / L3 mandatory |
+
+## IC Production Plan Adaptation
+
+This template is a simplified version of the US Intelligence Community's Production Plan format. Key differences:
+
+| IC Production Plan | N01 Research Brief |
+|-------------------|-------------------|
+| 14 sections incl. classification, source protection, distribution | 6 sections (Question, Scope, Constraints, Brand, Output, Depth) |
+| Multi-stakeholder approval workflow | Single requestor + N01 lead |
+| Compartmentalized handling | Plain markdown |
+
+The compression is deliberate -- N01 produces commercial intelligence, not classified intel. Any nucleus can write a brief; only N01 can fulfill it.
+
+## Sources
+
+- US National Intelligence Council, "Analytic Standards" (ICD 203, 2007 + 2015 amendments) -- IC standard underlying H01-H10 of `quality_gate_intelligence`
+- Heuer, Richards (1999), "Psychology of Intelligence Analysis" -- CIA Center for the Study of Intelligence
+- N01 prompt: `prompt_template_research_brief.md` (paired template)
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

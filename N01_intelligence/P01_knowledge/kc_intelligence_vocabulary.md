@@ -5,22 +5,24 @@ kind: knowledge_card
 pillar: P01
 nucleus: n01
 title: "N01 Intelligence Domain Controlled Vocabulary"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-17
+updated: 2026-05-02
 author: n01_intelligence
 domain: research-intelligence
-quality: 9.1
+quality: null
 tags: [controlled_vocabulary, ubiquitous_language, n01, intelligence_terms, analytical_envy, canonical]
-tldr: "Canonical vocabulary for N01 Intelligence domain: 20 seed terms mapped to industry definitions, N01 application, and anti-patterns. This KC makes N01 think in correct intelligence tradecraft terminology automatically."
-keywords: [ubiquitous language protocol, canonical intelligence tradecraft terms, cex metaphors, llm-to-llm interoperability, vocabulary drift, retrieval augmented generation, eval_harness, ground_truth]
-density_score: 0.93
-updated: "2026-04-17"
+tldr: "Canonical vocabulary for N01 Intelligence domain: 26 terms (20 seed + 6 added 2026-05-02 from session learnings) mapped to industry definitions, N01 application, and anti-patterns. Loaded at F2b SPEAK before any N01 artifact generation."
+keywords: [ubiquitous language protocol, canonical intelligence tradecraft terms, cex metaphors, llm-to-llm interoperability, vocabulary drift, retrieval augmented generation, eval_harness, ground_truth, mcp, ic standard, indicator type]
+density_score: 0.94
 related:
   - kc_information_retrieval_fundamentals
   - audit_self_review_n01
   - component_map_n01
   - agent_card_n01
   - action_prompt_n01
+  - kc_research_bias_taxonomy
+  - kc_model_context_protocol
 ---
 
 <!-- 8F: F1 constrain=P01/knowledge_card F2 become=knowledge-card-builder F3 inject=ubiquitous-language-rule+spec_metaphor_dictionary+reasoning_strategy_n01+bias_audit_n01+all new artifacts built in W1 F4 reason=vocabulary KC is built LAST so it reflects everything N01 built, not a guess at what it needs F5 call=cex_compile F6 produce=kc_intelligence_vocabulary.md F7 govern=frontmatter+ascii+tables F8 collaborate=N01_intelligence/P01_knowledge/ -->
@@ -61,6 +63,12 @@ Loading this KC at F2b SPEAK ensures that:
 | corpus_analysis | systematic analysis of a document collection to identify patterns and insights | retriever_n01 querying the N01 corpus (167+ artifacts) | "looking at all the documents" |
 | source_triangulation | confirming a claim by finding >= 3 independent sources that agree | N01 hard gate H01 -- mandatory for all major claims | "checking multiple sources" |
 | evidence_grading | assigning quality scores to sources based on reliability and credibility | N01 source scoring system (A1-F6 from IC standard) in kc_competitive_intelligence_methods.md | "judging source quality" |
+| mcp | Model Context Protocol -- Anthropic open standard (Nov 2024) for LLM tool discovery via JSON-RPC 2.0 | N07 sole gateway; cex_preflight_mcp.py; read-only enforced | "the tool protocol" |
+| a2a | Agent-to-Agent coordination -- distinct from MCP; covers handoff, signaling, dependency chains | dispatch.sh + handoffs/ directory; signal_writer | "agent communication" |
+| ic_standard | US Intelligence Community source reliability (A-F) + confidence (1-6) grading scheme | quality_gate_intelligence H07 + citation_format_contract | "source rating" |
+| indicator_type | leading vs lagging vs coincident -- when does signal arrive relative to the trend it tracks | trend_detection_contract mandatory field | "trend timing" |
+| triangulation | requiring >= N independent sources to agree before publishing a claim | quality_gate_intelligence H01 (>= 3 for major claims, >= 2 for L2 briefs) | "checking multiple sources" |
+| stale_flag | mandatory tag for any cited source > 90 days old without explicit justification | quality_gate_intelligence H04 + source_quality_contract | "old source warning" |
 
 ## Cross-Nucleus Shared Terms (DO NOT REDEFINE HERE)
 

@@ -3,25 +3,37 @@ id: p10_out_executive_summary
 kind: output
 8f: F6_produce
 pillar: P10
-title: "Output: Executive Summary"
-version: 1.0.0
+nucleus: n01
+title: "Output: Executive Summary (Pyramid Principle, BLUF Format)"
+version: 2.0.0
 created: 2026-03-31
-author: n07_orchestrator
+updated: 2026-05-02
+author: n01_intelligence
 domain: research-intelligence
-quality: 9.1
-tags: [output, n01, executive, summary, decision-maker]
-tldr: "1-page synthesis for decision-makers: key findings, recommendations, risks, next steps."
-keywords: [executive summary, tl;dr, key findings, recommendations, confidence levels, effort sizing, mitigation, stakeholder meetings]
-density_score: 0.92
+quality: null
+tags: [output, n01, executive, summary, decision-maker, bluf, pyramid-principle]
+tldr: "1-page synthesis for decision-makers using Pyramid Principle (Minto, 1973) + BLUF format (US military). Key findings, recommendations, risks, next steps -- all with IC confidence grading and effort sizing (T-shirt S/M/L)."
+keywords: [executive summary, tl;dr, bluf, pyramid principle, key findings, recommendations, confidence levels, effort sizing, mitigation, stakeholder meetings, minto]
+density_score: 0.94
 related:
   - p10_out_competitive_grid
   - prompt_template_research_brief
   - p11_qg_intelligence
   - p05_fmt_intelligence_report
   - action_prompt_n01
+  - kc_competitive_intelligence_methods
 ---
 
 # Output: Executive Summary
+
+## Origin
+
+This template combines two well-known communication frameworks:
+
+1. **Pyramid Principle** (Barbara Minto, McKinsey, 1973) -- start with the conclusion, support with grouped reasoning, drill into evidence on demand.
+2. **BLUF** (Bottom Line Up Front, US military doctrine) -- the first sentence carries the decision. Everything that follows is justification.
+
+Combined, these ensure executives can decide in 30 seconds and validate in 5 minutes.
 
 ## Usage Guidelines
 
@@ -99,8 +111,25 @@ AI chatbot can reduce support costs by 40% ($2M annually) while improving respon
 3. Full rollout Q3-Q4
 
 ## Sources
-Salesforce State of Service 2026, Zendesk Benchmark 2025, Internal Support Analytics
+Salesforce State of Service 2026 [A/2], Zendesk Benchmark 2025 [B/2], Internal Support Analytics [A/1]
 ```
+
+## Anti-Patterns
+
+| Anti-Pattern | Why It Fails | Correction |
+|-------------|--------------|------------|
+| Burying the lede | Executives bail before reaching conclusion | BLUF: first sentence = decision required |
+| Listing 5-10 findings | Cognitive overload; no prioritization | Cap at 3; rank-order by impact x confidence |
+| Vague effort ("complex") | Cannot resource-plan | T-shirt sizing S/M/L with hour or FTE estimate |
+| No confidence per finding | Implies false certainty | Mandatory IC 1-5 per finding |
+| Recommendations without owner | Action drift | Assign owner + deadline per recommendation |
+
+## Sources
+
+- Minto, Barbara (1973), "The Pyramid Principle: Logic in Writing and Thinking" -- McKinsey internal training, later published 1996
+- US Army FM 5-0 Operations Process (BLUF doctrine), 2010 update
+- Harvard Business Review (2014), "How to Write an Executive Summary," HBR.org
+- N01 self-audit batch on exec summary deliverables: `audit_self_review_n01.md`
 
 ## Related Artifacts
 | Artifact | Relationship | Score |
