@@ -51,7 +51,7 @@ related:
 | `artifacts/` | 3 | `email_sequence_template.md` + `landing_page_template.md` + `ad_copy_template.md` |
 | `compiled/` | 53 | YAML compilados de todos os artefatos fonte (auto-gerado) |
 | `config/` | 2 | `ab_testing_framework.md` + `brand_override_config.md` |
-| `feedback/` | 1 | `quality_gate_marketing.md` — gates de qualidade para copy |
+| `feedback/` | 1 | `quality_gate_marketing.md` — gates de qualidade para copy ([[p01_kc_quality_gate]]) |
 | `knowledge/` | 17 | KCs especializados: a11y, campaign, color theory, CSS animation, email HTML, email sequence, component library, responsive layouts, shadcn/radix, tailwind, typography, visual hierarchy, marketing KC, social publishing KC + developer_experience_patterns, llm_agent_frameworks_comparison, open_source_ai_ecosystem |
 | `memory/` | 2 | `campaign_performance_memory.md` + `copy_optimization_insights.md` |
 | `orchestration/` | 5 | Dispatch rules (marketing + social), cross-nucleus handoffs, workflow marketing, weekly fashion content workflow |

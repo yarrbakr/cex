@@ -48,7 +48,7 @@ related:
 
 **[3] "Quality Pipeline, Not Hope-Based Generation"**
 - Frameworks ship the model and pray for the output.
-- CEXAI runs an 8-function pipeline (F1-F8) with hard quality gates. Nothing publishes below threshold. Self-scoring is forbidden -- peer review is mandatory.
+- CEXAI runs an 8-function pipeline (F1-F8) with hard [[p01_kc_quality_gate]] gates. Nothing publishes below threshold. Self-scoring is forbidden -- peer review is mandatory.
 
 **[4] "Multi-Model Orchestration by Domain Expertise"**
 - Competitors abstract over providers; none route per task signature.

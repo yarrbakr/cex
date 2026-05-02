@@ -185,7 +185,7 @@ claude --print "analyze competitor pricing for enterprise AI platforms"
 ```
 
 **What happens:**
-- N07 receives, transmutes: kind=knowledge_card, pillar=P01, nucleus=N01
+- N07 receives, transmutes: kind=[[p01_kc_knowledge_card]], pillar=P01, nucleus=N01
 - N01 (Analytical Envy) loads -- obsessive detail, source rigor, competitive hunger
 - Output: structured research artifact, NOT marketing copy
 

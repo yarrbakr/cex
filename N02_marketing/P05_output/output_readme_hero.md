@@ -49,9 +49,9 @@ CEXAI transforms LLM chaos into deterministic agent workflows through **typed kn
 | Capability | Details |
 |-----------|---------|
 | **8F Pipeline** | Constrain → Become → Inject → Reason → Call → Produce → Govern → Collaborate |
-| **300 Typed Kinds** | Every artifact has a schema. `email_sequence`, `knowledge_card`, `landing_page` — all constrained. |
+| **300 Typed Kinds** | Every artifact has a schema. `email_sequence`, [[p01_kc_knowledge_card]], `landing_page` — all constrained. |
 | **8 Specialized Nuclei** | N01 researches. N02 writes copy. N03 builds. N04 documents. N05 codes. N06 monetizes. N07 orchestrates. |
-| **Quality Gates** | Nothing ships below 8.0. Peer review is mandatory. Self-scoring is forbidden. |
+| **Quality Gates** ([[p01_kc_quality_gate]]) | Nothing ships below 8.0. Peer review is mandatory. Self-scoring is forbidden. |
 | **GDP Protocol** | User decides WHAT (tone, audience, style). LLM decides HOW (files, pipeline, structure). |
 | **Memory System** | 4-type taxonomy with age decay. Corrections, preferences, conventions, context — all tracked. |
 

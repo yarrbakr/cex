@@ -83,7 +83,7 @@ She didn't need to specify WCAG AA. She didn't need to write her own copy.
 
 CEX knew all of this because the 8F pipeline filled every dimension the LLM needed.
 Maria's brand config provided the voice and identity. The builder ISOs provided the
-structure. The knowledge cards provided the patterns. The quality gate ensured the
+structure. The knowledge cards provided the patterns. The [[p01_kc_quality_gate]] ensured the
 output was production-ready, not prototype-ready.
 
 A web agency would charge $3,000 and take 2 weeks. Maria typed 5 words and got
@@ -223,7 +223,7 @@ Lucas didn't say "grandfather existing customers." CEX included it because the
 migration plan KC flags this as critical for B2B SaaS pricing changes (churn risk).
 
 Lucas didn't mention competitors. CEX pulled competitor data from a prior N01
-intelligence brief that already existed in the knowledge library.
+intelligence brief (a [[p01_kc_knowledge_card]]) that already existed in the knowledge library.
 
 A pricing consultant would charge $5,000-$15,000 and take 3-4 weeks of interviews,
 research, and modeling. Lucas typed 4 words and got a better starting point in
@@ -262,7 +262,7 @@ Few human words
 The user never sees F1 through F8. They see the output. And the output is
 unreasonably good for a handful of words.
 
-That's intent resolution. That's the product.
+That's intent resolution (see [[p01_kc_input_intent_resolution]]). That's the product.
 
 ## Boundary
 

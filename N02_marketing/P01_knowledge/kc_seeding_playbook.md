@@ -306,15 +306,15 @@ it evaporates. Next session starts from zero.
 
 **What CEX Does Differently**:
 
-1. **300 typed artifact kinds**: Every output has a kind (knowledge_card, landing_page,
- agent, workflow...), a pillar (P01-P12), and a schema. This means your AI output is
+1. **300 typed artifact kinds**: Every output has a kind ([[p01_kc_knowledge_card]], landing_page,
+ [[p01_kc_agent]], workflow...), a pillar (P01-P12), and a schema. This means your AI output is
  searchable, compilable, and compounding.
 
 2. **8F mandatory reasoning pipeline**: Every task passes through 8 functions --
  CONSTRAIN, BECOME, INJECT, REASON, CALL, PRODUCE, GOVERN, COLLABORATE. The pipeline
  is mandatory. No shortcuts.
 
-3. **Quality gates**: Nothing ships below 8.0/10. F7 GOVERN runs 7 HARD gates and 5D
+3. **Quality gates** ([[p01_kc_quality_gate]]): Nothing ships below 8.0/10. F7 GOVERN runs 7 HARD gates and 5D
  scoring automatically.
 
 4. **4 runtimes**: Claude, Gemini, Codex, Ollama. Your knowledge stays in your git repo

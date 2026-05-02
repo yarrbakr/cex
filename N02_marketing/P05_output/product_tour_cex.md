@@ -110,7 +110,7 @@ F8 COLLABORATE -> saved, compiled, committed
 
 **Say:** "300 kinds means 293 different ways to encode enterprise knowledge. Not documents -- typed, validated, searchable artifacts."
 
-**Demo:** Show kinds_meta.json. Filter by `pillar: P05`. 23 output types appear. Click one: `landing_page`. The builder loads. The 12 ISOs are visible. Each has a purpose. This is depth, not breadth.
+**Demo:** Show [[n00_p06_kind_index]] (kinds_meta.json). Filter by `pillar: P05`. 23 output types appear. Click one: `landing_page`. The builder loads. The 12 ISOs are visible. Each has a purpose. This is depth, not breadth.
 
 **The "how many" moment:** "If you built one artifact per day, you'd fill the taxonomy in 293 days. Or you could run the grid tonight and fill it in 4 hours."
 

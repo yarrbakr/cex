@@ -39,7 +39,7 @@ For engineers who know code but watch their AI prompt experiments evaporate ever
 
 1. **Typed Knowledge System.** The only open-source layer that applies typed-programming discipline to AI artifacts -- 300 schemas, 12 pillars, mandatory frontmatter, peer-review scoring.
 2. **300+ Component Library.** The largest set of reusable AI engineering components anywhere -- 301 builders, 3,612 builder ISOs, 156 tools. Clone once. Compose forever.
-3. **8F Quality Pipeline.** The first methodology that turns LLM output into a process artifact: F1 CONSTRAIN through F8 COLLABORATE, every artifact governed, nothing ships below the floor.
+3. **8F Quality Pipeline.** The first methodology that turns LLM output into a process artifact: F1 CONSTRAIN through F8 COLLABORATE, every artifact governed by [[p01_kc_quality_gate]] mechanics, nothing ships below the floor.
 
 ## 2. Conversion Funnel
 

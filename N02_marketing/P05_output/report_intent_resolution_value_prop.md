@@ -32,7 +32,7 @@ This is not a bug. This is the **structural reality** of every human-to-LLM inte
 
 **CEXAI closes this 94.4% gap automatically -- before the LLM ever sees a token.**
 
-Here is how. When you type "make me a landing page," CEXAI does not forward those five words to an LLM. CEXAI *compiles* them through the prompt_compiler at F1 CONSTRAIN. It resolves the intent to a kind (`landing_page`), a pillar (`P05_output`), the right builder (12 specialized ISOs), loads your brand voice from `brand_config.yaml`, injects 10+ knowledge sources from your prior artifacts, applies a quality gate before publish, and wraps the whole pipeline in a governed envelope that catches output below threshold and retries automatically.
+Here is how. When you type "make me a landing page," CEXAI does not forward those five words to an LLM. CEXAI *compiles* them through the [[p03_pc_cex_universal]] at F1 CONSTRAIN. It resolves the intent to a kind (`landing_page`), a pillar (`P05_output`), the right builder (12 specialized ISOs), loads your brand voice from `brand_config.yaml`, injects 10+ knowledge sources from your prior artifacts, applies a [[p01_kc_quality_gate]] before publish, and wraps the whole pipeline in a governed envelope that catches output below threshold and retries automatically.
 
 Your 5 words become 1,200+ tokens of structured, validated, brand-aligned context handed to the model.
 
@@ -69,8 +69,8 @@ Every row is a real intent resolution. Left column: what the human says. Right c
 | # | User Says (5-10 words) | CEX Canonicalizes To | Output Quality |
 |---|---|---|---|
 | 1 | "make me a landing page" | kind=`landing_page`, pillar=P05, builder=landing-page-builder (12 ISOs), brand voice injected, 14 context sources, Tailwind + responsive + dark mode | Production-ready HTML: responsive, accessible (WCAG AA), SEO-tagged, Lighthouse 90+, dark mode, brand-aligned CTA |
-| 2 | "write an ad for my course" | kind=`prompt_template`, pillar=P03, nucleus=N02, AIDA framework loaded, 3 few-shot examples injected, brand tone + audience persona + funnel stage resolved | 3 headline variants (A/B/C), benefit-first CTA, character-limited for platform, Flesch 60+ readability, funnel-stage declared |
-| 3 | "research competitor pricing" | nucleus=N01, kind=`knowledge_card`, domain=competitive intel, 5+ public sources scanned, pricing matrix structure loaded | Structured intelligence brief: pricing tables, feature comparison matrix, gap analysis, sourced citations |
+| 2 | "write an ad for my course" | kind=[[p01_kc_prompt_template]], pillar=P03, nucleus=N02, AIDA framework loaded, 3 few-shot examples injected, brand tone + audience persona + funnel stage resolved | 3 headline variants (A/B/C), benefit-first CTA, character-limited for platform, Flesch 60+ readability, funnel-stage declared |
+| 3 | "research competitor pricing" | nucleus=N01, kind=[[p01_kc_knowledge_card]], domain=competitive intel, 5+ public sources scanned, pricing matrix structure loaded | Structured intelligence brief: pricing tables, feature comparison matrix, gap analysis, sourced citations |
 | 4 | "fix the broken tests" | nucleus=N05, domain=operations, tool=`cex_system_test.py`, error logs parsed, test suite loaded | Root cause diagnosis, patched code, re-run passing, commit with conventional message |
 | 5 | "content for Instagram" | kind=`schedule` + `prompt_template`, pillar=P03+P12, nucleus=N02, brand voice + audience + platform constraints loaded | 7-day content calendar: captions, hashtags, posting times, visual direction notes, A/B hooks per post |
 | 6 | "pricing for my SaaS" | kind=`content_monetization`, pillar=P11, nucleus=N06, competitor pricing KC injected, customer segments loaded | 3-tier pricing model (free/pro/enterprise), feature gating matrix, annual discount structure, revenue projection |
@@ -330,7 +330,7 @@ Good: "Grid = parallel agent dispatch. 6 nuclei running simultaneously."
 | Total trigger phrases (PT) | 80+ |
 | Builder components per kind | 12 ISOs |
 | Context sources per compilation | 10-20 artifacts |
-| Quality gate checks | 7 hard gates + 12LP checklist |
+| [[p01_kc_quality_gate]] checks | 7 hard gates + 12LP checklist |
 
 ## Boundary
 
