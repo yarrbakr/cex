@@ -43,7 +43,7 @@ HANDOFFS_DIR = ROOT / ".cex" / "runtime" / "handoffs"
 # ================================================================
 
 MODEL_MAP = {
-    "opus": {"cli": "claude", "model_flag": "--model claude-opus-4-6"},
+    "opus": {"cli": "claude", "model_flag": "--model claude-opus-4-7"},
     "sonnet": {"cli": "claude", "model_flag": "--model claude-sonnet-4-6"},
     "haiku": {"cli": "claude", "model_flag": "--model claude-haiku-4-5"},
     "gemini": {"cli": "gemini", "model_flag": ""},

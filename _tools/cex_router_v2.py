@@ -54,7 +54,7 @@ except Exception:
     BACKEND_OLLAMA_LARGE = "ollama/qwen3:14b"
     BACKEND_OLLAMA_STUDENT = "ollama/cex-student"
     BACKEND_CLAUDE_SONNET = "claude-sonnet-4-6"
-    BACKEND_CLAUDE_OPUS = "claude-opus-4-6"
+    BACKEND_CLAUDE_OPUS = "claude-opus-4-7"
     BACKEND_CLAUDE_HAIKU = "claude-haiku-4-5"
 
 

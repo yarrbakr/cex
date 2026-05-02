@@ -51,7 +51,7 @@ def _build_default_providers():
         "anthropic": {
             "ping_url": "https://api.anthropic.com/v1/messages",
             "api_key_env": "ANTHROPIC_API_KEY",
-            "models": ["claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5-20251001"],
+            "models": ["claude-opus-4-7", "claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5-20251001"],
         },
         "google": {
             "ping_url": "https://generativelanguage.googleapis.com/v1/models",

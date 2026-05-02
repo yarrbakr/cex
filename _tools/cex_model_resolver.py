@@ -7,7 +7,7 @@ Replaces hardcoded model references (47 instances across 23 files).
 Usage:
     from _tools.cex_model_resolver import resolve_model, get_preflight_model
     cfg = resolve_model("n03")
-    # cfg = {"cli": "claude", "model": "claude-opus-4-6", "context": 1000000, ...}
+    # cfg = {"cli": "claude", "model": "claude-opus-4-7", "context": 1000000, ...}
 
     haiku = get_preflight_model("cloud")
     # haiku = {"cli": "claude", "model": "claude-haiku-4-5-20251001", ...}
@@ -197,7 +197,7 @@ def resolve_model(nucleus, cex_root=None):
 
     Returns:
         Dict with keys: cli, model, context, flags, mcps, settings, fallback_chain
-        Falls back to claude-opus-4-6 / 1M context if missing.
+        Falls back to claude-opus-4-7 / 1M context if missing.
     """
     config = _load_yaml(cex_root)
     nuc_key = nucleus.lower().strip()
@@ -373,7 +373,7 @@ def resolve_model_for_tool(tool_name, task_tier="standard", cex_root=None):
         cfg = resolve_model("n07", cex_root=cex_root)
         return {
             "cli": cfg.get("cli", "claude"),
-            "model": cfg.get("model", "claude-opus-4-6"),
+            "model": cfg.get("model", "claude-opus-4-7"),
             "context": cfg.get("context", 1000000),
         }
 
@@ -381,7 +381,7 @@ def resolve_model_for_tool(tool_name, task_tier="standard", cex_root=None):
         cfg = resolve_model("n03", cex_root=cex_root)
         return {
             "cli": cfg.get("cli", "claude"),
-            "model": cfg.get("model", "claude-opus-4-6"),
+            "model": cfg.get("model", "claude-opus-4-7"),
             "context": cfg.get("context", 1000000),
         }
 
@@ -410,7 +410,7 @@ def _print_table():
     if not config:
         print("[WARN] Could not load nucleus_models.yaml")
         print("  Checked: CEX_ROOT env, git root, parent walk")
-        print("  All functions will return defaults (claude-opus-4-6)")
+        print("  All functions will return defaults (claude-opus-4-7)")
         return
 
     nuclei = ["n01", "n02", "n03", "n04", "n05", "n06", "n07"]

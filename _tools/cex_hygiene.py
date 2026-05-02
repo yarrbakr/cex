@@ -484,7 +484,7 @@ def rule_r09_third_party_narrative(root: Path) -> list[Issue]:
 def rule_r10_stale_model_slugs(root: Path) -> list[Issue]:
     """Detect hardcoded older model slugs that should use forward-compat aliases.
 
-    Examples: claude-opus-4-6 -> opus, claude-sonnet-4-5 -> sonnet.
+    Examples: claude-opus-4-7 -> opus, claude-sonnet-4-5 -> sonnet.
 
     Skips: cost_budget docs (need exact slugs), benchmark/experiment results,
     historical changelog entries.

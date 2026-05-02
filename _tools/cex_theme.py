@@ -104,7 +104,7 @@ def render_banner(nucleus: str, use_ansi: bool = True) -> str:
     tagline = sin.get("tagline", "")
     color = sin.get("color", {})
 
-    model_line = "opus-4-6 | 1M context | 8F pipeline"
+    model_line = "opus-4-7 | 1M context | 8F pipeline"
     bar = "=" * 50
 
     if use_ansi:

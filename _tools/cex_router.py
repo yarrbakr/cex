@@ -16,7 +16,7 @@ Usage:
     from cex_router import get_router
     router = get_router()
     route = router.resolve_nucleus("N03_builder")
-    # -> {"provider": "anthropic", "model": "claude-opus-4-6", "api_key": "sk-..."}
+    # -> {"provider": "anthropic", "model": "claude-opus-4-7", "api_key": "sk-..."}
 
 CLI:
     python cex_router.py --status
@@ -393,7 +393,7 @@ def resolve_model_for(nucleus: str, fallback: str = "claude-sonnet-4-6") -> str:
         fallback: Default model if resolution fails.
 
     Returns:
-        Model string (e.g. 'claude-opus-4-6', 'gemini-2.5-pro').
+        Model string (e.g. 'claude-opus-4-7', 'gemini-2.5-pro').
     """
     models = load_nucleus_models()
     if not models:

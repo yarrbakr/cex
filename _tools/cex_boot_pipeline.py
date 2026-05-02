@@ -42,6 +42,18 @@ TTL_SECONDS = 300  # 5 minutes
 
 VALID_NUCLEI = {"n01", "n02", "n03", "n04", "n05", "n06", "n07"}
 
+# Shorthand -> full model ID. Mirror of cex_model_resolver._SHORTHAND_MAP.
+# Kept local to avoid an import dependency; both must be updated together.
+_SHORTHAND_MAP = {
+    "opus": "claude-opus-4-7",
+    "sonnet": "claude-sonnet-4-6",
+    "haiku": "claude-haiku-4-5-20251001",
+}
+
+
+def _expand_model(model: str) -> str:
+    return _SHORTHAND_MAP.get(model, model)
+
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -234,6 +246,11 @@ def resolve_boot(
             cli = router["cli"]
         if router.get("model"):
             model = router["model"]
+
+    # Expand shorthand ("opus" -> "claude-opus-4-7"). Keeps YAML readable
+    # while ensuring downstream callers (PS resolver, decompose, audit
+    # tools) always see the canonical full slug.
+    model = _expand_model(model)
 
     # Build env vars + CLI args
     env = {
