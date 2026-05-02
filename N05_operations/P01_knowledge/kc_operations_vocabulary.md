@@ -6,12 +6,12 @@ pillar: P01
 title: "N05 Operations Controlled Vocabulary"
 version: "1.0.0"
 created: "2026-04-17"
-updated: "2026-04-17"
+updated: "2026-05-02"
 author: "n05_operations"
 domain: controlled_vocabulary
 quality: 9.1
 tags: [operations, vocabulary, terminology, devops, sre, knowledge]
-tldr: "22 canonical operations terms with N05 enforcement rules. Load at F2b SPEAK. Prevents semantic drift in all N05 artifacts."
+tldr: "26 canonical operations terms with N05 enforcement rules. Load at F2b SPEAK. Prevents semantic drift in all N05 artifacts."
 when_to_use: "Load at F2b SPEAK before generating any N05 artifact. Required for all infrastructure, deployment, and reliability work."
 keywords: [vocabulary, operations, devops, sre, terminology]
 long_tails:
@@ -72,6 +72,10 @@ type: meta_kc
 | `toil_reduction` | Automate repetitive manual operational work | `cex_evolve.py` heuristic pass; manual sweeps = toil |
 | `runbook` | Step-by-step procedure for operational tasks | `workflow` artifacts are the runbooks |
 | `deployment_pipeline` | Automated stages: commit -> production | `workflow_deploy_pipeline.md`: lint->compile->test->signal |
+| `wikilink_integrity` | Graph-density invariant: ratio of resolved [[wikilinks]] to total links MUST equal 1.0 | `cex_index.py` + `cex_doctor.py` BLOCK F8 commit on any unresolved [[link]] target |
+| `cross_reference_density` | SLI: present xrefs / expected xrefs across an artifact's `related:` and body links | F7 GOVERN floor 0.85; below threshold WILL trigger `bugloop` and re-dispatch |
+| `xref_proposal` | `deployment_pipeline` remediation artifact emitted to repair missing or stale cross-references | `cex_evolve.py` MUST consume xref_proposals as `toil_reduction` input; no manual edits |
+| `topological_sort` | Dependency-graph algorithm producing a deterministic deploy/rollback order with zero cycles | N07 wave dispatch + rollback MUST topo-sort handoffs; cycle detection BLOCKS execution |
 
 ## Anti-Patterns
 
@@ -84,6 +88,10 @@ type: meta_kc
 | "check the logs" | `observability_triad` | Logs alone miss metrics + traces |
 | "give it access" | `principle_of_least_privilege` | Never broad; scope to nucleus dir |
 | "a/b test this" | `canary_release` | A/B = UX experiment; canary = deploy safety |
+| "links look fine" | `wikilink_integrity` | Eyeballing skips `cex_index.py` resolution and lets dead [[targets]] ship |
+| "enough references" | `cross_reference_density` | Hides the SLI ratio; no threshold means no regression signal for bugloop |
+| "fix the links manually" | `xref_proposal` | Manual edits = toil; bypasses pipeline emission and audit trail |
+| "deploy in any order" | `topological_sort` | Unordered dispatch causes deadlock and rollback state corruption |
 
 ## Cross-Nucleus Shared Terms (DO NOT REDEFINE)
 
