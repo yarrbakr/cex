@@ -1,0 +1,69 @@
+---
+id: manifest_ep06
+episode_id: ep06_cli_tools
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep06_cli_tools.md
+tags: [podcast_manifest, ep06, tour, obsidian]
+related:
+  - kc_ep06_cli_tools
+  - sb_ep06_cli_tools
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep06_cli_tools.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: Why Zero Tokens [0:30-2:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep06_cli_tools.md
+        heading: "The Principle"
+        dwell_ms: 3500
+
+  - script_heading: "Question 2: The Hand-Tool Wall [2:00-3:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep06_cli_tools.md
+        heading: "Tool Categories"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: Zero-Token Automation Patterns [3:30-6:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep06_cli_tools.md
+        heading: "Top 10 CLI Tools"
+        dwell_ms: 4500
+      - file: _courses/video_series/companion_kc/kc_universal_llm_techniques.md
+        heading: "5. Zero-Token Automation Patterns (Ep06)"
+        dwell_ms: 3500
+      - file: .claude/rules/system-overview.md
+        heading: "Tools (top 10)"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: What Stays in the Model [6:00-7:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep06_cli_tools.md
+        heading: "Mode B: Cost Multiplier"
+        dwell_ms: 3500
+
+  - script_heading: "Question 5: What Tools Cannot Do [7:00-8:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep06_cli_tools.md
+        heading: "Structural Score: Quality Without Inference"
+        dwell_ms: 3500
+
+  - script_heading: "Question 6: The Three Wishes [8:30-9:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep06_cli_tools.md
+        heading: "[8:30-9:30] RECAP"
+        dwell_ms: 3000
+
+  - script_heading: "Closing [9:30-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep06_cli_tools.md
+        heading: "Further Reading"
+        dwell_ms: 2500

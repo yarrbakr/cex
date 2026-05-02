@@ -1,0 +1,64 @@
+---
+id: manifest_ep01
+episode_id: ep01_what_is_cexai
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep01_what_is_cexai.md
+tags: [podcast_manifest, ep01, tour, obsidian]
+related:
+  - kc_ep01_what_is_cexai
+  - sb_ep01_what_is_cexai
+  - kc_cex_as_digital_asset
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep01_what_is_cexai.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: The Problem [0:30-2:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep01_what_is_cexai.md
+        heading: "Three Failure Modes Eliminated"
+        dwell_ms: 3500
+
+  - script_heading: "Question 2: So What Is It? [2:30-4:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep01_what_is_cexai.md
+        heading: "What CEXAI Is"
+        dwell_ms: 3000
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_cex_as_digital_asset.md
+        heading: "The X is a Variable -- and an Exchange"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: The Three Properties [4:30-6:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep01_what_is_cexai.md
+        heading: "Three Properties"
+        dwell_ms: 3500
+      - file: _courses/video_series/companion_kc/kc_ep01_what_is_cexai.md
+        heading: "The Compounding Mechanism"
+        dwell_ms: 3000
+
+  - script_heading: "Question 4: Who Is This For? [6:30-8:00]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep01_what_is_cexai.md
+        heading: "[5:00-7:00] DEEP DIVE"
+        dwell_ms: 3000
+
+  - script_heading: "Question 5: What Is the X? [8:00-9:00]"
+    companion:
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_cex_as_digital_asset.md
+        heading: "The Exchange Multiplier"
+        dwell_ms: 3500
+
+  - script_heading: "Closing [9:00-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep01_what_is_cexai.md
+        heading: "Further Reading"
+        dwell_ms: 2500

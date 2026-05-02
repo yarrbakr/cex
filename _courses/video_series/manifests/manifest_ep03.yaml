@@ -1,0 +1,63 @@
+---
+id: manifest_ep03
+episode_id: ep03_twelve_pillars
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep03_twelve_pillars.md
+tags: [podcast_manifest, ep03, tour, obsidian]
+related:
+  - kc_ep03_twelve_pillars
+  - sb_ep03_twelve_pillars
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep03_twelve_pillars.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: Why the Drawer Gets Worse [0:30-2:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep03_twelve_pillars.md
+        heading: "The Drawer Analogy"
+        dwell_ms: 3000
+
+  - script_heading: "Question 2: What Are the 12 Pillars? [2:30-5:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep03_twelve_pillars.md
+        heading: "All 12 Pillars"
+        dwell_ms: 4500
+      - file: _courses/video_series/companion_kc/kc_ep03_twelve_pillars.md
+        heading: "Pillar Routing Quick Guide"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: Why Pillars and Not Categories [5:00-6:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep03_twelve_pillars.md
+        heading: "Convention Over Configuration"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: The Fractal Pattern [6:30-8:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep03_twelve_pillars.md
+        heading: "The Fractal Principle"
+        dwell_ms: 4000
+      - file: _courses/video_series/storyboards/sb_ep03_twelve_pillars.md
+        heading: "[5:00-7:00] DEEP DIVE"
+        dwell_ms: 3000
+
+  - script_heading: "Question 5: Meta-Construction [8:00-9:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_universal_llm_techniques.md
+        heading: "2. Meta-Construction (Ep03)"
+        dwell_ms: 3500
+
+  - script_heading: "Closing [9:00-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep03_twelve_pillars.md
+        heading: "Further Reading"
+        dwell_ms: 2500

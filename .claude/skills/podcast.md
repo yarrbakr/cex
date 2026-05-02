@@ -63,6 +63,31 @@ Output written to `{output_dir}/{ep_id}/`:
 
 `--skip-visual` runs audio-only (CI / no Obsidian).
 
+### `/podcast play <ep_id> --tour` -- Tour Mode (Wave 5)
+
+When `--tour` is passed, the player auto-loads
+`_courses/video_series/manifests/manifest_<ep_id>.yaml` and walks the
+listener through companion artifacts in addition to narrating the script.
+Each anchor in the manifest pairs a script heading with one or more
+companion files (knowledge cards, storyboards, cross-pillar references).
+The driver opens the companion at the linked heading, dwells for
+`dwell_ms`, then advances. The closing anchor of Ep10 flips Obsidian to
+graph view via `go_to_graph: true`.
+
+If the manifest is missing, tour mode falls back to the regular
+non-tour playback with a warning. Authors specify the manifest pattern
+in `_courses/video_series/manifests/README.md`.
+
+```
+/podcast play ep01 --tour                      -- run with default dwell (3000ms)
+/podcast play ep01 --tour --dwell-ms 4000      -- slower walkthrough
+/podcast play ep01 --tour --dry-run-tour       -- preview the URI sequence (no Obsidian, no TTS)
+```
+
+Tour Mode resolves to `cex_say_show.py --manifest-file <path>` plus the
+chosen voice and config. Use `--dry-run-tour` in CI to validate manifests
+without spawning Obsidian.
+
 ### `/podcast practice [flags]`
 
 Live mode: invokes the calling LLM to play "guest" answering host questions on

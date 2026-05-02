@@ -239,6 +239,27 @@ Document how someone re-applies this stack to a different context. The skill mus
 
 A reader can recreate the system from scratch by walking: this KC -> [[skill_podcast]] (the slash-command spec) -> [[cex_say_show]] (the canonical helper script) -> [[podcast_config]] (open variables and defaults) -> [[validator_podcast_setup]] (dependency checker) -> [[dr_podcast_stack]] (architectural decisions and DP rationales). No conversation with the original author should be required.
 
+## 9. Tour Mode (Wave 5 -- Manifest-Driven Companion Navigation)
+
+Tour Mode upgrades the player from "narrate the script" to "walk the listener
+through the supporting repo composition". Each episode gains a YAML manifest
+under `_courses/video_series/manifests/manifest_ep<NN>.yaml` whose contract
+lives in `_courses/video_series/manifests/_schema.yaml` (kind=`data_contract`).
+
+Anchors map every script heading to 1-3 companion files (knowledge cards,
+storyboards, cross-pillar KCs from `N00_genesis/`). The driver
+(`cex_say_show.py --manifest-file PATH`) jumps to each script heading,
+fires the linked companion URIs, dwells `dwell_ms`, and advances. Optional
+`go_to_graph: true` on a closing anchor flips Obsidian to graph view (used
+by Ep10 finale). `--dry-run-tour` prints the planned URI sequence without
+spawning Obsidian -- ideal for CI and manifest review.
+
+Validation runs in `_tools/cex_doctor.py`: every `script_heading` and
+companion `heading` must exist verbatim in the target file, and every `file`
+path must resolve. Invariant: at least 3 anchors per manifest, 2+ distinct
+companion files. The full author guide lives at
+`_courses/video_series/manifests/README.md`.
+
 ## Unknowns Flagged for N07 Review
 
 - **Live `_tools/cex_say_show.py`**: the canonical version (vs. the prototype at `Temp/say_show.py`) is N03's deliverable for this same mission. This KC describes the prototype; if N03 promotes flags or renames functions, update Section 4 accordingly.

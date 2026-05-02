@@ -1,0 +1,71 @@
+---
+id: manifest_ep10
+episode_id: ep10_build_jarvis
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep10_build_jarvis.md
+tags: [podcast_manifest, ep10, tour, obsidian, finale, graph_view]
+related:
+  - kc_ep10_build_jarvis
+  - sb_ep10_build_jarvis
+  - kc_cex_as_digital_asset
+anchors:
+  - script_heading: "Opening [0:00-0:45]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep10_build_jarvis.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2500
+
+  - script_heading: "Question 1: The Canyon Is Closed [0:45-2:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "Quick-Start: 3 Commands, 5 Minutes"
+        dwell_ms: 4000
+
+  - script_heading: "Question 2: Bootstrap From Convention [2:30-5:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "The 9 Building Blocks"
+        dwell_ms: 4500
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "Key Commands Reference"
+        dwell_ms: 3500
+      - file: .claude/rules/system-overview.md
+        heading: "The Workflow"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: The Compounding Thesis [5:00-6:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "Growth Projection"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "Month 3 State"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: Where Does This Go? [6:30-8:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "Certification Path (Architect Tier)"
+        dwell_ms: 3500
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_cex_as_digital_asset.md
+        heading: "The Three Horizons"
+        dwell_ms: 3500
+
+  - script_heading: "Question 5: The Skeptic [8:00-9:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "Further Reading"
+        dwell_ms: 3000
+
+  - script_heading: "Closing [9:00-10:00]"
+    go_to_graph: true
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep10_build_jarvis.md
+        heading: "Quick Reference"
+        dwell_ms: 3500

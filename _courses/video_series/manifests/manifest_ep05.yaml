@@ -1,0 +1,70 @@
+---
+id: manifest_ep05
+episode_id: ep05_nuclei
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep05_nuclei.md
+tags: [podcast_manifest, ep05, tour, obsidian]
+related:
+  - kc_ep05_nuclei
+  - sb_ep05_nuclei
+  - kc_artificial_sins
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep05_nuclei.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: The Generalist Trap [0:30-2:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep05_nuclei.md
+        heading: "Why 7 Specialists Beat 1 Generalist"
+        dwell_ms: 3500
+
+  - script_heading: "Question 2: Meet the Seven [2:30-5:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep05_nuclei.md
+        heading: "All 7 Nuclei"
+        dwell_ms: 4000
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_artificial_sins.md
+        heading: "The 7 Artificial Sins"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_ep05_nuclei.md
+        heading: "Nucleus Routing Quick Guide"
+        dwell_ms: 3000
+
+  - script_heading: "Question 3: Sin Lenses as Decision Heuristics [5:00-6:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep05_nuclei.md
+        heading: "What Is a Sin Lens"
+        dwell_ms: 3500
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_artificial_sins.md
+        heading: "Why Sins?"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: The Trauma Team [6:30-8:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep05_nuclei.md
+        heading: "The RACI Matrix"
+        dwell_ms: 4000
+      - file: .claude/rules/raci-matrix.md
+        heading: "RACI Matrix"
+        dwell_ms: 4000
+
+  - script_heading: "Question 5: Prompt Engineering Lenses [8:00-9:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_universal_llm_techniques.md
+        heading: "4. Prompt Engineering Lenses (Ep05)"
+        dwell_ms: 3500
+
+  - script_heading: "Closing [9:00-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep05_nuclei.md
+        heading: "N00 Genesis and Community Verticals"
+        dwell_ms: 2500

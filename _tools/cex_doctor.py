@@ -508,6 +508,69 @@ REQUIRED_SHARED_DEFAULTS = [
 ]
 
 
+def check_podcast_manifests() -> list[str]:
+    """Validate podcast tour manifests under _courses/video_series/manifests/.
+
+    Returns a list of human-readable issue strings (empty = clean).
+    No-op when the manifests directory is absent.
+    """
+    issues: list[str] = []
+    manifests_dir = ROOT / "_courses" / "video_series" / "manifests"
+    if not manifests_dir.is_dir():
+        return issues
+    schema_path = manifests_dir / "_schema.yaml"
+    if not schema_path.exists():
+        issues.append(f"manifests/: missing _schema.yaml")
+    heading_re = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.MULTILINE)
+
+    def headings_in(p: Path) -> set[str]:
+        try:
+            return set(heading_re.findall(p.read_text(encoding="utf-8", errors="ignore")))
+        except Exception:
+            return set()
+
+    for mf in sorted(manifests_dir.glob("manifest_ep*.yaml")):
+        try:
+            data = yaml.safe_load(mf.read_text(encoding="utf-8")) or {}
+        except Exception as e:
+            issues.append(f"manifests/{mf.name}: parse error: {e}")
+            continue
+        if not isinstance(data, dict):
+            issues.append(f"manifests/{mf.name}: top-level is not a mapping")
+            continue
+        for k in ("id", "episode_id", "script", "anchors"):
+            if k not in data:
+                issues.append(f"manifests/{mf.name}: missing required key '{k}'")
+        anchors = data.get("anchors") or []
+        if len(anchors) < 3:
+            issues.append(f"manifests/{mf.name}: needs at least 3 anchors (have {len(anchors)})")
+        script = data.get("script")
+        script_path = ROOT / script if script else None
+        if script and (not script_path or not script_path.exists()):
+            issues.append(f"manifests/{mf.name}: script path missing: {script}")
+        script_headings = headings_in(script_path) if script_path and script_path.exists() else set()
+        seen_files: set[str] = set()
+        for a in anchors:
+            sh = a.get("script_heading") if isinstance(a, dict) else None
+            if sh and script_headings and sh not in script_headings:
+                issues.append(f"manifests/{mf.name}: script_heading not found: '{sh}'")
+            for c in (a.get("companion") or []) if isinstance(a, dict) else []:
+                cf = c.get("file") if isinstance(c, dict) else None
+                ch = c.get("heading") if isinstance(c, dict) else None
+                if not cf:
+                    issues.append(f"manifests/{mf.name}: companion missing 'file'")
+                    continue
+                seen_files.add(cf)
+                cpath = ROOT / cf
+                if not cpath.exists():
+                    issues.append(f"manifests/{mf.name}: companion file missing: {cf}")
+                elif ch and ch not in headings_in(cpath):
+                    issues.append(f"manifests/{mf.name}: companion heading not found in {cf}: '{ch}'")
+        if len(seen_files) < 2:
+            issues.append(f"manifests/{mf.name}: needs at least 2 distinct companion files (have {len(seen_files)})")
+    return issues
+
+
 def check_shared_defaults() -> list[str]:
     """Verify _shared/ has the 7 required default files."""
     shared_dir = BUILDERS_DIR / "_shared"
@@ -695,6 +758,20 @@ def main() -> None:
         print(f"Shared Defaults ({len(shared_issues)} issues):")
         for si in shared_issues:
             print(f"  [WARN] {si}")
+        print("=" * 72)
+
+    # -- Podcast Manifests Check ----------------------------------------------
+    manifest_issues = check_podcast_manifests()
+    if manifest_issues:
+        print()
+        print(f"Podcast Manifests ({len(manifest_issues)} issues):")
+        for mi in manifest_issues:
+            print(f"  [FAIL] {mi}")
+        print("=" * 72)
+        fail_count += len(manifest_issues)
+    elif (ROOT / "_courses" / "video_series" / "manifests").is_dir():
+        print()
+        print("Podcast Manifests: all manifests valid")
         print("=" * 72)
 
     sys.exit(1 if fail_count > 0 else 0)

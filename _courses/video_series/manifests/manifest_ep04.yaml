@@ -1,0 +1,83 @@
+---
+id: manifest_ep04
+episode_id: ep04_kinds
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep04_kinds.md
+tags: [podcast_manifest, ep04, tour, obsidian, cross_pillar]
+related:
+  - kc_ep04_kinds
+  - sb_ep04_kinds
+  - kc_knowledge_card
+  - kc_agent
+  - kc_workflow
+  - kc_data_contract
+  - kc_prompt_template
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep04_kinds.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: The Hidden Tax of Unlabeled Output [0:30-2:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep04_kinds.md
+        heading: "Why Types Enable Quality Governance"
+        dwell_ms: 3500
+
+  - script_heading: "Question 2: What Is a Kind? [2:30-4:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep04_kinds.md
+        heading: "What Is a Kind"
+        dwell_ms: 3500
+      - file: N00_genesis/P01_knowledge/library/kind/kc_knowledge_card.md
+        heading: "What It Is"
+        dwell_ms: 4000
+      - file: N00_genesis/P01_knowledge/library/kind/kc_agent.md
+        heading: "What It Is"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: Stations and Tools [4:30-6:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep04_kinds.md
+        heading: "Four Structural Components of Every Kind"
+        dwell_ms: 4000
+      - file: N00_genesis/P01_knowledge/library/kind/kc_workflow.md
+        heading: "Key Parameters"
+        dwell_ms: 3500
+      - file: N00_genesis/P01_knowledge/library/kind/kc_data_contract.md
+        heading: "Boundary"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: Reusable Templates [6:30-8:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep04_kinds.md
+        heading: "10 Example Kinds"
+        dwell_ms: 4000
+      - file: N00_genesis/P01_knowledge/library/kind/kc_prompt_template.md
+        heading: "Patterns"
+        dwell_ms: 3500
+      - file: _courses/video_series/companion_kc/kc_universal_llm_techniques.md
+        heading: "3. Reusable Templates (Ep04)"
+        dwell_ms: 3000
+
+  - script_heading: "Question 5: How Many Do I Need? [8:00-9:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep04_kinds.md
+        heading: "Taxonomy Hygiene Rule"
+        dwell_ms: 3500
+      - file: _courses/video_series/companion_kc/kc_ep04_kinds.md
+        heading: "Kind Categories by Pillar (Sample)"
+        dwell_ms: 3500
+
+  - script_heading: "Closing [9:00-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep04_kinds.md
+        heading: "The kind -> builder -> artifact Chain"
+        dwell_ms: 3000

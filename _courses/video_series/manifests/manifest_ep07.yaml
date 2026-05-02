@@ -1,0 +1,79 @@
+---
+id: manifest_ep07
+episode_id: ep07_git_intelligence
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep07_git_intelligence.md
+tags: [podcast_manifest, ep07, tour, obsidian, persistence]
+related:
+  - kc_ep07_git_intelligence
+  - sb_ep07_git_intelligence
+  - kc_cex_as_digital_asset
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep07_git_intelligence.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: The Library That Burned [0:30-2:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "The Frame Shift"
+        dwell_ms: 3500
+
+  - script_heading: "Question 2: Intelligence as an Asset [2:00-3:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "The Investment Thesis"
+        dwell_ms: 3500
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_cex_as_digital_asset.md
+        heading: "What Makes a Blank Brain Valuable"
+        dwell_ms: 4000
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_cex_as_digital_asset.md
+        heading: "The Knowledge Asset Model"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: The Acquisition Test [4:30-6:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "M&A Implication"
+        dwell_ms: 3500
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "Comparison: AI Substrates"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: Six Valuation Dimensions [6:00-7:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "Valuation Signals"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "The Compounding Curve"
+        dwell_ms: 3500
+
+  - script_heading: "Question 5: Persistence Architecture for Any LLM [7:30-8:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "Git-to-Intelligence Mapping"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_universal_llm_techniques.md
+        heading: "6. Persistence Architecture for Any LLM (Ep07)"
+        dwell_ms: 3500
+
+  - script_heading: "Question 6: The First Commit [8:30-9:30]"
+    companion:
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_cex_as_digital_asset.md
+        heading: "The Three Horizons"
+        dwell_ms: 3500
+
+  - script_heading: "Closing [9:30-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep07_git_intelligence.md
+        heading: "Further Reading"
+        dwell_ms: 2500

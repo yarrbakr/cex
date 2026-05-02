@@ -34,9 +34,14 @@ Load and execute the full skill spec from `.claude/skills/podcast.md`.
 |-----|-------------|
 | `list` | List available episode scripts from `_courses/video_series/interview/` |
 | `play <ep_id>` | Render TTS audio + Obsidian visual sync for one episode |
+| `play <ep_id> --tour` | Tour Mode -- script + companion KCs/storyboards (manifest-driven) |
 | `practice` | Live free-form Q&A with narration (LLM as guest) |
 | `new <topic>` | Scaffold a new interview script |
 | `setup` | Verify deps (edge-tts, Obsidian, Advanced URI) and report fixes |
+
+`--tour` auto-loads `_courses/video_series/manifests/manifest_<ep_id>.yaml`
+and surfaces companion artifacts as the narration progresses. Add
+`--dry-run-tour` to preview the URI sequence without spawning Obsidian.
 
 ## Execution
 

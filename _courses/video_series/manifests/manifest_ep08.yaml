@@ -1,0 +1,70 @@
+---
+id: manifest_ep08
+episode_id: ep08_exchange
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep08_exchange.md
+tags: [podcast_manifest, ep08, tour, obsidian, exchange]
+related:
+  - kc_ep08_exchange
+  - sb_ep08_exchange
+  - kc_cex_as_digital_asset
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep08_exchange.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: The Forest of Isolated Trees [0:30-2:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "The Liquidity Concept"
+        dwell_ms: 3500
+
+  - script_heading: "Question 2: Composability Contracts [2:00-4:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "Why Typed Artifacts Are Tradeable"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_universal_llm_techniques.md
+        heading: "7. Composability Contracts (Ep08)"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: Knowledge Transmutation [4:30-6:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "Knowledge Transmutation Examples"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "Vertical Brain Examples"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: The Collective Cognition Effect [6:00-7:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "The Network Effect"
+        dwell_ms: 3500
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "Exchange Mechanics"
+        dwell_ms: 3500
+
+  - script_heading: "Question 5: Why This Is Different [8:00-9:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "Ecosystem Comparison"
+        dwell_ms: 3500
+      - file: N00_genesis/P01_knowledge/library/domain/meta/kc_cex_as_digital_asset.md
+        heading: "CEXAI vs Traditional AI Tools"
+        dwell_ms: 3500
+
+  - script_heading: "Closing [9:00-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep08_exchange.md
+        heading: "What the X Means"
+        dwell_ms: 2500

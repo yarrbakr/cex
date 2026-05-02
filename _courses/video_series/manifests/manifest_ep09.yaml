@@ -1,0 +1,69 @@
+---
+id: manifest_ep09
+episode_id: ep09_multi_runtime
+kind: podcast_manifest
+pillar: P06
+nucleus: n03
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+script: _courses/video_series/interview/int_ep09_multi_runtime.md
+tags: [podcast_manifest, ep09, tour, obsidian, sovereignty]
+related:
+  - kc_ep09_multi_runtime
+  - sb_ep09_multi_runtime
+anchors:
+  - script_heading: "Opening [0:00-0:30]"
+    companion:
+      - file: _courses/video_series/storyboards/sb_ep09_multi_runtime.md
+        heading: "[0:00-0:30] HOOK"
+        dwell_ms: 2000
+
+  - script_heading: "Question 1: The Lock-in Trap [0:30-2:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "The Sovereignty Principle"
+        dwell_ms: 3500
+
+  - script_heading: "Question 2: One YAML Line [2:30-4:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "nucleus_models.yaml Config Anatomy"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "The 4 Runtimes"
+        dwell_ms: 3500
+
+  - script_heading: "Question 3: Runtime-Agnostic Prompt Design [4:00-6:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "Mode A vs Mode B"
+        dwell_ms: 3500
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "Model Tiers"
+        dwell_ms: 3500
+      - file: _courses/video_series/companion_kc/kc_universal_llm_techniques.md
+        heading: "8. Runtime-Agnostic Prompt Design (Ep09)"
+        dwell_ms: 3500
+
+  - script_heading: "Question 4: The Sovereignty Test [6:00-7:30]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "Stress Test Data (April 2026)"
+        dwell_ms: 4000
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "Why It Works"
+        dwell_ms: 3000
+
+  - script_heading: "Question 5: Budget Profiles [7:30-8:45]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "Budget Profiles"
+        dwell_ms: 4000
+
+  - script_heading: "Closing [8:45-10:00]"
+    companion:
+      - file: _courses/video_series/companion_kc/kc_ep09_multi_runtime.md
+        heading: "Further Reading"
+        dwell_ms: 2500

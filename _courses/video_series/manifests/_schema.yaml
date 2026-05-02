@@ -1,0 +1,62 @@
+---
+id: data_contract_podcast_manifest
+kind: data_contract
+pillar: P06
+nucleus: n03
+title: Podcast Tour Manifest Schema
+version: 1.0.0
+quality: null
+created: "2026-05-02"
+author: n03_engineering
+tags: [data_contract, podcast, manifest, tour, obsidian]
+related:
+  - skill_podcast
+  - cex_say_show
+  - kc_podcast_production
+---
+
+# Podcast Tour Manifest Schema
+
+Defines the contract every `manifest_ep*.yaml` must satisfy so that
+`cex_say_show.py --manifest-file` can drive a synchronized "Tour Mode"
+through Obsidian (script heading -> companion artifacts -> next heading).
+
+## Required Top-Level Fields
+
+| Field | Type | Constraint |
+|-------|------|------------|
+| `id` | str | Must match the file stem (e.g. `manifest_ep01`) |
+| `episode_id` | str | Must match `int_<episode_id>.md` under `interview/` |
+| `kind` | str | Constant: `podcast_manifest` |
+| `pillar` | str | Constant: `P06` |
+| `version` | str | SemVer string |
+| `script` | str | Repo-relative path to `int_ep*.md` |
+| `anchors` | list | At least 3 entries, see below |
+
+## Anchor Object Fields
+
+| Field | Type | Constraint |
+|-------|------|------------|
+| `script_heading` | str | Must exist verbatim in the target script |
+| `companion` | list | 0+ companion entries (may be empty for transitions) |
+| `go_to_graph` | bool (optional) | When true, switch Obsidian to graph view after dwell |
+
+## Companion Object Fields
+
+| Field | Type | Constraint |
+|-------|------|------------|
+| `file` | str | Repo-relative path; file MUST exist |
+| `heading` | str (optional) | Heading inside `file`; if set, must exist verbatim |
+| `dwell_ms` | int | Wait time after firing URI (default 3000) |
+
+## Validation Rules
+
+1. The `script` file must exist and contain every `script_heading`.
+2. Each companion `file` path must exist on disk.
+3. When `heading` is set on a companion, it must appear verbatim in `file`.
+4. At least 2 distinct `file` paths must appear across all companions.
+5. At least 3 anchors per manifest.
+6. ASCII-only manifests are preferred but UTF-8 is allowed for headings.
+
+Validation is enforced by `_tools/cex_doctor.py` when the manifests
+directory is present.

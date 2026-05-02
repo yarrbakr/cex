@@ -14,6 +14,8 @@ Usage examples:
     python _tools/cex_say_show.py --graph
     python _tools/cex_say_show.py --vault-name myvault --search "8F pipeline"
     python _tools/cex_say_show.py --silent --show file.md --line 42
+    python _tools/cex_say_show.py --manifest-file _courses/video_series/manifests/manifest_ep01.yaml --silent --dry-run-tour
+    python _tools/cex_say_show.py --manifest-file _courses/video_series/manifests/manifest_ep01.yaml --dwell-ms 2500
 
 Flags (full table):
     --voice ID            edge-tts voice ID (overrides env CEX_PODCAST_VOICE and config)
@@ -29,6 +31,9 @@ Flags (full table):
     --cmd-after ID        Obsidian command ID to run AFTER narration
     --search QUERY        Trigger Obsidian search panel with QUERY
     --silent              Skip TTS, only fire Obsidian navigation
+    --manifest-file PATH  Tour-mode manifest YAML; fires companion URIs per anchor
+    --dwell-ms N          Default dwell between companions (ms); manifest entries override
+    --dry-run-tour        Print planned URI sequence without firing Obsidian or TTS
     --config PATH         YAML config (default: .cex/config/podcast_config.yaml)
     --vault-name NAME     Vault override (env CEX_VAULT_NAME > .obsidian parent dir)
     --output-dir PATH     Audio output directory (default: %TEMP%)
@@ -354,6 +359,82 @@ def search_obsidian(query: str) -> None:
     _ps_fire(expr)
 
 
+# ---------- Tour Mode (manifest-driven companion navigation) ----------
+
+def load_manifest(manifest_path: str) -> dict:
+    """Load and validate a podcast tour manifest YAML.
+
+    Returns a dict with keys: id, episode_id, script, anchors.
+    Each anchor is {script_heading, companion: [...], go_to_graph?}.
+    """
+    try:
+        import yaml
+    except ImportError:
+        print("[FAIL] PyYAML required for --manifest-file. Run: pip install pyyaml",
+              file=sys.stderr)
+        sys.exit(2)
+    p = Path(manifest_path)
+    if not p.exists():
+        print("[FAIL] manifest file not found: %s" % manifest_path, file=sys.stderr)
+        sys.exit(1)
+    with open(p, "r", encoding="utf-8") as fh:
+        data = yaml.safe_load(fh) or {}
+    if not isinstance(data, dict):
+        print("[FAIL] manifest is not a YAML mapping: %s" % manifest_path, file=sys.stderr)
+        sys.exit(1)
+    if "anchors" not in data or not isinstance(data["anchors"], list):
+        print("[FAIL] manifest missing 'anchors' list: %s" % manifest_path, file=sys.stderr)
+        sys.exit(1)
+    return data
+
+
+def run_tour(
+    manifest: dict,
+    vault: str,
+    default_dwell_ms: int,
+    dry_run: bool,
+) -> None:
+    """Walk the manifest: for each anchor, jump to script_heading then fire
+    each companion URI with dwell. If dry_run, only print the plan."""
+    script = manifest.get("script") or ""
+    anchors = manifest.get("anchors") or []
+    print("[TOUR] manifest=%s episode=%s anchors=%d"
+          % (manifest.get("id", "?"), manifest.get("episode_id", "?"), len(anchors)),
+          file=sys.stderr)
+    for i, anchor in enumerate(anchors, 1):
+        sh = anchor.get("script_heading") or ""
+        companions = anchor.get("companion") or []
+        print("[TOUR] anchor %d/%d -- %s (companions=%d)"
+              % (i, len(anchors), sh, len(companions)), file=sys.stderr)
+        if dry_run:
+            print("  [PLAN] open script: %s @ %s" % (script, sh))
+        else:
+            if script and sh:
+                open_at_heading(script, sh, vault)
+                time.sleep(0.4)
+        for c in companions:
+            cf = c.get("file") or ""
+            ch = c.get("heading") or ""
+            dwell = int(c.get("dwell_ms") or default_dwell_ms)
+            if dry_run:
+                if ch:
+                    print("  [PLAN] open companion: %s @ %s (dwell=%dms)" % (cf, ch, dwell))
+                else:
+                    print("  [PLAN] open companion: %s (dwell=%dms)" % (cf, dwell))
+            else:
+                if ch:
+                    open_at_heading(cf, ch, vault)
+                else:
+                    open_in_obsidian(cf, vault)
+                time.sleep(dwell / 1000.0)
+        if anchor.get("go_to_graph"):
+            if dry_run:
+                print("  [PLAN] switch to graph view")
+            else:
+                go_to_graph(vault)
+                time.sleep(0.4)
+
+
 def line_count(file_path: str) -> int:
     """Count lines of file_path resolved against REPO_ROOT (vault root)."""
     try:
@@ -489,6 +570,12 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Obsidian command ID to run AFTER narration")
     p.add_argument("--search", help="trigger Obsidian search panel with QUERY")
     p.add_argument("--silent", action="store_true", help="skip TTS even if text given")
+    p.add_argument("--manifest-file", dest="manifest_file",
+                   help="tour-mode manifest YAML; fires companion URIs per anchor")
+    p.add_argument("--dwell-ms", dest="dwell_ms", type=int, default=3000,
+                   help="default dwell between companions (ms); manifest entries override")
+    p.add_argument("--dry-run-tour", dest="dry_run_tour", action="store_true",
+                   help="print planned tour URI sequence without firing Obsidian or TTS")
     p.add_argument("--config", help="YAML config path (default: .cex/config/podcast_config.yaml)")
     p.add_argument("--vault-name", dest="vault_name",
                    help="vault override (default: env CEX_VAULT_NAME, then .obsidian parent dir)")
@@ -506,6 +593,17 @@ def main(argv: Optional[list] = None) -> int:
 
     text = " ".join(args.text) if args.text else ""
     silent = args.silent or not text
+
+    # Tour mode: a manifest drives the whole show (script jumps + companion URIs).
+    # When --manifest-file is set we ignore --show/--heading and walk the manifest.
+    if args.manifest_file:
+        manifest = load_manifest(args.manifest_file)
+        if not args.dry_run_tour:
+            ensure_obsidian_running()
+        run_tour(manifest, vault, args.dwell_ms, args.dry_run_tour)
+        if not silent and not args.dry_run_tour:
+            asyncio.run(speak(text, voice, output_dir))
+        return 0
 
     # Ensure Obsidian is running before any visual navigation
     needs_obsidian = args.show or args.graph or args.then_graph or args.cmd_before or args.cmd_after or args.search
