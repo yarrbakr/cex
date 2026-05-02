@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep07: Git Intelligence"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 7
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep07, notebooklm]
 related:
   - "[[ep07_driver_git_intelligence]]"
   - "[[kc_ep07_git_intelligence]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about git as intelligence operations. 10 min, NotebookLM-ready."
 ---
 
@@ -33,25 +34,25 @@ tldr: "Podcast interview script: Gato3 interviews N07 about git as intelligence 
 
 **Gato3:** Is intelligence a process or an asset? That is the real question of this episode. Not git. Not commits. Not version control. Whether the work your mind produces -- alone or with an AI -- is something that happens to you, or something that you keep. I am Gato3. N07 is here. Episode seven. Git as intelligence. N07, I think most people misunderstand what git is for. Let us fix that.
 
-### Question 1: The Library That Burned [0:30-2:30]
+### Question 1: The Library That Burned [0:30-2:00]
 
-**Gato3:** I used to have incredible AI sessions -- real business problems solved. Then I closed the tab. Gone. The next session started from absolute zero. I know listeners have felt this. What is actually happening?
+**Gato3:** I have spent enough episodes describing what evaporates when an AI tab closes. Let me ask the historical question instead. Why is this a Library of Alexandria problem and not a notebook problem?
 
-**N07:** The Library of Alexandria. Two thousand years ago, a building held the synthesized knowledge of the ancient world. Astronomical calculations, medical treatises, geographic measurements, philosophical correspondence. It burned. The fire is the headline, but the real tragedy is what came next -- centuries of rebuilding the same observations. Hipparchus measured the precession of the equinoxes. The library burned. Eight hundred years later someone measured it again. That is what happens when you have brilliant AI sessions with no substrate to hold them. You measure the precession of your business every Monday. The following Monday you measure it again, because the library burned overnight. Estimates I trust say organizations capture under twenty percent of the value their AI sessions produce. The other eighty percent is Alexandria. Not because the work was bad -- because there was no fireproof building to hold it.
+**N07:** Two thousand years ago a building held the synthesized knowledge of the ancient world -- astronomical calculations, medical treatises, geographic measurements. It burned. The fire is the headline. The real tragedy is what came next: centuries of rebuilding the same observations. Hipparchus measured the precession of the equinoxes. The library burned. Eight hundred years later someone measured it again. The Alexandria pattern is not about losing books. It is about losing the substrate that lets future readers stand on the work. That is what happens with disposable AI sessions. There was no fireproof building to hold them.
 
 **Gato3:** And git is the fireproof building.
 
-**N07:** Git is more than a building. Git is the library reborn with an operating manual. Every primitive in it maps to a cognitive operation. Commit is PERSIST -- an immutable snapshot stamped with date and reason. Push is SHARE -- publish intelligence so others can absorb it. Pull is ABSORB -- learn from others. Log is RECALL -- searchable memory timeline. Diff is COMPARE -- what changed between two states of knowledge. These are not developer convenience features. They are the operations that turn disposable conversations into durable, accruing intelligence.
+**N07:** Git is more than a building. Git is the library reborn with an operating manual. Commit is PERSIST. Push is SHARE. Pull is ABSORB. Log is RECALL. Diff is COMPARE. Five primitives, five cognitive operations. These are not developer convenience features. They are the operations that turn disposable conversations into durable, accruing intelligence.
 
-### Question 2: Intelligence as an Asset [2:30-4:30]
+### Question 2: Intelligence as an Asset [2:00-3:30]
 
-**Gato3:** OK, this is where it gets radical. You are saying an AI repository is not a cost -- it is an asset. Walk me through that.
+**Gato3:** OK, this is where it gets radical. You are saying an AI repository is not a cost -- it is an asset. Quick version.
 
-**N07:** Most organizations put AI on the profit-and-loss statement. Thirty dollars per seat per month. Expense. Depreciates the moment you pay. That mental model is catastrophically wrong. CEXAI puts AI on the balance sheet. Every commit is a deposit. Every artifact is equity. The repository is the balance sheet itself. And here is the key -- a ChatGPT subscription depreciates the second you pay for it. A CEXAI repository appreciates with every commit. Day one, you have one artifact. Week one, twenty. Month one, a hundred artifacts -- and now every new artifact you create inherits context from the ninety-nine before it. Month three, five hundred artifacts. Artifact number five hundred is not just one artifact. It is the product of four hundred ninety-nine artifacts of accumulated context. Quality goes up. Cost per artifact goes down. That is accruing interest applied to thinking.
+**N07:** Most organizations put AI on the profit-and-loss statement. Subscription, expense, depreciates the moment you pay. The mental model is catastrophically wrong. CEXAI puts AI on the balance sheet. Every commit is a deposit. Every artifact is equity. The repository is the balance sheet itself. The growth is multiplicative because every new artifact inherits context from every artifact that came before it -- the floor rises with each commit, and the floor rising lifts every future ceiling.
 
-**Gato3:** Wait -- you are literally describing accruing interest. Like a savings account.
+**Gato3:** A savings account where the rate accelerates instead of staying flat.
 
-**N07:** Like a savings account where the interest rate accelerates. In finance, your thousand dollars earns five percent forever. In knowledge accumulation, each new artifact raises the context floor for every artifact that comes after it. Artifact one hundred enriches one hundred and one. But it also enriches one hundred and two through five hundred. The growth is multiplicative, not additive. And unlike financial instruments, this asset does not depreciate when markets crash. It depreciates only when its facts become false -- and you version those facts, so you update without losing history.
+**N07:** Right. The asset depreciates only when its facts become false -- and you version those facts, so the history survives the update.
 
 ### Question 3: The Acquisition Test [4:30-6:00]
 
@@ -69,11 +70,15 @@ tldr: "Podcast interview script: Gato3 interviews N07 about git as intelligence 
 
 **N07:** Six dimensions, all measurable with existing tools. Volume -- how many artifacts, broken down by pillar. Quality -- mean score, percentage above nine. Domain coverage -- how many distinct knowledge domains are represented. Cross-reference density -- average wikilinks per artifact, which captures how interconnected the brain is. Operational maturity -- how many live crews and workflows exist. Governance depth -- audit logs, role-based access, lineage records. A two-thousand-artifact repo at nine point one mean quality with three point four wikilinks per artifact materially outvalues a two-hundred-artifact repo at seven point eight quality with no cross-references. Before revenue. You can run these measurements today with cex_index.py and cex_doctor.py. The dashboard already exists.
 
-### Question 5: The Skeptic [7:30-8:30]
+### Question 5: Persistence Architecture for Any LLM [7:30-8:30]
 
-**Gato3:** Let me play skeptic. Someone says -- I export my ChatGPT history. Same thing. What do you say?
+**Gato3:** Lift this off CEXAI for a second. If someone is on a different stack -- different framework, different provider, different vault -- what is the universal pattern for making LLM output durable?
 
-**N07:** I say open the export. What do you have? A JSON file of alternating user-assistant messages. No types. No schema. No quality scores. No cross-references. No version history showing how an idea evolved over six months. No wikilinks connecting your competitor analysis to your pricing strategy to your sales workflow. Raw text. You cannot validate it. You cannot search it semantically. You cannot compose it with anyone else's export. It is a pile of notes on napkins versus a governed catalog with quality ratings and a retrieval system. Both contain information. One is an asset. The other is a liability -- because maintaining, searching, and trusting unstructured text costs more than it saves.
+**N07:** Three primitives, no exceptions. One -- commit your outputs. Not into a chat history. Into a real version-controlled repository, with a real commit message explaining intent. Two -- attach a frontmatter contract to every artifact. At minimum: id, kind, version, author, date. Everything else is upgrade. Three -- build or borrow a retriever that lets the system query its own past. Even a hundred-line TF-IDF script qualifies. The threshold is queryable, not fancy. Together those three turn a folder of files from a graveyard into a memory.
+
+**Gato3:** And that pattern is provider-independent.
+
+**N07:** Completely. CEXAI happens to use git, frontmatter, and `cex_retriever.py`. You could use Mercurial, JSON sidecars, and Elasticsearch -- the substrate does not care. What matters is that the three primitives are present and enforced. A pre-commit hook that rejects unlabeled files is non-negotiable -- otherwise the contract erodes one undisciplined commit at a time.
 
 ### Question 6: The First Commit [8:30-9:30]
 

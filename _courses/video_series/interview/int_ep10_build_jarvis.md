@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep10: Build Your JARVIS"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 10
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep10, notebooklm]
 related:
   - "[[ep10_driver_build_jarvis]]"
   - "[[kc_ep10_build_jarvis]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about assembling JARVIS -- the capstone. 10 min, NotebookLM-ready."
 ---
 
@@ -45,25 +46,33 @@ tldr: "Podcast interview script: Gato3 interviews N07 about assembling JARVIS --
 
 **N07:** Three commands. Clone -- git clone the repo. That gives you the entire infrastructure -- every builder, every tool, every schema, every quality gate. Mission -- slash mission "build a competitive analysis for my market." That fires the 8F pipeline. F1 resolves the kind. F2 loads the builder. F3 injects context. F4 plans. F6 generates. F7 validates against six hard gates. F8 commits. Verify -- git log. Your first artifact is there. Labeled. Audited. Durable. You did not build a system. You started a brain.
 
-### Question 2: What Actually Happened in Those Three Commands [2:30-4:30]
+### Question 2: Bootstrap From Convention [2:30-5:00]
 
-**Gato3:** Slow down for the people who want to understand what just happened. That one mission command -- what did the system actually do?
+**Gato3:** Pull on a thread for me. Every block you just named -- pipeline, pillars, kinds, nuclei, tools, git, exchange, runtime -- they all read the same registry. Open `.cex/kinds_meta.json`. Three hundred and one entries. Every tool reads it. Every nucleus reads it. Every builder ISO references it. The whole system is composed on top of that one file. Make this universal.
 
-**N07:** Nine building blocks fired in sequence. Block one, the 8F pipeline -- F1 CONSTRAIN read the intent "competitive analysis" and resolved it to kind equals knowledge_card, pillar equals P01, nucleus equals N01. Block two, the twelve pillars -- P01 Knowledge was selected as the target directory. Block three, kinds -- the knowledge_card kind contract loaded, with required fields, density targets, byte limits. Block four, nuclei -- N01 Intelligence activated with its Analytical Envy lens, insatiable hunger for data, sources, rigor. Block five, CLI tools -- cex_intent_resolver.py mapped your natural language to the kind. cex_retriever.py searched for similar artifacts to inject as context. Both at zero tokens. Block six -- the LLM generated the artifact body from the builder's plan. This is where tokens were spent. Only here. Block seven, CLI tools again -- cex_doctor.py validated the output. Six hard gates. Did the frontmatter parse? Does the ID match? Is the kind correct? Is density above zero point eight five? All deterministic. Zero tokens. Block eight, git -- committed. Immutable snapshot. Durable memory. Block nine, multi-runtime -- the whole thing ran on whichever model was configured in your YAML. Could have been Claude. Could have been Gemini. Could have been Ollama on your laptop. Same result.
+**N07:** This is the deepest move in CEXAI and the one I want every listener to take away. Bootstrap from convention. Pick one convention small enough to fit on one page. Frontmatter shape, file naming, directory layout -- pick the smallest unit that, if everyone followed it, would unblock the next ten capabilities you want. Write a one-page spec for the convention. Make it boring. Make it immutable for the next twelve months.
 
-**Gato3:** So every episode we recorded is literally inside that one command.
+**Gato3:** And then?
 
-**N07:** Every episode. That is the design. You type five words. The system runs nine layers of infrastructure underneath. The output is a production-quality, audited, persistent artifact. That is the leverage.
+**N07:** Build every higher-level capability on top, each as code that reads the convention. Validation is "read the convention, check compliance." Retrieval is "read the convention, index the keys." Composition is "read the convention, follow the references." Exchange is "read the convention, expose the artifact for trade." Each capability you bolt on multiplies the value of every artifact already written under the convention. That is the MVC moment for LLM infrastructure. MVC bootstrapped web apps on top of "the URL is the route." Typed frontmatter bootstraps an AI brain on top of "the kind declares everything."
 
-### Question 3: The Compounding Thesis [4:30-6:30]
+**Gato3:** Bootstrap from convention. The whole system is composed on top of one boring contract.
 
-**Gato3:** Episode seven introduced the idea that commits are deposits and the repository is a balance sheet. Now that someone has their first artifact -- what happens over time?
+**N07:** That is what made the three commands possible. Clone gives you the infrastructure. Mission gives you the pipeline. Verify gives you the proof. Underneath all three, every tool agrees on what an artifact is because they all read the same registry. The convention is power, but only if it is enforced -- a pre-commit hook that rejects violations is non-negotiable. The biggest mistake teams make is letting their convention rot one undisciplined commit at a time. Boring conventions, strictly enforced, win.
 
-**N07:** Day one, you have one artifact. It exists in isolation. Valuable, but alone. Week one, twenty artifacts. Your brain starts knowing your market, your tone, your competitors. When you create artifact twenty-one, the 8F pipeline injects context from the twenty that came before. The new artifact is better because of the old ones. Month one, a hundred artifacts. Cross-pillar references emerge. Your competitive analysis links to your pricing strategy links to your sales workflow. The brain is not a collection of documents -- it is a network of interconnected knowledge. Month three, five hundred artifacts. Five hundred commits. Five hundred quality gates passed. Every new artifact inherits context from four hundred ninety-nine predecessors.
+**Gato3:** And every episode we recorded is sitting on top of that one convention.
 
-**Gato3:** Compare that to someone who just uses ChatGPT.
+**N07:** Every episode. That is the design.
 
-**N07:** Day five hundred and one, the ChatGPT user starts a new conversation. Context, zero. Back at the beginning. They pay full price for the same quality they paid for on day one. Day five hundred and one, the CEXAI user starts a new artifact. Context, five hundred artifacts of accumulated knowledge. Quality is higher. Cost per artifact is lower. The gap between these two trajectories grows exponentially with every commit. This is not a feature. It is accruing interest applied to cognition. And accruing interest is irreversible once you understand it. You cannot go back to burning your notebooks after you have watched a press print.
+### Question 3: The Compounding Thesis [5:00-6:30]
+
+**Gato3:** Quick version of the time dimension. First artifact today. What does month three look like?
+
+**N07:** Day one -- one artifact. Week one -- twenty artifacts and the brain starts knowing your market. Month three -- five hundred artifacts, every new one inheriting context from the previous. Cross-pillar references emerge. Your competitive analysis links to your pricing strategy links to your sales workflow. The brain is not a collection of documents -- it is a network. The accumulation curve is the whole thesis. Every commit raises the floor for every future artifact.
+
+**Gato3:** Irreversible once you have seen it.
+
+**N07:** You cannot go back to burning your notebooks after you have watched a press print.
 
 ### Question 4: Where Does This Go? [6:30-8:00]
 
@@ -79,7 +88,7 @@ tldr: "Podcast interview script: Gato3 interviews N07 about assembling JARVIS --
 
 **Gato3:** Last skeptic question. Someone says -- I can get the same result from ChatGPT for free. Why do I need all this?
 
-**N07:** They can get the same result on conversation one. And conversation two. And conversation a hundred. Each time, full price, zero context, evaporation when the tab closes. On conversation five hundred they have exactly what they had on conversation one -- nothing persistent. Meanwhile, a CEXAI user on artifact five hundred has four hundred ninety-nine artifacts of accumulated context. Artifact five hundred is not the same quality as artifact one -- it is categorically better because it stands on the shoulders of everything that came before. ChatGPT hands you a copy of one book. CEXAI builds the press that prints the books. The press is slow on day one. By month three it is producing more books, of higher quality, at lower cost, than any single conversation ever could.
+**N07:** ChatGPT hands you one book. CEXAI builds the press that prints the books. The press is slow on day one. By month three it is producing more books, of higher quality, at lower cost, than any single conversation ever could -- and the press is yours.
 
 ### Closing [9:00-10:00]
 

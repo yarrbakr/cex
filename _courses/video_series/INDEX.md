@@ -4,17 +4,18 @@ kind: context_doc
 pillar: P05
 nucleus: n07
 title: "CEXAI Video Series -- Production Index"
-version: 1.0.0
+version: 2.0.0
 quality: null
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
-tldr: "Master index for the 10-episode x 3-tier CEXAI educational video series. 97 planned artifacts across 6 waves."
+tldr: "Master index for the 10-episode x 3-tier CEXAI educational video series. 97 planned artifacts across 6 waves. Driver podcast v2 (2026-05-02): redundancy cut + 7 universal LLM mastery topics added."
 tags: [index, video_series, infoproduct, course_module, cexai]
 related:
   - "[[spec_cexai_infoproduct_video_series]]"
   - "[[curriculum_video_series]]"
   - "[[ep01_driver_what_is_cexai]]"
+  - "[[kc_universal_llm_techniques]]"
 ---
 
 ## Series Architecture
@@ -113,3 +114,49 @@ These artifacts were produced as part of the INTELLIGENCE_AS_ASSET mission and f
 | H_M8 | Accessibility | WCAG 2.2 AA notes |
 | H_M9 | Kirkpatrick | L1-L4 evaluation table |
 | H_M10 | Related artifacts | >= 2 wikilinks |
+
+## Driver Podcast v2 -- Redundancy Cut Policy (2026-05-02)
+
+The Driver-tier podcast (`interview/int_ep*.md`) was rewritten under
+[[spec_podcast_oss_v2_decompose_dispatch]] Wave 4 to cut ~3,450 words of
+cross-episode redundancy and replace them with a layer of **universal LLM
+mastery techniques** that apply far beyond CEXAI. Episode 1 stays as the
+canonical anchor. Episodes 2-10 each carry one universal technique grounded
+in a real CEXAI artifact.
+
+**Policy** (enforced going forward, gate `H_M11` for the interview series):
+
+1. **Anchor preservation.** Episode 1 is immutable. All concepts originate
+   there. Subsequent episodes may reference Ep01 but never re-explain it.
+2. **No phrase appears in more than 2 episodes.** Audit via
+   `grep -c "Mode A vs Mode B" interview/*.md` -- result MUST be <= 2.
+3. **Each episode owns one universal technique.** See
+   [[kc_universal_llm_techniques]] for the canonical list of nine
+   techniques (seven canonical + two extension topics).
+4. **Each universal technique MUST ground in a concrete CEXAI artifact**
+   (path, file, or registry entry) -- never abstract description alone.
+5. **Unique metaphors are preserved.** Each episode's anchor metaphor
+   (jazz quartet, cathedral, kitchen, trauma team, carpenter, Library of
+   Alexandria, mycelium, electrical grid, Gutenberg press) is the local
+   pedagogical scaffold. The universal technique is the global takeaway.
+6. **Speaker labels and heading structure are stable.** `**Gato3:**` /
+   `**N07:**` are config-mapped (see `.cex/config/podcast_config.yaml`).
+   Heading shape (Opening / Question 1-5 / Closing) is referenced by W5
+   manifests for synchronized Obsidian navigation.
+
+The seven canonical universal techniques (one per affected episode):
+
+| Episode | Technique | Concrete CEXAI Example |
+|---------|-----------|--------------------------|
+| Ep02 | Open Variables | `.cex/config/podcast_config.yaml` -- `voices.host` |
+| Ep03 | Meta-Construction | 12-pillar fractal repeating at four scales |
+| Ep04 | Reusable Templates | `archetypes/builders/agent-builder/` (12 ISOs) |
+| Ep05 | Prompt Engineering Lenses | `.cex/config/nucleus_sins.yaml` (7 lenses) |
+| Ep06 | Zero-Token Automation | `_tools/cex_doctor.py` + `cex_compile.py` |
+| Ep07 | Persistence Architecture | git + frontmatter contract + `cex_retriever.py` |
+| Ep08 | Composability Contracts | schema + version + quality on every artifact |
+| Ep09 | Runtime-Agnostic Prompt Design | `tpl_prompt_package.md` portable bridge |
+| Ep10 | Bootstrap From Convention | `.cex/kinds_meta.json` typed registry |
+
+Reference card: [[kc_universal_llm_techniques]] (linked from the `related:`
+field of all nine affected episodes).

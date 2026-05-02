@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep04: Kinds (300+)"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 4
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep04, notebooklm]
 related:
   - "[[ep04_driver_kinds]]"
   - "[[kc_ep04_kinds]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about the 300+ kinds taxonomy. 10 min, NotebookLM-ready."
 ---
 
@@ -63,13 +64,19 @@ tldr: "Podcast interview script: Gato3 interviews N07 about the 300+ kinds taxon
 
 **N07:** That is the pivot. Kinds are not metadata for display. They are scaffolding for automation. When F3 INJECT assembles context before generation, it can pull every knowledge card relevant to your domain because they are labeled. When F7 GOVERN validates, it knows which gates to apply because the kind told it. When you ask "show me all my competitive analyses," the system answers in milliseconds because every analysis is tagged. Without types, every one of those operations would require a human reading every file.
 
-### Question 4: The Triad [6:30-8:00]
+### Question 4: Reusable Templates [6:30-8:00]
 
-**Gato3:** I just realized something. We have now covered three legs of what feels like a complete system. 8F is HOW things are built. Twelve pillars are WHERE things go. Kinds are WHAT they are. Is that the whole picture?
+**Gato3:** Here is the part that catches me. The kind is not just a label -- it loads twelve instruction files and a schema. So one kind contract is effectively a template that produces infinite variants of the same shape. Make that explicit for me.
 
-**N07:** You have just named the CEXAI triad. Every artifact is the intersection of all three. Built by 8F -- the eight-step pipeline. Living in a pillar -- one of twelve walls. Labeled by a kind -- one of three hundred plus types. A system prompt is built by 8F, lives in P03 Prompt, labeled kind equals system_prompt. A quality gate is built by 8F, lives in P11 Feedback, labeled kind equals quality_gate. Zero ambiguity. Any agent, any model, any teammate can look at an artifact and know exactly what it is, where it lives, how it was built, and what rules govern it. Here is the part that snowballs. Kinds compose. A knowledge card feeds a system prompt. A scoring rubric governs a quality gate. A workflow chains agents. The entire system is a labeled graph. Every edge is a known relationship. That is the X in CEXAI -- exchange. Intelligence builds because the parts have names and the names have contracts.
+**N07:** Reusable templates. A universal LLM construction pattern. The kind contract is the template. It declares required fields, byte caps, validation gates, and twelve instruction files -- one per pillar. Every instance of the kind inherits all of it. No negotiation. No reinvention. Open `archetypes/builders/agent-builder/`. Twelve files: `bld_model_agent.md`, `bld_prompt_agent.md`, `bld_eval_agent.md`, and so on. Every agent in CEXAI -- two hundred and eighty-two of them -- is built from those same twelve ISOs. The agent that researches competitors, the agent that writes ad copy, the agent that audits code: same template, different content.
 
-**Gato3:** The parts have names and the names have contracts. That might be the cleanest one-sentence description of CEXAI I have heard yet.
+**Gato3:** And outside CEXAI?
+
+**N07:** Same move. For each major output your team produces with a model, write the contract first -- schema, required sections, validation rules, byte cap. Write the instructions for that contract once. Twelve files, four files, one file -- whatever your domain needs. Now generation is "load template, fill slots." Variation lives at the slots, not at the structure. Quality is automatic because the template encodes what good looks like before the model is even called. Three months from now, when somebody on your team needs the eight hundredth landing page, they do not write a prompt -- they invoke the template.
+
+**Gato3:** Template-first construction. The model fills the slots. The shape is already correct.
+
+**N07:** That is the triad clicking together. 8F is HOW. The pillars are WHERE. The kinds are WHAT -- and WHAT carries the template that makes the next one fast.
 
 ### Question 5: How Many Do I Need? [8:00-9:00]
 

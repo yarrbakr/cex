@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep05: The 7 Nuclei"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 5
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep05, notebooklm]
 related:
   - "[[ep05_driver_nuclei]]"
   - "[[kc_ep05_nuclei]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about the 7 nuclei and sin lenses. 10 min, NotebookLM-ready."
 ---
 
@@ -73,13 +74,19 @@ tldr: "Podcast interview script: Gato3 interviews N07 about the 7 nuclei and sin
 
 **Gato3:** Seven trauma surgeons all standing over the same patient, none of them catching the bleed. That is what raw AI feels like at scale.
 
-### Question 5: How They Work Together [8:00-9:00]
+### Question 5: Prompt Engineering Lenses [8:00-9:00]
 
-**Gato3:** These seven are not isolated. They work together. How does a real task flow across nuclei?
+**Gato3:** Step back from the nuclei for a second. The "lens" idea -- assigning each agent one optimization function -- that works at smaller scales too, doesn't it? Down to a solo prompt engineer with one model.
 
-**N07:** Take a product launch. I dispatch a wave. N01 researches the competitive landscape -- Analytical Envy produces an exhaustive intelligence brief. That brief feeds N02, which writes the marketing copy -- Creative Lust produces landing-page text that converts. N03 builds the actual landing-page artifact -- Inventive Pride ensures clean architecture and responsive design. N06 designs the pricing tiers -- Strategic Greed maximizes revenue per customer. N05 validates everything before it ships -- Gating Wrath blocks anything below the quality threshold. And I, N07, orchestrate the whole sequence. I write the handoffs. I manage the timing. I consolidate the results. I build nothing. Each nucleus runs the same 8F pipeline from episode two. Each writes into the same twelve pillars from episode three. Each produces typed kinds from episode four. The stack is seven nuclei times eight steps times twelve pillars times three hundred kinds. Every output named, audited, and durable.
+**N07:** It does. Treat it as a universal LLM technique. Most teams write one general-purpose prompt for "the marketer" or "the researcher" and then wonder why the output drifts toward an average that satisfies nobody. The fix is exactly what you saw with the seven nuclei. List the work your team produces. Group by cognitive disposition required. Give each disposition one lens -- a single sentence that biases every decision the prompt will make. Build a separate prompt variant per lens. Route inputs by domain.
 
-**Gato3:** The whole system clicks together. Four episodes of building blocks and now they form a complete picture.
+**Gato3:** Concrete. What does that look like for a one-person team using Claude?
+
+**N07:** Maintain three or four prompt variants of the same task in source control. Each has a different lens. The competitor scan prompt runs with "always prefer more sources, never settle below twelve." The campaign prompt runs with "maximize emotional resonance, kill any sentence that does not earn its place." The QA prompt runs with "block on any structural defect, no exceptions." Same model, three prompts, three lenses, three completely different outputs. None of them mediocre. Open `.cex/config/nucleus_sins.yaml` if you want to see the seven canonical lenses in their working form -- copy the pattern, name your own.
+
+**Gato3:** So the lens is not personality flavoring. It is a directional bias the prompt enforces every turn.
+
+**N07:** That is what makes each variant extraordinary at one thing instead of adequate at everything. The same logic that gives the nuclei their edge -- minus the orchestration layer.
 
 ### Closing [9:00-10:00]
 

@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep06: CLI Tools"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 6
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep06, notebooklm]
 related:
   - "[[ep06_driver_cli_tools]]"
   - "[[kc_ep06_cli_tools]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about the 150+ zero-token CLI tools. 10 min, NotebookLM-ready."
 ---
 
@@ -45,21 +46,25 @@ tldr: "Podcast interview script: Gato3 interviews N07 about the 150+ zero-token 
 
 **N07:** Right. cex_doctor.py reads your artifacts and tells you their health -- like a try square checking that an edge is true. It checks frontmatter, validates IDs, measures density, verifies wikilinks. In zero point three seconds. No API call. No spinner. No cost. cex_retriever.py is your marking gauge -- it scores similarity across your entire corpus using TF-IDF, returns ranked results in milliseconds. cex_compile.py is the plane -- it shaves your Markdown into machine-readable YAML and updates every index. All local Python. The router -- the LLM -- only fires when you press the trigger: reason about this, generate that. Everything else is hand work. And here is what people miss. Hand tools are not optional. You would never see a master finish a piece using only the router. But most AI users are running the router for everything. They are paying full power-tool price for cuts they could make with a chisel.
 
-### Question 3: Real Numbers [3:30-5:30]
+### Question 3: Zero-Token Automation Patterns [3:30-6:00]
 
-**Gato3:** Get concrete for me. If I am building thirty artifacts -- knowledge cards, workflows, whatever -- what does this actually save?
+**Gato3:** I want to make this universal because the pattern is bigger than CEXAI. There has to be a discipline -- a way of looking at any LLM pipeline and asking which parts should never touch the model. Walk me through it.
 
-**N07:** We measured this. Without CEXAI -- raw model for everything -- thirty artifacts costs roughly five hundred thousand tokens. Mode A, where a single capable model runs the 8F pipeline but offloads clerical steps to tools, cuts that to about three hundred thousand. A forty percent reduction just from not asking the LLM to validate and search. Mode B goes further. Opus does the thinking -- F1 through F4, the planning phase. It writes a prompt package. Then a cheap model like Haiku or Gemini Flash reads that package and generates the artifact -- F6 only. Then tools handle validation and compilation -- F7, F8 -- at zero tokens. Total: roughly a hundred and fifty thousand tokens. A seventy percent reduction from the raw baseline. Same quality gates. Same governance. The artifacts are indistinguishable.
+**N07:** It is a universal LLM design technique. Call it zero-token automation. The discipline is identifying what should never fire inference. There are five obvious candidates I tell every team to audit. One -- input schema validation. Is this YAML well-formed? Does this field match the type contract? That is a script in milliseconds. Two -- output formatting and routing. Convert this Markdown to YAML, drop it in this directory. Code. Three -- exact-string search and indexing. Find every artifact that mentions "competitor X." Code. Four -- hash-based deduplication. Have I produced this exact thing before? Code. Five -- compilation, transpilation, file naming. Anything where the answer is mechanical. Code.
 
-**Gato3:** Wait -- same quality, but seventy percent cheaper? How is that possible?
+**Gato3:** And the cost split is real?
 
-**N07:** Because the expensive intelligence -- the reasoning about what to build and how -- only needs to happen once. Generation from a clear plan is cheap. And validation is deterministic. You are paying master rates only for the work that requires a master.
+**N07:** We measured it on the CEXAI corpus. Building thirty artifacts with raw inference everywhere -- about five hundred thousand tokens. Same thirty artifacts with the eight-function pipeline running clerical steps as code: a hundred and fifty thousand. A seventy percent reduction. Same quality gates. Same artifacts. The expensive intelligence -- reasoning about what to build and how -- happens once and is shared across the pipeline. The clerical work runs as code at zero cost.
 
-### Question 4: The 8F Connection [5:30-7:00]
+**Gato3:** So the question for any LLM stack is just -- which ops are deterministic, which require judgment.
 
-**Gato3:** This connects back to episode two. Of the eight functions, remind us which are free and which cost tokens.
+**N07:** Run the audit on your own pipeline this week. Most teams burn thirty to fifty percent of their token budget on work a Python script can do. The line is clean: deterministic answer goes to code, semantic judgment goes to the model. Open `_tools/cex_doctor.py` and `_tools/cex_compile.py` if you want a worked example -- a hundred and fifty tools, none of them spending a token, all of them mission-critical.
 
-**N07:** Two require the model -- F4 REASON and F6 PRODUCE. F1 CONSTRAIN is the intent resolver, a Python script that maps your words to a kind, pillar, and nucleus. Zero tokens. F2 BECOME loads builder instructions from files. Zero tokens. F3 INJECT assembles context from existing artifacts using the retriever. Zero tokens. F5 CALL prepares tools. Zero tokens. F7 GOVERN runs the quality gate -- ten deterministic checks. Zero tokens. F8 COLLABORATE saves, compiles, commits. Zero tokens. Six of eight are free. The pipeline is mostly hand work. Hand work should never burn your API budget.
+### Question 4: What Stays in the Model [6:00-7:00]
+
+**Gato3:** Before we close the cost loop -- what does stay with the model after that audit?
+
+**N07:** Two of the eight functions: F4 REASON and F6 PRODUCE. Planning the approach to a novel task. Writing prose, generating code, creating something new from intent. Everything else in the pipeline -- intent resolution, builder loading, context injection, tool dispatch, validation, persistence -- runs as code. Six of eight functions are free. The model only fires for the two operations that genuinely require a model. The rest is hand work. Hand work should never burn your API budget.
 
 ### Question 5: What Tools Cannot Do [7:00-8:30]
 

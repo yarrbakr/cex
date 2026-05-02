@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep03: The 12 Pillars"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 3
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep03, notebooklm]
 related:
   - "[[ep03_driver_twelve_pillars]]"
   - "[[kc_ep03_twelve_pillars]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about the 12 pillars. 10 min, NotebookLM-ready."
 ---
 
@@ -73,13 +74,19 @@ tldr: "Podcast interview script: Gato3 interviews N07 about the 12 pillars. 10 m
 
 **N07:** Right. The pillars are the DNA. The fractal is what happens when the DNA expresses at every scale. Convention over configuration is what it looks like in practice -- the structure is uniform, so you never need to configure where things go. It is already decided.
 
-### Question 5: How 8F and 12P Connect [8:00-9:00]
+### Question 5: Meta-Construction [8:00-9:00]
 
-**Gato3:** Connect the dots for people who watched the last two episodes. Episode two was 8F -- how things get built. Episode three is where they go. How do they fit together?
+**Gato3:** Stay on the fractal a second longer. There is something about it that bothers me in a productive way. A filing system that mirrors itself at every scale -- that is not just a CEXAI trick, is it?
 
-**N07:** The pipeline produces. The pillars hold. F1 CONSTRAIN resolves the kind. The kind declares the pillar. The pillar names the wall. So when you say "make me a landing page," F1 turns that into kind equals landing_page, pillar equals P05. The pipeline runs through all eight steps. Then F8 COLLABORATE saves the artifact into P05. 8F is the construction crew. The twelve pillars are the cathedral they build inside. Every artifact has a process behind it and a wall it leans against. No artifact exists without both.
+**N07:** It is not. It is a universal LLM design technique. Call it meta-construction. You build a filing system that builds itself. Pick the smallest stable structural unit -- in our case, the twelve pillars -- and reuse the exact unit at every scale up and down. System, subsystem, component, artifact. Resist simplifying at the leaves. Make the structure declarative -- a directory tree, a frontmatter schema, a YAML manifest. Anything a script can read.
 
-**Gato3:** Construction crew and cathedral. That is the picture.
+**Gato3:** And once it is declarative, the system can describe itself.
+
+**N07:** Validate itself. Grow itself. When a contributor creates the eighth nucleus -- N08, healthcare -- they read one rule file, run one bootstrap, and the entire fractal extrudes for free. Twelve pillars in the new directory. Twelve builder ISOs for every new kind. Twelve schema files. They did not configure any of it. The convention generated it. That is the move that lets a small team punch like a large one. You write the convention once. Every new corner inherits the wiring.
+
+**Gato3:** So once you learn the unit, you have learned the entire organizational logic.
+
+**N07:** And the connection back to last episode lands here. The pipeline produces. The pillars hold. F1 resolves the kind, the kind declares the pillar, F8 saves the artifact in that pillar. 8F is the construction crew. The pillars are the cathedral they build inside. Meta-construction is what lets you copy the cathedral every time you need a new one -- not by re-laying every brick, but by extruding the same shape.
 
 ### Closing [9:00-10:00]
 

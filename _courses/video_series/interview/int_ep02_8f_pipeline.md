@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep02: The 8F Pipeline"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 2
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep02, notebooklm]
 related:
   - "[[ep02_driver_8f_pipeline]]"
   - "[[kc_ep02_8f_pipeline]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about the 8F pipeline. 10 min, NotebookLM-ready."
 ---
 
@@ -71,13 +72,19 @@ tldr: "Podcast interview script: Gato3 interviews N07 about the 8F pipeline. 10 
 
 **N07:** Yes. Thinking is the costly labor. Writing from a clear plan is cheap labor. Mode B separates them. We stress-tested it. Opus in Mode A scores ten out of ten on structural validation. Haiku in Mode B scored nine, at roughly a third of the price.
 
-### Question 5: The User Does Not See This [8:00-9:00]
+### Question 5: Open Variables [8:00-9:00]
 
-**Gato3:** Make sure people understand something. When I use CEXAI, I do not manually run eight steps, right?
+**Gato3:** I want to ask about something I noticed in the chart. There are slots in the template that are left blank. On purpose. Tell me what is happening there.
 
-**N07:** Correct. You type your intent in plain language. The system runs the whole chart automatically. You see the output, plus a trace -- a log of what each step did. The work is invisible by design. Five words in, governed artifact out. You should never have to know about F3 INJECT or F7 GOVERN to benefit from them. The pipeline absorbs the gap between what you said and what production quality requires.
+**N07:** Open variables. Most prompt engineers hardcode every parameter -- voice, model, output dir, audience tone. Then they wonder why the same prompt cannot be reused across two contexts. The 8F template inverts that. We mark every operational parameter as a slot the caller fills at runtime. CLI flag wins. Then env var. Then config file. Then a sensible fallback. The model itself only picks when nobody upstream has decided.
 
-**Gato3:** That is the leverage. The user does the easy part. The pipeline does the hard part.
+**Gato3:** Give me a real one. Concrete.
+
+**N07:** Open `.cex/config/podcast_config.yaml`. Look at the host voice line. It is documented as a fallback, not a default. If you call `/podcast play` with `--voice-host pt-BR-FranciscaNeural`, the entire pipeline switches to a Brazilian Portuguese narrator without one line of code changing. The contract has a slot. The slot is named. The override path is documented in `.claude/skills/podcast.md`. That is a universal LLM design technique -- the prompt or template declares what is open, the caller decides at the right scope, the model never rediscovers a parameter. Saves tokens, prevents lock-in, and keeps the same template usable across ten domains.
+
+**Gato3:** So the chart has slots, and the slots are documented overrides, not bugs.
+
+**N07:** Right. The slot is the contract. Whoever calls fills it. The pipeline never forgets what is configurable -- and you never paste a hardcoded voice ID into a script three years later wondering why the producer cannot ship Brazilian episodes.
 
 ### Closing [9:00-10:00]
 

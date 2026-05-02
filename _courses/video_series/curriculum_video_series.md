@@ -2,9 +2,9 @@
 id: p07_cc_video_series
 kind: curriculum_config
 pillar: P07
-version: "1.0.0"
+version: "2.0.0"
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: curriculum-config-builder
 strategy: self_paced
 difficulty_metric: bloom_taxonomy_level
@@ -16,18 +16,20 @@ data_sources:
   - cm_driver_03_twelve_pillars
   - cm_driver_04_naming_things
   - episodes_01_to_10_video_10min
+  - kc_universal_llm_techniques
 domain: cexai_video_education
 quality: null
-tags: [curriculum, video_series, self_paced, bloom, three_tiers, cexai]
+tags: [curriculum, video_series, self_paced, bloom, three_tiers, cexai, universal_llm_v2]
 nucleus: n04
 title: "CEXAI Video Series -- 10 Concepts x 3 Tiers Curriculum Map"
-tldr: "Self-paced 10-episode video curriculum across Driver/Mechanic/Architect tiers; Bloom Remember->Create; 3 learning paths; Architect certification."
+tldr: "Self-paced 10-episode video curriculum across Driver/Mechanic/Architect tiers; Bloom Remember->Create; 3 learning paths; Architect certification. v2.0 (2026-05-02): adds universal application objective per episode."
 related:
   - cm_driver_01_structured_thinking
   - cm_driver_02_seven_sins
   - cm_driver_03_twelve_pillars
   - cm_driver_04_naming_things
   - p07_cc_video_series
+  - kc_universal_llm_techniques
 ---
 
 ## Strategy
@@ -89,6 +91,37 @@ Metric: Bloom taxonomy level (1=Remember -> 6=Create). Measurable via exercise t
 
 Progression: episodes are difficulty-neutral within a tier (same sequence, different depth target).
 Cross-tier difficulty jumps at Bloom 4 (Analyze) -- this is the Mechanic/Architect boundary.
+
+## Universal Application Objective (v2.0, 2026-05-02)
+
+Each Driver-tier episode now carries a second Bloom objective alongside the
+CEXAI-specific one: **transfer the technique to any LLM stack**. This is the
+v2 podcast layer documented in [[kc_universal_llm_techniques]] and audited via
+the redundancy-cut policy in [[INDEX]].
+
+The CEXAI-specific objective targets `Apply` -- run the move on the CEXAI repo.
+The universal application objective targets `Analyze` (Driver) or `Evaluate`
+(Mechanic) or `Create` (Architect) -- transfer the move to a different stack
+the listener owns.
+
+| Episode | CEXAI Objective (Apply) | Universal Application Objective | Bloom Stretch |
+|---------|--------------------------|----------------------------------|---------------|
+| Ep01 | Describe CEXAI as your AI brain | -- (anchor episode, no transfer pair) | 2 Understand |
+| Ep02 | Identify 8F functions in a real run | Design one prompt with documented open variables | 4 Analyze |
+| Ep03 | Map an artifact to its pillar | Sketch a fractal filing convention for any LLM project | 4 Analyze |
+| Ep04 | Write a valid kind frontmatter | Codify one reusable template contract for your domain | 4 Analyze |
+| Ep05 | Match nucleus to sin lens | Author 3 prompt variants with distinct lenses | 4 Analyze |
+| Ep06 | Run cex_doctor.py | Audit your stack for zero-token automation candidates | 4 Analyze |
+| Ep07 | Commit one labeled artifact | Stand up a 3-primitive persistence architecture (commit + frontmatter + retrieval) | 5 Evaluate |
+| Ep08 | Read a CEXAI knowledge_card | Attach schema + version + quality to one of your artifacts | 4 Analyze |
+| Ep09 | Switch nucleus_models.yaml | Refactor one prompt to runtime-agnostic form | 4 Analyze |
+| Ep10 | Clone and run /mission | Write the one-page convention spec your stack will boot from | 6 Create |
+
+Assessment hook (Driver): each episode's recall quiz now includes one
+"transfer" question -- "describe the same technique applied to a stack other
+than CEXAI" -- scored on whether the answer references the universal layer
+and not the CEXAI implementation alone. This makes the universal layer
+testable at the Driver tier without requiring code execution.
 
 ## Schedule
 

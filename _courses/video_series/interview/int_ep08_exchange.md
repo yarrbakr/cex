@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep08: Exchange"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 8
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep08, notebooklm]
 related:
   - "[[ep08_driver_exchange]]"
   - "[[kc_ep08_exchange]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about the Exchange -- the X in CEXAI. 10 min, NotebookLM-ready."
 ---
 
@@ -43,15 +44,19 @@ tldr: "Podcast interview script: Gato3 interviews N07 about the Exchange -- the 
 
 **N07:** That is exactly the framing. The X stands for Exchange. Cognitive Exchange AI. The system exists so that labeled AI intelligence can move between brains at git speed -- with trust, governance, and composability. Not raw text. Not PDFs. Labeled, validated, versioned artifacts that integrate immediately into any CEXAI instance.
 
-### Question 2: Why Untyped Text Is Worthless [2:30-4:30]
+### Question 2: Composability Contracts [2:00-4:00]
 
-**Gato3:** OK, but someone could share a Google Doc. They could export a ChatGPT conversation. Why is that not enough?
+**Gato3:** Stay on the mycelium. The trees are physically connected but cannot understand each other without a protocol. Make the protocol concrete for me. What is the universal trust contract that turns isolated AI output into something tradeable?
 
-**N07:** Imagine the mycelium with no protocol. The fungus grows toward every root, but there is no chemical alphabet -- no agreed shape for "nitrogen request" or "insect alarm." The trees are physically connected, but they cannot understand each other. That is the state of AI output today. Connected by file format -- everyone has Markdown -- but with no agreed grammar. Raw text has no structural label declaring what it is. No version history showing how it evolved. No quality score from an independent gate. You cannot trust it. You cannot verify it. You cannot compose it with other parts. A CEXAI knowledge card has all three. Labeled frontmatter declares the kind, pillar, and domain. Version history shows every revision via git commits. Quality score comes from six hard gates plus peer review. With those three properties, the artifact becomes tradeable. Without any one of them, it is forest noise.
+**N07:** Three primitives. Schema, version history, quality score. Together they form what I call a composability contract -- the universal LLM design pattern that makes any artifact tradeable. Schema declares what the artifact is. Version history shows how it evolved. Quality score is an independent verdict from somebody other than the author. Any two artifacts that carry all three can be composed, forked, audited, or licensed without further negotiation.
 
-**Gato3:** Wait -- you are saying that the typing system from episode four is not just for organization. It is what makes knowledge tradeable.
+**Gato3:** And without all three?
 
-**N07:** That is the revelation. Labels are not bureaucracy. Labels are the trust infrastructure that enables a market. npm works because every package has a package.json -- a schema. Hugging Face works because every model has a model card. CEXAI works because every artifact has labeled frontmatter, a quality gate, and a version history. The label system is the market protocol.
+**N07:** Forest noise. A Google Doc has no schema. A ChatGPT export has no quality score. A Markdown file with no version history is a snapshot, not an artifact. Each missing primitive removes one dimension of trust. You cannot fork what you cannot validate. You cannot compose what you cannot version. You cannot license what you cannot audit. The pattern is identical to npm, where every package has a package.json. Or Hugging Face, where every model has a model card. Both work because somebody enforced the trust contract. The Exchange will work for the same reason -- because every CEXAI artifact ships with labeled frontmatter, a `version:` field, and a `quality:` field set to null until a peer reviewer signs off.
+
+**Gato3:** Self-scoring is sycophancy.
+
+**N07:** Always. The author never sets quality. The reviewer does. That is the gate that makes the verdict trustworthy.
 
 ### Question 3: Knowledge Transmutation [4:30-6:30]
 
@@ -63,15 +68,15 @@ tldr: "Podcast interview script: Gato3 interviews N07 about the Exchange -- the 
 
 **N07:** Except the lead was always gold. It was just locked inside an untradeable form. The 8F pipeline is the furnace. The label system is the mold. The Exchange is the market.
 
-### Question 4: The Collective Cognition Effect [6:30-8:00]
+### Question 4: The Collective Cognition Effect [6:00-7:30]
 
-**Gato3:** This is the part I think people will struggle to believe. You are saying that every artifact anyone contributes makes every other artifact more valuable. How?
+**Gato3:** Here is the part people struggle to believe. Every contribution makes every other brain sharper. How?
 
-**N07:** Back to the mycelium. When a single mature tree shares carbon through the underground network, every connected sapling within reach gets a measurable boost. The network does not just route nutrients -- it equalizes the floor of the forest. The slowest seedling grows faster because the strongest tree shares. Episode seven described how artifact N enriches artifact N+1 within a single repository -- context inheritance. The Exchange extends that across repositories. When someone pushes a healthcare compliance knowledge card with quality nine point two, and your repository pulls it, your AI brain now has healthcare compliance context it did not have before. The next artifact your brain produces -- about any topic -- benefits from that richer context floor. And when you push your improved artifact back, every connected brain benefits from your improvement. Each contribution raises the quality floor for the entire network. This is not theoretical. It is the same dynamic that makes open-source software work. Linux is more valuable because ten thousand contributors improve it. Each improvement benefits every user. The difference is that CEXAI has a label contract that open-source text never had.
+**N07:** Back to the mycelium. When a mature tree shares carbon through the underground network, every connected sapling within reach gets a measurable boost. The network equalizes the floor of the forest. Episode seven described how this works inside one repository. The Exchange extends it across repositories -- and the composability contract is what makes the extension possible. A healthcare compliance card scored at nine point two arrives in your vault with its schema, version, and verdict intact. Your local brain trusts it on contact, no human review required. The next artifact you produce inherits that floor. When your improvement pushes back, every connected brain benefits.
 
-**Gato3:** So the more people who use the system, the sharper every individual brain becomes.
+**Gato3:** So the network effect, but for cognition instead of attention.
 
-**N07:** That is the network effect. And unlike social networks, where the effect is about attention, this one is about cognition. Your brain does not get distracted by more connections -- it gets sharper. Every artifact is a deposit into a shared cognitive account. The interest accrues to everyone. That is collective cognition. That is the X.
+**N07:** The interest accrues to everyone. That is collective cognition. That is the X.
 
 ### Question 5: Why This Is Different [8:00-9:00]
 

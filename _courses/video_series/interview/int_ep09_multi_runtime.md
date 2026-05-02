@@ -4,7 +4,7 @@ kind: prompt_template
 pillar: P03
 nucleus: n02
 title: "Interview Script -- Ep09: Multi-Runtime"
-version: 1.0.0
+version: 2.0.0
 quality: null
 template_type: podcast_interview
 format: podcast_10min
@@ -12,12 +12,13 @@ tier: driver
 episode: 9
 series: driver
 created: "2026-04-29"
-updated: "2026-04-29"
+updated: "2026-05-02"
 author: n07_orchestrator
 tags: [interview, podcast, video_series, driver, ep09, notebooklm]
 related:
   - "[[ep09_driver_multi_runtime]]"
   - "[[kc_ep09_multi_runtime]]"
+  - "[[kc_universal_llm_techniques]]"
 tldr: "Podcast interview script: Gato3 interviews N07 about multi-runtime sovereignty. 10 min, NotebookLM-ready."
 ---
 
@@ -53,21 +54,25 @@ tldr: "Podcast interview script: Gato3 interviews N07 about multi-runtime sovere
 
 **N07:** Same house, same wiring, same appliances. Coal, hydro, nuclear, rooftop solar -- you choose based on price, availability, or principle. CEXAI -- Claude for depth, Gemini Flash for volume, Ollama for complete privacy and zero cost. The source is an economic and strategic choice. The experience inside the house is identical because the wiring -- the 8F pipeline, the label system, the tools -- never changes.
 
-### Question 3: Mode B -- The Cost Lever [4:00-6:00]
+### Question 3: Runtime-Agnostic Prompt Design [4:00-6:00]
 
-**Gato3:** Episode six touched on Mode B. Go deeper. How does splitting the pipeline across models actually work?
+**Gato3:** Make the universal version of this. Most teams hardcode their prompts to one model. They paste in system messages tied to one API shape. Then six months later the model is deprecated and everything breaks. What is the right design from day one?
 
-**N07:** In Mode A, a single capable model -- Opus or Sonnet -- runs the entire 8F pipeline. F1 through F8, one model, full reasoning. Great quality. Full price. Mode B splits the pipeline into three stages. Stage one -- a capable model, Opus, runs F1 through F4. It constrains the scope, loads the builder, injects context, and reasons about the plan. The expensive intelligence. It writes a prompt package -- a structured document containing everything the next stage needs to produce the artifact. Stage two -- a cheap model, Haiku or Gemini Flash or even a local Ollama model, reads that prompt package and runs F6 PRODUCE. It generates the artifact from a clear, detailed plan. The cheap labor. Stage three -- deterministic tools run F7 and F8. Quality gates. Compilation. Git commit. Zero tokens.
+**N07:** Runtime-agnostic prompt design. A discipline you adopt before the first prompt is written. Three rules. One -- strip provider-specific syntax from your prompts. No system messages tied to a single API shape. Keep the prompt as portable text. Two -- encode the prompt as a file, not a string buried in code. A file can be diffed, version-controlled, read by any runtime. Three -- never reference a model name inside the prompt itself. The model line lives in config, one open variable away.
 
-**Gato3:** So the expensive thinking happens once, and the cheap generation follows a recipe.
+**Gato3:** And the cross-provider evidence?
 
-**N07:** Right. And the validation is free. The net result -- same quality gates, same governance, same artifact output, at roughly one-third the token cost. We stress-tested this. Claude Haiku in Mode B scored nine out of ten structurally and passed nine of nine tasks. Gemini Flash-lite hit seven point nine. Even llama three point one running locally -- completely free -- scored seven out of ten and passed nine of nine. The prompt package is the bridge. It is runtime-agnostic because it is just Markdown. Any model that can read Markdown can generate from it.
+**N07:** `N00_genesis/P03_prompt/tpl_prompt_package.md` is the bridge artifact CEXAI uses between a planning model and a generator model. It is plain Markdown with a documented schema. Same prompt_package runs through Claude, Gemini, or Ollama with identical structure. We stress-tested it -- Haiku scored nine out of ten on the same artifact, Gemini Flash-lite hit seven point nine, llama three point one running locally hit seven out of ten. Same template. Three different runtimes. No prompt edits.
+
+**Gato3:** What about features that are not portable yet -- tool calling, JSON mode?
+
+**N07:** Isolate them behind a thin adapter. The prompt stays portable. The adapter speaks one provider's dialect. When the runtime swaps, you replace the adapter, not the prompt. That keeps the cost of switching low forever -- which is the whole point.
 
 ### Question 4: The Sovereignty Test [6:00-7:30]
 
-**Gato3:** Put the audience on the spot. Three questions. One -- if your AI provider shut down tomorrow, what would you lose? Two -- what would it cost to rebuild on a new provider? Three -- can you run your AI work offline, at zero cost?
+**Gato3:** Quick audit. Three questions. If your AI provider shut down tomorrow, what would you lose? What would rebuilding on a new provider cost? Can you run your AI work offline, at zero cost?
 
-**N07:** For a typical ChatGPT Teams user. One -- everything. Conversation history, custom instructions, GPT configurations. Gone. Two -- weeks of work, minimum. Prompt rewriting, workflow rebuilding, context reconstruction. Three -- no. Requires internet. Requires subscription. For a CEXAI user. One -- nothing. Brain is in git. Clone it. Two -- zero. Change one YAML line. Three -- yes. Ollama runs locally, no internet, no API key, no cost. The brain is in your repository. It was never on their server. This is not a philosophical position about data ownership. It is an engineering fact. The artifacts are Markdown files in a git repo. They do not depend on any provider's API to exist, to be searched, to be validated, or to be composed.
+**N07:** For a typical ChatGPT Teams user: everything, weeks of rebuild, no offline. For a CEXAI user: nothing -- brain is in git -- one YAML line for the swap -- yes, Ollama runs locally for free. This is not a philosophical position. It is an engineering fact. The artifacts are Markdown files in a git repo. They do not depend on any provider's API to exist, to be searched, validated, or composed.
 
 ### Question 5: Budget Profiles [7:30-8:45]
 
@@ -79,4 +84,4 @@ tldr: "Podcast interview script: Gato3 interviews N07 about multi-runtime sovere
 
 **Gato3:** Four runtimes. Zero lock-in. One YAML line to switch. Mode B cuts cost by three to five times. And Ollama means you can run your entire AI brain offline, for free, on your own machine. The brain is in your git repo, not on anyone's server. That is sovereignty. Not a feature -- a principle. If you are listening right now and you have ever felt locked in -- by a price change, a model deprecation, a custom instruction that broke when the company rolled out a new version -- this episode is the answer. The grid does not care which source feeds it. Next episode is the finale. Episode ten. Everything from across the series -- the 8F pipeline, the twelve pillars, the three hundred kinds, the seven nuclei, the hundred and fifty tools, git intelligence, the Exchange, multi-runtime -- all of it assembles into one thing. Your JARVIS. Your own AI system. Built in ten minutes. N07, what should people expect?
 
-**N07:** Expect the canyon to close. Nine episodes built nine bridges. Episode ten is the ten-minute drive across all of them. You will clone a repo, run one command, and see your first audited artifact committed to your own AI brain. After that, accruing interest applied to thinking becomes irreversible. See you in the finale.
+**N07:** Expect the canyon to close. Nine episodes built nine bridges. Episode ten is the ten-minute drive across all of them. You will clone a repo, run one command, and see your first audited artifact committed to your own AI brain. After that, the accumulation becomes irreversible. See you in the finale.
