@@ -66,6 +66,29 @@ python _tools/cex_compile.py --all
 python _tools/cex_compile.py --target claude-md --output CLAUDE_GENERATED.md
 ```
 
+## First-week ritual
+
+Open the repo each morning and refresh from upstream:
+
+```bash
+# 1. Pull the latest stable from public
+git pull origin main
+
+# 2. Re-validate after the pull
+python _tools/cex_doctor.py
+python _tools/cex_hooks.py validate-all
+python _tools/cex_flywheel_audit.py audit
+```
+
+If any check fails, see `_docs/UPGRADING.md` for conflict handling (most common: `brand_config.yaml` keeps yours, `compiled/*.yaml` rebuilds automatically).
+
+For production stability, pin to a tag instead of tracking `main`:
+
+```bash
+git fetch --tags
+git checkout v1.5.0
+```
+
 ## What next?
 
 | Goal | Command |
@@ -75,6 +98,7 @@ python _tools/cex_compile.py --target claude-md --output CLAUDE_GENERATED.md
 | Autonomous improvement | `python _tools/cex_auto.py cycle --max 5` |
 | Launch multi-nucleus grid | `bash _spawn/dispatch.sh grid MISSION_NAME` |
 | Full system diagnostic | `python _tools/cex_system_test.py --quick` |
+| Stay updated cleanly | See `_docs/UPGRADING.md` |
 
 ## Folder map
 

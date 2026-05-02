@@ -259,6 +259,57 @@ When you contribute to CEXAI, you are not just adding files to a repo. You are a
 
 ---
 
+## Lab -> Public Sync Flow
+
+CEXAI maintains two remotes. Contributors should understand the flow.
+
+| Remote | URL | Purpose |
+|--------|-----|---------|
+| `lab` | `github.com/GatoaoCubo/cex-lab` | Active development. Receives daily commits + experimental tags. Upstream of `origin` for the maintainer. |
+| `public` | `github.com/GatoaoCubo/cex` | Stable releases only. Receives main + stable tags (`vX.Y.Z`) on release events. This is where forks happen. |
+
+### If you forked from public
+
+```bash
+git remote add upstream https://github.com/GatoaoCubo/cex.git
+git fetch upstream
+git merge upstream/main         # or rebase
+```
+
+You receive only stable releases. New features land here on each `vX.Y.Z` tag.
+
+### If you want to track unreleased work
+
+```bash
+git remote add lab https://github.com/GatoaoCubo/cex-lab.git
+git fetch lab
+git checkout -b dev-track lab/main
+```
+
+Lab moves fast and may include incomplete features. Open issues against lab if you find regressions there before they hit public.
+
+### How releases flow lab -> public
+
+The maintainer runs `_spawn/release_to_public.sh` which:
+
+1. Pre-flights via `cex_release_check.py` (must PASS).
+2. Pushes `main` to public.
+3. Pushes only stable tags (`v[0-9]+.[0-9]+.[0-9]+` -- no `-rc` or `-dev`).
+4. Triggers `.github/workflows/release.yml` to create the GitHub release.
+
+The `cron_sync.yml` workflow runs daily at 09:00 UTC and opens an issue if drift exceeds 5 commits or any stable tag is missing on public.
+
+### Contributor PR routing
+
+| Where you open the PR | What lands |
+|----------------------|------------|
+| `cex` (public) | Stable contributions: bug fixes, doc improvements, new builders, new vertical nuclei |
+| `cex-lab` | Experimental work the maintainer reviews before promoting to public |
+
+Most contributors should target `cex` (public). The maintainer cherry-picks merged PRs onto lab and includes them in the next stable release.
+
+---
+
 ## Questions?
 
 Post in **GitHub Discussions** -- not in issues. Issues are for bugs and tracked work only.

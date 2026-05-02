@@ -317,6 +317,97 @@ N00 schema changes follow a strict contract:
 
 Importers pin to an N00 schema version. Upgrades are opt-in with migration tooling.
 
+## 6.4 PUSH SIDE: LAB -> PUBLIC
+
+The exchange protocol covers two directions:
+- **Pull side** (sections 1-6): contributors import artifacts from a community remote.
+- **Push side** (this section): the maintainer ships lab work to the public release repo.
+
+### 6.4.1 The Two-Repo Topology
+
+| Remote | URL | Receives |
+|--------|-----|----------|
+| `lab` | `github.com/GatoaoCubo/cex-lab` | All commits, all tags (including `-rc`, `-dev`) |
+| `public` | `github.com/GatoaoCubo/cex` | Only `main` + stable tags (`v[0-9]+.[0-9]+.[0-9]+`) |
+
+Lab is the development line. Public is the release surface that contributors fork.
+The split keeps the public repo clean: no half-finished waves, no broken intermediate
+states, no PT-BR lab-only assets.
+
+### 6.4.2 The Release Tool
+
+`_tools/cex_release.py` is the orchestrator. It:
+
+1. Runs `cex_release_check.py` pre-flight (must PASS).
+2. Computes commit + tag delta between local `main` and `public/main`.
+3. Pushes `main` if there are new commits.
+4. Pushes only stable tags missing on public (regex: `^v\d+\.\d+\.\d+$`).
+5. Creates GitHub releases via `gh release create` with notes from CHANGELOG.md.
+
+```bash
+# Always dry-run first
+bash _spawn/release_to_public.sh --dry-run
+
+# Real push
+bash _spawn/release_to_public.sh
+
+# Tags only (skip main push)
+bash _spawn/release_to_public.sh --tags-only
+```
+
+The tool is **idempotent**: re-running skips tags already on public and emits a
+no-op for commits already in sync.
+
+### 6.4.3 Visibility Filtering
+
+Some artifacts in the lab repo never reach public. The mechanism:
+
+| Filter | Mechanism | Example |
+|--------|-----------|---------|
+| File-level | `.gitattributes` `export-ignore` | `_courses/video_series/_pt/` (PT-BR only) |
+| Directory-level | `.gitignore` (never tracked) | `.cex/runtime/`, `.env` |
+| Content-level | `visibility: lab-only` field | `concept_registry.yaml` Wave 4 PT-BR entries |
+
+`concept_registry.yaml` declares per-concept visibility. The release tool reads this
+to decide which dependent artifacts (storyboards, slides, audio sources) to filter.
+Default for new entries is `public` -- contributors must explicitly mark `lab-only`.
+
+### 6.4.4 Drift Detection (Cron Sync)
+
+`.github/workflows/cron_sync.yml` runs daily at 09:00 UTC. It:
+
+1. Fetches `lab` and `public` remotes.
+2. Computes commit delta + missing stable tags.
+3. Opens an issue with label `drift, sync, ops` if delta > 5 commits OR any tag missing.
+
+This prevents the gap that necessitated PODCAST_OSS_V2 W3 (v1.4.0 + v1.5.0 stranded
+on lab while public was pinned at v1.3.0). The cron is a passive safety net -- the
+proper flow is: tag locally, run `cex_release.py`, done.
+
+### 6.4.5 Release CI
+
+`.github/workflows/release.yml` triggers on tag push (`v[0-9]+.[0-9]+.[0-9]+`). It:
+
+1. Re-runs `cex_release_check.py` in CI.
+2. Extracts the matching CHANGELOG section.
+3. Creates the GitHub release with formatted notes.
+
+This means: pushing a stable tag with `git push public v1.5.0` is sufficient -- the
+release page populates automatically.
+
+### 6.4.6 Push-Side Acceptance Criteria
+
+| Criterion | Verification |
+|-----------|-------------|
+| Stable tags on public | `git ls-remote --tags public \| grep v1.5` returns the tag |
+| Commit sync | `git rev-list --count public/main..main` returns 0 |
+| Release pages exist | `gh release list --repo GatoaoCubo/cex` shows recent versions |
+| pyproject version matches latest tag | `grep version pyproject.toml` matches `git tag --sort=-v:refname \| head -1` |
+| Pre-flight clean | `python _tools/cex_release_check.py` exits 0 |
+| Drift monitor wired | `.github/workflows/cron_sync.yml` exists and is enabled |
+
+---
+
 ## 7. FUTURE: EXCHANGE REGISTRY (TODO)
 
 > **Status: Vision. Not built. Blocked by: open-source launch completion + 100 live installs.**

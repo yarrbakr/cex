@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.0.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/version-v1.5.0-blue" alt="Version">
   <img src="https://img.shields.io/badge/python-3.10+-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
   <img src="https://img.shields.io/badge/LLMs-Claude%20%7C%20GPT%20%7C%20Gemini%20%7C%20Ollama-8A2BE2" alt="LLMs">
@@ -396,6 +396,25 @@ cex/
 | [docs/glossary.md](docs/glossary.md) | Canonical vocabulary (100+ terms) |
 | [docs/faq.md](docs/faq.md) | Common questions and answers |
 | [examples/](examples/) | 5 end-to-end patterns (agent, CLI, crew, RAG, grid) |
+
+---
+
+## Staying Updated
+
+CEXAI follows a **pull model** -- you decide when to update. Nothing auto-updates.
+
+```bash
+# Direct clone
+git pull origin main
+
+# After every pull, validate
+python _tools/cex_doctor.py
+python _tools/cex_hooks.py validate-all
+```
+
+For fork workflows, conflict handling on user-customized files (`brand_config.yaml`, `nucleus_models.yaml`), tag pinning for production stability, and rollback procedures, see [`_docs/UPGRADING.md`](_docs/UPGRADING.md).
+
+Releases are announced on the [GitHub releases page](https://github.com/GatoaoCubo/cex/releases). The lab repo (active development) lives at [`cex-lab`](https://github.com/GatoaoCubo/cex-lab); the public repo here ships only stable tags.
 
 ---
 

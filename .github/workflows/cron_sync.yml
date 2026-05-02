@@ -1,0 +1,77 @@
+name: Cron Sync Drift Check
+
+# Daily monitor: detect drift between lab and public.
+# Opens an issue if delta > 5 commits OR any stable tag is missing on public.
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure remotes
+        run: |
+          git remote add lab https://github.com/GatoaoCubo/cex-lab.git || true
+          git remote add public https://github.com/GatoaoCubo/cex.git || true
+          git fetch lab --tags || true
+          git fetch public --tags || true
+
+      - name: Compute commit + tag delta
+        id: delta
+        run: |
+          COMMITS=$(git rev-list --count public/main..lab/main 2>/dev/null || echo 0)
+          LAB_TAGS=$(git ls-remote --tags lab | grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' | sort -u | wc -l)
+          PUB_TAGS=$(git ls-remote --tags public | grep -oE 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' | sort -u | wc -l)
+          MISSING=$((LAB_TAGS - PUB_TAGS))
+          if [ "$MISSING" -lt 0 ]; then MISSING=0; fi
+          echo "commits=$COMMITS" >> "$GITHUB_OUTPUT"
+          echo "missing_tags=$MISSING" >> "$GITHUB_OUTPUT"
+          echo "lab_tags=$LAB_TAGS" >> "$GITHUB_OUTPUT"
+          echo "public_tags=$PUB_TAGS" >> "$GITHUB_OUTPUT"
+          echo "Delta: $COMMITS commits, $MISSING missing tags ($LAB_TAGS lab vs $PUB_TAGS public)"
+
+      - name: Build report
+        if: steps.delta.outputs.commits > 5 || steps.delta.outputs.missing_tags > 0
+        run: |
+          {
+            echo "# Lab vs Public Drift Report"
+            echo
+            echo "**Date**: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## Summary"
+            echo
+            echo "- Commits ahead on lab: ${{ steps.delta.outputs.commits }}"
+            echo "- Stable tags on lab: ${{ steps.delta.outputs.lab_tags }}"
+            echo "- Stable tags on public: ${{ steps.delta.outputs.public_tags }}"
+            echo "- Missing stable tags: ${{ steps.delta.outputs.missing_tags }}"
+            echo
+            echo "## Recent commits (last 20)"
+            echo
+            echo '```'
+            git log --oneline public/main..lab/main 2>/dev/null | head -20 || echo "(no commit log)"
+            echo '```'
+            echo
+            echo "## Action"
+            echo
+            echo "Run \`bash _spawn/release_to_public.sh --dry-run\` locally then push, or trigger \`Release\` workflow."
+          } > drift_report.md
+
+      - name: Open issue if drift detected
+        if: steps.delta.outputs.commits > 5 || steps.delta.outputs.missing_tags > 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "Lab/Public drift: ${{ steps.delta.outputs.commits }} commits, ${{ steps.delta.outputs.missing_tags }} missing tags"
+          content-filepath: drift_report.md
+          labels: drift, sync, ops

@@ -100,9 +100,11 @@ _ops/
 .cex/skills/compiled/
 .cex/nudges/
 
-# 8F decompose prompt_packages are transient Stage-1 artifacts (regenerable);
-# directory itself is kept via .gitkeep so spawn doesn't fail on fresh clones.
-.cex/runtime/packages/*.md
+# 8F decompose prompt_packages are transient Stage-1 artifacts (regenerable).
+# Re-include the packages directory marker so spawn doesn't fail on fresh clones.
+# (Git requires re-including the directory before a file inside an excluded dir.)
+!.cex/runtime/packages/
+.cex/runtime/packages/*
 !.cex/runtime/packages/.gitkeep
 
 # Ephemeral handoff stubs (dispatch.sh writes these dynamically)

@@ -2,16 +2,23 @@
 # Source of truth for the 14 core teaching concepts.
 # Used by: _tools/cex_media_produce.py, N04 content pipeline, N05 NotebookLM upload.
 # Spec: _docs/specs/spec_infoproduct_media_scale.md
+#
+# visibility field (PODCAST_OSS_V2 W3 / DP4):
+#   public   -- shipped in the public OSS repo (English content, universal pedagogy)
+#   lab-only -- excluded from public push (PT-BR content, personal practice assets)
+# The cex_release.py orchestrator uses this field together with .gitattributes
+# (export-ignore) to filter what reaches the public remote.
 
 meta:
-  version: 2.0.0
+  version: 2.1.0
   created: 2026-04-19
-  updated: 2026-04-22
+  updated: 2026-05-02
   total_concepts: 14
   waves: 4
   formats: [text, audio_source, slides]
   languages: [en]
   community_languages: [pt-br]
+  default_visibility: public
 
 concepts:
   # Wave 1: Foundations
@@ -23,6 +30,7 @@ concepts:
     notebook_title: "Arquitetura de Pilares CEXAI: O Sistema de Fabrica Cognitiva"
     notebook_id: b99d2038-e9f8-47cf-b618-8b2c0307a989
     output_dir: _output/mentor/pillars/en
+    visibility: public
     status: produced
 
   - slug: nuclei
@@ -33,6 +41,7 @@ concepts:
     notebook_title: "CEXAI: Nuclei and the City Metaphor"
     notebook_id: 3798fba5-45a7-421b-b5a3-15884ea4e5fa
     output_dir: _output/mentor/nuclei/en
+    visibility: public
     status: produced
 
   - slug: kinds
@@ -43,6 +52,7 @@ concepts:
     notebook_title: "CEXAI: Kinds and the Factory Metaphor"
     notebook_id: 1a77c78d-3dbc-47f9-9716-13655dae184c
     output_dir: _output/mentor/kinds/en
+    visibility: public
     status: produced
 
   # Wave 2: Mechanics
@@ -54,6 +64,7 @@ concepts:
     notebook_title: "CEXAI: GDP and the Game Metaphor"
     notebook_id: 7f3f723c-28db-4282-bb0b-ca41982542d6
     output_dir: _output/mentor/gdp/en
+    visibility: public
     status: produced
 
   - slug: builder
@@ -64,6 +75,7 @@ concepts:
     notebook_title: "CEXAI: Builder and the Factory Metaphor"
     notebook_id: 8ceacf27-fbd7-4ae9-a633-f4331c7e35d6
     output_dir: _output/mentor/builder/en
+    visibility: public
     status: produced
 
   - slug: dispatch
@@ -74,6 +86,7 @@ concepts:
     notebook_title: "CEXAI: Dispatch and the City Metaphor"
     notebook_id: d2ffc688-4096-410a-91e0-63b9660ffd36
     output_dir: _output/mentor/dispatch/en
+    visibility: public
     status: produced
 
   # Wave 3: Advanced
@@ -85,6 +98,7 @@ concepts:
     notebook_title: "CEXAI: Crews and the Game Metaphor"
     notebook_id: 559db45c-3dbd-473f-9b42-0adc763bd8f1
     output_dir: _output/mentor/crews/en
+    visibility: public
     status: produced
 
   - slug: signals
@@ -95,6 +109,7 @@ concepts:
     notebook_title: "CEXAI: Signals and the Biology Metaphor"
     notebook_id: 36f4783a-2ef7-48c0-9c95-b60af66452c8
     output_dir: _output/mentor/signals/en
+    visibility: public
     status: produced
 
   - slug: memory
@@ -105,6 +120,7 @@ concepts:
     notebook_title: "CEXAI: Memory and the Biology Metaphor"
     notebook_id: f5189e2f-5a82-4eba-b68d-c446b56343cc
     output_dir: _output/mentor/memory/en
+    visibility: public
     status: produced
 
   - slug: sin_lens
@@ -115,9 +131,10 @@ concepts:
     notebook_title: "CEXAI: Sin Lens and the Game Metaphor"
     notebook_id: 88bb3090-9ef6-4b1c-86d1-dc1815b36238
     output_dir: _output/mentor/sin_lens/en
+    visibility: public
     status: produced
 
-  # Wave 4: Driver Course (PT-BR infoproduct)
+  # Wave 4: Driver Course (PT-BR infoproduct -- lab-only, excluded from public push)
   - slug: structured_thinking
     display_name: "Pensamento Estruturado"
     wave: 4
@@ -129,6 +146,7 @@ concepts:
     source_module: _courses/driver/01_structured_thinking.md
     tier: driver
     language: pt-br
+    visibility: lab-only
     status: text_ready
 
   - slug: seven_sins
@@ -142,6 +160,7 @@ concepts:
     source_module: _courses/driver/02_seven_sins.md
     tier: driver
     language: pt-br
+    visibility: lab-only
     status: text_ready
 
   - slug: twelve_pillars
@@ -155,6 +174,7 @@ concepts:
     source_module: _courses/driver/03_twelve_pillars.md
     tier: driver
     language: pt-br
+    visibility: lab-only
     status: text_ready
 
   - slug: naming_things
@@ -168,4 +188,5 @@ concepts:
     source_module: _courses/driver/04_naming_things.md
     tier: driver
     language: pt-br
+    visibility: lab-only
     status: text_ready

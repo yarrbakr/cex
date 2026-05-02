@@ -6,6 +6,82 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [1.5.0] - 2026-04-28 — 8F Decomposition + STRESS_TEST Baseline + Tier System
+
+Two architectural shifts: 8F can now decompose across model tiers (Mode A monolithic vs Mode B decomposed), and the cross-runtime STRESS_TEST establishes empirical baselines for tool/runtime compat. Tier-aware routing keeps cheap models on Stage 2 (F6 PRODUCE) while reasoning stays on Stage 1.
+
+### Added
+
+- **8F Decomposition Architecture (MISSION_8F_DECOMPOSE)**:
+  - Mode A (monolithic): single capable model runs F1-F8 (Opus, Sonnet)
+  - Mode B (decomposed): Stage 1 capable model runs F1-F4 -> writes prompt_package -> Stage 2 cheap model runs F6 only -> Stage 3 tools handle F7-F8 (Haiku, Gemini Flash)
+  - `cex_router_v2.get_mode(model)` auto-detects mode from `nucleus_models.yaml` tiers
+  - `prompt_package` artifact template at `N00_genesis/P03_prompt/tpl_prompt_package.md`
+  - Spec at `_docs/specs/spec_8f_decompose.md`
+  - 4 dedicated commits: W1 prompt package interface, W2 pipeline + structural rubric, W3 signal gate + tier routing, finalize wire-up
+- **STRESS_TEST mission baseline**: 16 commits documenting tool_runtime_compat across Claude/Codex/Gemini/Ollama. Establishes which kinds work on which tier.
+- **Tier system in `nucleus_models.yaml`**: `full_8f`, `f6_generation`, `preflight_aux`, `local_f6`, `unsupported`.
+- **Structural score v2** (`_tools/cex_structural_score.py`) -- replaces ad-hoc density scoring with kind-aware rubric.
+- **Handoff format compatibility**: Haiku-friendly handoff template ensures decomposed dispatch works on cheap models.
+- **N02 STRESS_TEST oss_launch_announcements** prompt_template (4 platforms: HN, Reddit, X, LinkedIn) with elevated Creative Lust copy.
+- **N06 STRESS_TEST content_monetization** for cexai (4-tier pricing, $1.08M Y1 target).
+- **N04 STRESS_TEST kc_crossref_integrity_audit** (live data: 92.8% resolution, 296 broken, 446 orphans).
+- **N05 STRESS_TEST tool_runtime_compat benchmark** -- empirical compat matrix.
+
+### Changed
+
+- **`cex_compile.py`**: now wires structural score into compile pipeline.
+- **Boot scripts**: each nucleus boot now consults the tier system before dispatch.
+- **Model override priority**: env > CLI > YAML; race-condition guard added on handoff overwrite.
+
+### Verified
+
+- doctor: 0 FAIL
+- structural score v2: applied to 280+ artifacts
+- decomposed dispatch round-trip: Haiku Stage 2 produces compliant artifacts when Opus pre-compiles the package
+
+### Deferred to v1.6.0
+
+- Stage 2 prompt_package size optimization (current avg ~4KB, target ~2KB)
+- Local-tier (Ollama fine-tuned) Mode B integration
+- Multi-Stage 2 fan-out (parallel cheap-model produce)
+
+---
+
+## [1.4.0] - 2026-04-28 — wrap_main Migration + Showoff Pipeline Hardening
+
+Eight commits across W1-W3e: 8F enforcer wiring, agent-IO migration for the bulk of the toolchain, and the cex_showoff cross-runtime smoke pipeline. After v1.3.0 introduced `cex_agent_io.py`, this version migrates 94 tools to `wrap_main()` so every CLI gains `--agent-io` truncation + metadata for free, and patches several showoff-runtime regressions discovered during the migration sweep.
+
+### Added
+
+- **`_tools/cex_8f_enforcer.py` wiring**: F1-F8 marker chain reaches production code paths. `--mark Fx` now invoked from canonical builders + sub-agents during real builds.
+- **Wikilink autofix in agent-IO migration**: tools that read `[[ref]]` syntax now detect drift via `cex_wikilink.py` and emit suggestions in `--agent-io` mode.
+
+### Changed
+
+- **94 tools migrated to `wrap_main()`** for autonomous CLI usage (W2 pass). Each tool now honors `--agent-io` to apply 200-line/50KB truncation + `[exit:N | Xms]` metadata tail. Unaffected for legacy invocations.
+- **10 orphan tools deleted** (W3): defunct experiments and superseded helpers removed from `_tools/`.
+- **7 remaining tools wired with `wrap_main`** (W3): completing the migration started in v1.3.0.
+- **`cex_showoff.py`** (W3b/c/d/e): four sequential fixes
+  - W3b: missing `sys` import
+  - W3c: Windows bash resolution (handoff path lookup)
+  - W3d: bash hardcoded path in showoff consolidate
+  - W3e: handoff body f-string regression (was emitting literal `{wave_n}`)
+
+### Verified
+
+- doctor: 0 FAIL
+- sanitize: 0 ASCII issues across migrated tools
+- showoff smoke: 4-runtime grid (claude+codex+gemini+ollama) reaches Wave 5 cleanly
+
+### Deferred to v1.5.0
+
+- 8F enforcer compliance metric (still 0% in v1.4.0 because builders are wired but no production run produced enough markers yet)
+- ANSI stripping in PowerShell boot scripts (cosmetic, low impact)
+- Tips Thinking sweep on argparse default error messages
+
+---
+
 ## [1.3.0] - 2026-04-27 — Agent-IO Helper, Per-Verb Help, Stdin Separation
 
 Aligns CEX tool output with the 7 agent-CLI principles from
@@ -291,6 +367,8 @@ The X in CEX is a variable. Fill it with your identity.
 
 ---
 
+[1.5.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.5.0
+[1.4.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.4.0
 [1.3.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.3.0
 [1.2.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.2.0
 [1.1.0]: https://github.com/GatoaoCubo/cex/releases/tag/v1.1.0
