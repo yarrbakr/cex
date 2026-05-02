@@ -234,7 +234,7 @@ Compound effect: 100 grid runs/week x 5 entities each = 500 entities/week persis
 - `.claude/settings.json` -- existing PostToolUse hook (proves the wiring point exists).
 - `_tools/cex_hooks_native.py` -- the file that needs the post_tool_use detection logic.
 - `_tools/cex_memory_update.py` -- the tool that needs the `--auto` flag.
-- spaCy NER (Honnibal & Montani, 2017): production-grade named entity recognition for the extraction step.
+- spaCy NER (Honnibal & Montani, 2017): production-grade `named_entity_recognition` for the extraction step (canonical technique per [[kc_knowledge_vocabulary]]).
 - LangChain LLM-assisted extraction patterns (`langchain_experimental.tabular_synthetic_data`) -- alternative if spaCy too heavy.
 - AWS Lambda + EventBridge architecture: precedent for the async daemon pattern (Option 3) used by `entity-memory-builder`.
 - A2A handoff protocol (Google, 2024): inter-agent task signals; analog for the F3b -> memory store handoff.

@@ -148,7 +148,7 @@ A non-developer asks "Help me run my first mission." The /mentor journey command
 
 1. Identifies target node: `mission` (depth = 8 from `CEX` root).
 2. Performs reverse BFS from `mission` back to root nodes.
-3. Returns the topologically sorted prerequisite list: `[CEX, artifact, pillar, kind, nucleus, builder, 8F pipeline, GDP, decision_manifest, dispatch, wave, grid, signal, mission]`.
+3. Returns the topologically sorted prerequisite list (`topological_sort` per [[kc_knowledge_vocabulary]]): `[CEX, artifact, pillar, kind, nucleus, builder, 8F pipeline, GDP, decision_manifest, dispatch, wave, grid, signal, mission]`.
 4. For each node, fetches its definition + lens analogy from [[kc_lens_factory]] or [[kc_lens_technical]].
 5. Outputs a 14-lesson curriculum with a 5-minute target per concept; total ~70 minutes.
 

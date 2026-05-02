@@ -5,24 +5,25 @@ kind: knowledge_card
 pillar: P01
 nucleus: n04
 title: "Knowledge Card -- N04 Controlled Vocabulary"
-version: "1.0.0"
+version: "1.1.0"
 quality: 9.1
 tags: [vocabulary, controlled_vocabulary, rag, knowledge, taxonomy, n04, P01]
 domain: knowledge management
 type: controlled_vocabulary
 status: active
 created: "2026-04-17"
-updated: "2026-04-17"
+updated: "2026-05-02"
 author: n04_knowledge
-tldr: "N04 controlled vocabulary: 21 canonical terms for knowledge management and RAG architecture. CEX-to-industry mapping, domain application, anti-patterns. Loaded at F2b SPEAK before any artifact generation."
-keywords: [retrieval_augmented_generation, dense_retrieval, sparse_retrieval, bm25, faiss, cosine_similarity, embedding_space, document_chunking]
-density_score: null
+tldr: "N04 controlled vocabulary: 26 canonical terms for knowledge management and RAG architecture. CEX-to-industry mapping, domain application, anti-patterns. Loaded at F2b SPEAK before any artifact generation."
+keywords: [retrieval_augmented_generation, dense_retrieval, sparse_retrieval, bm25, faiss, cosine_similarity, embedding_space, document_chunking, named_entity_recognition, topological_sort, wikilink_integrity, cross_reference_density, knowledge_distillation]
+density_score: 0.92
 related:
   - n00_p01_kind_index
   - p02_ap_n04_knowledge
   - n00_p10_kind_index
   - n04_kc_knowledge_management
   - bld_architecture_supabase_data_layer
+  - xref_proposal_deep_hydration
 ---
 
 # Knowledge Card: N04 Controlled Vocabulary
@@ -85,8 +86,33 @@ These terms are defined in N00_genesis and apply identically in N04:
 | `procedural_memory` | N04 layer for storing task SOPs and how-to knowledge | "procedural knowledge" in cognitive science |
 | `gluttony_scan` | N04 post-task scan for gaps to fill (sin lens in action) | "knowledge gap analysis" |
 | `context_assembly` | Loading relevant artifacts into working memory for a task | "prompt assembly", "context stuffing" |
+| `wikilink_integrity` | Invariant: every `[[id]]` resolves to an existing artifact in the corpus | "broken-link checking" (web), "dangling pointer" (compilers) |
+| `cross_reference_density` | Ratio of inline-cited entities to wikilinked entities in a KC body | "internal link density" (SEO), "graph fan-out" (knowledge graphs) |
+| `xref_proposal` | Artifact emitted by the cross_ref_seeker crew role: list of missing wikilinks + similarity-resolved targets | "link suggestion API" (Confluence), "auto-cross-reference" (DocBook) |
+| `named_entity_recognition` (NER) | Extracting persons, organizations, products, technical entities from artifact bodies | spaCy `Doc.ents`, Hugging Face `pipeline("ner")`, AWS Comprehend Entities |
+| `topological_sort` | Linearization of a DAG so each node appears before its dependents | Kahn (1962) algorithm, used by `kc_concept_graph` for learning paths |
 
 ---
+
+## Worked Example: Applying New Terms in a Single KC
+
+After Role 2 (kc_densifier) added a worked example to `kc_concept_graph.md`, the controlled vocabulary now backs the prose:
+
+> "Performs reverse BFS from `mission` back to root nodes... Returns the **topologically sorted** prerequisite list..."
+
+Without the vocabulary, an LLM might write "ordered list" or "sequence" -- which are correct English but lose the DAG structure. With the vocabulary, the term `topological_sort` carries the algorithmic meaning (Kahn's algorithm, O(V+E)), the data structure (DAG), and the use case (learning path generation).
+
+Similarly, the F3b PERSIST KC now uses `named_entity_recognition` instead of "extract entities" -- canonicalizing the technique to spaCy / Hugging Face / AWS Comprehend equivalents. The xref_proposal artifact carries the workflow weight (cross_ref_seeker, similarity threshold, target verification) that "auto-link" cannot.
+
+## Edge Cases (when a term needs nucleus-specific narrowing)
+
+| Case | Adjustment | Rationale |
+|------|------------|-----------|
+| `wikilink_integrity` in N04 vs N03 | N04: corpus-wide invariant; N03: spec-level requirement | Each nucleus owns the invariant in its scope |
+| `cross_reference_density` for didactic KCs (lens system) | Higher floor (0.10+ ratio) since lenses cite many concepts | Reference KCs naturally fan out |
+| `xref_proposal` outside cross_ref_seeker | Forbidden -- only the cross_ref_seeker role authors these | Single-author rule prevents double-counting |
+| `named_entity_recognition` for sensitive content | Deny-list filter applied first (PII, secrets) | NER on credentials is a leak vector |
+| `topological_sort` when graph has a cycle | Reject the graph; emit a `decision_record` flagging the cycle | DAG invariant is sacred -- no cycle allowed |
 
 ## Anti-Pattern Register
 
@@ -101,6 +127,12 @@ Terms N04 must NEVER use:
 | "research card" | `knowledge_card` | Invented synonym (kind drift) |
 | "intel doc" | `knowledge_card` | Invented synonym (kind drift) |
 | "context injection" | `retrieval_augmented_generation` | Imprecise (injection is just one step) |
+| "broken link" | `wikilink_integrity` violation | Use the canonical invariant name |
+| "dangling reference" | `wikilink_integrity` violation | Compilers term; the KM-domain equivalent is wikilink_integrity |
+| "auto-link" | `xref_proposal` | Auto-link is generic; xref_proposal is the specific artifact in the cross_ref_seeker workflow |
+| "graph hairball" | low `cross_reference_density` or excessive sibling links | Pejorative; measure with the metric instead |
+| "extract entities" (without naming the technique) | `named_entity_recognition` (NER) | Be specific; NER has a canonical industry definition |
+| "ordered list" (when describing prerequisites) | `topological_sort` over the prerequisite DAG | Ordered list does not capture the dependency structure |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |
