@@ -120,7 +120,7 @@ if (Test-Path $brandConfig) {
 }
 $sessionName = "$sessionPrefix-N07-$cexTier"
 $cliArgs = @("--dangerously-skip-permissions", "--permission-mode", "bypassPermissions", "--no-chrome", "--effort", "max", "--model", $resolved.model, "--name", $sessionName)
-$cliArgs += "--append-system-prompt", "N07_admin/agent_card_n07.md"
+$cliArgs += "--append-system-prompt", "N07_admin/P08_architecture/agent_card_n07.md"
 $cliArgs += "--append-system-prompt", ".cex/P09_config/context_self_select.md"
 $cliArgs += "--append-system-prompt", $sysPrompt
 $mcpOverlay = "$cexRoot\.mcp-n07.json"

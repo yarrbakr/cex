@@ -20,7 +20,7 @@ tldr: Multi-CLI orchestrator that dispatches tasks to 6 specialized nuclei via s
 keywords: [orchestrator nucleus agent, specialized nuclei via spawn, never builds, only coordinates, agent, orchestrator, multi-cli, dispatch, bash _spawn/dispatch.sh solo, bash _spawn/dispatch.sh grid]
 density_score: 0.91
 linked_artifacts:
-  primary: "N07_admin/architecture/agent_card_admin.md"
+  primary: "N07_admin/P08_architecture/agent_card_n07.md"
   related: [N07_admin/P03_prompt/system_prompt_admin.md, N07_admin/P12_orchestration/dispatch_rule_admin.md]
 related:
   - p03_sp_admin_orchestrator
