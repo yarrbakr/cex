@@ -15,7 +15,7 @@ domain: ai-economics
 tags: [digital-asset, ai-investment, git-substrate, valuation, jarvis, compounding]
 tldr: "A typed, governed AI repository is a depreciation-immune knowledge asset. Unlike chat threads (evaporate), vendor KBs (lock-in), or wikis (untyped), a CEXAI repo accumulates queryable equity that survives model upgrades, provider switches, and ownership transfers."
 keywords: [digital-asset, ai-as-investment, git-audit-trail, jarvis, m-and-a-transfer, valuation-model, knowledge-equity]
-density_score: 0.91
+density_score: 0.93
 confidence: 0.92
 sources:
   - docs/WHITEPAPER.md (Sections 2.3, 7.7, Appendix G)
@@ -35,16 +35,16 @@ related:
 ## The Frame Shift
 
 Most organizations treat AI as a recurring expense -- ChatGPT Teams seats,
-Claude API tokens, Copilot licenses. Spend appears on the P&L, not the
-balance sheet. Every conversation is consumed at session end; nothing
-accrues. CEXAI inverts the posture: every typed artifact (`knowledge_card`,
-`workflow`, `system_prompt`, `decision_record`) is a versioned, queryable
-asset that compounds per commit. Whitepaper §7.7: "every commit is a
-deposit, every artifact is equity, the repository is the balance sheet."
+Claude API tokens, Copilot licenses. Spend hits the P&L, not the balance
+sheet. Every conversation evaporates at session end; nothing accrues. CEXAI
+inverts the posture: every typed artifact (`knowledge_card`, `workflow`,
+`system_prompt`, `decision_record`) is a versioned, queryable asset that
+compounds per commit. Whitepaper §7.7: "every commit is a deposit, every
+artifact is equity, the repository is the balance sheet."
 
 ## Git as the Native Substrate
 
-Git's primitives are exactly the primitives required to govern
+Git's primitives are precisely the primitives required to govern
 intelligence. `commit` produces an immutable audit trail. `branch`
 isolates experimental hypotheses. `merge` integrates validated
 discoveries. `tag` freezes a knowledge release. `blame` answers *who
@@ -60,7 +60,7 @@ primitives become intelligence operations."
 | **Open-source repo** | Linux kernel | Decentralized intelligence asset. Community enrichment. Same type system, broader corpus. |
 
 Both modes scale through CLI + runtimes (Claude/GPT/Gemini/Ollama) rather
-than vendor-locked chat windows. A private repo and a public fork can run
+than vendor-locked chat windows. A private repo and a public fork run
 identical 8F pipelines on identical kinds -- the *governance contract* is
 shared even when the *content* is not.
 

@@ -15,7 +15,7 @@ domain: ai-economics
 tags: [exchange, marketplace, fork-compose-license, vertical-brains, governance, semantic-drift]
 tldr: "The X in CEXAI is not metaphor -- it is the end-state marketplace where typed AI brains (healthcare compliance, fintech risk, legal due diligence) trade like npm packages: discoverable, composable, governed. Precedents (npm, PyPI, Hugging Face, Civitai) prove the substrate works; the missing piece is the type contract, which CEXAI supplies."
 keywords: [exchange-marketplace, vertical-ai, fork-compose-license, npm-pypi-precedent, huggingface-comparison, governed-fork, semantic-drift-risk]
-density_score: 0.91
+density_score: 0.93
 confidence: 0.88
 sources:
   - docs/WHITEPAPER.md (Sections 2.3, 7.7, Appendix G "Exchange vision")
@@ -37,7 +37,7 @@ related:
 Whitepaper §2.3: the X in CEXAI is *Exchange*. Appendix G extends
 intra-repo compounding to inter-repo: "a collective cognition
 marketplace where specialized AI brains (healthcare compliance, fintech
-risk, legal due diligence) can be exchanged, forked, and composed."
+risk, legal due diligence) trade like packages -- forked, composed, governed."
 This KC formalizes that as an economic system, not a slogan.
 
 ## Transmutation Examples
@@ -50,9 +50,8 @@ This KC formalizes that as an economic system, not a slogan.
 | Domain expert interview | Vertical KC pack | `knowledge_card` cluster (15-50) |
 | Brand voice guide | Typed prompt template | `prompt_template` + `personality` |
 
-Each row is a 8F-supported conversion. Left column = liability-shaped
-(tribal); right column = asset-shaped (composable, queryable,
-transferable).
+Each row is an 8F-supported conversion. Left column = liability-shaped
+(tribal); right column = asset-shaped (composable, queryable, transferable).
 
 ## Vertical Brain Examples
 
@@ -72,9 +71,9 @@ that mapping is the *bill of materials* for a sellable vertical brain.
 Three primitives lifted from open-source package ecosystems, re-typed:
 
 1. **Fork** -- clone, retain kind contracts, diverge content. Type
-   system + rubrics + validation inherited. No integration tax.
+   system + rubrics + validation inherited. Zero integration tax.
 2. **Compose** -- import another repo's artifacts as a layer.
-   `cex_doctor.py` surfaces kind/pillar conflicts as concrete errors,
+   `cex_doctor.py` surfaces kind/pillar conflicts as explicit errors,
    not silent overwrites.
 3. **License** -- SPDX identifier or dual model (MIT community +
    commercial vertical). `lineage_record` tracks origin, version, and

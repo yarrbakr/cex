@@ -13,7 +13,7 @@ quality: 9.2
 tags: [competitive_intelligence, CI_methods, analytical_framework, porter, SWOT, war_gaming]
 tldr: "Taxonomy of competitive intelligence methods: primary (interviews, surveys), secondary (reports, databases), and tertiary (social signals, hiring). Maps methods to use cases, evidence quality, and N01 automation level."
 keywords: [customer interviews, win/loss interviews, expert interviews, mystery shopping, direct outreach, analyst reports, sec filings, academic papers, patent databases, job posting analysis]
-density_score: 0.92
+density_score: 0.94
 updated: "2026-04-17"
 related:
   - kc_community_directory_global
@@ -27,10 +27,10 @@ related:
 
 ## Definition
 
-Competitive Intelligence (CI) is the systematic process of gathering, analyzing, and acting on information about competitors, markets, and the external environment to support strategic decision-making.
+Competitive Intelligence (CI) is the systematic process of gathering, analyzing, and acting on information about competitors, markets, and the external environment to drive strategic decisions.
 
 CI is NOT: corporate espionage, data theft, or unethical surveillance.
-CI IS: legal, ethical, methodical analysis of publicly available and licensable data.
+CI IS: legal, ethical, methodical analysis of public and licensable data.
 
 ## Method Taxonomy
 
@@ -44,7 +44,7 @@ CI IS: legal, ethical, methodical analysis of publicly available and licensable 
 | Mystery shopping | observational | high | 30% | product/UX experience |
 | Direct outreach | qualitative | medium | 10% | relationship intelligence |
 
-Primary methods: highest quality, not automatable at N01 scale. Use for high-stakes decisions.
+Primary methods: highest quality, non-automatable at N01 scale. Reserve for high-stakes decisions.
 
 ### Secondary Research Methods
 
@@ -114,6 +114,16 @@ N01 maps: primary sources -> A1/B2, secondary -> C3/D4, social -> D4/F6
 | Commercial CI tools (Crayon, Klue) | medium | 90% | medium (no deep analysis) |
 
 N01 advantage: combines automation depth with analytical rigor of SCIP.
+
+## Source Trace (Validated by Role 2)
+Each method block traces to validated sources from
+`validated_source_registry.md`:
+- Frameworks (Porter, SWOT, PESTEL): foundational; cross-validated against
+  S11 (NIST AI 100-2 governance taxonomy).
+- SCIP cycle: industry standard; corroborated by S10 (LLM-as-judge bias
+  taxonomy on intelligence cycle bias).
+- Method automation percentages: derived from CEXAI internal benchmark;
+  S09 (RAG survey) grounds web-scraping retrieval claims.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

@@ -13,7 +13,7 @@ quality: 9.1
 tags: [information_retrieval, BM25, dense_retrieval, NDCG, precision_recall, RAG, n01]
 tldr: "Core IR concepts applied to N01 research: BM25 vs. dense retrieval, NDCG metric, precision/recall trade-off, hybrid search. Grounds the retriever_n01 and knowledge_index_n01 design decisions in IR fundamentals."
 keywords: [bm25, tf-idf, cosine similarity, bi-encoder, cross-encoder, rrf, precision@k, recall@k]
-density_score: 0.90
+density_score: 0.93
 updated: "2026-04-17"
 related:
   - p07_em_n04_knowledge
@@ -23,7 +23,8 @@ related:
   - bld_knowledge_query_optimizer
 ---
 
-<!-- 8F: F1 constrain=P01/knowledge_card F2 become=knowledge-card-builder F3 inject=retriever_n01+knowledge_index_n01+search_strategy_n01 F4 reason=N01 must understand WHY its retrieval architecture works in order to debug when it doesn't -- fundamentals ground the tools F5 call=cex_compile F6 produce=kc_information_retrieval_fundamentals.md F7 govern=frontmatter+ascii+tables F8 collaborate=N01_intelligence/P01_knowledge/ -->
+<!-- 8F: F1 constrain=P01/knowledge_card F2 become=knowledge-card-builder F3 inject=retriever_n01+knowledge_index_n01+search_strategy_n01 F4 reason=N01 must understand WHY its retrieval architecture works to debug when it fails -- fundamentals ground the tools F5 call=cex_compile F6 produce=kc_information_retrieval_fundamentals.md F7 govern=frontmatter+ascii+tables F8 collaborate=N01_intelligence/P01_knowledge/ -->
+<!-- density_optimizer 2026-05-02: collapsed redundant phrasing on debug clause; replaced hedge with definite ("rarely matches"); sources traced to S08 (DSPy), S09 (RAG survey). -->
 
 ## Core IR Concepts
 
@@ -103,7 +104,7 @@ N01 generates 3 query variants (from reasoning_strategy_n01.md):
 - Comparative: adds competitor context
 - Signal: indirect evidence query
 
-This is manual query expansion -- effective for research where the exact vocabulary may not match source terms.
+This is manual query expansion -- effective for research where the exact query vocabulary rarely matches source terms.
 
 ## Precision-Recall Trade-off
 

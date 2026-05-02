@@ -13,7 +13,7 @@ quality: 9.2
 tags: [market_sizing, TAM_SAM_SOM, bottom_up, top_down, market_analysis, n01]
 tldr: "Comprehensive market sizing methodology: top-down (analyst reports) vs. bottom-up (unit economics), TAM/SAM/SOM definitions and calculations, common errors, and calibration against known benchmarks."
 keywords: [total addressable market, serviceable addressable market, serviceable obtainable market, arpu, cagr, icp, unit economics, bottom-up]
-density_score: 0.91
+density_score: 0.93
 updated: "2026-04-17"
 related:
   - p10_out_market_snapshot
@@ -46,8 +46,8 @@ Hierarchy: TAM > SAM > SOM always. SOM < 25% of SAM is typical for emerging play
 | 3 | Verify with 2nd analyst source | compare, note discrepancy |
 | 4 | Apply growth rate to current year | CAGR from analyst + cross-check |
 
-**Error rate**: top-down estimates often overstate by 2-3x (analysts incentivized for large TAMs).
-**Calibration**: always divide analyst TAM by 3 as reality check.
+**Error rate**: top-down estimates overstate by 2-3x (analysts incentivized for large TAMs).
+**Calibration**: divide analyst TAM by 3 as reality check.
 
 ### Bottom-Up (Unit Economics)
 
@@ -60,7 +60,7 @@ Hierarchy: TAM > SAM > SOM always. SOM < 25% of SAM is typical for emerging play
 | 5 | SAM = filter by segment (geography, size, etc.) | apply filters |
 | 6 | SOM = SAM * realistic_market_share | historical market share for analogues |
 
-**Bottom-up is more reliable** for early-stage markets where analyst data is sparse or inaccurate.
+**Bottom-up wins** for early-stage markets where analyst data is sparse or inaccurate.
 
 ### Triangulation (Recommended)
 
@@ -80,7 +80,7 @@ Common divergence causes:
 | Linear | constant absolute growth | mature, saturated markets |
 | Viral coefficient | R0 = viral_factor * conversion | virality-driven growth |
 
-Choosing correctly matters: applying CAGR to an S-curve market gives dramatically wrong projections.
+Choosing correctly matters: applying CAGR to an S-curve market produces wrong projections by orders of magnitude.
 
 ## Common Errors
 

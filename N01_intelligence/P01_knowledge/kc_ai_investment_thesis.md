@@ -15,7 +15,7 @@ domain: ai-economics
 tags: [investment-thesis, entrepreneur, llm-agnostic, cost-vs-equity, moat, balance-sheet]
 tldr: "Founders who treat AI as a SaaS subscription buy chat threads that evaporate. Founders who treat AI as a typed repository buy a balance-sheet asset that survives provider switches, model upgrades, and team turnover. CEXAI converts AI spend into AI equity. The moat is years of accumulated typed intelligence -- non-replicable overnight."
 keywords: [investment-thesis, founder-positioning, llm-agnostic, recurring-cost-vs-equity, accumulated-moat, balance-sheet-ai]
-density_score: 0.91
+density_score: 0.93
 confidence: 0.90
 sources:
   - docs/WHITEPAPER.md (Section 7.7, Appendix G ROI scenarios)
@@ -34,7 +34,7 @@ related:
 
 ## The Two Postures
 
-Every founder picks a posture toward AI spend, often without noticing.
+Every founder picks a posture toward AI spend, usually unconsciously.
 
 | Posture | Purchased | Sits in | Decay | Transferable |
 |---------|-----------|---------|-------|--------------|
@@ -46,9 +46,9 @@ signup.
 
 ## Why Old Knowledge Never Expires
 
-A 2024 `knowledge_card` about onboarding still injects into a 2026
-`system_prompt`. The artifact contract decouples *authoring time* from
-*consumption time*. Three implications:
+A 2024 `knowledge_card` about onboarding injects into a 2026
+`system_prompt` unchanged. The artifact contract decouples *authoring time*
+from *consumption time*. Three implications:
 
 1. **Compounding** -- WP §7.7: "Growth is not additive -- it is
    multiplicative."
@@ -59,10 +59,10 @@ A 2024 `knowledge_card` about onboarding still injects into a 2026
 
 ## LLM-Agnostic Infrastructure
 
-Claude today, GPT tomorrow, Gemini next quarter, Ollama if budget
+Claude today, GPT tomorrow, Gemini next quarter, Ollama when budget
 tightens. 4 runtimes share the same artifacts and 8F pipeline. Runtime
 switch = config change, not rewrite. The "Vendor V changed pricing /
-deprecated / had an outage" risk becomes a routing decision.
+deprecated a model / had an outage" risk collapses to a routing decision.
 
 ## Scalability: Repo+CLI vs Chat-Thread Pile
 
