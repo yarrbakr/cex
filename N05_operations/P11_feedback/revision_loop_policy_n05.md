@@ -96,7 +96,7 @@ When `max_iterations` is reached without all gates passing:
 ### Boundaries
 
 - NOT `retry_policy` (P09): retry handles transient failures; this handles content quality cycles
-- NOT `quality_gate` (P11): quality_gate is a single pass/fail; this orchestrates N of them
+- NOT [[p01_kc_quality_gate]] (P11): quality_gate is a single pass/fail; this orchestrates N of them
 - NOT `regression_check` (P11): regression diffs against baseline; this iterates toward a floor
 
 ## Related Artifacts

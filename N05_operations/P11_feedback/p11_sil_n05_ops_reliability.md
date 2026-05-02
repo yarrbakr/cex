@@ -43,7 +43,7 @@ related:
 
 Gating Wrath: infrastructure passes or it does not. This loop enforces that gate
 autonomously. Every failure becomes a tracked work item that exits only via verified
-fix or escalation record. NOT a bugloop (single-bug patch) nor learning_record
+fix or escalation record. NOT a bugloop (single-bug patch) nor [[p01_kc_learning_record]]
 (passive capture).
 
 ## Triggers

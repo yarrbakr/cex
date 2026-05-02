@@ -85,7 +85,7 @@ Adopt a 4-service topology on Railway:
 
 ## Boundary
 
-Domain context for prompt hydration. NOT a knowledge_card (no density gate) nor a glossary_entry (does not define a term).
+Domain context for prompt hydration. NOT a [[p01_kc_knowledge_card]] (no density gate) nor a glossary_entry (does not define a term).
 
 
 ## 8F Pipeline Function

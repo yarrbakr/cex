@@ -61,7 +61,7 @@ Wrath bias -- semantic trust (L3 40%) outweighs structural checks (L1 30%) becau
 artifact that passes formatting but fails in production is worse than an unformatted one.
 
 Applies to all N05-owned kinds: config (P09), tools (P04), quality gates (P11), and
-eval artifacts (P07). Does NOT apply to knowledge_card (N04), agent design (N02/N03), or
+eval artifacts (P07). Does NOT apply to [[p01_kc_knowledge_card]] (N04), [[p01_kc_agent]] design (N02/N03), or
 orchestration artifacts (N07).
 
 L1 and L2 are partially automated via `cex_score.py` + `cex_doctor.py`. L3 REQUIRES

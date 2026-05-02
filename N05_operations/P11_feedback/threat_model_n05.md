@@ -78,7 +78,7 @@ L=Likelihood, I=Impact (C=Critical), St=O(Open)/Pt(Partial)/M(Mitigated)
 | Prompt injection via handoff file | AML.T0051 | ASCII-only enforcement (cex_sanitize.py) |
 | Context window exfiltration | AML.T0024 | memory_select.py PII filter; session clear |
 | Model extraction via signal patterns | AML.T0005 | Signals carry score+nucleus+kind only |
-| Adversarial artifact degrades RAG | AML.T0020 | cex_retriever.py threshold; quality gate |
+| Adversarial artifact degrades [[p01_gl_rag]] | AML.T0020 | cex_retriever.py threshold; quality gate |
 
 ## 7. Assumptions
 

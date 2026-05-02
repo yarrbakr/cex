@@ -114,7 +114,7 @@ python _tools/cex_crew.py run {crew_name} --charter {charter_path} --execute  # 
 ```
 
 ### Crew-to-Crew Escalation
-- `deploy_pipeline` UNHEALTHY verdict -> triggers `incident_response` crew
+- `deploy_pipeline` UNHEALTHY verdict -> triggers `incident_response` [[kc_crew_template]]
 - `quality_sweep` FAIL verdict -> feeds into `release_gate` as blocker
 - `release_gate` PASS -> clears `deploy_pipeline` for execution
 

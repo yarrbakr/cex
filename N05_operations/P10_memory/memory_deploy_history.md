@@ -104,7 +104,7 @@ After 10+ deploys, analyze for:
 
 ## Boundary
 
-Mutable mental state accumulated at runtime. NOT a mental_model P02 (fixed agent identity, immutable) nor a session_state (ephemeral, snapshot).
+Mutable mental state accumulated at runtime. NOT a mental_model P02 (fixed [[p01_kc_agent]] identity, immutable) nor a session_state (ephemeral, snapshot).
 
 
 ## 8F Pipeline Function
