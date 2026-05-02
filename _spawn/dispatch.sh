@@ -136,6 +136,43 @@ case "$MODE" in
         echo "[DISPATCH] Swarm: $N parallel $KIND (worktree per cell)"
         bash _spawn/spawn_swarm.sh "$KIND" "$N" "$TASK"
         ;;
+    decompose)
+        # 3-stage 8F decompose dispatch:
+        #   Stage 1 (Opus reasoning) -> prompt_package
+        #   Stage 2 (cheap model F6) -> raw artifact
+        #   Stage 3 (tools) -> doctor + compile + commit + signal
+        # Spec: _docs/specs/spec_8f_decompose.md  (section 5: dispatch.sh integration)
+        # Tier config: .cex/config/nucleus_models.yaml (tiers.decompose)
+        NUCLEUS="${1:-n03}"
+        shift || true
+        DECOMP_TASK=""
+        DECOMP_S1=""
+        DECOMP_S2=""
+        DECOMP_DRY=""
+        DECOMP_SKIP3=""
+        while [ $# -gt 0 ]; do
+            case "$1" in
+                -1|--stage-1-model) shift; DECOMP_S1="${1:-}"; shift || true ;;
+                -2|--stage-2-model) shift; DECOMP_S2="${1:-}"; shift || true ;;
+                --dry-run)          DECOMP_DRY="--dry-run"; shift ;;
+                --skip-stage-3)     DECOMP_SKIP3="--skip-stage-3"; shift ;;
+                *)                  DECOMP_TASK="$1"; shift ;;
+            esac
+        done
+        if [ -z "$DECOMP_TASK" ]; then
+            DECOMP_TASK="create artifact for $NUCLEUS"
+        fi
+        echo "[DISPATCH] Decompose: $NUCLEUS -> $DECOMP_TASK${DECOMP_S1:+ (s1=$DECOMP_S1)}${DECOMP_S2:+ (s2=$DECOMP_S2)}${DECOMP_DRY:+ [dry-run]}"
+        _S1_ARG=""
+        _S2_ARG=""
+        if [ -n "$DECOMP_S1" ]; then _S1_ARG="--stage-1-model $DECOMP_S1"; fi
+        if [ -n "$DECOMP_S2" ]; then _S2_ARG="--stage-2-model $DECOMP_S2"; fi
+        # shellcheck disable=SC2086
+        python _tools/cex_decompose.py \
+            --nucleus "$NUCLEUS" \
+            --task "$DECOMP_TASK" \
+            $_S1_ARG $_S2_ARG $DECOMP_DRY $DECOMP_SKIP3
+        ;;
     grid)
         MISSION="${1:-DEFAULT}"
         echo "[DISPATCH] Grid: $MISSION (cli=claude)"
@@ -326,6 +363,8 @@ except Exception:
         echo "  stop --all                Stop ALL CEX nuclei (DANGEROUS)"
         echo "  stop --dry-run            Preview what would be killed"
         echo "  swarm <kind> <N> \"task\"   Spawn N parallel builders of same kind in worktrees"
+        echo "  decompose n0X \"task\"      3-stage 8F: Opus reasoning -> cheap F6 -> tools (Stage 3)"
+        echo "                            Flags: -1 model | -2 model | --dry-run | --skip-stage-3"
         echo ""
         echo "Flags (apply to solo/grid):"
         echo "  -w, --worktree [id]       Run in isolated git worktree (auto-creates if missing)"

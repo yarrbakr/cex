@@ -1484,6 +1484,81 @@ def generate_output(
 
 
 # ---------------------------------------------------------------------------
+# Public Stage-1 helper: write prompt_package
+# ---------------------------------------------------------------------------
+
+
+def write_prompt_package(plan: dict, output_path: str) -> str:
+    """Serialize a Stage-1 (F1-F4) plan into the tpl_prompt_package.md schema.
+
+    This is a thin public wrapper consumed by cex_decompose.py and external
+    tools that already have a structured plan dict (avoids needing the full
+    EightFRunner state machine for one-off serialization).
+
+    Required keys on `plan`:
+      - kind, pillar, nucleus       (str)
+      - intent                      (str)
+      - max_bytes                   (int, optional, default 8192)
+      - identity                    (str, optional)  body of "## IDENTITY"
+      - context                     (str, optional)  body of "## CONTEXT"
+      - reasoning                   (str, optional)  body of "## PLAN"
+      - template                    (str, optional)  body of "## TEMPLATE"
+      - stage_2_model_hint          (str, optional)  preferred Stage 2 model
+
+    Returns the absolute path written.
+    """
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    kind = str(plan.get("kind", "unknown"))
+    pillar = str(plan.get("pillar", "P00"))
+    nucleus = str(plan.get("nucleus", "n00"))
+    intent = str(plan.get("intent", ""))
+    max_bytes = int(plan.get("max_bytes", 8192))
+    s2_hint = plan.get("stage_2_model_hint") or "claude-haiku-4-5-20251001"
+
+    fm = [
+        "---",
+        "package_type: f6_prompt_package",
+        "task_id: %s" % plan.get("task_id", ""),
+        "target_kind: %s" % kind,
+        "target_pillar: %s" % pillar,
+        "target_nucleus: %s" % nucleus,
+        "target_path: %s" % plan.get("target_path", ""),
+        "builder_isos_loaded: %d" % int(plan.get("builder_isos_loaded", 0)),
+        "context_sources: %d" % int(plan.get("context_sources", 0)),
+        "density_target: %s" % plan.get("density_target", "0.85"),
+        "max_bytes: %d" % max_bytes,
+        "stage: 1",
+        "stage_2_model_hint: %s" % s2_hint,
+        "mode: B",
+        "---",
+    ]
+    body_parts = []
+    if plan.get("identity"):
+        body_parts.append("## IDENTITY (from F2 BECOME)\n\n" + str(plan["identity"]))
+    if plan.get("context"):
+        body_parts.append("## CONTEXT (from F3 INJECT)\n\n" + str(plan["context"]))
+    if plan.get("reasoning"):
+        body_parts.append("## PLAN (from F4 REASON)\n\n" + str(plan["reasoning"]))
+    if plan.get("template"):
+        body_parts.append("## TEMPLATE (generate this artifact)\n\n" + str(plan["template"]))
+    body_parts.append(
+        "## TASK\n\n"
+        "**Intent**: %s\n**Kind**: %s\n**Pillar**: %s\n**Quality**: set quality: null (NEVER self-score)\n"
+        "\n## CRITICAL OUTPUT RULES\n"
+        "1. Output ONLY the artifact. NO preamble.\n"
+        "2. Start with exactly `---` on the first line.\n"
+        "3. YAML frontmatter then `---` then body.\n"
+        "4. Do NOT wrap in code fences.\n"
+        % (intent, kind, pillar)
+    )
+    content = "\n".join(fm) + "\n\n" + "\n\n".join(body_parts) + "\n"
+    out.write_text(content, encoding="utf-8")
+    return str(out.resolve())
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 

@@ -100,6 +100,11 @@ _ops/
 .cex/skills/compiled/
 .cex/nudges/
 
+# 8F decompose prompt_packages are transient Stage-1 artifacts (regenerable);
+# directory itself is kept via .gitkeep so spawn doesn't fail on fresh clones.
+.cex/runtime/packages/*.md
+!.cex/runtime/packages/.gitkeep
+
 # Ephemeral handoff stubs (dispatch.sh writes these dynamically)
 n0[1-7]_task.md
 

@@ -398,3 +398,16 @@ tiers:
     description: "BLOCKED per STRESS_TEST evidence. Do not dispatch."
     models: [qwen3:14b, gemma4:26b, qwen3:8b]
 
+  # 3-stage 8F decompose tier consumed by:
+  #   - _tools/cex_decompose.py    (orchestrator: spawns Stage 1 + Stage 2)
+  #   - _tools/cex_boot_pipeline.py (reads CEX_DECOMPOSE_STAGE -> picks model)
+  #   - bash _spawn/dispatch.sh decompose <nucleus> <task>
+  # Spec: _docs/specs/spec_8f_decompose.md (section 5: dispatch.sh integration)
+  decompose:
+    description: "3-stage 8F decompose: Opus reasoning -> Haiku generation -> tools (zero LLM in Stage 3)"
+    stage_1: claude-opus-4-7
+    stage_2: claude-haiku-4-5-20251001
+    stage_2_fallback: [gemini-2.5-flash-lite, qwen3:8b]
+    min_score: 8.0
+    prompt_package_dir: ".cex/runtime/packages"
+

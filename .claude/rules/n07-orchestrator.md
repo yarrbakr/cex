@@ -361,6 +361,32 @@ bash _spawn/dispatch.sh stop --dry-run    # preview what would die
 
 > **Session-aware (v4.0)**: Multiple N07 orchestrators can run simultaneously. `stop` only kills YOUR nuclei. Use `--all` explicitly to kill everything.
 
+### Decomposed Dispatch (cost-driven, N07-only)
+
+When the artifact does NOT need full Opus reasoning end-to-end (most knowledge_card,
+prompt_template, schema-ish builds), prefer 3-stage decompose. Reasoning runs on
+Opus, generation runs on a cheap model, validation runs on tools.
+
+```bash
+# Default: tiers.decompose from .cex/config/nucleus_models.yaml
+bash _spawn/dispatch.sh decompose n04 "create kc_react_patterns"
+
+# Override Stage 2 model (e.g. force gemini flash-lite)
+bash _spawn/dispatch.sh decompose n03 "create p06_if_demo" -2 gemini-2.5-flash-lite
+
+# Validate the call sequence without spawning anything
+bash _spawn/dispatch.sh decompose n03 "test" --dry-run
+```
+
+**Pipeline**: Stage 1 (Opus -> prompt_package) -> Stage 2 (Haiku/Gemini-flash F6 -> artifact) -> Stage 3 (cex_doctor + cex_compile + git commit + signal). Cost is typically 25-30% of solo Opus.
+
+**Env var overrides** (read by `cex_decompose.py` and `cex_boot_pipeline.py`):
+- `CEX_DECOMPOSE_STAGE` -- "1" or "2" (set automatically per stage; nucleus boot uses it to pick the right tier model)
+- `CEX_DECOMPOSE_STAGE1_MODEL` -- override Stage 1 model
+- `CEX_DECOMPOSE_STAGE2_MODEL` -- override Stage 2 model (with fallback chain from YAML)
+
+**When NOT to decompose**: complex multi-kind builds, anything needing live MCP at F5, browser_tool / computer_use tasks. Use `solo` with Opus for those. Spec: `_docs/specs/spec_8f_decompose.md`.
+
 ## Nucleus Routing (full table with fallback chains)
 
 > Routing is **user-configurable**. Edit `.cex/config/nucleus_models.yaml` to pick CLI + model + fallback per nucleus. Default ships Claude as primary with Gemini/Codex/Ollama in the fallback chain so a missing API key or quota never blocks a build.

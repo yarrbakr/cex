@@ -283,6 +283,65 @@ When only 1 nucleus runs (no N05 available):
 | F7c COUNCIL API cost | n/a | 0 tokens (tool-based) |
 | Non-Claude model usability | grid only (fails) | scoped roles (preflight, F6, read-only) |
 
+## 9. Section 5: dispatch.sh integration (W2 / PODCAST_OSS_V2)
+
+The decomposed pipeline is exposed as a first-class dispatch mode:
+
+```bash
+bash _spawn/dispatch.sh decompose <nucleus> "<task>" [-1 model] [-2 model] [--dry-run] [--skip-stage-3]
+```
+
+### Wiring overview
+
+```
+dispatch.sh decompose
+       |
+       v
+_tools/cex_decompose.py            <-- orchestrator (Python, ASCII-only)
+       |
+       +-- Stage 1: subprocess(_tools/cex_8f_runner.py --stage 1 --mode B ...)
+       |      env: CEX_DECOMPOSE_STAGE=1, CEX_MODEL_OVERRIDE=<stage_1_model>
+       |      output: .cex/runtime/packages/pp_<kind>_<task_id>.md
+       |
+       +-- Stage 2: subprocess(_tools/cex_8f_runner.py --stage 2 --mode B
+       |                       --prompt-package <pkg> --execute ...)
+       |      env: CEX_DECOMPOSE_STAGE=2, CEX_MODEL_OVERRIDE=<stage_2_model>
+       |      output: artifact under target nucleus
+       |
+       +-- Stage 3: deterministic tools (no LLM)
+              cex_doctor.py + cex_compile.py + signal_writer.write_signal(...)
+```
+
+### Stage / model resolution
+
+- `_tools/cex_decompose.py` reads `tiers.decompose` from
+  `.cex/config/nucleus_models.yaml`:
+  - `stage_1` (default `claude-opus-4-7`)
+  - `stage_2` (default `claude-haiku-4-5-20251001`)
+  - `stage_2_fallback` (ordered list, e.g. `[gemini-2.5-flash-lite, qwen3:8b]`)
+- Override precedence at runtime: CLI flag > env var
+  (`CEX_DECOMPOSE_STAGE{1,2}_MODEL`) > YAML > default.
+- `_tools/cex_boot_pipeline.py` reads `CEX_DECOMPOSE_STAGE` and applies the
+  matching `tiers.decompose.stage_{N}` override on the spawned nucleus's model.
+
+### Stage protocol + signal handshake
+
+| Stage | Trigger          | Success signal              | On failure                                |
+|-------|------------------|-----------------------------|-------------------------------------------|
+| 1     | dispatch.sh      | `pp_*.md` written under packages/ | exit 2; orchestrator stops               |
+| 2     | orchestrator     | artifact on disk            | exit 3 after fallback chain exhausted     |
+| 3     | orchestrator     | `cex_doctor` 0 FAILs + git commit + `signal_writer.write_signal(nucleus, "complete", 9.0)` | exit 4 (FAIL surfaced to N07) |
+
+### Acceptance for §9 (W2)
+
+- `bash _spawn/dispatch.sh decompose n03 "test" --dry-run` exits 0 and prints
+  the intended Stage 1 / Stage 2 / Stage 3 subprocess calls.
+- `python _tools/cex_decompose.py --nucleus n04 --task "..."` runs end-to-end
+  and produces a single git commit covering the new artifact.
+- `git log --since="N seconds"` shows ONE commit (not 3), Stage 3 batches all
+  changes including the prompt_package metadata.
+- All new code (`cex_decompose.py`) passes ASCII sanitizer and PEP8.
+
 ## Related Artifacts
 
 | Artifact | Relationship | Score |

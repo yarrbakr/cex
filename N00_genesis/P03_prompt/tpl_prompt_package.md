@@ -38,11 +38,19 @@ builder_isos_loaded: {{COUNT}}
 context_sources: {{COUNT}}
 density_target: 0.85
 max_bytes: {{MAX_BYTES}}
+stage: 1                                      # always 1 for prompt_package output
+stage_2_model_hint: claude-haiku-4-5-20251001 # cheap-model preference for Stage 2 (cex_decompose.py reads tiers.decompose.stage_2)
+mode: B                                       # decomposed pipeline (Mode B)
 related:
   - {{RELATED_1}}
   - {{RELATED_2}}
 ---
 ```
+
+> **stage_2_model_hint** is consumed by `_tools/cex_decompose.py` and acts as
+> a soft preference. The actual Stage 2 model is resolved with this precedence:
+> CLI flag (`--stage-2-model`) > env var (`CEX_DECOMPOSE_STAGE2_MODEL`) > YAML
+> tier (`tiers.decompose.stage_2`) > this hint > sensible default.
 
 ## Body Sections (in order)
 

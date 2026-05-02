@@ -155,9 +155,14 @@ def _run_preflight(nucleus: str, task: str | None) -> dict | None:
 
 
 def _resolve_from_yaml(nucleus: str, yaml_data: dict) -> dict:
-    """Direct yaml read -> {cli, model, flags, mcps, context}. Always succeeds."""
+    """Direct yaml read -> {cli, model, flags, mcps, context}. Always succeeds.
+
+    When CEX_DECOMPOSE_STAGE env var is set ("1" or "2"), override the nucleus
+    model with `tiers.decompose.stage_{N}` so the spawned process boots with
+    the correct tier model. Stage 1 = Opus reasoning, Stage 2 = cheap F6 model.
+    """
     block = yaml_data.get(nucleus, {})
-    return {
+    base = {
         "cli": block.get("cli", "claude"),
         "model": block.get("model", "opus"),
         "flags": block.get("flags", ""),
@@ -167,6 +172,17 @@ def _resolve_from_yaml(nucleus: str, yaml_data: dict) -> dict:
         "settings": block.get("settings", ""),
         "tier": block.get("tier", "full_8f"),
     }
+    stage = os.environ.get("CEX_DECOMPOSE_STAGE", "").strip()
+    if stage in {"1", "2"}:
+        tiers = (yaml_data.get("tiers", {}) or {}).get("decompose", {}) or {}
+        key = "stage_1" if stage == "1" else "stage_2"
+        override_model = tiers.get(key)
+        if override_model:
+            base["model"] = override_model
+            base["tier"] = "decompose_stage_%s" % stage
+            _log("decompose_stage_override",
+                 {"nucleus": nucleus, "stage": stage, "model": override_model})
+    return base
 
 
 def resolve_boot(

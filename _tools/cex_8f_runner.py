@@ -1772,6 +1772,12 @@ class EightFRunner:
         fm_lines.append("context_sources: %d" % len(k.get("kc_domains", [])))
         fm_lines.append("density_target: 0.85")
         fm_lines.append("max_bytes: %s" % c.get("max_bytes", 8192))
+        # 8F decompose schema (matches tpl_prompt_package.md):
+        fm_lines.append("stage: 1")
+        fm_lines.append(
+            "stage_2_model_hint: %s"
+            % os.environ.get("CEX_DECOMPOSE_STAGE2_MODEL", "claude-haiku-4-5-20251001")
+        )
         fm_lines.append("mode: B")
         fm_lines.append("---")
 
@@ -2095,7 +2101,38 @@ def main() -> None:
                         help="8F pipeline mode: A=monolithic F1-F8, B=decomposed (F6 only from prompt package), auto=detect from model tier")
     parser.add_argument("--prompt-package", metavar="FILE",
                         help="Path to pre-compiled prompt_package for Mode B Stage 2 (skip F1-F4)")
+    parser.add_argument("--stage", type=int, choices=[1, 2, 3], default=None,
+                        help="Decomposed stage selector for cex_decompose.py: "
+                             "1=write prompt_package (F1-F4 only), "
+                             "2=consume prompt_package and run F6, "
+                             "3=F7+F8 only (deterministic).")
     args = parser.parse_args()
+
+    # --- --stage selector: maps to --mode B + --step (Mode B already exists) ---
+    # Stage 1 -> Mode B, stop after F4 (--step 4), produce prompt_package, no execute
+    # Stage 2 -> Mode B with --prompt-package present, --execute, run F6+F7+F8
+    # Stage 3 -> deterministic (F7+F8 only); covered by cex_decompose stage_3 function,
+    #           but if invoked here we degrade to: do nothing if no artifact context,
+    #           or run F7+F8 on the prior session state (advanced use)
+    if args.stage is not None:
+        # Decomposed stages always imply Mode B
+        args.mode = "B"
+        if args.stage == 1:
+            # F1-F4 then write prompt_package
+            if not args.step:
+                args.step = 4
+        elif args.stage == 2:
+            if not args.prompt_package:
+                print("ERROR: --stage 2 requires --prompt-package FILE", file=sys.stderr)
+                sys.exit(2)
+            if not args.execute:
+                args.execute = True
+        elif args.stage == 3:
+            # Stage 3 is deterministic (F7+F8): cex_decompose.py invokes tools directly.
+            # When called here without prompt_package or artifact, just print a notice
+            # (cex_decompose orchestrates the real Stage 3 via cex_doctor + cex_compile).
+            print("[8f_runner] --stage 3 is a no-op here; cex_decompose.py runs F7+F8 deterministically via tools.", file=sys.stderr)
+            sys.exit(0)
 
     if args.list_kinds:
         list_kinds()
