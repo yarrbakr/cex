@@ -43,13 +43,25 @@ export CEX_SESSION_ID
 MODE="${1:-solo}"
 shift
 
-# --- Parse -w / --worktree flag (BORIS_MERGE B8) ---
+# --- Parse -w / --worktree flag (BORIS_MERGE B8 + spec_n07_per_cell_worktrees) ---
 # Scans remaining args, strips the flag, exports CEX_WORKTREE for downstream boot wrappers.
+#
+# Per-cell semantics (spec_n07_per_cell_worktrees.md, Wave 1):
+#   - solo mode + -w  -> single shared worktree (legacy behavior, unchanged)
+#   - grid mode + -w  -> ONE worktree PER cell (one per matching handoff),
+#                        provisioned by _tools/cex_worktree_manager.py.
+#                        Each cell gets its own .git/index, eliminating the
+#                        staged-file race observed on 2026-05-02.
+#
+# We only run the legacy single-worktree creation when MODE != "grid" so the
+# grid branch can call cex_worktree_manager.py with the discovered nucleus list.
 WORKTREE_ID=""
+WORKTREE_FLAG_PRESENT=0
 _new_args=()
 while [ $# -gt 0 ]; do
     case "$1" in
         -w|--worktree)
+            WORKTREE_FLAG_PRESENT=1
             shift
             WORKTREE_ID="${1:-auto}"
             [ "$WORKTREE_ID" = "auto" ] && WORKTREE_ID="wt_$(date +%s)"
@@ -61,7 +73,8 @@ while [ $# -gt 0 ]; do
     shift || true
 done
 set -- "${_new_args[@]}"
-if [ -n "$WORKTREE_ID" ]; then
+if [ -n "$WORKTREE_ID" ] && [ "$MODE" != "grid" ]; then
+    # Legacy single-shared-worktree path (solo / swarm / etc).
     export CEX_WORKTREE="$WORKTREE_ID"
     export CEX_WORKTREE_DIR=".cex/worktrees/$WORKTREE_ID"
     echo "[DISPATCH] Worktree isolation: $CEX_WORKTREE_DIR"
@@ -175,6 +188,33 @@ case "$MODE" in
         ;;
     grid)
         MISSION="${1:-DEFAULT}"
+        # --- Per-cell worktree provisioning (spec_n07_per_cell_worktrees, Wave 1) ---
+        # When -w is passed, discover the nucleus list from matching handoffs and
+        # call cex_worktree_manager.py to create one worktree per nucleus before
+        # spawn_grid.ps1 launches. Wave 2 will pass each worktree path into the
+        # corresponding boot script; for now we just provision them.
+        if [ "$WORKTREE_FLAG_PRESENT" = "1" ]; then
+            HANDOFF_DIR=".cex/runtime/handoffs"
+            _NUC_LIST=""
+            for hf in "$HANDOFF_DIR"/${MISSION}_*.md; do
+                [ -f "$hf" ] || continue
+                # filename last-segment-before-.md (e.g. DEEP_HYDRATION_n01.md -> n01)
+                base=$(basename "$hf" .md)
+                nuc="${base##*_}"
+                # only accept nXX-style nuclei
+                if [[ "$nuc" =~ ^n[0-9]+$ ]]; then
+                    _NUC_LIST="$_NUC_LIST $nuc"
+                fi
+            done
+            if [ -z "$_NUC_LIST" ]; then
+                echo "[DISPATCH] WARN: -w passed but no handoffs match ${MISSION}_*.md -- skipping worktree provisioning"
+            else
+                echo "[DISPATCH] Per-cell worktrees for: $_NUC_LIST"
+                # shellcheck disable=SC2086
+                python _tools/cex_worktree_manager.py create $_NUC_LIST || \
+                    echo "[DISPATCH] WARN: cex_worktree_manager create reported errors (see above)"
+            fi
+        fi
         echo "[DISPATCH] Grid: $MISSION (cli=claude)"
         powershell -NoProfile -ExecutionPolicy Bypass -File _spawn/spawn_grid.ps1 -mission "$MISSION" -cli claude -interactive
         ;;

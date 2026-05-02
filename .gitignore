@@ -89,6 +89,9 @@ _ops/
 # Brand config (instance-specific, never share)
 .cex/brand/brand_config.yaml
 
+# Per-cell physical worktrees (lab-only, created by dispatch.sh grid -w)
+.cex/worktrees/
+
 # Runtime ephemeral (all regenerable at boot)
 .cex/runtime/
 .cex/learning_records/
