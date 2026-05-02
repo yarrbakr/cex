@@ -593,8 +593,8 @@ def _load_effort_models() -> dict:
         defaults = {
             "low": "claude-haiku-4-5-20251001",
             "medium": "claude-sonnet-4-6",
-            "high": "claude-opus-4-6",
-            "max": "claude-opus-4-6",
+            "high": "claude-opus-4-7",
+            "max": "claude-opus-4-7",
         }
     return defaults
 

@@ -63,6 +63,8 @@ from typing import Optional
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VOICE_FALLBACK = "en-US-GuyNeural"  # FALLBACK ONLY -- env/config wins
 DEFAULT_CONFIG_PATH = REPO_ROOT / ".cex" / "config" / "podcast_config.yaml"
+IS_WINDOWS = sys.platform == "win32"
+IS_MAC = sys.platform == "darwin"
 
 
 # ---------- configuration resolution (flag > env > config > fallback) ----------
@@ -149,6 +151,93 @@ def resolve_output_dir(args: argparse.Namespace, config: dict) -> Path:
     return out
 
 
+# ---------- Obsidian process management (cross-OS, non-hardcoded) ----------
+
+def _is_obsidian_running() -> bool:
+    """Check if Obsidian process is alive. Cross-platform."""
+    if IS_WINDOWS:
+        r = subprocess.run(
+            ["tasklist", "/FI", "IMAGENAME eq Obsidian.exe", "/NH"],
+            capture_output=True, text=True,
+        )
+        return "Obsidian.exe" in r.stdout
+    else:
+        r = subprocess.run(["pgrep", "-x", "obsidian"], capture_output=True)
+        return r.returncode == 0
+
+
+def _find_obsidian_executable() -> Optional[str]:
+    """Locate Obsidian without hardcoding. Returns path or None."""
+    import shutil
+    # 1. On PATH (works if user added it)
+    found = shutil.which("obsidian")
+    if found:
+        return found
+    if IS_WINDOWS:
+        # 2. Desktop shortcut (common Windows install pattern)
+        desktop_lnk = Path(os.environ.get("USERPROFILE", "")) / "Desktop" / "Obsidian.lnk"
+        if desktop_lnk.exists():
+            return str(desktop_lnk)
+        # 3. Start menu shortcut
+        appdata = os.environ.get("APPDATA", "")
+        start_lnk = Path(appdata) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Obsidian.lnk"
+        if start_lnk.exists():
+            return str(start_lnk)
+        # 4. Common install locations (LocalAppData pattern for Electron apps)
+        local = os.environ.get("LOCALAPPDATA", "")
+        for candidate in [
+            Path(local) / "Obsidian" / "Obsidian.exe",
+            Path(local) / "Programs" / "Obsidian" / "Obsidian.exe",
+            Path(os.environ.get("PROGRAMFILES", "")) / "Obsidian" / "Obsidian.exe",
+        ]:
+            if candidate.exists():
+                return str(candidate)
+    elif IS_MAC:
+        app = Path("/Applications/Obsidian.app")
+        if app.exists():
+            return str(app)
+    else:
+        # Linux: flatpak, snap, or /usr/bin
+        for candidate in [
+            "/usr/bin/obsidian",
+            "/snap/bin/obsidian",
+        ]:
+            if Path(candidate).exists():
+                return candidate
+        # flatpak
+        r = subprocess.run(
+            ["flatpak", "list", "--app", "--columns=application"],
+            capture_output=True, text=True,
+        )
+        if r.returncode == 0 and "md.obsidian.Obsidian" in r.stdout:
+            return "flatpak run md.obsidian.Obsidian"
+    return None
+
+
+def ensure_obsidian_running() -> None:
+    """Launch Obsidian if not already running. Cross-OS, non-hardcoded."""
+    if _is_obsidian_running():
+        return
+    exe = _find_obsidian_executable()
+    if not exe:
+        print("[WARN] Obsidian not found; visual navigation will be skipped.", file=sys.stderr)
+        return
+    print("[INFO] Launching Obsidian...", file=sys.stderr)
+    if IS_WINDOWS:
+        # .lnk files and .exe both work with Start-Process / os.startfile
+        os.startfile(exe)
+    elif IS_MAC:
+        subprocess.Popen(["open", "-a", exe], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        if exe.startswith("flatpak"):
+            parts = exe.split()
+            subprocess.Popen(parts, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            subprocess.Popen([exe], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # Give it time to initialize
+    time.sleep(4)
+
+
 # ---------- Obsidian navigation (Advanced URI when present, fallback otherwise) ----------
 
 def has_advanced_uri() -> bool:
@@ -164,8 +253,26 @@ def has_advanced_uri() -> bool:
         return False
 
 
+def _fire_uri(uri: str) -> None:
+    """Fire an obsidian:// URI. Cross-platform: webbrowser module handles protocol dispatch."""
+    import webbrowser
+    webbrowser.open(uri)
+
+
 def _ps_fire(uri_expr: str) -> None:
-    """Fire an obsidian:// URI via PowerShell. uri_expr is the PS string expression."""
+    """Fire an obsidian:// URI via PowerShell expression (legacy, Windows-only path).
+    Kept for backward compat but _fire_uri is preferred for new code."""
+    if not IS_WINDOWS:
+        # Extract the URI from the PS expression and use cross-platform path
+        # This shouldn't normally be reached in new code paths
+        ps_cmd = "$uri = %s; Write-Output $uri" % uri_expr
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps_cmd],
+            capture_output=True, text=True,
+        )
+        if r.returncode == 0 and r.stdout.strip():
+            _fire_uri(r.stdout.strip())
+        return
     ps_cmd = "$uri = %s; Start-Process -FilePath $uri" % uri_expr
     subprocess.Popen(
         ["powershell", "-NoProfile", "-Command", ps_cmd],
@@ -273,23 +380,38 @@ async def _speak_once(text: str, voice: str, out_path: Path) -> None:
 
 
 def _play_audio_blocking(out_path: Path) -> None:
-    """Play mp3 via PowerShell MediaPlayer; block until duration elapses."""
-    posix = out_path.as_posix()
-    ps = (
-        "Add-Type -AssemblyName presentationCore; "
-        "$p = New-Object System.Windows.Media.MediaPlayer; "
-        "$p.Open([Uri]::new('" + posix + "')); "
-        "$p.Play(); "
-        "Start-Sleep -Milliseconds 500; "
-        "$tries = 0; "
-        "while ($p.NaturalDuration.HasTimeSpan -eq $false -and $tries -lt 50) "
-        "{ Start-Sleep -Milliseconds 100; $tries++ }; "
-        "if ($p.NaturalDuration.HasTimeSpan) "
-        "{ $dur = $p.NaturalDuration.TimeSpan.TotalMilliseconds; "
-        "Start-Sleep -Milliseconds ([int]$dur) } "
-        "else { Start-Sleep -Milliseconds 3000 }"
-    )
-    subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=False)
+    """Play mp3 and block until done. Cross-platform."""
+    abs_path = str(out_path.resolve())
+    if IS_WINDOWS:
+        ps = (
+            "Add-Type -AssemblyName presentationCore; "
+            "$p = New-Object System.Windows.Media.MediaPlayer; "
+            "$p.Open([Uri]::new('" + abs_path.replace("\\", "/") + "')); "
+            "$p.Play(); "
+            "Start-Sleep -Milliseconds 500; "
+            "$tries = 0; "
+            "while ($p.NaturalDuration.HasTimeSpan -eq $false -and $tries -lt 50) "
+            "{ Start-Sleep -Milliseconds 100; $tries++ }; "
+            "if ($p.NaturalDuration.HasTimeSpan) "
+            "{ $dur = $p.NaturalDuration.TimeSpan.TotalMilliseconds; "
+            "Start-Sleep -Milliseconds ([int]$dur) } "
+            "else { Start-Sleep -Milliseconds 3000 }"
+        )
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=False)
+    elif IS_MAC:
+        subprocess.run(["afplay", abs_path], check=False)
+    else:
+        # Linux: try mpv (lightweight), then ffplay, then aplay via sox
+        for player in [["mpv", "--no-video", abs_path],
+                       ["ffplay", "-nodisp", "-autoexit", abs_path],
+                       ["play", abs_path]]:
+            import shutil
+            if shutil.which(player[0]):
+                subprocess.run(player, check=False,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                return
+        print("[WARN] No audio player found (tried mpv, ffplay, sox). "
+              "Install one for playback.", file=sys.stderr)
 
 
 async def speak(text: str, voice: str, output_dir: Path) -> None:
@@ -384,6 +506,11 @@ def main(argv: Optional[list] = None) -> int:
 
     text = " ".join(args.text) if args.text else ""
     silent = args.silent or not text
+
+    # Ensure Obsidian is running before any visual navigation
+    needs_obsidian = args.show or args.graph or args.then_graph or args.cmd_before or args.cmd_after or args.search
+    if needs_obsidian:
+        ensure_obsidian_running()
 
     # Graph-only: switch to graph and exit
     if args.graph and not text:

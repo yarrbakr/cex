@@ -42,10 +42,17 @@ _CACHE = {
     "loaded": False,
 }
 
+# Shorthand -> full model ID. Keeps YAML readable; resolves to latest at runtime.
+_SHORTHAND_MAP = {
+    "opus": "claude-opus-4-7",
+    "sonnet": "claude-sonnet-4-6",
+    "haiku": "claude-haiku-4-5-20251001",
+}
+
 # Default fallback when YAML is missing or unparseable
 _DEFAULT_NUCLEUS = {
     "cli": "claude",
-    "model": "claude-opus-4-6",
+    "model": "claude-opus-4-7",
     "context": 1000000,
     "flags": "",
     "mcps": "",
@@ -219,9 +226,12 @@ def resolve_model(nucleus, cex_root=None):
             "fallback_chain": nuc_cfg.get("fallback_chain", []),
         }
 
+    model_raw = nuc_cfg.get("model", "claude-opus-4-7")
+    model = _SHORTHAND_MAP.get(model_raw, model_raw)
+
     return {
         "cli": nuc_cfg.get("cli", "claude"),
-        "model": nuc_cfg.get("model", "claude-opus-4-6"),
+        "model": model,
         "context": nuc_cfg.get("context", 1000000),
         "flags": nuc_cfg.get("flags", ""),
         "mcps": nuc_cfg.get("mcps", ""),

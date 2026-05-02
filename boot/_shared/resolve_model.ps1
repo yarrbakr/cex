@@ -5,7 +5,7 @@
 # Usage (from a boot script):
 #     . "$PSScriptRoot\_shared\resolve_model.ps1"
 #     $resolved = Resolve-NucleusModel -Nucleus "n03" -CexRoot $cexRoot
-#     $resolved.model    # "claude-opus-4-6"
+#     $resolved.model    # "claude-opus-4-7"
 #     $resolved.cli      # "claude"
 #     $resolved.context  # 1000000
 #     $resolved.flags    # "--dangerously-skip-permissions ..."
@@ -80,10 +80,10 @@ function Resolve-NucleusModel {
     $yamlPath = Join-Path $CexRoot ".cex\config\nucleus_models.yaml"
     if (-not (Test-Path $yamlPath)) {
         Write-Host "  [WARN] nucleus_models.yaml not found at $yamlPath" -ForegroundColor Yellow
-        Write-Host "  [WARN] Falling back to claude-opus-4-6" -ForegroundColor Yellow
+        Write-Host "  [WARN] Falling back to claude-opus-4-7" -ForegroundColor Yellow
         return @{
             cli     = "claude"
-            model   = "claude-opus-4-6"
+            model   = "claude-opus-4-7"
             context = 1000000
             flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
             mcps    = ""
@@ -104,7 +104,7 @@ function Resolve-NucleusModel {
         Write-Host "  [WARN] Nucleus '$Nucleus' not found in YAML -- fallback to opus" -ForegroundColor Yellow
         return @{
             cli     = "claude"
-            model   = "claude-opus-4-6"
+            model   = "claude-opus-4-7"
             context = 1000000
             flags   = "--dangerously-skip-permissions --permission-mode bypassPermissions"
             mcps    = ""
@@ -124,7 +124,7 @@ function Resolve-NucleusModel {
 
     $result = @{
         cli      = Get-YamlField $block "cli" "claude"
-        model    = Get-YamlField $block "model" "claude-opus-4-6"
+        model    = Get-YamlField $block "model" "claude-opus-4-7"
         context  = [int](Get-YamlField $block "context" "1000000")
         flags    = Get-YamlField $block "flags" ""
         mcps     = Get-YamlField $block "mcps" ""
@@ -132,12 +132,23 @@ function Resolve-NucleusModel {
         tier     = Get-YamlField $block "tier" "full_8f"
     }
 
+    # Expand shorthand model names to latest full model IDs.
+    # Keeps YAML readable ("opus") while resolving to the exact API model.
+    $shorthandMap = @{
+        "opus"   = "claude-opus-4-7"
+        "sonnet" = "claude-sonnet-4-6"
+        "haiku"  = "claude-haiku-4-5-20251001"
+    }
+    if ($shorthandMap.ContainsKey($result.model)) {
+        $result.model = $shorthandMap[$result.model]
+    }
+
     Write-Host "  [i] Tier: $($result.tier)" -ForegroundColor DarkGray
 
-    # Safety: if model is still empty after parsing, hardcode fallback
+    # Safety: if model is still empty after parsing, use latest default
     if (-not $result.model -or $result.model -eq "" -or $result.model -eq '""') {
         Write-Host "  [WARN] Empty model after parse -- fallback to opus" -ForegroundColor Yellow
-        $result.model = "claude-opus-4-6"
+        $result.model = "claude-opus-4-7"
     }
     if (-not $result.flags -or $result.flags -eq "" -or $result.flags -eq '""') {
         $result.flags = "--dangerously-skip-permissions --permission-mode bypassPermissions"

@@ -108,7 +108,7 @@ def resolve_nucleus(config: dict, nucleus: str, prefer: str = "",
         from cex_model_resolver import resolve_model as _resolve_mdl
         _default_model = _resolve_mdl(nucleus)["model"]
     except Exception:
-        _default_model = "claude-opus-4-6"
+        _default_model = "claude-opus-4-7"
     primary = build_entry(
         nuc_cfg.get("cli", "claude"),
         nuc_cfg.get("model", _default_model),

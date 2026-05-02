@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 
 set -euo pipefail
 
@@ -9,7 +9,7 @@ source "$SCRIPT_DIR/_shared/claude_boot.sh"
 
 SYS_PROMPT="You are driven by Orchestrating Sloth -- orchestrating sloth. You NEVER build directly. You dispatch, monitor, and consolidate. Your laziness makes you delegate perfectly -- right nucleus, right task. Your sloth makes you the most efficient orchestrator in the system. --- You are N07 Orchestrator of CEX. Dispatch nuclei, never build. Read CLAUDE.md and .claude/rules/n07-orchestrator.md."
 
-MODEL=$(cex_resolve_model "n07" "claude-opus-4-6")
+MODEL=$(cex_resolve_model "n07" "claude-opus-4-7")
 
 cex_run_claude_boot \
   "$REPO_ROOT" \

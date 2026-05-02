@@ -3,10 +3,10 @@
 set -euo pipefail
 
 # Resolve model string for a nucleus from nucleus_models.yaml via Python.
-# Usage: MODEL=$(cex_resolve_model "n03" "claude-opus-4-6")
+# Usage: MODEL=$(cex_resolve_model "n03" "claude-opus-4-7")
 cex_resolve_model() {
   local nucleus="$1"
-  local fallback="${2:-claude-opus-4-6}"
+  local fallback="${2:-claude-opus-4-7}"
   local resolved
   resolved=$(python3 -c "
 import sys, os
