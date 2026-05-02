@@ -141,4 +141,4 @@ during interview-style episodes.
 - `_tools/cex_say_show.md` -- the runtime helper companion doc
 - `_courses/video_series/manifests/_schema.yaml` -- tour manifest schema (script + anchors + companions)
 - `_courses/video_series/companion_kc/kc_universal_llm_techniques.md` -- shared knowledge card cross-referenced by every episode
-- `_docs/UPGRADING.md` -- pull-model update guide; covers conflict handling on user-customized config files
+- `docs/upgrading.md` -- pull-model update guide; covers conflict handling on user-customized config files

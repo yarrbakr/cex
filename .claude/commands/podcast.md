@@ -45,7 +45,7 @@ Before the first `/podcast play`, run three one-time steps:
 
 Full walkthrough with troubleshooting + voice customization:
 `examples/07_podcast_walkthrough/README.md`. Update mechanics across
-versions: `_docs/UPGRADING.md`.
+versions: `docs/upgrading.md`.
 
 ## Subcommands
 
