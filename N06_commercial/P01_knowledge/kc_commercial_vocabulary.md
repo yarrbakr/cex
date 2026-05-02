@@ -53,6 +53,13 @@ Canonical controlled vocabulary for N06 Commercial nucleus. Loaded at F2b SPEAK 
 | **ideal_customer_profile** | Specific company and persona characteristics that predict high LTV and low CAC | N06 ICP scoring in entity_memory uses 5 dimensions; score < 33 = disqualify | "ICP", "target customer", "best fit customer" |
 | **total_addressable_market** | Maximum revenue opportunity if 100% market share; used for growth planning | N06 uses TAM to prioritize vertical expansion plays and pricing ceiling | "TAM", "market size" |
 | **revenue_operations** | Cross-functional alignment of sales, marketing, and CS ops to maximize revenue efficiency | N06 is N06's RevOps layer within CEX: data, process, tooling | "RevOps", "growth operations" |
+| **intent_resolution** | NLU mapping of free-text user input to a structured action tuple (intent, entities, confidence) before routing to a workflow | Acquisition lever: powers funnel routing on pricing pages and inbound chat -- routes "want enterprise SSO" to enterprise_quote vs self-serve checkout, lifting demo-request conversion and shortening time-to-CAC payback; logged in expansion_play_n06.md triggers | "intent matching", "figuring out what the lead wants", "auto-classifying inbound" |
+| **named_entity_recognition** | Sequence-labeling task that extracts typed entities (ORG, PERSON, MONEY, PRODUCT) from unstructured text with token-level F1 typically >0.85 on domain-tuned models | Cost lever: enriches entity_memory_customer.md from emails/calls/CRM notes to auto-populate ICP scoring fields (company_size, budget_signal, competitor_mentioned), cutting SDR manual research labor and improving NRR via earlier expansion_play targeting | "lead scraping", "pulling info from emails", "auto-tagging accounts" |
+| **topological_sort** | DAG ordering algorithm (Kahn's, O(V+E)) that returns a linear sequence respecting all prerequisite edges, failing fast on cycles | Expansion lever: orders upsell-path dependencies in expansion_play_n06.md so seat-expansion precedes tier-upgrade precedes module add-on, preventing churn signals from premature asks and maximizing per-account expansion_revenue without willingness_to_pay damage | "upgrade roadmap", "upsell sequence", "next best offer" |
+
+## Cross-Nucleus Origin (N04 Propagation 2026-05-02)
+
+These three terms (intent_resolution, named_entity_recognition, topological_sort) originated in N04_knowledge's controlled vocabulary and were propagated into N06_commercial via the cross-nucleus refresh on 2026-05-02. Strategic Greed selection criterion: each term must map to a measurable revenue, cost, or expansion lever already present in N06 artifacts. Three N04 terms were rejected (wikilink_integrity, cross_reference_density, xref_proposal) -- they are graph-internal plumbing N06 consumes via retrieval but does not document in its commercial vocabulary.
 
 ## Domain-Specific Extensions (N06 Only)
 
@@ -89,6 +96,9 @@ ANTI_PATTERNS = {
     "upsell revenue": "expansion_revenue",
     "target market": "ideal_customer_profile",
     "competitive advantage": "competitive_moat",
+    "intent matching": "intent_resolution",
+    "lead scraping": "named_entity_recognition",
+    "upgrade roadmap": "topological_sort",
 }
 
 def enforce_vocabulary(text: str) -> str:

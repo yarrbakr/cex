@@ -4,16 +4,16 @@ kind: knowledge_card
 8f: F3_inject
 pillar: P01
 title: "Knowledge Card -- Engineering Vocabulary (N03 Controlled)"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-17
 author: n03_engineering
 domain: artifact-construction
 quality: 9.2
 tags: [knowledge-card, vocabulary, N03, controlled-vocabulary, engineering, 8F, ubiquitous-language]
-tldr: "N03's controlled vocabulary KC. 22 canonical engineering terms with definitions, CEX applications, anti-patterns, and industry sources. Loaded at F2b SPEAK to enforce ubiquitous language in all N03 outputs."
-keywords: [contract_first_design, interface_segregation, type_safety, schema_validation, invariant, idempotency, dependency_inversion, separation_of_concerns]
+tldr: "N03's controlled vocabulary KC. 25 canonical engineering terms with definitions, CEX applications, anti-patterns, and industry sources. Loaded at F2b SPEAK to enforce ubiquitous language in all N03 outputs. v1.1.0 adds topological_sort, intent_resolution, named_entity_recognition (vocab propagation from N04)."
+keywords: [contract_first_design, interface_segregation, type_safety, schema_validation, invariant, idempotency, dependency_inversion, separation_of_concerns, topological_sort, intent_resolution, named_entity_recognition]
 density_score: 0.92
-updated: "2026-04-17"
+updated: "2026-05-02"
 related:
   - p03_rs_n03
   - kc_pillar_brief_p06_schema_en
@@ -56,6 +56,9 @@ Zero tolerance for vocabulary drift once this KC is loaded.
 | aggregate_root | Cluster of domain objects treated as a unit for data changes (DDD) | Kind+Pillar+Builder is the aggregate root for artifact construction | Treating kind, pillar, builder as independent entities |
 | regression | Defect introduced by a change that previously worked correctly | regression_check_n03.md: quality drop >= 0.5 from baseline | Accepting quality drops as "normal variation" |
 | density_score | Ratio of structured content (tables+code+lists) to total body bytes | frontmatter field; target >= 0.85; computed by cex_score.py | Using prose paragraphs when a table would serve |
+| topological_sort | Linear ordering of vertices in a DAG such that for every directed edge u->v, u precedes v (Kahn, 1962; Tarjan DFS, 1976) | cex_mission_runner.py wave dispatch: orders nuclei by dependency_graph; dag kind requires acyclic ordering before F8 emit | Hardcoding wave order instead of computing topo sort from DAG edges |
+| intent_resolution | NLU mapping from user phrase to structured action frame (Rasa, Dialogflow, Amazon Lex) | F1 CONSTRAIN via cex_intent_resolver.py: phrase -> {kind, pillar, nucleus, verb} tuple; loaded from p03_pc_cex_universal.md | Treating user input as literal task spec instead of resolving intent first |
+| named_entity_recognition | Sequence-labeling task that identifies and classifies entity mentions (CoNLL-2003; BERT-NER, Devlin 2019) | F3b PERSIST extraction step populating entity_memory artifacts (mem_entity_memory_n03.md) with typed entities | Storing raw text snippets in memory without entity typing |
 
 ## Cross-Nucleus Shared Terms (DO NOT REDEFINE)
 
