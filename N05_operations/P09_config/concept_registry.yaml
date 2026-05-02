@@ -190,3 +190,13 @@ concepts:
     language: pt-br
     visibility: lab-only
     status: text_ready
+
+  # PODCAST_OSS_V2 W4b: PT-BR mirror of the 10-episode interview podcast.
+  # Lab-only -- excluded from public push via .gitignore + .gitattributes export-ignore.
+  - slug: podcast_pt
+    display_name: "Podcast Interview (PT-BR)"
+    visibility: lab-only
+    description: "PT-BR mirror of podcast interview scripts for personal practice"
+    output_dir: _courses/video_series/_pt/
+    language: pt-br
+    status: active

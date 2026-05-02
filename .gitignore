@@ -124,6 +124,12 @@ _courses/**/*.mp4
 _courses/**/*.mp3
 _courses/**/*.pdf
 
+# PODCAST_OSS_V2 W4b: PT-BR mirror is lab-only (personal practice content)
+# Public repo ships EN scripts only; PT-BR translations stay local.
+_courses/video_series/_pt/
+_courses/video_series/_pt/produced/
+.cex/config/podcast_config_pt.yaml
+
 # Releases (built locally, not tracked)
 _releases/
 

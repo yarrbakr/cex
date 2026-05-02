@@ -14,3 +14,8 @@
 *.py text
 *.ts text
 *.json text
+
+# PODCAST_OSS_V2 W4b: belt-and-suspenders -- exclude from `git archive` exports
+# (in case someone forgets the .gitignore, archive still ships clean)
+_courses/video_series/_pt/ export-ignore
+.cex/config/podcast_config_pt.yaml export-ignore
