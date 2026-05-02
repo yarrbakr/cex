@@ -2118,9 +2118,12 @@ def main() -> None:
         # Decomposed stages always imply Mode B
         args.mode = "B"
         if args.stage == 1:
-            # F1-F4 then write prompt_package
-            if not args.step:
-                args.step = 4
+            # F1-F4 then write prompt_package. Do NOT set args.step here:
+            # _run_mode_b uses an early-return on stop_at that fires before
+            # the write_prompt_package() call. Letting the loop run through
+            # all 4 stage1_steps falls through to the write naturally.
+            # The dry_run guard at line ~1956 prevents Stage 2 auto-execution.
+            pass
         elif args.stage == 2:
             if not args.prompt_package:
                 print("ERROR: --stage 2 requires --prompt-package FILE", file=sys.stderr)
@@ -2137,9 +2140,27 @@ def main() -> None:
     if args.list_kinds:
         list_kinds()
         return
-    if not args.intent and not args.kind:
+    if not args.intent and not args.kind and not args.prompt_package:
+        # Stage 2 dispatch flows pass --prompt-package without an intent;
+        # the runner derives target_kind from the package frontmatter.
         parser.print_help()
         sys.exit(1)
+
+    # Stage 2: hydrate kind/intent from prompt_package frontmatter when
+    # the dispatcher passed only --prompt-package. Without this, downstream
+    # parse_intent() runs on "create None" and the EightFRunner ends up with
+    # kind=None which breaks classification + output path resolution.
+    if args.prompt_package and not args.kind and not args.intent:
+        try:
+            pkg_text = Path(args.prompt_package).read_text(encoding="utf-8")
+            tk_match = re.search(r"^target_kind:\s*(\S+)", pkg_text, re.MULTILINE)
+            if tk_match:
+                args.kind = tk_match.group(1).strip()
+            tn_match = re.search(r"^# Task for \S+:\s*(.+)$", pkg_text, re.MULTILINE)
+            if tn_match:
+                args.intent = tn_match.group(1).strip()
+        except (OSError, UnicodeDecodeError):
+            pass
 
     intent = args.intent or f"create {args.kind}"
     context = args.context or ""
