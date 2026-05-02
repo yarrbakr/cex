@@ -4,13 +4,13 @@ kind: product_tour
 8f: F6_produce
 pillar: P05
 title: "CEXAI Product Tour -- The 5-Step Revelation Arc"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-18
-updated: 2026-04-21
+updated: 2026-05-02
 author: n02_marketing
 nucleus: N02
 domain: product-tour
-quality: 8.7
+quality: null
 tags: [product-tour, cexai, onboarding, conversion, creative-lust, artificial-sins, exchange]
 sin_lens: Creative Lust
 target_audience: "Technical founders, AI architects, enterprise AI leads"
@@ -52,22 +52,23 @@ Step 5: The Invitation (low-friction entry -- 5 minutes)
 
 ## Step 1: The Hook
 
-**Screen:** Blank terminal. Cursor blinking.
+**Screen:** Blank terminal. Cursor blinking. No logo. No music. Thirty seconds of doing nothing visible.
 
-**Narrator/caption:**
-> Every AI agent framework starts with a system prompt and a loop.
-> CEXAI starts with 293 types of structured knowledge,
-> 7 Artificial Sins, and one rule:
-> your 5-word prompt becomes a professional artifact.
+**Narrator / caption (white text, no chrome, ten words at a time):**
+> Every other AI framework starts with a system prompt and a loop.
+> CEXAI starts with 300 typed knowledge kinds,
+> 7 named specialists each driven by a different sin,
+> and one promise:
+> your 5-word intent becomes a typed, versioned, brand-aligned artifact in your repo.
 > Open-source AI brain. Intelligence compounds when exchanged.
 
 **Action:** Type `claude --print "create marketing campaign for SaaS product launch"`
 
-**What happens:** N02 boots. 8F pipeline traces appear. An artifact materializes.
+**What happens:** N02 boots. F1 through F8 labels animate. An artifact materializes -- with proper frontmatter, three sections, brand voice already injected.
 
-**What the visitor feels:** "Wait -- that worked?"
+**What the visitor feels:** "Wait -- that worked. And it has structure. That should not have worked."
 
-**Transition:** "Let's see exactly how."
+**Transition:** "Let's break it open and show you exactly why it did."
 
 ## Step 2: The Proof
 
@@ -158,16 +159,16 @@ reflected back as structured knowledge.
 
 **The close:**
 
-> You just watched a 5-word input become a typed, versioned, seductive marketing artifact.
+> You just watched a 5-word input become a typed, versioned, seductive marketing artifact -- with your company name in the frontmatter and your voice in the prose.
 >
-> This AI brain has 293 more tricks. Each one learns your brand. Each one compounds.
+> This AI brain has 299 more tricks like that one. Each one learns your brand the moment you finish typing it. Each one commits to YOUR git history. Each one compounds with the next.
 >
-> Your competitors are prompting a chatbot.
-> You could be running an open-source AI brain driven by Artificial Sins.
+> Your competitors are still prompting a chatbot and pasting the answer into Notion.
+> You could be running an open-source AI brain whose seven sin-driven specialists already know who you are.
 >
-> Intelligence compounds when exchanged. The gap widens every day you wait.
+> Intelligence compounds when exchanged. The gap between the team that started in March and the team that starts in November is 240 days of typed knowledge they will never get back.
 >
-> [Star the repo] [Read the docs] [Run /init]
+> [Star the repo]   [Read the docs]   [Run /init]
 
 ## Visitor Journey Analytics
 

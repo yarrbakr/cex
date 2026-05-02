@@ -4,13 +4,14 @@ kind: prompt_template
 8f: F6_produce
 pillar: P05
 title: "Ad Copy Templates — Platform-Specific Persuasion Patterns"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-07
+updated: 2026-05-02
 author: n02_marketing
 domain: advertising
-quality: 9.0
-tags: [template, ad-copy, facebook, google, linkedin, tiktok, instagram, N02]
-tldr: "Complete ad copy templates for 6 platforms — character limits, hook patterns, CTA formulas, and A/B variant structures. Each template is a loaded gun: point at audience, pull trigger."
+quality: null
+tags: [template, ad-copy, facebook, google, linkedin, tiktok, instagram, voice-variants, audience-segments, N02]
+tldr: "Complete ad copy templates for 6 platforms + 5 audience-segment voice variants (founder / developer / VP / marketer / skeptic) -- character limits, hook patterns, CTA formulas, A/B variant structures, forbidden-word lists per segment. Each template is a loaded gun: point at audience, pull trigger."
 keywords: [headline, primary text, description, image/video, social proof metric, customer name, before state, after state]
 density_score: 0.94
 related:
@@ -415,6 +416,130 @@ must_pass:
   - [ ] Funnel stage labeled (TOFU/MOFU/BOFU)
   - [ ] Landing page URL confirmed and tested
 ```
+
+---
+
+## Voice Variants by Audience Segment
+
+Same offer. Five different ways to make it land. Pick by who is reading -- never broadcast a single voice into all five at once.
+
+### Variant: Founder (CEO / solo operator)
+
+```
+PRIMARY TEXT:
+You did not start this company to spend Tuesday rewriting onboarding emails.
+You started it to ship.
+
+[PRODUCT_NAME] gives you back the four hours a week your team is losing to
+[REPETITIVE_TASK] -- the work everyone agrees is necessary and nobody wants
+to own.
+
+A founder using [PRODUCT_NAME] for [TIMEFRAME] called it
+"the cheapest hire I made this year."
+
+HEADLINE: Stop being your own [ROLE]. Hire the workflow.
+DESCRIPTION: 14-day trial. Zero credit card. Cancel by texting "stop".
+CTA BUTTON: Start now
+```
+
+Hook angle: time as the founder's only non-renewable resource.
+Tone: respectful peer, no jargon, no "leverage" or "synergy".
+Forbidden words: "scale", "transform", "ecosystem", "leverage".
+
+### Variant: Developer / IC (engineer reading the docs)
+
+```
+PRIMARY TEXT:
+[PRODUCT_NAME] -- a [CATEGORY] you can read end-to-end in one afternoon.
+
+- [PROTOCOL/STACK_DETAIL_1]
+- [PROTOCOL/STACK_DETAIL_2]
+- Open source, MIT, no telemetry
+
+git clone, /init, first build in five minutes. The README does not lie.
+
+HEADLINE: [PRODUCT_NAME]: [LANGUAGE/STACK] under [LOC] lines, MIT
+DESCRIPTION: README + repo. Both readable. Both honest.
+CTA BUTTON: View on GitHub
+```
+
+Hook angle: prove competence in the first three lines.
+Tone: terse, technical, zero marketing verbs.
+Forbidden words: "revolutionary", "powerful", "next-generation", any emoji.
+
+### Variant: VP / Director (budget holder, results pressure)
+
+```
+PRIMARY TEXT:
+Three numbers your board cares about this quarter:
+[METRIC_1] / [METRIC_2] / [METRIC_3].
+
+[PRODUCT_NAME] moved all three for [CUSTOMER_NAME] in [TIMEFRAME] --
+documented in their public case study.
+
+You can have the same conversation with your CFO in 90 days
+or a different conversation about why you waited.
+
+HEADLINE: The case study your CFO will actually read
+DESCRIPTION: 30-min call. ROI model included. No pitch.
+CTA BUTTON: Book the call
+```
+
+Hook angle: the next quarterly review is the decision deadline.
+Tone: peer-to-peer at director level, blunt, ROI-anchored.
+Forbidden words: "innovative", "industry-leading", "best-in-class".
+
+### Variant: Marketer / Operator (campaign owner, weekly cadence)
+
+```
+PRIMARY TEXT:
+You ran 11 campaigns this quarter.
+Three over-performed. Eight you have already forgotten why.
+
+[PRODUCT_NAME] keeps the post-mortem before you need it -- so the next
+campaign starts from "what worked" instead of from a blank brief.
+
+[CUSTOMER_NAME], a [INDUSTRY] CMO, cut campaign brief time from
+two days to ninety minutes. Same brand voice. Better hooks.
+
+HEADLINE: Stop briefing. Start remembering.
+DESCRIPTION: Brand voice in 2 min. First brief in 5.
+CTA BUTTON: See the demo
+```
+
+Hook angle: institutional memory as the lever.
+Tone: warm peer, concrete examples, time-as-currency.
+Forbidden words: "AI-powered" (banal), "engagement", "optimize" (vague).
+
+### Variant: Skeptic (fence-sitter, trial-resistant)
+
+```
+PRIMARY TEXT:
+Three honest things about [PRODUCT_NAME] before you click:
+
+1. It will not replace [REAL_LIMITATION]. We do not pretend it does.
+2. The first week feels like learning a new language. By week three, you forget.
+3. [SPECIFIC_RESULT] is the median, not the headline. Half of teams do better.
+   Half do worse. We tell you which half you are tracking toward at day 14.
+
+If that sounds like the kind of tool you have been asking for --
+
+HEADLINE: A [CATEGORY] that does not market like one
+DESCRIPTION: Read the limitations page first. Decide after.
+CTA BUTTON: Read the honest version
+```
+
+Hook angle: disarm the defense mechanism by naming the doubt out loud.
+Tone: candid, technical, slight self-deprecation, ZERO superlatives.
+Forbidden words: "amazing", "incredible", "game-changer", "you'll love it".
+
+### How to use this matrix
+
+1. Identify the dominant audience for the placement (one of the five above).
+2. Pick that variant. Write three sub-variants (V1/V2/V3) of the same hook angle.
+3. Cross-test only if budget exceeds [MIN_AB_BUDGET] -- below that, conviction beats coverage.
+4. Track CTR + cost-per-conversion per audience segment, not pooled.
+5. Promote the winning variant into the brand voice rulebook (`kc_marketing_vocabulary.md` Rulebook section).
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

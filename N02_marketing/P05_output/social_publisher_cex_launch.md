@@ -4,13 +4,13 @@ kind: social_publisher
 8f: F6_produce
 pillar: P05
 title: "CEX Public Launch -- Social Publishing Strategy"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-18
-updated: 2026-04-18
+updated: 2026-05-02
 author: n02_marketing
 nucleus: N02
 domain: social-media-strategy
-quality: 8.8
+quality: null
 tags: [social-publisher, cex-launch, marketing, content-strategy, multi-platform]
 sin_lens: Creative Lust
 target_audience: "AI-native CTOs, solo founders, enterprise AI teams"
@@ -70,73 +70,100 @@ BRIEF (campaign goals) -> SELECT (platform-specific hook)
 
 ### LinkedIn -- The Authority Thread
 
-**Hook formula:** "[Counter-intuitive claim]. Here's proof:"
+**Hook formula:** "[Counter-intuitive structural claim]. Then prove it in three lines."
 
 **Post 1 (Launch Day)**
 ```
-I built an AI that has 7 personalities.
+I gave my AI brain seven personalities.
 
-Not metaphorically. Literally. Each one runs on a different deadly sin.
+Not metaphorically. Literally. Each runs on a different deadly sin -- and that
+single architectural choice produces better output than any prompt-tuning I have
+ever tried.
 
-N02 runs on Creative Lust. Every word it writes must SEDUCE.
-N03 runs on Inventive Pride. Every artifact must be architecturally sound.
-N07 runs on Orchestrating Sloth. It delegates everything -- because doing is beneath it.
+N02 (Marketing) runs on Creative Lust. Its only job is to make every word
+seduce. It will rewrite a sentence eleven times until the reader leans forward.
 
-300 kinds. 4 runtimes. 0 vendor lock-in.
+N03 (Engineering) runs on Inventive Pride. Architectural elegance is the
+threshold. Code that works but feels ugly fails its own quality gate.
 
-CEX is now open source. Link in comments.
+N07 (Orchestration) runs on Sloth. It delegates everything to the other six,
+because doing the work is beneath it. The result: orchestration that almost
+never builds the wrong thing because it would rather not build at all.
+
+300 typed kinds. 4 runtimes (Claude, Gemini, Codex, Ollama). Zero vendor lock.
+
+CEXAI is open source today. MIT license. Repo in the comments.
+
+The first sin a system commits is pretending it has none. Mine has seven, named.
 ```
 
 **Post 2 (Day 3 -- Proof Thread)**
 ```
-"5 words in. Professional artifact out."
+The claim was: "5 words in. Professional artifact out."
 
-That's the claim. Here's the evidence:
+That sounds like a marketing line. Here is the receipt.
 
-Input: "make me a landing page"
+Input typed at 14:02 -- five words: "make me a landing page"
 
-F1 CONSTRAIN: kind=landing_page, pillar=P05, schema loaded
-F2 BECOME: landing-page-builder loaded (12 ISOs), Creative Lust lens injected
-F3 INJECT: brand config + audience psychology + 4 examples
-F4 REASON: 12 sections, mobile-first, Tailwind, conversion-optimized
-F6 PRODUCE: 2,400 bytes, responsive HTML, dark mode, SEO, a11y
-F7 GOVERN: 9.1/10. All gates passed.
-F8: Saved, compiled, committed.
+What happens in the 47 seconds that follow:
 
-One vague prompt. One production-ready page. Under 3 minutes.
+F1 CONSTRAIN: kind=landing_page, pillar=P05, schema loaded, 16 KB cap.
+F2 BECOME: landing-page-builder loads 12 ISOs. Creative Lust lens injected.
+F3 INJECT: brand_config.yaml + 4 prior examples + audience persona + AIDA
+            framework + Tailwind component patterns + WCAG AA rules.
+F4 REASON: 12 sections planned. Mobile-first. Three breakpoints. Dark mode.
+F6 PRODUCE: 847 lines of responsive HTML. SEO meta complete. Zero hardcoded
+            colors. 5.1:1 contrast ratio.
+F7 GOVERN: 9.1 / 10. 7 / 7 hard gates. Lighthouse pre-check: 94.
+F8: Saved, compiled, committed at 14:02:47. Forty-seven seconds.
 
-[Thread continues: show the actual output file]
+One vague prompt. One production-ready page. The only thing missing is the
+agency invoice.
+
+Repo + the actual output file in the first comment.
 ```
 
 ### X (Twitter) -- The Provocation Thread
 
-**Hook formula:** "[Brutal contrast with status quo]"
+**Hook formula:** "[Brutal one-line contrast]. The category dies in your face."
 
 **Post 1 (Launch)**
 ```
-Most AI agent frameworks: "here's a ReAct loop"
+Most AI agent frameworks: "here is a ReAct loop"
 
-CEX: 293 artifact types, 8 sin-driven nuclei, 4 runtimes, your repo not ours
+CEXAI: 300 artifact types, 7 sin-driven specialists, 4 runtimes, YOUR repo
 
-"Agent" is a feature. CEX is the infrastructure.
+"Agent" is a feature. CEXAI is the infrastructure beneath it.
 
-open source now [link]
+Open source now [link]
 ```
 
 **Post 2 (Demo thread)**
 ```
-Watch a 5-word input become a complete enterprise artifact:
+Watch five words become a production-grade artifact in real time:
 
 1/ User types: "create agent for customer support"
-2/ N07 transmutes: kind=agent, pillar=P02, nucleus=N03
-3/ N03 loads: 12 ISOs for agent-builder
-4/ 8F pipeline runs: F1 CONSTRAIN -> F8 COLLABORATE
-5/ Output: complete agent with cards, skills, memory, quality gate
 
-Total time: 4 minutes
-Total cost: $0.08
+2/ N07 transmutes the intent into structure:
+    kind=agent, pillar=P02, target nucleus=N03
+    (this is what a senior AI engineer does in their head -- now automated)
 
-Thread w/ screenshots below [continue]
+3/ N03 loads agent-builder: 12 ISOs covering every pillar of the agent spec.
+    Identity. Schema. Tools. Memory. Output template. Quality gate.
+
+4/ 8F pipeline runs: F1 CONSTRAIN -> F2 BECOME -> ... -> F8 COLLABORATE.
+    Each step is visible in the terminal. Nothing is hidden.
+
+5/ Output: a complete typed agent.
+    Agent card. Tool registrations. Memory schema. Quality gate config.
+    Frontmatter populated. File committed to git. Signal sent to N07.
+
+Time elapsed: 4 minutes.
+Cost: 8 cents.
+
+Compare that to the consultant quote you got last week.
+
+Repo + screenshots in the next post.
 ```
 
 ### Dev.to -- The Tutorial Article

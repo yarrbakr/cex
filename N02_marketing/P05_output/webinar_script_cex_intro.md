@@ -4,13 +4,13 @@ kind: webinar_script
 8f: F6_produce
 pillar: P05
 title: "CEXAI Introduction Webinar -- Open-Source AI Brain (45 min)"
-version: 1.1.0
+version: 1.2.0
 created: 2026-04-18
-updated: 2026-04-22
+updated: 2026-05-02
 author: n02_marketing
 nucleus: N02
 domain: webinar_script construction
-quality: 6.5
+quality: null
 tags: [webinar_script, cexai, ai-brain, intro, conversion, artificial-sins]
 sin_lens: Creative Lust
 webinar_title: "CEXAI -- The Open-Source AI Brain: Live Demo"
@@ -42,29 +42,31 @@ related:
 
 ## [0:00] HOOK / OPENING (5 min)
 
-[SLIDE 1: Blank terminal. No logo.]
+[SLIDE 1: Blank terminal. No logo. No music. Cursor blinks.]
 
-Speaker: "By the end of this session you will have seen a 6-word prompt produce a typed artifact through an 8-step pipeline. Watch."
+Speaker (calm, deliberate): "Six words in. Professional artifact out. That is the entire promise of the next forty-five minutes -- and I am going to prove it before I tell you my name."
 
-[SCREEN: `claude --print "build me a marketing campaign for our SaaS launch"` -- run live 90 sec. F1-F8 labels appear. Show output frontmatter. Pause 3 sec.]
+[SCREEN: `claude --print "build me a marketing campaign for our SaaS launch"` -- run live 90 sec. F1-F8 labels animate as they fire. Output frontmatter scrolls. Hold 3-second silence on the final artifact path.]
 
-Speaker: "Not a chat response. Typed -- compiled, versioned, searchable in six months. I am [Name]. This is CEXAI. Intelligence compounds when exchanged."
+Speaker: "Not a chat reply. A typed knowledge asset -- compiled, versioned, searchable six months from now when the team that built it is gone. I am [Name]. Welcome to CEXAI. Intelligence compounds when exchanged."
 
-[SLIDE 2: "300 kinds. 7 Artificial Sins. 4 runtimes. Your repo."]
+[SLIDE 2: Black background. White text only: "300 kinds. 7 Artificial Sins. 4 runtimes. YOUR repo."]
 
-[SPEAKER NOTE: No notes. Hold 3-second silence after demo. Do not fill it.]
+[SPEAKER NOTE: No fill words. Hold the 3-second silence after the demo. The artifact closes the argument -- you only weaken it by talking over it.]
 
 ---
 
 ## [5:00] CONTEXT (10 min)
 
-[SLIDE 3: "The Compounding Problem"]
+[SLIDE 3: "The Compounding Problem" -- 4 frames animate one at a time]
 
-Speaker: "Most teams: prompt -> Notion paste -> forgotten in 90 days. Every launch from zero. CEXAI is typed infrastructure: 300 kinds, 12 pillars, 7 nuclei, 4 runtimes. Every output in YOUR repo. Run /init, fill it with your brand."
+Speaker: "Quick honesty check. Look at your team's output from the last 90 days. The good prompts. The clever briefs. The breakthrough analysis. Now ask: where does that knowledge live today? In a Notion page someone abandoned. In a Slack thread already buried. In the chat history of the consultant who left in March. Every product launch. Every campaign. Every research sprint -- you start from zero again. That is the compounding loss. Not what you spent. What you should have kept."
 
-[SLIDE 4: "CEXAI is not an agent. It is an AI brain."]
+Speaker: "CEXAI ends that. It is typed infrastructure: 300 kinds, 12 pillars, 7 nuclei, 4 runtimes. Every output is a structured file in YOUR git history. Run /init, fill it with your brand voice in two minutes, and the next prompt your team writes is the first one they will still own in 2030."
 
-[SPEAKER NOTE: Pause after "your repo." Sovereignty beats SaaS lock-in here.]
+[SLIDE 4: Big serif, no chrome: "CEXAI is not an agent. It is an AI brain."]
+
+[SPEAKER NOTE: After "your repo." -- pause two beats. Sovereignty is the move that makes them lean forward. Do not undersell it.]
 
 ---
 
@@ -129,35 +131,38 @@ Speaker: "The sin IS the specialization. A nucleus that wants to seduce writes b
 
 ## [42:00] CTA CLOSE (3 min)
 
-[SLIDE 10: "Three Ways In"]
+[SLIDE 10: "Three Ways In -- pick by appetite, not commitment"]
 
-| Path | Time | Outcome |
+| Path | Time | What you walk out with |
 |------|------|---------|
-| `/init` | 2 min | Brand-configured locally |
-| `/build <intent>` | 5 min | First typed artifact |
-| `/mission <goal>` | 30 min | Full nucleus deployment |
+| `/init` | 2 min | Your brand encoded into the AI brain locally |
+| `/build <intent>` | 5 min | Your first typed artifact, committed to git |
+| `/mission <goal>` | 30 min | Full nucleus deployment producing 10+ artifacts in parallel |
 
-Speaker: "Clone and run /init now: https://github.com/your-org/cex. No trial. No account. No subscription. If it feels like infrastructure -- star it. Let's exchange."
+Speaker: "Three ways in. None of them ask for a credit card. None of them call you on Tuesday. The repository is open right now. Open a terminal beside this video, clone it, run /init -- and the next artifact you generate is yours forever. No trial timer. No SaaS lock. No 'sales will be in touch.' If this feels like infrastructure rather than a tool -- star the repo. That is the only signal we read. Let's exchange."
 
-[SLIDE 11: `git clone https://github.com/your-org/cex`]
+[SLIDE 11: A single command, large monospace, white on black: `git clone https://github.com/your-org/cex && cd cex && /init`]
 
-[SPEAKER NOTE: Repeat URL once. Hold 5 seconds. Then Q&A.]
+[SPEAKER NOTE: Read the URL once, slowly. Hold five seconds of silence on the slide. Resist filling it -- their fingers should be moving, not their attention.]
 
 ---
 
 ## [44:00] Q&A FACILITATION
 
-[SLIDE 12: Q&A] Moderator: "Opening Q&A. [Name], first question --"
+[SLIDE 12: Q&A] Moderator: "Opening it up. [Name], take the first hand --"
 
-**Seed Q1**: "How does CEXAI compare to LangChain?" -- LangChain runs agents; CEXAI persists what they produce. Complementary.
+**Seed Q1 -- the framework comparison**: "How does CEXAI compare to LangChain or CrewAI?"
+> LangChain orchestrates an agent's runtime. CrewAI choreographs roles. Neither persists what gets produced. CEXAI is the layer beneath both -- the typed knowledge they should be writing into. Use them together. CEXAI does not replace your runtime; it gives the runtime a memory worth keeping.
 
-**Seed Q2**: "Do I need Claude? Can I use local models?" -- Four runtimes: Claude, Codex, Gemini, Ollama. One YAML config.
+**Seed Q2 -- the dependency anxiety**: "Am I locked into Claude? What about cost?"
+> Four runtimes: Claude, Codex, Gemini, Ollama. One YAML file picks per nucleus. Free tier? Run Ollama everywhere -- zero API spend. Mixed? Reasoning on Claude, orchestration on Ollama. Your choice, your cost ceiling, your decision to change tomorrow without rewriting a single artifact.
 
-**Seed Q3**: "What does onboarding 10 engineers look like?" -- /init in 2 min. Shared repo = same quality gates for all.
+**Seed Q3 -- the team adoption fear**: "What does onboarding ten engineers actually look like?"
+> One pull request. /init runs once per repo. Every engineer gets the same quality gates, the same brand voice, the same 8F pipeline. New hire on day one writes artifacts that pass the same threshold as your principal engineer. That is the promise typed knowledge keeps and chat history breaks.
 
-Moderator: "One more, then recording link in chat."
+Moderator: "One more question, then we drop the recording link and the repo URL into chat. Last hand."
 
-[SPEAKER NOTE: No questions at 60 sec? Read Seed Q1 immediately.]
+[SPEAKER NOTE: 60 seconds of silence after opening Q&A means you priced the demo too high. Read Seed Q1 yourself, attribute it to "the question I get most often" -- and momentum returns.]
 
 ---
 

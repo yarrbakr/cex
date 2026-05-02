@@ -4,13 +4,13 @@ kind: interactive_demo
 8f: F6_produce
 pillar: P05
 title: "CEXAI Interactive Builder Demo -- From 5 Words to Knowledge Asset"
-version: 1.0.0
+version: 1.1.0
 created: 2026-04-18
-updated: 2026-04-21
+updated: 2026-05-02
 author: n02_marketing
 nucleus: N02
 domain: interactive-demo
-quality: 8.8
+quality: null
 tags: [interactive-demo, cexai, builder-system, onboarding, conversion, show-dont-tell, artificial-sins, exchange]
 sin_lens: Creative Lust
 target_audience: "Technical founders, AI architects, senior devs evaluating CEX"
@@ -60,22 +60,22 @@ If any fail, the validator tells you exactly what to install. No guessing.
 
 ## Step 1: Your First Artifact (2 minutes)
 
-**What you'll do:** Run one command. Get one professional artifact.
+**What you will do:** Run one command. Get one professional artifact in your repo. Decide whether to keep reading.
 
 **Command:**
 ```bash
 claude --print "create a tagline for my AI infrastructure company"
 ```
 
-**What happens inside (you'll see this in real time):**
+**What happens inside (visible live in your terminal):**
 ```
-F1: kind=tagline, pillar=P03, max=512B
-F2: tagline-builder loaded (12 ISOs), Creative Lust lens active
-F3: Injected brand tone + 4 tagline examples. Match: 68%
-F4: Plan -- 3 variants (authority / provocation / aspiration)
-F6: Draft -- 512 bytes, 3 variants
-F7: 9.2/10. All gates passed.
-F8: Saved N02_marketing/P03_prompt/tagline_ai_infra.md
+F1 CONSTRAIN: kind=tagline, pillar=P03, max=512B
+F2 BECOME:    tagline-builder loaded (12 ISOs). Creative Lust lens active.
+F3 INJECT:    brand tone + 4 prior tagline examples. Template-First match: 68%
+F4 REASON:    plan -- 3 variants (authority / provocation / aspiration)
+F6 PRODUCE:   draft -- 512 bytes, 3 named variants
+F7 GOVERN:    9.2 / 10. All hard gates passed.
+F8:           saved to N02_marketing/P03_prompt/tagline_ai_infra.md
 ```
 
 **Open the file:**
@@ -83,12 +83,16 @@ F8: Saved N02_marketing/P03_prompt/tagline_ai_infra.md
 cat N02_marketing/P03_prompt/tagline_ai_infra.md
 ```
 
-**What you see:** Proper frontmatter. Three tagline variants. Quality score.
-Not a chat response. A typed artifact in your repo.
+**What you see:** Proper YAML frontmatter. Three taglines, each with a different
+strategic angle. Quality score. Cross-references to related artifacts. This is
+not a chat response you have to remember to copy somewhere. It is a typed file
+in your git history that will still be there in 2030.
 
-**The question this step answers:** "Does this thing actually work?"
+**The question this step answers:** "Does this thing actually work, or is the
+demo polished and the rest of it broken?"
 
-**Answer:** You just ran it. You decide.
+**Answer:** You just ran it on your machine. The file is in your repo. You
+decide -- and if the answer is no, the next two minutes save you the rest.
 
 ---
 
@@ -250,18 +254,19 @@ Same pipeline. Different brand. Your knowledge, your style, your repo.
 
 **The decision is simple:**
 
-Your team is generating knowledge. That knowledge either:
-- A) evaporates after each conversation
-- B) compounds in a typed, versioned, searchable AI brain
+Your team is generating valuable AI knowledge every week. That knowledge either:
+- **A)** evaporates after each conversation, every quarter, until the engineer who wrote the good prompts leaves and you start over;
+- **B)** compounds in a typed, versioned, searchable AI brain that lives in your repo and gets sharper every time someone uses it.
 
-CEXAI is option B. Open-source. The demo ran on your machine. The artifacts are in your repo.
-Intelligence compounds when exchanged. The only remaining question is: do you want this to keep happening?
+CEXAI is option B. Open source. MIT-licensed. The demo just ran on your machine. The artifacts are already in your repo. The brand voice you set up is already encoded.
+
+Intelligence compounds when exchanged. The only remaining question is: do you want it to keep happening, or do you want to come back next quarter and start over?
 
 ```bash
 git add . && git commit -m "first CEXAI session -- $(date)"
 ```
 
-Your first commit to your AI brain. More follow.
+That commit is the first entry in your AI brain. The next one happens the next time someone on your team types `/build`. Twelve months from now, this commit is the one you wish you had made twelve months earlier.
 
 ---
 

@@ -3,11 +3,12 @@ id: report_intent_resolution_value_prop
 kind: context_doc
 8f: F3_inject
 title: "Intent Resolution: 5 Words In, Professional Artifact Out"
-version: 1.0.0
+version: 1.1.0
 pillar: P01
 created: 2026-04-08
+updated: 2026-05-02
 author: n02_marketing
-quality: 8.9
+quality: null
 tags: [value-prop, intent-resolution, 8F, compilation, seed-words, didactic]
 keywords: [intent resolution, llm, chain-of-thought, contextual embedding, structured output, knowledge sources, brand voice, dimension filling, governed envelope]
 density_score: 0.92
@@ -25,17 +26,21 @@ related:
 
 ### The Dirty Secret of Every AI Interaction
 
-You type 9 tokens. The LLM needs 8 dimensions filled. You provided 5.6% of what it actually needs. The remaining 94.4%? Guesswork. Hallucination. Generic slop.
+You type 9 tokens. The LLM needs 8 dimensions filled to ship a professional artifact. You just provided 5.6% of what it actually needs. The remaining 94.4% is filled by guesswork, hallucination, and the generic average of every Common Crawl page on the topic.
 
-This is not a bug. This is the **structural reality** of every human-to-LLM interaction on earth. The human is not stupid -- the human is *human*. They don't know what a system prompt is. They don't know about chain-of-thought. They don't know that the difference between a mediocre ad and a killer ad is 7 invisible layers of context the LLM never received.
+This is not a bug. This is the **structural reality** of every human-to-LLM interaction on earth -- including yours, today, three minutes ago. The human is not stupid; the human is human. They do not know what a system prompt is. They do not know about chain-of-thought composition. They do not know that the difference between a mediocre ad and one that doubles CTR is seven invisible layers of context the LLM never received.
 
-**CEX closes this gap automatically.**
+**CEXAI closes this 94.4% gap automatically -- before the LLM ever sees a token.**
 
-Here's how: when you type "make me a landing page," CEX does not forward those 5 words to an LLM. CEX *compiles* them. It resolves the intent to a kind (`landing_page`), a pillar (`P05_output`), a builder (13 specialized components), loads your brand voice, injects 10+ knowledge sources, applies a quality gate, and wraps everything in a governed envelope. Your 5 words become 1,200+ tokens of structured, validated, brand-aligned context.
+Here is how. When you type "make me a landing page," CEXAI does not forward those five words to an LLM. CEXAI *compiles* them through the prompt_compiler at F1 CONSTRAIN. It resolves the intent to a kind (`landing_page`), a pillar (`P05_output`), the right builder (12 specialized ISOs), loads your brand voice from `brand_config.yaml`, injects 10+ knowledge sources from your prior artifacts, applies a quality gate before publish, and wraps the whole pipeline in a governed envelope that catches output below threshold and retries automatically.
+
+Your 5 words become 1,200+ tokens of structured, validated, brand-aligned context handed to the model.
 
 **Amplification ratio: 150:1.**
 
-The result? The LLM doesn't guess. It executes with 100% coverage across all 8 dimensions -- BECOME, INJECT, REASON, CALL, PRODUCE, CONSTRAIN, GOVERN, COLLABORATE. Every dimension filled. Every gap closed. Every output governed.
+The result? The LLM does not guess. It executes with 100% coverage across all 8 dimensions -- CONSTRAIN, BECOME, INJECT, REASON, CALL, PRODUCE, GOVERN, COLLABORATE. Every dimension filled. Every gap closed. Every output governed by the same gate that judged the artifacts that came before it.
+
+This is the difference between a chat tool and a compilation pipeline. Between an answer that disappears and an artifact that compounds.
 
 ### Raw LLM vs. CEX-Compiled Call
 
@@ -329,7 +334,10 @@ Good: "Grid = parallel agent dispatch. 6 nuclei running simultaneously."
 
 ## Boundary
 
-Contexto de dominio para hidratar prompts. NAO eh knowledge_card (sem density gate) nem glossary_entry (nao define termo).
+Domain context used to hydrate prompts at F3 INJECT. NOT a `knowledge_card`
+(this kind has no density gate). NOT a `glossary_entry` (this kind does not
+define a term). It is reference material the LLM consumes to compile a richer
+prompt -- read once, applied across many builds.
 
 
 ## 8F Pipeline Function
