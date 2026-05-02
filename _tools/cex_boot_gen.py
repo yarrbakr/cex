@@ -1,18 +1,49 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-CEX Boot Generator -- reads nucleus_models.yaml -> generates boot/*.ps1
+CEX Boot Generator -- SINGLE SOURCE OF TRUTH for boot/*.ps1 generation.
+
+This tool emits boot scripts for the Claude/Gemini/Codex runtime stack
+from configuration only -- no hardcoded sin names, no hardcoded model
+IDs, no hardcoded session prefixes.
+
+Inputs (read at generation time):
+  - .cex/config/nucleus_models.yaml      cli, model, flags, context, mcps,
+                                         settings (per nucleus)
+  - .cex/config/nucleus_sins.yaml        sin label, color, prompt_injection
+                                         (per nucleus). Optional -- the
+                                         generator falls back to NUCLEUS_COLORS
+                                         when the file is absent.
+  - .cex/config/oss_defaults.yaml        session_prefix, nucleus_domains.
+                                         The generated scripts also re-read
+                                         this file at boot time so users can
+                                         change session_prefix without
+                                         regenerating.
+
+Outputs (under boot/):
+  - boot/n0{1-6}.ps1     Claude runtime, one per active nucleus
+  - boot/n0{1-6}_codex.ps1   Codex CLI variant
+  - boot/n0{1-6}_gemini.ps1  Gemini CLI variant
+  - boot/cex.ps1         (intentionally NOT regenerated -- N07 hand-maintained)
+
+Note on Ollama: boot/n0X_ollama.ps1 are intentionally hand-maintained.
+They use a different control surface (ollama_nucleus.py) that does not
+share the --append-system-prompt / --name CLI shape used here.
 
 Usage:
   python _tools/cex_boot_gen.py              # generate all boot scripts
   python _tools/cex_boot_gen.py --dry-run    # show what would be generated
   python _tools/cex_boot_gen.py --nucleus n03  # generate one
+  python _tools/cex_boot_gen.py --cli gemini # override CLI for the run
   python _tools/cex_boot_gen.py --show       # show current config table
 
-Reads:  .cex/P09_config/nucleus_models.yaml
-Writes: boot/n0{1-6}.ps1 + boot/cex.ps1 (PowerShell-only stack)
+Idempotency: the generator emits a header marking the script as
+auto-generated and delineates a custom-block region between
+`# >>> custom-block-start` and `# <<< custom-block-end`. Hand edits inside
+that region are preserved across regenerations.
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -26,8 +57,31 @@ if hasattr(sys.stderr, "reconfigure"):
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / ".cex" / "config" / "nucleus_models.yaml"
 SINS_CONFIG = ROOT / ".cex" / "config" / "nucleus_sins.yaml"
+OSS_DEFAULTS = ROOT / ".cex" / "config" / "oss_defaults.yaml"
 TEMPLATE = ROOT / ".cex" / "config" / "nucleus_models.template.yaml"
 BOOT_DIR = ROOT / "boot"
+
+# Custom-block markers -- preserved verbatim across regenerations.
+CUSTOM_BLOCK_START = "# >>> custom-block-start"
+CUSTOM_BLOCK_END = "# <<< custom-block-end"
+
+# Default nucleus domains (used as last-resort fallback if oss_defaults.yaml
+# is missing AND no --domain mapping is supplied). Architectural -- not a
+# branding choice -- so safe to keep here.
+DEFAULT_NUCLEUS_DOMAINS = {
+    "n01": "RESEARCH",
+    "n02": "MARKETING",
+    "n03": "BUILDER",
+    "n04": "KNOWLEDGE",
+    "n05": "OPERATIONS",
+    "n06": "COMMERCIAL",
+    "n07": "ORCHESTRATOR",
+}
+
+# Default session prefix used only when oss_defaults.yaml is unreadable.
+# The generated PS1 always re-reads oss_defaults.yaml at boot time, so this
+# value is just a generation-time guard.
+DEFAULT_SESSION_PREFIX = "CEX"
 
 
 def _load_sins() -> dict:
@@ -41,58 +95,126 @@ def _load_sins() -> dict:
     return {}
 
 
-# Nucleus metadata (domain prompts + agent cards + initial messages)
+def _load_oss_defaults() -> dict:
+    """Load oss_defaults.yaml. Returns empty dict on any error."""
+    if OSS_DEFAULTS.exists():
+        try:
+            with open(OSS_DEFAULTS, "r", encoding="utf-8") as f:
+                return yaml.safe_load(f) or {}
+        except Exception:
+            pass
+    return {}
+
+
+def _resolve_session_prefix(oss: dict) -> str:
+    """Pull session_prefix from oss_defaults.brand. Fallback to DEFAULT."""
+    brand = (oss or {}).get("brand") or {}
+    return brand.get("session_prefix") or DEFAULT_SESSION_PREFIX
+
+
+def _resolve_domain_label(nucleus: str, oss: dict) -> str:
+    """Resolve the uppercase domain label (e.g. 'RESEARCH') for a nucleus.
+
+    Priority: oss_defaults.nucleus_domains > DEFAULT_NUCLEUS_DOMAINS.
+    """
+    nd = (oss or {}).get("nucleus_domains") or {}
+    label = nd.get(nucleus) or DEFAULT_NUCLEUS_DOMAINS.get(nucleus, "")
+    return label.upper()
+
+
+def _read_existing_custom_block(path: Path) -> str:
+    """Return the verbatim text inside the custom-block region of an
+    existing script. Returns empty string when the markers are absent or
+    the file does not exist.
+    """
+    if not path.exists():
+        return ""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except Exception:
+        return ""
+    pattern = (
+        re.escape(CUSTOM_BLOCK_START)
+        + r"(?P<body>.*?)"
+        + re.escape(CUSTOM_BLOCK_END)
+    )
+    m = re.search(pattern, text, flags=re.DOTALL)
+    if not m:
+        return ""
+    return m.group("body")
+
+
+# Nucleus metadata: prompts + agent_card + initial message.
+#
+# title is NOT stored here -- it is derived at generation time from
+# {session_prefix}-{nucleus_upper}-{domain_label} so users can change
+# their prefix in oss_defaults.yaml or brand_config.yaml without
+# regenerating the boot scripts.
 NUCLEUS_META = {
     "n07": {
-        "title": "CEX-N07-ORCHESTRATOR",
         "var": "CEX_NUCLEUS=N07",
         "agent_card": "N07_admin/agent_card_n07.md",
         "prompt": "You are N07 Orchestrator of CEX. Dispatch nuclei, never build. Read CLAUDE.md e .claude/rules/n07-orchestrator.md.",
         "initial": "Ready. What do you need?",
     },
     "n01": {
-        "title": "CEX-N01-RESEARCH",
         "var": "CEX_NUCLEUS=N01",
         "agent_card": "N01_intelligence/agent_card_n01.md",
         "prompt": "You are N01 Research Nucleus of CEX. Domain: research, analysis, papers, competitors. IF .cex/runtime/handoffs/n01_task.md EXISTS, READ AND EXECUTE IMMEDIATELY.",
         "initial": "Read .cex/runtime/handoffs/n01_task.md and execute. If no handoff, report ready.",
     },
     "n02": {
-        "title": "CEX-N02-MARKETING",
         "var": "CEX_NUCLEUS=N02",
         "agent_card": "N02_marketing/agent_card_n02.md",
         "prompt": "You are N02 Marketing Nucleus of CEX. Domain: copy, ads, campaigns, brand voice. IF .cex/runtime/handoffs/n02_task.md EXISTS, READ AND EXECUTE IMMEDIATELY.",
         "initial": "Read .cex/runtime/handoffs/n02_task.md and execute. If no handoff, report ready.",
     },
     "n03": {
-        "title": "CEX-N03-BUILDER",
         "var": "CEX_NUCLEUS=N03",
         "agent_card": "N03_engineering/agent_card_n03.md",
         "prompt": "You are N03 Builder Nucleus of CEX. 8F pipeline mandatory. Read .claude/rules/n03-8f-enforcement.md and N03_engineering/P02_model/agent_engineering.md. IF .cex/runtime/handoffs/n03_task.md EXISTS, READ AND EXECUTE IMMEDIATELY.",
         "initial": "Read .cex/runtime/handoffs/n03_task.md and execute. If no handoff, report ready.",
     },
     "n04": {
-        "title": "CEX-N04-KNOWLEDGE",
         "var": "CEX_NUCLEUS=N04",
         "agent_card": "N04_knowledge/agent_card_n04.md",
         "prompt": "You are N04 Knowledge Nucleus of CEX. Domain: RAG, indexing, knowledge cards, taxonomy. IF .cex/runtime/handoffs/n04_task.md EXISTS, READ AND EXECUTE IMMEDIATELY.",
         "initial": "Read .cex/runtime/handoffs/n04_task.md and execute. If no handoff, report ready.",
     },
     "n05": {
-        "title": "CEX-N05-OPERATIONS",
         "var": "CEX_NUCLEUS=N05",
         "agent_card": "N05_operations/agent_card_n05.md",
         "prompt": "You are N05 Operations Nucleus of CEX. Domain: code review, testing, CI/CD, deploy. IF .cex/runtime/handoffs/n05_task.md EXISTS, READ AND EXECUTE IMMEDIATELY.",
         "initial": "Read .cex/runtime/handoffs/n05_task.md and execute. If no handoff, report ready.",
     },
     "n06": {
-        "title": "CEX-N06-COMMERCIAL",
         "var": "CEX_NUCLEUS=N06",
         "agent_card": "N06_commercial/agent_card_n06.md",
         "prompt": "You are N06 Commercial Nucleus of CEX. Domain: pricing, funnels, monetization, brand. IF .cex/runtime/handoffs/n06_task.md EXISTS, READ AND EXECUTE IMMEDIATELY.",
         "initial": "Read .cex/runtime/handoffs/n06_task.md and execute. If no handoff, report ready.",
     },
 }
+
+
+def _resolve_meta(nucleus: str, oss: dict) -> dict:
+    """Return a fully-resolved meta dict for `nucleus`.
+
+    Adds two derived keys:
+      - title:        "{session_prefix}-{NUCLEUS}-{DOMAIN}" (no hardcoded prefix)
+      - domain_label: uppercase domain label (e.g. "RESEARCH")
+    """
+    base = NUCLEUS_META.get(nucleus, {})
+    if not base:
+        return {}
+    session_prefix = _resolve_session_prefix(oss)
+    domain_label = _resolve_domain_label(nucleus, oss)
+    nuc_upper = nucleus.upper()
+    title_parts = [session_prefix, nuc_upper, domain_label]
+    title = "-".join(p for p in title_parts if p)
+    out = dict(base)
+    out["title"] = title
+    out["domain_label"] = domain_label
+    return out
 
 # Nucleus color scheme (visually distinct per nucleus)
 NUCLEUS_COLORS = {
@@ -106,13 +228,60 @@ NUCLEUS_COLORS = {
 }
 
 
+# Auto-generation header. Same shape for every script. Hand-edits between
+# the custom-block markers below this header are preserved across regens.
+AUTOGEN_HEADER = (
+    "# AUTOGENERATED -- regen via _tools/cex_boot_gen.py;\n"
+    "# safe to overwrite, hand-edits between markers are preserved.\n"
+    "# To customize: edit between the marker lines below this comment.\n"
+)
+
+
+def _emit_custom_block(prior_body: str) -> str:
+    """Return the custom-block region (markers + preserved body)."""
+    inner = prior_body if prior_body.strip() else "# (no custom hand-edits)\n"
+    if not inner.startswith("\n"):
+        inner = "\n" + inner
+    if not inner.endswith("\n"):
+        inner = inner + "\n"
+    return f"{CUSTOM_BLOCK_START}{inner}{CUSTOM_BLOCK_END}\n"
+
+
+# Runtime session_prefix block -- injected verbatim into every generated
+# script so users can change session_prefix in oss_defaults.yaml or
+# brand_config.yaml without regenerating boot scripts.
+SESSION_PREFIX_BLOCK = (
+    '# Session prefix sourced from oss_defaults.yaml '
+    '(overridden by brand_config).\n'
+    '$sessionPrefix = "{default_prefix}"\n'
+    '$ossDefaults = "$cexRoot\\.cex\\config\\oss_defaults.yaml"\n'
+    'if (Test-Path $ossDefaults) {{\n'
+    '    $defLines = Get-Content $ossDefaults -Raw\n'
+    "    if ($defLines -match '(?m)^\\s+session_prefix:\\s*\"?([A-Za-z0-9_-]+)\"?') {{\n"
+    '        $sessionPrefix = $Matches[1]\n'
+    '    }}\n'
+    '}}\n'
+    '$brandConfig = "$cexRoot\\.cex\\brand\\brand_config.yaml"\n'
+    'if (Test-Path $brandConfig) {{\n'
+    '    $brandLines = Get-Content $brandConfig -Raw -EA SilentlyContinue\n'
+    "    if ($brandLines -match '(?m)^\\s+session_prefix:\\s*\"?([A-Za-z0-9_-]+)\"?') {{\n"
+    '        $sessionPrefix = $Matches[1]\n'
+    '    }}\n'
+    '}}\n'
+    '$cexTier = if ($env:CEX_TIER) {{ $env:CEX_TIER.ToUpper() }} else {{ "DEV" }}\n'
+    '$sessionName = "$sessionPrefix-{nuc_upper}-$cexTier"\n'
+)
+
+
 # CLI-specific boot templates -- PowerShell format (rich UX: colors, sizing, Unicode)
-def build_claude_ps1(nucleus: str, cfg: dict, meta: dict) -> str:
+def build_claude_ps1(nucleus: str, cfg: dict, meta: dict, prior_custom: str = "") -> str:
     try:
         from cex_model_resolver import resolve_model
         _default_model = resolve_model(nucleus)["model"]
     except Exception:
-        _default_model = "claude-sonnet-4-6"
+        # Sentinel only -- the generated script ALWAYS calls Resolve-NucleusModel
+        # at boot time. This value is never written into the generated PS1.
+        _default_model = "(resolved-at-runtime)"
     model = cfg.get("model", _default_model)
     flags = cfg.get("flags", "--dangerously-skip-permissions --permission-mode bypassPermissions --no-chrome")
     mcps = cfg.get("mcps", "")
@@ -189,17 +358,18 @@ def build_claude_ps1(nucleus: str, cfg: dict, meta: dict) -> str:
         )
     else:
         mcp_line = "# no MCP config"
-    # Settings precedence: explicit cfg.settings -> per-nucleus allowlist stub -> none
-    # The allowlist stub (.claude/nucleus-settings/{nucleus}.json) exists for N01-N07
-    # as a scoped permission reference; existing nuclei still bypass via global
-    # settings.json, but the --settings flag ensures the stub is loaded when present.
-    if settings:
-        settings_line = f'$args += "--settings", "{ROOT}\\{settings}"'
-    else:
-        settings_line = (
-            f'$stubPath = Join-Path $cexRoot ".claude/nucleus-settings/{nucleus}.json"\n'
-            f'if (Test-Path $stubPath) {{ $cliArgs += "--settings", $stubPath }}'
-        )
+    # Settings precedence: $resolved.settings (read at boot from YAML) -> per-nucleus
+    # allowlist stub -> none. We always emit the resolver branch so the
+    # generated script picks up YAML edits without regeneration; if the
+    # nucleus has no `settings:` in YAML, $resolved.settings is empty and
+    # the stub fallback runs.
+    settings_line = (
+        'if ($resolved.settings) { $cliArgs += "--settings", "$cexRoot\\$($resolved.settings)" }\n'
+        f'else {{\n'
+        f'    $stubPath = Join-Path $cexRoot ".claude/nucleus-settings/{nucleus}.json"\n'
+        '    if (Test-Path $stubPath) { $cliArgs += "--settings", $stubPath }\n'
+        '}'
+    )
 
     nuc_upper = nucleus.upper()
     ctx_k = ctx // 1000
@@ -213,13 +383,24 @@ def build_claude_ps1(nucleus: str, cfg: dict, meta: dict) -> str:
     equals_50 = "=" * 50
     flags_array_part = (flags_array + ", ") if flags_array else ""
 
+    # Resolve session prefix at generation time for the autogen header,
+    # then emit the runtime block so users can override at boot.
+    oss = _load_oss_defaults()
+    default_prefix = _resolve_session_prefix(oss)
+    session_prefix_block = SESSION_PREFIX_BLOCK.format(
+        default_prefix=default_prefix, nuc_upper=nuc_upper,
+    )
+    autogen_header = AUTOGEN_HEADER
+    custom_block = _emit_custom_block(prior_custom)
+
     return '''# CEX {nuc_upper} -- {title}
-# Generated by cex_boot_gen.py from .cex/P09_config/nucleus_models.yaml + nucleus_sins.yaml
-# CLI: claude | Model: {model} | Context: {ctx}
+{autogen_header}# Generated by cex_boot_gen.py from .cex/config/nucleus_models.yaml + nucleus_sins.yaml + oss_defaults.yaml
+# CLI: claude | Model: resolved at runtime via resolve_model.ps1 | Context: {ctx}
 # Sin: {virtue_display} ({virtue_en_display})
 # isolation: worktree
 # permissions: .claude/nucleus-settings/{nucleus}.json (auto-loaded if present)
 # flags: {flags}
+{custom_block}
 
 # --- UX: Window title with mission + sin + status ---
 # Auto-detect root from script location (worktree-agnostic)
@@ -319,9 +500,10 @@ $initialMsg = @'
 
 # Build argument list (avoids PowerShell parsing -- flags as operators)
 # Model comes from $resolved (pipeline-first, YAML fallback) -- never hardcoded.
+{session_prefix_block}
 $cliArgs = @()
 foreach ($f in ($resolved.flags -split '\\s+')) {{ if ($f) {{ $cliArgs += $f }} }}
-$cliArgs += "--effort", "max", "--model", $resolved.model, "--name", "CEX-{nuc_upper}"
+$cliArgs += "--effort", "max", "--model", $resolved.model, "--name", $sessionName
 $cliArgs += "--append-system-prompt", "{agent_card}"
 $cliArgs += "--append-system-prompt", ".cex/P09_config/context_self_select.md"
 $cliArgs += "--append-system-prompt", $sysPrompt
@@ -332,6 +514,8 @@ $cliArgs += $initialMsg
 Set-CexTitle "RUNNING"
 & claude @cliArgs
 Set-CexTitle "DONE"
+
+exit 0  # auto-close window after task complete (was lingering with -NoExit)
 '''.format(**locals())
 
 
@@ -345,7 +529,7 @@ def _ascii_clean(s: str) -> str:
 
 def _simple_ps1(nucleus: str, cfg: dict, meta: dict, cli: str,
                 default_model: str, default_flags: str, launch_cmd: str,
-                task_suffix: str) -> str:
+                task_suffix: str, prior_custom: str = "") -> str:
     """
     Generic simplified PS1 builder for non-claude CLIs (gemini/codex).
     No sin-aware UX, no --append-system-prompt (CLIs do not support it).
@@ -357,7 +541,7 @@ def _simple_ps1(nucleus: str, cfg: dict, meta: dict, cli: str,
     bg = legacy_colors["bg"]
     fg = legacy_colors["fg"]
     accent = legacy_colors["accent"]
-    label = legacy_colors["label"]
+    label = meta.get("domain_label") or legacy_colors["label"]
 
     nuc_upper = nucleus.upper()
     var_name = meta["var"].split("=")[0]
@@ -378,9 +562,13 @@ def _simple_ps1(nucleus: str, cfg: dict, meta: dict, cli: str,
     # handoff_name has literal "${nucleus}" -- resolve to actual nucleus name
     handoff_resolved = handoff_name.replace("${nucleus}", nucleus)
 
+    autogen_header = AUTOGEN_HEADER
+    custom_block = _emit_custom_block(prior_custom)
+
     return '''# CEX {nuc_upper} -- {title} ({cli_upper})
-# Generated by cex_boot_gen.py -- CLI override: {cli}
+{autogen_header}# Generated by cex_boot_gen.py -- CLI override: {cli}
 # Model: {model} | Handoff suffix: {task_suffix_display}
+{custom_block}
 
 . $PSScriptRoot/_shared/vt_enable.ps1  # Enable ANSI/VT for TUI
 . $PSScriptRoot/_shared/fix_pathext.ps1  # Guard: .PS1 before .CMD breaks npx-based MCP servers
@@ -487,7 +675,7 @@ Set-CexTitle "DONE"
 '''.format(**locals())
 
 
-def build_gemini_ps1(nucleus: str, cfg: dict, meta: dict) -> str:
+def build_gemini_ps1(nucleus: str, cfg: dict, meta: dict, prior_custom: str = "") -> str:
     try:
         from cex_model_resolver import resolve_model
         _gemini_default = resolve_model(nucleus).get("model", "gemini-2.5-flash-lite")
@@ -503,11 +691,12 @@ def build_gemini_ps1(nucleus: str, cfg: dict, meta: dict) -> str:
         default_flags="--yolo",
         launch_cmd="gemini",
         task_suffix="_gemini",
+        prior_custom=prior_custom,
     )
     return tpl.replace("{extra_args}", '$cliArgs += "--include-directories", $cexRoot')
 
 
-def build_codex_ps1(nucleus: str, cfg: dict, meta: dict) -> str:
+def build_codex_ps1(nucleus: str, cfg: dict, meta: dict, prior_custom: str = "") -> str:
     tpl = _simple_ps1(
         nucleus, cfg, meta,
         cli="codex",
@@ -515,6 +704,7 @@ def build_codex_ps1(nucleus: str, cfg: dict, meta: dict) -> str:
         default_flags="--dangerously-bypass-approvals-and-sandbox -c model_reasoning_effort=high",
         launch_cmd="codex exec",
         task_suffix="_codex",
+        prior_custom=prior_custom,
     )
     # Codex CLI on ChatGPT-plus auth rejects explicit --model
     tpl = tpl.replace(', "--model", "default"', '')
@@ -549,6 +739,7 @@ def load_config() -> dict:
 
 def generate(config: dict, only: str = None, dry_run: bool = False, cli_override: str = None):
     BOOT_DIR.mkdir(exist_ok=True)
+    oss = _load_oss_defaults()
     generated = []
 
     for nucleus, cfg in config.items():
@@ -558,7 +749,7 @@ def generate(config: dict, only: str = None, dry_run: bool = False, cli_override
             print(f"[SKIP] Unknown nucleus: {nucleus}")
             continue
 
-        meta = NUCLEUS_META[nucleus]
+        meta = _resolve_meta(nucleus, oss)
         cli = cli_override if cli_override else cfg.get("cli", "claude")
         builder = BUILDERS.get(cli)
 
@@ -572,7 +763,7 @@ def generate(config: dict, only: str = None, dry_run: bool = False, cli_override
             cfg_effective = {k: v for k, v in cfg.items() if k not in ("model", "flags")}
         else:
             cfg_effective = cfg
-        content = builder(nucleus, cfg_effective, meta)
+
         # Filename: claude keeps legacy names (n0X.ps1 / cex.ps1), others suffix with _cli
         if cli == "claude":
             if nucleus == "n07":
@@ -584,6 +775,11 @@ def generate(config: dict, only: str = None, dry_run: bool = False, cli_override
                 path = BOOT_DIR / f"cex_{cli}.ps1"
             else:
                 path = BOOT_DIR / f"{nucleus}_{cli}.ps1"
+
+        # Preserve hand-edits between custom-block markers in the existing
+        # script, if any.
+        prior_custom = _read_existing_custom_block(path)
+        content = builder(nucleus, cfg_effective, meta, prior_custom=prior_custom)
 
         if dry_run:
             print(f"\n{'='*60}")
@@ -642,8 +838,9 @@ if __name__ == "__main__":
         if argv:
             sys.argv = [sys.argv[0]] + argv
         main()
+        return 0
     try:
         from cex_agent_io import wrap_main
-        wrap_main(_main_wrapper)
+        sys.exit(wrap_main(_main_wrapper, sys.argv[1:], label="cex_boot_gen"))
     except ImportError:
         main()
