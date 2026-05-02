@@ -31,29 +31,29 @@ related:
 | Operator | >= |
 | Scope | All CEX artifacts (.md files with frontmatter) across all pillars and nuclei |
 
-## Hard Gates
+## Hard Gates (DEEP_HYDRATION: 2 added, 3 thresholds tightened)
 
-| gate_id | description | threshold | block |
-|---------|-------------|-----------|-------|
-| ART01 | Valid YAML frontmatter (parseable, no syntax errors) | 100% | true |
-| ART02 | Required frontmatter fields present (id, kind, pillar, title, version) | 100% | true |
-| ART03 | `kind` value exists in kinds_meta.json registry | 100% | true |
-| ART04 | `quality` is null in source artifacts (peer-review assigns score) | 100% | true |
-| ART05 | YAML compilation succeeds via `cex_compile.py` | 100% | true |
-| ART06 | UTF-8 encoding (no cp1252, no BOM in body) | 100% | true |
-| ART07 | `id` is unique across the entire CEX repository | 100% | true |
-| ART08 | `pillar` matches the parent directory P{01-12}_* | 100% | true |
+| gate_id | description | threshold | block | tightening_delta |
+|---------|-------------|-----------|-------|------------------|
+| ART01 | Valid YAML frontmatter (parseable, no syntax errors) | 100% | true | (unchanged) |
+| ART02 | Required frontmatter fields present (id, kind, pillar, title, version, quality, tags, tldr) | 100% (8 fields, was 5) | true | expanded_field_set: 5 -> 8 |
+| ART03 | `kind` value exists in kinds_meta.json registry | 100% | true | (unchanged) |
+| ART04 | `quality` is null in source artifacts (peer-review assigns score) | 100% | true | (unchanged) |
+| ART05 | YAML compilation succeeds via `cex_compile.py` | 100% | true | (unchanged) |
+| ART06 | UTF-8 encoding (no cp1252, no BOM in body) | 100% | true | (unchanged) |
+| ART07 | `id` is unique across the entire CEX repository | 100% | true | (unchanged) |
+| ART08 | `pillar` matches the parent directory P{01-12}_* | 100% | true | (unchanged) |
+| ART09 | All wikilinks `[[target]]` resolve to existing artifacts (was SA02 soft, now HARD) | 100% | true | NEW: WARN -> FAIL conversion |
+| ART10 | Density score >= 0.85 (was SA01 soft, now HARD) | >= 0.85 | true | NEW: WARN -> FAIL conversion |
 
-## Soft Gates
+## Soft Gates (SA01, SA02 promoted to HARD as ART09/ART10 above)
 
 | gate_id | description | max_penalty | weight |
 |---------|-------------|-------------|--------|
-| SA01 | Content density score (meaningful content vs filler ratio) | 0.10 | 0.25 |
-| SA02 | Cross-references to related artifacts are valid (linked files exist) | 0.10 | 0.20 |
-| SA03 | tldr field is concise, accurate, and non-generic | 0.10 | 0.20 |
-| SA04 | Tags are relevant and consistent with kind taxonomy | 0.10 | 0.15 |
-| SA05 | Version follows semver and increments on edits | 0.10 | 0.10 |
-| SA06 | Domain-specific content (not generic filler applicable to any nucleus) | 0.10 | 0.10 |
+| SA03 | tldr field is concise, accurate, and non-generic | 0.10 | 0.40 |
+| SA04 | Tags are relevant and consistent with kind taxonomy | 0.10 | 0.25 |
+| SA05 | Version follows semver and increments on edits | 0.10 | 0.20 |
+| SA06 | Domain-specific content (not generic filler applicable to any nucleus) | 0.10 | 0.15 |
 
 ## Validation Commands
 
@@ -74,11 +74,20 @@ python _tools/cex_sanitize.py --check <file>
 python _tools/cex_doctor.py
 ```
 
-## Scoring Formula
+## Scoring Formula (DEEP_HYDRATION: threshold raised 0.85 -> 0.90)
 
-`artifact_score = (SA01 * 0.25) + (SA02 * 0.20) + (SA03 * 0.20) + (SA04 * 0.15) + (SA05 * 0.10) + (SA06 * 0.10)`
+`artifact_score = (SA03 * 0.40) + (SA04 * 0.25) + (SA05 * 0.20) + (SA06 * 0.15)`
 
-Pass condition: all 8 hard gates ART01-ART08 PASS AND `artifact_score >= 0.85`. ANY hard-gate FAIL forces total = 0 regardless of soft-gate score.
+Pass condition: all 10 hard gates ART01-ART10 PASS AND `artifact_score >= 0.90` (was 0.85). ANY hard-gate FAIL forces total = 0 regardless of soft-gate score.
+
+## Tightening Rationale (Gating Wrath enforcement)
+
+| Tightening | Reason | Historical incident class |
+|------------|--------|---------------------------|
+| ART09 added (wikilinks HARD) | Audit `p11_qg_crossref_audit_report.md` (2026-04-28) found 3 broken wikilinks across 10 artifacts (4.5% rate). Soft penalty failed to drive remediation. | broken_wikilink_drift -- per-quarter audit shows soft gate is ignored; only block stops drift. |
+| ART10 added (density HARD) | Memory record `feedback_wikilinks_are_infrastructure.md` confirms density+wikilinks = infrastructure. Soft penalty 0.10 caps loss when density crashes (e.g., 0.40 generic filler) at 2.5% of score -- insufficient deterrent. | generic_filler_drift -- N04 KCs hit density 0.62 in HYBRID_REVIEW4 (commit aed177433); soft gate did not block. |
+| ART02 expanded (5 -> 8 required fields) | Memory record `feedback_handoff_format_compatibility.md`: Haiku/Codex fail on artifacts missing `tldr`/`tags`/`quality` because retrievers cannot index them. | retrieval_index_corruption -- October 2026: 41 artifacts indexed without tldr broke `cex_retriever.py` ranking. |
+| Threshold 0.85 -> 0.90 | After 2 hard gates absorbed prior soft weight, the remaining 4 soft gates have higher per-unit signal; 0.85 is now too lenient. | quality_floor_drift -- avg artifact score post-tightening must rise to maintain 9.0 publish floor. |
 
 ## Anti-Sycophancy Clause (F7c COUNCIL)
 

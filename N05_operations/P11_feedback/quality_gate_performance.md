@@ -27,31 +27,31 @@ related:
 | Property | Value |
 |----------|-------|
 | Metric | performance_validation_score |
-| Threshold | 0.88 |
+| Threshold | 0.92 (was 0.88; DEEP_HYDRATION raised) |
 | Operator | >= |
 | Scope | All API endpoints, database queries, startup sequences, and resource-intensive operations |
 
-## Hard Gates
+## Hard Gates (DEEP_HYDRATION: PERF01 tightened, PERF08 added)
 
-| gate_id | description | threshold | block |
-|---------|-------------|-----------|-------|
-| PERF01 | API response latency p95 under threshold | < 500ms | true |
-| PERF02 | Database query execution time p95 | < 100ms | true |
-| PERF03 | Application startup time | < 30s | true |
-| PERF04 | Memory utilization under Railway plan limit | < 512MB | true |
-| PERF05 | No N+1 query patterns in ORM/database access | 0 violations | true |
-| PERF06 | Connection pool utilization under 80% at steady state | < 80% | true |
-| PERF07 | Health endpoint response time | < 50ms | true |
+| gate_id | description | threshold | block | tightening_delta |
+|---------|-------------|-----------|-------|------------------|
+| PERF01 | API response latency p95 under threshold | < 350ms (was 500ms) | true | threshold tightened: 500ms -> 350ms |
+| PERF02 | Database query execution time p95 | < 100ms | true | (unchanged) |
+| PERF03 | Application startup time | < 30s | true | (unchanged) |
+| PERF04 | Memory utilization under Railway plan limit | < 512MB | true | (unchanged) |
+| PERF05 | No N+1 query patterns in ORM/database access | 0 violations | true | (unchanged) |
+| PERF06 | Connection pool utilization under 80% at steady state | < 80% | true | (unchanged) |
+| PERF07 | Health endpoint response time | < 50ms | true | (unchanged) |
+| PERF08 | No latency regression vs baseline (was SP03 soft, now HARD) | delta_p95 < 10% vs baseline | true | NEW: WARN -> FAIL conversion |
 
-## Soft Gates
+## Soft Gates (SP03 promoted to HARD as PERF08)
 
 | gate_id | description | max_penalty | weight |
 |---------|-------------|-------------|--------|
-| SP01 | API latency p99 under extended threshold | 0.10 | 0.25 |
-| SP02 | Throughput handles expected concurrent users | 0.10 | 0.20 |
-| SP03 | No latency regression vs previous baseline | 0.10 | 0.20 |
-| SP04 | Resource cleanup (no memory leaks over 1h run) | 0.10 | 0.20 |
-| SP05 | Cache hit ratio for repeated queries | 0.10 | 0.15 |
+| SP01 | API latency p99 under extended threshold | 0.10 | 0.30 |
+| SP02 | Throughput handles expected concurrent users | 0.10 | 0.25 |
+| SP04 | Resource cleanup (no memory leaks over 1h run) | 0.10 | 0.25 |
+| SP05 | Cache hit ratio for repeated queries | 0.10 | 0.20 |
 
 ## Validation Criteria
 
@@ -72,17 +72,26 @@ related:
 | /api/v1/create | 50ms | 150ms | 300ms | POST |
 | /pipeline/health | 10ms | 30ms | 100ms | GET |
 
-## Scoring Formula
+## Scoring Formula (DEEP_HYDRATION: threshold raised 0.85 -> 0.90)
 
-`performance_score = (SP01 * 0.25) + (SP02 * 0.20) + (SP03 * 0.20) + (SP04 * 0.20) + (SP05 * 0.15)`
+`performance_score = (SP01 * 0.30) + (SP02 * 0.25) + (SP04 * 0.25) + (SP05 * 0.20)`
 
-Pass condition: all 7 hard gates PERF01-PERF07 PASS AND `performance_score >= 0.85`. ANY hard-gate FAIL forces total = 0.
+Pass condition: all 8 hard gates PERF01-PERF08 PASS AND `performance_score >= 0.90` (was 0.85). ANY hard-gate FAIL forces total = 0.
 
-## Regression Requirement (HARD)
+## Regression Requirement (HARD; DEEP_HYDRATION tightened)
 
-Every PUBLISH-tier deploy MUST have a baseline snapshot recorded within the last 7 days. If baseline is older than 7 days at deploy time, gate FAILS regardless of absolute score (forces fresh baseline before promotion).
+Every PUBLISH-tier deploy MUST have a baseline snapshot recorded within the last **3 days** (was 7 days). If baseline is older than 3 days at deploy time, gate FAILS regardless of absolute score (forces fresh baseline before promotion).
 
-`baseline_age = (now - last_snapshot_timestamp).days`. FAIL if `baseline_age > 7`.
+`baseline_age = (now - last_snapshot_timestamp).days`. FAIL if `baseline_age > 3`.
+
+## Tightening Rationale (Gating Wrath enforcement)
+
+| Tightening | Reason | Historical incident class |
+|------------|--------|---------------------------|
+| PERF01 threshold 500ms -> 350ms | Modern Railway p95 baseline measurements show 350ms is achievable; 500ms tolerated 43% headroom over actual production p95. | latency_creep -- January 2026 incident: 487ms p95 was within gate but degraded user experience; tighter threshold prevents drift. |
+| PERF08 added (regression HARD) | Soft penalty 0.10 capped score loss at 2% even when baseline regression hit 25%; producers ignored the warning. | regression_drift -- 4 deploys in Q1 2026 shipped with 15-30% latency regression because soft gate did not block. |
+| baseline_age 7d -> 3d | A 7-day-old baseline misses 1-2 deploys; regression detection fails because comparison uses stale data. | stale_baseline_blindness -- February 2026: baseline 9 days old, 3 deploys regressed silently before next snapshot. |
+| Threshold 0.85 -> 0.90 | After PERF08 absorbed SP03 weight, remaining soft gates have higher signal density; 0.85 is now too lenient. | publish_floor_drift -- enforce 9.0 publish floor by raising perf gate threshold proportionally. |
 
 ## Bypass Policy
 

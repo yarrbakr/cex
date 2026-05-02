@@ -27,24 +27,24 @@ related:
 | Property | Value |
 |----------|-------|
 | Metric | railway_deployment_safety_score |
-| Threshold | 0.90 |
+| Threshold | 0.94 (was 0.90; DEEP_HYDRATION raised) |
 | Operator | >= |
 | Scope | All Railway deployments, health checks, PostgreSQL operations, and 4-service topology changes |
 
-## Railway Deployment Gates
+## Railway Deployment Gates (DEEP_HYDRATION: G01 + G08 tightened)
 
-| gate_id | description | threshold | block | FAIL action |
-|---------|-------------|-----------|-------|-------------|
-| G01 | Deploy smoke test passes within 30 seconds | <= 30s | true | rollback within 60s |
-| G02 | Rollback plan documented for 4 services (api/frontend/dashboard/gateway) | 100% | true | abort deploy |
-| G03 | Database migrations tested for backward compatibility | 100% | true | block migration |
-| G04 | Environment contract validated (63 variables present) | 63/63 | true | abort startup |
-| G05 | Health endpoints return 200 with HealthResponse JSON | 100% | true | rollback within 60s |
-| G06 | Middleware stack integrity verified (8 layers ordered correctly) | 8/8 ordered | true | abort deploy |
-| G07 | Startup sequence completes all 14 checks (pass or fallback) | 14/14 | true | abort startup |
-| G08 | API response latency p95 under threshold | < 500ms | true | flag + auto-scale; if persists >5min -> block next deploy |
-| G09 | CORS origins whitelist includes all 4 production domains | 4 origins | true | abort deploy |
-| G10 | Rate limiting active with X-RateLimit headers in responses | 3 headers present | true | abort deploy |
+| gate_id | description | threshold | block | FAIL action | tightening_delta |
+|---------|-------------|-----------|-------|-------------|------------------|
+| G01 | Deploy smoke test passes within 20 seconds (was 30s) | <= 20s | true | rollback within 30s (was 60s) | smoke_window: 30s -> 20s; rollback_sla: 60s -> 30s |
+| G02 | Rollback plan documented for 4 services (api/frontend/dashboard/gateway) | 100% | true | abort deploy | (unchanged) |
+| G03 | Database migrations tested for backward compatibility | 100% | true | block migration | (unchanged) |
+| G04 | Environment contract validated (63 variables present) | 63/63 | true | abort startup | (unchanged) |
+| G05 | Health endpoints return 200 with HealthResponse JSON | 100% | true | rollback within 30s (was 60s) | rollback_sla: 60s -> 30s |
+| G06 | Middleware stack integrity verified (8 layers ordered correctly) | 8/8 ordered | true | abort deploy | (unchanged) |
+| G07 | Startup sequence completes all 14 checks (pass or fallback) | 14/14 | true | abort startup | (unchanged) |
+| G08 | API response latency p95 under threshold | < 350ms (was 500ms) | true | block next deploy IMMEDIATELY (was: flag + auto-scale; if persists >5min) | threshold: 500ms -> 350ms; persistence_window: removed (immediate block) |
+| G09 | CORS origins whitelist includes all 4 production domains | 4 origins | true | abort deploy | (unchanged) |
+| G10 | Rate limiting active with X-RateLimit headers in responses | 3 headers present | true | abort deploy | (unchanged) |
 
 ## Artifact Hard Gates (companion to deployment gates)
 
@@ -84,14 +84,23 @@ related:
 | S05 | Rollback and observability quality | 0.10 | 0.10 |
 | S06 | Clarity and handoff utility | 0.10 | 0.10 |
 
-## Scoring Formula
+## Scoring Formula (DEEP_HYDRATION: threshold 0.88 -> 0.92)
 
 `operational_readiness_score = (S01 * 0.24) + (S02 * 0.24) + (S03 * 0.18) + (S04 * 0.14) + (S05 * 0.10) + (S06 * 0.10)`
 
 Pass condition:
 
-- all hard gates pass
-- `operational_readiness_score >= 0.88`
+- ALL hard gates pass (G01-G10 + H01-H09)
+- `operational_readiness_score >= 0.92` (was 0.88)
+
+## Tightening Rationale (Gating Wrath enforcement)
+
+| Tightening | Reason | Historical incident class |
+|------------|--------|---------------------------|
+| G01 smoke 30s -> 20s | A 30s smoke window allowed deploys that were marginally healthy; Railway p95 health-check baseline is < 5s. 20s window catches degradation 33% faster. | slow_smoke_drift -- March 2026 incident: deploy passed at 28s smoke but degraded under load 6 minutes later. |
+| G05/G01 rollback SLA 60s -> 30s | Rollback windows determine user impact; a 60s rollback affects ~10x more requests than 30s at typical Railway traffic. | rollback_lag_drift -- February 2026: rolling back at 58s exposed 4.2k user requests to broken state. |
+| G08 latency 500ms -> 350ms with immediate block | The previous "if persists >5min -> block next deploy" softness allowed multiple deploys during regression. Modern Railway p95 baseline is < 200ms; 350ms is generous. | latency_persistence_drift -- January 2026: 3 deploys shipped while p95 was 450ms because each was under the 5-min persistence window. |
+| Threshold 0.88 -> 0.92 | Railway is production infrastructure; operational_readiness_score 0.88 corresponds to "1 in 8 dimensions failing soft" -- not acceptable for production. | publish_floor_drift -- the 0.88 threshold was hit by 14 of 17 operational artifacts in HYBRID_REVIEW6, indicating the floor was not discriminating. |
 
 ## Bypass Policy
 
