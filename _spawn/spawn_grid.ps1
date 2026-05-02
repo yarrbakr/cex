@@ -293,6 +293,24 @@ function Launch-Nucleus($handoff) {
         Remove-Item Env:CEX_WORKTREE_BRANCH -ErrorAction SilentlyContinue
     }
 
+    # (Wave 5 -- spec_n07_per_cell_worktrees) Mirror handoff into worktree's
+    # .cex/runtime/handoffs/ so claude.exe in worktree cwd can find it via the
+    # relative path the system prompt uses. .cex/runtime/ is gitignored, so it
+    # does NOT exist inside the worktree by default. Without this mirror,
+    # nuclei boot in worktree cwd but cannot find their handoff (Wave 4 bug).
+    # MUST run AFTER the per-cell worktree env-var wiring above so
+    # $env:CEX_WORKTREE_DIR is set for THIS nucleus.
+    if ($env:CEX_GRID_PERCELL_WORKTREE -eq "1" -and $env:CEX_WORKTREE_DIR) {
+        $wtRuntimeDir = Join-Path $env:CEX_WORKTREE_DIR ".cex/runtime/handoffs"
+        if (-not (Test-Path $wtRuntimeDir)) {
+            New-Item -ItemType Directory -Path $wtRuntimeDir -Force | Out-Null
+        }
+        $wtHandoffPath = Join-Path $wtRuntimeDir "${nucleus}_task${effectiveSuffix}.md"
+        Copy-Item $handoff.FullName -Destination $wtHandoffPath -Force
+        [System.IO.File]::ReadAllBytes($wtHandoffPath) | Out-Null  # NTFS flush
+        Write-Output "[$upper] Mirrored handoff into worktree: $wtHandoffPath"
+    }
+
     # ALWAYS boot interactive -- task comes from handoff, never CLI args (avoids nested-quote hell)
     # Capture wrapper stdout+stderr to log file for post-mortem diagnostics (race conditions, crashes)
     $logDir = "$root\.cex\runtime\logs\spawn"
