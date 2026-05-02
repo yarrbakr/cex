@@ -178,7 +178,7 @@ Dois tiers claros criam decisão binária mais fácil.
 
 | Framework | Foco | CEX Diferencial |
 |-----------|------|----------------|
-| **LangChain** | RAG pipes genéricos | 300 kinds + 8F pipeline tipado |
+| **LangChain** | [[p01_gl_rag|RAG]] pipes genéricos | 300 kinds + 8F pipeline tipado |
 | **CrewAI** | Multi-agent workflows | 8 nuclei especializados + brand injection |
 | **AutoGen** | Conversational agents | Knowledge cards + 12 pillar architecture |
 | **n8n/Zapier** | No-code automation | Code-first mas com templates |

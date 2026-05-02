@@ -74,7 +74,7 @@ related:
 **Three independent curves cross in 2026.**
 
 1. **LLM API cost** has collapsed 10x in 18 months. Inference is no longer the bottleneck.
-2. **Knowledge layer is the next platform fight.** LangChain, CrewAI, DSPy, AutoGen all converged on agent runtime. None solved the artifact layer. The category is unowned.
+2. **Knowledge layer is the next platform fight.** LangChain, CrewAI, DSPy, AutoGen all converged on [[p01_kc_agent|agent]] runtime. None solved the artifact layer. The category is unowned.
 3. **Open-source maximalism is winning.** MIT-licensed infra (Ollama, Llamafile, Pydantic, Marimo) outpaces closed-source distribution by 20-50x on adoption velocity.
 
 **The thesis.** Whoever defines the typed knowledge protocol becomes infrastructure for the next decade -- the way Postgres became infrastructure for SaaS.

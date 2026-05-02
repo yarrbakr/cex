@@ -98,7 +98,7 @@ Slide 5 -- Plan + Pricing (5 min):
 | "We already use [ChatGPT / Jasper / Copy.ai]" | Not differentiated | "Those are generation tools. CEX is a typed knowledge system. The difference: those give you text. CEX gives you artifact types with quality gates, brand memory, and 8F reasoning. Let me show you the gap in 2 minutes." |
 | "It's too expensive" | Value not proven | "Let's look at your math. At [$rate/hr] x [hours] -- you're spending [$X/month] on this manually. CEX is [$price/month]. The math says you're spending [$X] to avoid [$price]. Does that feel right?" |
 | "We need to think about it" | Missing urgency | "What would help you decide faster? Is there a specific use case you'd want to test first?" + Offer 14-day pilot on most relevant use case |
-| "Our team won't adopt it" | Change management fear | "What you're describing is a training problem, not a tool problem. We onboard [similar team size] in [hours]. Here's how..." + Show learning_record REW_002 onboarding checkpoint pattern |
+| "Our team won't adopt it" | Change management fear | "What you're describing is a training problem, not a tool problem. We onboard [similar team size] in [hours]. Here's how..." + Show [[p01_kc_learning_record|learning_record]] REW_002 onboarding checkpoint pattern |
 | "We need IT/Legal approval" | Enterprise sales cycle | Switch to Enterprise flow. Schedule intro call with IT/Legal stakeholders. Provide security docs + data residency options. |
 | "Can we get a discount?" | Price sensitivity | "I can offer annual pricing -- that's 2 months free, same as 17% off. Want me to run the annual numbers?" Do NOT offer ad hoc discounts outside of annual framing. |
 

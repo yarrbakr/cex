@@ -203,7 +203,7 @@ N06 owns 4 crews covering the full commercial lifecycle: acquire, price, retain,
 
 **Agent bindings**: 9 unique builders across 4 crews -- content-monetization, pitch-deck, expansion-play, competitive-matrix, roi-calculator, customer-segment, subscription-tier, churn-prevention-playbook, partner-listing, enterprise-sla.
 
-**Composition**: All 4 crews can run as grid cells for simultaneous multi-product launches. Example: 3 products x 4 crews = 12 sequential crew instances in parallel grid.
+**Composition**: All 4 [[kc_crew_template|crews]] can run as grid cells for simultaneous multi-product launches. Example: 3 products x 4 crews = 12 sequential crew instances in parallel grid.
 
 ## Boundary
 

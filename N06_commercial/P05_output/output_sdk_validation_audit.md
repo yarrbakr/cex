@@ -62,7 +62,7 @@ related:
 | `knowledge/` | 11 | kc_brand_*, kc_competitive_*, kc_icp_*, knowledge_card_* |
 | `orchestration/` | 3 | workflow_*, dispatch_rule_* |
 | `output/` | 14 | output_brand_*, output_monetization_*, output_competitive_*, self_review |
-| `prompts/` | 5 | prompt_template, brand_audit, brand_book_generator, brand_config_extractor, brand_discovery_interview, system_prompt |
+| `prompts/` | 5 | [[p01_kc_prompt_template|prompt_template]], brand_audit, brand_book_generator, brand_config_extractor, brand_discovery_interview, system_prompt |
 | `quality/` | 1 | scoring_rubric_commercial.md |
 | `schemas/` | 4 | brand_audit_schema, brand_book_schema, brand_config_schema, brand_voice_contract |
 | `tools/` | 1 | content_monetization_tool.md |

@@ -72,7 +72,7 @@ P5: "Are there requests you can't currently meet because the team doesn't have e
     -> Informs: capacity constraint = strong purchase motivation
 
 P6: "When someone leaves your team, what happens to their knowledge and templates?"
-    -> Informs: institutional knowledge loss angle (CEX entity_memory value prop)
+    -> Informs: institutional knowledge loss angle (CEX [[p01_kc_entity_memory|entity_memory]] value prop)
 ```
 
 ### IMPLICATION Questions (Amplify Pain)

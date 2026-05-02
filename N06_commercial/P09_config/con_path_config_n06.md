@@ -75,7 +75,7 @@ related:
 | Separate compiled directory | generated output should not pollute authoring surface | keeps revenue contracts clean and machine-ready |
 | Read-only knowledge and templates | source guidance is a leverage asset | protects monetization playbooks from casual damage |
 | Audit reports path | profit decisions need historical evidence | makes pricing wins and losses comparable |
-| Handoffs remain read-only | commercial execution should respect upstream constraints | prevents silent mission drift |
+| Handoffs remain read-only | commercial execution should respect upstream constraints | prevents silent [[p01_kc_mission_plan|mission]] drift |
 | No secret file path here | secret sprawl becomes a breach vector | keeps credential handling isolated |
 
 ## Example

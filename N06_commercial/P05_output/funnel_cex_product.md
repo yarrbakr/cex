@@ -129,7 +129,7 @@ CAC contribution: R$0.50     CAC contribution: R$5.00     CAC contribution: R$15
 | Day | Subject | Content | CTA |
 |-----|---------|---------|-----|
 | 0 | "Your CEX brain is ready" | Welcome + quickstart link | Complete /init |
-| 2 | "Your first artifact in 60 seconds" | Tutorial: /build knowledge_card | Try /build |
+| 2 | "Your first artifact in 60 seconds" | Tutorial: /build [[p01_kc_knowledge_card|knowledge_card]] | Try /build |
 | 4 | "The 8F Pipeline (why your output is better now)" | Explains the value engine | Watch YouTube tutorial |
 | 7 | "What 5 words can produce" | Case study: 5-word input -> full course | Try Content Factory |
 | 10 | "Ready for more?" | Feature comparison: Free vs Pro | View pricing page |

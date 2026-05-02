@@ -160,7 +160,7 @@ Result: 2,100-word blog post
 
 The conversion trigger fires when users experience this sequence:
 
-1. **Session 1-3**: User tries Free. Gets correct kind resolution. Impressed. "It knew I needed a knowledge_card!"
+1. **Session 1-3**: User tries Free. Gets correct kind resolution. Impressed. "It knew I needed a [[p01_kc_knowledge_card|knowledge_card]]!"
 2. **Session 4-6**: User notices output is generic. No brand voice. Copy-pastes their style guide into the prompt manually. Realizes they're doing L3 work by hand.
 3. **Session 7-10**: User creates 3+ artifacts. None reference each other. No memory between sessions. User manually cross-links. Realizes they're doing L4 work by hand.
 4. **Session 10-15**: User gets a 6.5/10 output and spends 2 hours polishing. Realizes L5 would have caught it automatically.
@@ -255,7 +255,7 @@ Step 3: BUILD -- CEX creates the builder (13 ISOs)
 
 Step 4: TRAIN -- Load org-specific knowledge
   - Import existing compliance reports as KCs
-  - Build org-specific embedding index
+  - Build org-specific [[p01_kc_embedding_config|embedding]] index
   - Configure retriever for org's document corpus
   - Set up entity memory for regulatory bodies, jurisdictions
 

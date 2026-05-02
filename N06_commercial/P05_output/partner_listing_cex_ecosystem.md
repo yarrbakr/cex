@@ -130,7 +130,7 @@ related:
 | Certifications | SOC2 (in progress) |
 | Contact | firecrawl.dev/enterprise |
 | Revenue model | Usage-based (credits/month) |
-| CEX kinds served | `browser_tool`, `research_pipeline`, `knowledge_card` (web-sourced) |
+| CEX kinds served | `browser_tool`, `research_pipeline`, [[p01_kc_knowledge_card|knowledge_card]] (web-sourced) |
 | Notes | Primary web research tool for N01 intelligence nucleus |
 
 ### Canva

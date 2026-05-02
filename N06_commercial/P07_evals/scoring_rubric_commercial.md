@@ -106,7 +106,7 @@ For mixed artifacts (e.g., branded pricing page), average both.
 
 ## Boundary
 
-Scoring rubric with evaluation framework. NOT a benchmark (does not measure runtime performance) and NOT a quality_gate (P11 — does not hard-block pipeline). This rubric provides dimensional scoring criteria for peer review of N06 commercial artifacts.
+Scoring rubric with evaluation framework. NOT a benchmark (does not measure runtime performance) and NOT a [[p01_kc_quality_gate|quality_gate]] (P11 — does not hard-block pipeline). This rubric provides dimensional scoring criteria for peer review of N06 commercial artifacts.
 
 ## 8F Pipeline Function
 

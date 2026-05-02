@@ -37,7 +37,7 @@ related:
 | Commercial-tier coverage | 102/202 (50%) | 120/220 (55%) | +5pp |
 | GTM readiness | 46% | 78% | +32pp |
 
-### Wave 5 kinds shipped and audited (all 18 confirmed in kinds_meta.json):
+### Wave 5 kinds shipped and audited (all 18 confirmed in [[n00_p06_kind_index|kinds_meta]].json):
 
 **Developer docs (FREE, 4 kinds)**: quickstart_guide, api_reference, sdk_example, changelog
 **Developer docs (PRO, 1 kind)**: integration_guide
@@ -69,7 +69,7 @@ Conversion hook: FREE artifacts create immediate pull toward PRO (quickstart -> 
 | knowledge_card | P01 | Universal entry point, zero learning curve | embedding_config + agentic_rag hit wall at scale |
 | agent | P02 | Core primitive -- every AI product starts here | agent_package + agent_profile are PRO |
 | workflow | P12 | Visual logic entry point | workflow_node + dag + dispatch_rule are PRO |
-| prompt_template | P03 | Lowest-friction CEX entry | prompt_optimizer + prompt_compiler are PRO |
+| [[p01_kc_prompt_template|prompt_template]] | P03 | Lowest-friction CEX entry | prompt_optimizer + [[p03_pc_cex_universal|prompt_compiler]] are PRO |
 | system_prompt | P03 | Every chatbot starts here | chain + context_window_config are PRO |
 | agent_card | P08 | Self-service onboarding artifact | supervisor + component_map are PRO |
 | instruction | P03 | Basic behavior specification | planning_strategy + reasoning_strategy are PRO |

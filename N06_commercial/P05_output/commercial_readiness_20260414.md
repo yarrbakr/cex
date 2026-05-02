@@ -35,7 +35,7 @@ related:
 | Audit cycles complete | 3 | 5 | +2 |
 | GTM readiness | 36% | 46% | +10pp |
 
-Wave 4 additions confirmed in kinds_meta.json:
+Wave 4 additions confirmed in [[n00_p06_kind_index|kinds_meta]].json:
 
 **PRO (10)**: ab_test_config, course_module, subscription_tier, user_journey,
 onboarding_flow, pricing_page, cohort_analysis, referral_program, usage_quota,
@@ -56,7 +56,7 @@ Conversion hook: FREE artifacts immediately hit limits that PRO kinds remove.
 | knowledge_card | P01 | Universal building block, zero learning curve | Embedding_config + agentic_rag hit wall at scale |
 | agent | P02 | Core primitive -- every AI product needs one | agent_package + agent_profile are PRO |
 | workflow | P12 | Visual logic entry point | workflow_node + dag + dispatch_rule are PRO |
-| prompt_template | P03 | Lowest-friction entry into CEX | prompt_optimizer + prompt_compiler are PRO |
+| [[p01_kc_prompt_template|prompt_template]] | P03 | Lowest-friction entry into CEX | prompt_optimizer + [[p03_pc_cex_universal|prompt_compiler]] are PRO |
 | system_prompt | P03 | Every chatbot starts here | chain + context_window_config are PRO |
 | agent_card | P08 | Self-service onboarding artifact | supervisor + component_map are PRO |
 | instruction | P03 | Basic behavior specification | planning_strategy + reasoning_strategy are PRO |

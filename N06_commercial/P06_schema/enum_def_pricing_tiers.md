@@ -29,7 +29,7 @@ related:
 
 ## Purpose
 
-Canonical enumeration of all pricing tiers, their feature gates, limits, and Stripe Price ID mapping. Every part of the commercial system references this enum -- pricing pages, checkout flow, entity_memory, churn logic, expansion plays.
+Canonical enumeration of all pricing tiers, their feature gates, limits, and Stripe Price ID mapping. Every part of the commercial system references this enum -- pricing pages, checkout flow, [[p01_kc_entity_memory|entity_memory]], churn logic, expansion plays.
 
 ## Tier Enum
 

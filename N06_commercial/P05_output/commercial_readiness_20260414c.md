@@ -38,7 +38,7 @@ related:
 | ENTERPRISE-tier kinds | 43 | 50 | +7 |
 | Overall GTM readiness | 78% | **85%** | +7pp |
 
-### Wave 6 kinds shipped (18 confirmed in kinds_meta.json):
+### Wave 6 kinds shipped (18 confirmed in [[n00_p06_kind_index|kinds_meta]].json):
 
 **OSS community (FREE, 4 kinds)**: code_of_conduct, contributor_guide, github_issue_template, faq_entry
 

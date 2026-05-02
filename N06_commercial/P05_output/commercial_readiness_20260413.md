@@ -33,7 +33,7 @@ related:
 | Wave 2 compilation failures | 0 | wave2_quality_report.md |
 | Builders with 100% ISOs | 11 / 12 Wave 2 | agent-computer-interface partial |
 
-**Note**: kinds_meta.json registers all 300 kinds including Wave 3 pre-registrations.
+**Note**: [[n00_p06_kind_index|kinds_meta]].json registers all 300 kinds including Wave 3 pre-registrations.
 Wave 3 builders are NOT yet built -- schema exists, 8F pipeline does not.
 
 ## Pricing Tier Map
