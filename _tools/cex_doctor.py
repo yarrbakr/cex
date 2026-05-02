@@ -641,6 +641,152 @@ def check_signal_deliverables(signals_dir: str = None) -> list:
     return violations
 
 
+# -- Vocabulary KC Check (--vocab) --------------------------------------------
+#
+# Per .claude/rules/ubiquitous-language.md, every nucleus N01-N07 MUST hold
+# a controlled vocabulary KC at:
+#     N0X_<domain>/P01_knowledge/kc_<domain>_vocabulary.md
+#
+# This check confirms each present nucleus directory has at least one
+# vocabulary KC. It does NOT auto-create missing files -- the doctor only
+# reports.
+#
+# N00_genesis is exempt (canonical taxonomy lives there; no domain vocab
+# needed).
+
+
+def _domain_for_nucleus_dir(nuc_dir: Path, oss: dict) -> str:
+    """Return the canonical domain slug for a nucleus directory.
+
+    Priority: oss_defaults.nucleus_domains[n0X] > directory suffix.
+    e.g. 'N01_intelligence' -> 'intelligence' (from oss) or fallback to
+    the directory suffix after the underscore.
+    """
+    name = nuc_dir.name
+    nuc_id = name[:3].lower()  # 'n01'
+    nucleus_domains = (oss or {}).get("nucleus_domains") or {}
+    cfg_domain = nucleus_domains.get(nuc_id)
+    if cfg_domain:
+        return cfg_domain
+    # Fallback: directory suffix after first underscore.
+    if "_" in name:
+        return name.split("_", 1)[1]
+    return ""
+
+
+def _load_oss_defaults() -> dict:
+    """Lazy load .cex/config/oss_defaults.yaml. Empty dict on any error."""
+    path = ROOT / ".cex" / "config" / "oss_defaults.yaml"
+    if not path.exists():
+        return {}
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            return yaml.safe_load(f) or {}
+    except Exception:
+        return {}
+
+
+def check_vocab_kcs() -> tuple[list[dict], int, int]:
+    """Verify each N01-N07 nucleus has a vocabulary KC.
+
+    Returns (results, ok_count, fail_count) where each result dict has:
+        nucleus, dir, expected_path, status ('OK'|'FAIL'), found_path|None
+    """
+    oss = _load_oss_defaults()
+    results: list[dict] = []
+    ok = 0
+    fail = 0
+
+    # Find N01_*..N07_* directories. N00 is intentionally exempt.
+    nucleus_dirs = []
+    for child in sorted(ROOT.iterdir()):
+        if not child.is_dir():
+            continue
+        if not re.match(r"^N0[1-7]_[a-z]", child.name):
+            continue
+        nucleus_dirs.append(child)
+
+    if not nucleus_dirs:
+        return ([{
+            "nucleus": "?",
+            "dir": "(none found)",
+            "expected_path": "",
+            "status": "FAIL",
+            "found_path": None,
+            "reason": "no N01_*..N07_* nucleus directories detected at repo root",
+        }], 0, 1)
+
+    for nuc_dir in nucleus_dirs:
+        nuc_id = nuc_dir.name[:3].upper()
+        domain = _domain_for_nucleus_dir(nuc_dir, oss)
+        kb_dir = nuc_dir / "P01_knowledge"
+        expected_basename = f"kc_{domain}_vocabulary.md" if domain else "kc_<domain>_vocabulary.md"
+        expected_path = kb_dir / expected_basename if domain else None
+
+        # Acceptance: the expected path exists, OR any kc_*_vocabulary.md
+        # file exists in P01_knowledge/ (e.g. N07 has both
+        # kc_admin_vocabulary.md and kc_orchestration_vocabulary.md and
+        # either is acceptable).
+        found_path: Path | None = None
+        if expected_path is not None and expected_path.exists():
+            found_path = expected_path
+        elif kb_dir.exists():
+            candidates = sorted(kb_dir.glob("kc_*_vocabulary.md"))
+            if candidates:
+                found_path = candidates[0]
+
+        if found_path is not None:
+            results.append({
+                "nucleus": nuc_id,
+                "dir": nuc_dir.name,
+                "expected_path": (
+                    str(expected_path.relative_to(ROOT))
+                    if expected_path is not None else ""
+                ),
+                "status": "OK",
+                "found_path": str(found_path.relative_to(ROOT)),
+            })
+            ok += 1
+        else:
+            results.append({
+                "nucleus": nuc_id,
+                "dir": nuc_dir.name,
+                "expected_path": (
+                    str(expected_path.relative_to(ROOT))
+                    if expected_path is not None else ""
+                ),
+                "status": "FAIL",
+                "found_path": None,
+            })
+            fail += 1
+
+    return (results, ok, fail)
+
+
+def print_vocab_report(results: list[dict], ok: int, fail: int) -> None:
+    """Render the --vocab report to stdout."""
+    print("=" * 72)
+    print("CEX Doctor -- Vocabulary KC Check (.claude/rules/ubiquitous-language.md)")
+    print(f"Root: {ROOT}")
+    print("=" * 72)
+    print()
+    for r in results:
+        tag = "[OK]" if r["status"] == "OK" else "[FAIL]"
+        nuc = r["nucleus"]
+        nuc_dir = r["dir"]
+        if r["status"] == "OK":
+            found = r.get("found_path") or "(found)"
+            base = Path(found).name
+            print(f"  {tag} {nuc_dir} -- {base} exists")
+        else:
+            expected = r.get("expected_path") or "(unknown)"
+            base = Path(expected).name if expected else "kc_<domain>_vocabulary.md"
+            print(f"  {tag} {nuc_dir} -- {base} MISSING")
+    print()
+    print(f"Vocabulary: {ok} OK / {fail} FAIL")
+    print("=" * 72)
+
+
 # -- Main ---------------------------------------------------------------------
 
 
@@ -811,6 +957,12 @@ def _doctor_cli():
     parser.add_argument("--signals", action="store_true",
                         help="Check that every 'complete' signal has a matching deliverable. "
                              "Catches signal-without-deliverable pattern (Haiku failure mode).")
+    parser.add_argument("--vocab", action="store_true",
+                        help="Validate per-nucleus vocabulary KC presence "
+                             "(.claude/rules/ubiquitous-language.md). "
+                             "Standalone check: exits 0 if all 7 nuclei N01-N07 "
+                             "have a kc_<domain>_vocabulary.md, else 1. "
+                             "Does NOT run the full builder doctor when set.")
     parser.add_argument("--agent-io", action="store_true",
                         help="Capture output, truncate to 200 lines / 50 KiB, "
                              "append [exit:N | Xms] metadata. v1.3.0+ agent-friendly mode.")
@@ -828,6 +980,12 @@ def _doctor_cli():
                 print("  %s: %s (%s) -- %s" % (
                     v['nucleus'], v['signal'], v['quality_score'], v['reason']))
             sys.exit(1)
+
+    # --vocab: standalone check, does not run full doctor
+    if args.vocab:
+        results, ok, fail = check_vocab_kcs()
+        print_vocab_report(results, ok, fail)
+        sys.exit(0 if fail == 0 else 1)
 
     # Positional verb -> set fix mode if needed.
     global FIX_MODE
