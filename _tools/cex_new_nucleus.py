@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: ascii -*-
-"""cex_new_nucleus -- one-command scaffolder for community vertical nuclei.
+"""cex_new_nucleus -- CANONICAL scaffolder for community vertical nuclei.
+
+This is the SINGLE SOURCE OF TRUTH for nucleus scaffolding (N08+). The
+legacy `cex_new_nucleus_scaffold.py` is now a thin deprecation shim that
+delegates here.
 
 The OSS extensibility kit for CEXAI: any user can add N08, N09, N10... in one
 command. The tool generates the 12-pillar fractal + 9 required assets per
