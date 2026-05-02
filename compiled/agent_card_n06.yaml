@@ -15,7 +15,7 @@ keywords:
 - axiom_commercial.md
 - mental_model_commercial.md
 - architecture/
-- agent_card_commercial.md
+- agent_card_n06.md
 - integration_content_factory.md
 - pattern_brand_pipeline.md
 - pattern_pricing_framework.md
@@ -60,7 +60,7 @@ my_artifacts: '| Subdir | Count | What''s There |
   | `agents/` | 3 | `agent_commercial.md` — N06 agent identity, `axiom_commercial.md` — 12 immutable commercial laws, `mental_model_commercial.md`
   — decision routing + frameworks |
 
-  | `architecture/` | 5 | `agent_card_commercial.md`, `integration_content_factory.md`, `pattern_brand_pipeline.md`, `pattern_pricing_framework.md`,
+  | `architecture/` | 5 | `agent_card_n06.md`, `integration_content_factory.md`, `pattern_brand_pipeline.md`, `pattern_pricing_framework.md`,
   `pattern_funnel_architecture.md` |
 
   | `compiled/` | 33 | Auto-compiled YAML mirrors of source artifacts |
@@ -316,8 +316,8 @@ composable_crews: 'N06 owns 4 crews covering the full commercial lifecycle: acqu
   roi-calculator, customer-segment, subscription-tier, churn-prevention-playbook, partner-listing, enterprise-sla.
 
 
-  Composition: All 4 crews can run as grid cells for simultaneous multi-product launches. Example: 3 products x 4 crews =
-  12 sequential crew instances in parallel grid.'
+  Composition: All 4 [[kc_crew_template|crews]] can run as grid cells for simultaneous multi-product launches. Example: 3
+  products x 4 crews = 12 sequential crew instances in parallel grid.'
 boundary: Contexto de dominio para hidratar prompts. NAO eh knowledge_card (sem density gate) nem glossary_entry (nao define
   termo).
 8f_pipeline_function: 'Primary function: INJECT'
@@ -334,3 +334,4 @@ related_artifacts: '| Artifact | Relationship | Score |
   | [[component_map_n06]] | downstream | 0.47 |
 
   | [[p12_dr_commercial]] | downstream | 0.45 |'
+structural_score: 8

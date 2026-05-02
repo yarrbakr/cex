@@ -53,15 +53,15 @@ identity: '| Field | Value |
 
   Routing TO N03: build, create, construct, design, scaffold, generate, forge, artifact, kind, refactor, enrich.
 
-  Routing AWAY: research (N01), marketing copy (N02), knowledge/RAG (N04), deploy/test (N05), pricing (N06).'
+  Routing AWAY: research (N01), marketing copy (N02), knowledge/[[p01_gl_rag|RAG]] (N04), deploy/test (N05), pricing (N06).'
 my_artifacts: '| Subdir | Count | Contents |
 
   |--------|------:|---------|
 
   | agents/ | 3 | agent_engineering, axiom_engineering, mental_model_engineering |
 
-  | architecture/ | 6 | agent_card_engineering, crew_dispatch pattern, 3-phase build, construction triad, consultant model,
-  pattern_engineering |
+  | architecture/ | 6 | agent_card_n03, crew_dispatch pattern, 3-phase build, construction triad, consultant model, pattern_engineering
+  |
 
   | compiled/ | 44 | YAML compilations of all source artifacts |
 
@@ -80,7 +80,7 @@ my_artifacts: '| Subdir | Count | Contents |
   | output/ | 6 | cf_templates_and_tools, competitive_architecture, monetization_architecture, readme_technical, response_format,
   self_review |
 
-  | prompts/ | 3 | chain_engineering, prompt_template_engineering, system_prompt_engineering |
+  | prompts/ | 3 | chain_engineering, prompt_template_engineering, system_prompt_n03 |
 
   | quality/ | 3 | benchmark_engineering, scoring_rubric_5d, scoring_rubric_engineering |
 
@@ -130,7 +130,7 @@ kinds_i_can_build: 'N03 can build ALL 300 kinds in the CEX registry via 123 buil
   |
 
 
-  300 kinds. 12 pillars. 123 builder archetypes. Each builder has 13 ISOs.'
+  301 kinds. 12 pillars. 301 builder archetypes. Each builder has 12 ISOs (1:1 with the 12 pillars).'
 tools_available: ''
 core_pipeline_8f: '| Tool | Script | Purpose |
 
@@ -148,7 +148,7 @@ core_pipeline_8f: '| Tool | Script | Purpose |
 
   | Compile | cex_compile.py | .md to .yaml/.json compilation (mandatory F8) |
 
-  | Skill Loader | cex_skill_loader.py | Load 13 ISOs per kind + shared skills |
+  | Skill Loader | cex_skill_loader.py | Load 12 ISOs per kind + shared skills |
 
   | Prompt Layers | cex_prompt_layers.py | Load 15+ pillar artifacts into prompts |
 
@@ -235,8 +235,10 @@ strengths:
   to build anything.'
 - 'Rich Knowledge Base: 6 knowledge artifacts including construction laws, tooling master KC, and meta-builder recipes.'
 - 'Full Pipeline Tooling: 30 tools from intent parsing to compilation to signaling -- complete build lifecycle.'
-- '119 Builder Archetypes: Each with 13 ISOs (manifest, instruction, system_prompt, few_shot, knowledge_card, input_schema,
-  quality_gate, scoring_rubric, response_format, pattern, constraint, guardrail, mental_model).'
+- '301 Builder Archetypes: Each with 12 ISOs mapped 1:1 to the 12 pillars (`bld_knowledge`/P01, `bld_model`/P02, `bld_prompt`/P03,
+  `bld_tools`/P04, `bld_output`/P05, `bld_schema`/P06, `bld_eval`/P07, `bld_architecture`/P08, `bld_config`/P09, `bld_memory`/P10,
+  `bld_feedback`/P11, `bld_orchestration`/P12). Pillar identity is the ISO identity -- no separate "manifest" or "instruction"
+  file beyond what a pillar already names.'
 - '121 Sub-Agents: Every kind has a dedicated builder agent definition in `.claude/agents/`.'
 - 'Multi-Workflow: 3 specialized workflows (code review, spec-to-code, general engineering) + DAG orchestration via cex_crew_runner.py.'
 - 'Self-Healing: cex_auto.py + cex_evolve.py enable autonomous improvement cycles without human intervention.'
@@ -359,3 +361,4 @@ related_artifacts: '| Artifact | Relationship | Score |
   | [[spec_nucleus_interconnection_map]] | sibling | 0.36 |
 
   | [[n00_mentor_context]] | sibling | 0.34 |'
+structural_score: 8
