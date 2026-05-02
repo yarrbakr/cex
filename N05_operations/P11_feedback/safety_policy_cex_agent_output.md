@@ -96,8 +96,8 @@ Anti-bypass clause: any nucleus that produces 3+ BLOCK events in a single sessio
 | Runtime | Known Risk | Mitigation |
 |---------|-----------|-----------|
 | Claude | Low risk; follows instructions reliably | Standard policy enforcement |
-| Codex | Exits without committing; may leave partial artifacts | N07 verifies + commits (feedback_codex_no_autocommit) |
-| Gemini | May hallucinate file paths; cannot git | N07 commits for Gemini; verify all paths |
+| Codex | Exits without committing; WILL leave partial artifacts | N07 verifies + commits (feedback_codex_no_autocommit) |
+| Gemini | WILL hallucinate file paths; cannot git | N07 commits for Gemini; verify all paths |
 | Ollama | Fabricates KC evidence; fake-signals completion | Verify deliverables + commit before trusting signal (feedback_multiruntime_verification) |
 
 ## 7. Review and Update Protocol

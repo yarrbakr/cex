@@ -7,6 +7,17 @@ title: Quality Gate - Cross-Reference Audit Report
 version: 1.0
 quality: null
 tags: [quality-assurance, wikilink-validation, cross-reference, audit]
+related:
+  - p01_kc_iterative_refinement_skill
+  - p07_rt_8f_govern
+  - n01_hybrid_review_wave1
+  - p07_gt_stripe_pipeline
+  - n01_sdk_validation_self_audit
+  - output_sdk_validation_knowledge_audit
+  - hybrid_review7_n05
+  - p11_qg_n03_primary
+  - p11_qg_agent
+  - p01_kc_refinement
 ---
 
 ## Overview
@@ -48,7 +59,7 @@ This audit validates cross-reference integrity across 10 selected CEX artifacts 
 
 | Source File | Broken Link | Target | Issue | Fix |
 |-------------|-------------|--------|-------|-----|
-| prompt_template_engineering.md | [[p01_kc_prompt_compilation_advanced]] | kc_prompt_compilation_advanced | File not found; may be in different pillar | Create or update target |
+| prompt_template_engineering.md | [[p01_kc_prompt_compilation_advanced]] | kc_prompt_compilation_advanced | File not found; WILL be located in different pillar or recreated | Create or update target |
 | p02_ra_integrator.md | [[bld_architecture_role_assignment]] | bld_architecture_role_assignment | Referenced ISO missing; only bld_collaboration exists | Rename or add missing ISO |
 | p02_agent_dependency_scanner.md | [[bld_tools_capability_registry]] | bld_tools_capability_registry | Capability registry not wired; placeholder only | Implement capability_registry kind |
 
@@ -71,7 +82,7 @@ These files exist but are not referenced by any active artifacts:
 2. Move `bld_knowledge_card_audit_legacy.md` to `archetypes/builders/_archive/`
 
 ### Quality Improvement
-- Document all wikilink conventions (target should exist before referencing)
+- Document all wikilink conventions (target MUST exist before referencing)
 - Add pre-commit hook: verify wikilink targets exist before commit
 - Monthly audit: re-run this gate on all nuclei (N01-N07)
 
@@ -101,7 +112,18 @@ These files exist but are not referenced by any active artifacts:
 3. Implement capability_registry missing kind
 4. Rerun audit in 2 weeks to verify fixes
 
+
 ## Related Artifacts
 
-[[cex_doctor_command]] -- Doctor tool for structural validation
-[[p11_qg_knowledge]] -- Knowledge quality gate patterns
+| Artifact | Relationship | Score |
+|----------|-------------|-------|
+| [[p01_kc_iterative_refinement_skill]] | upstream | 0.30 |
+| [[p07_rt_8f_govern]] | upstream | 0.29 |
+| [[n01_hybrid_review_wave1]] | upstream | 0.28 |
+| [[p07_gt_stripe_pipeline]] | upstream | 0.28 |
+| [[n01_sdk_validation_self_audit]] | upstream | 0.28 |
+| [[output_sdk_validation_knowledge_audit]] | upstream | 0.27 |
+| [[hybrid_review7_n05]] | upstream | 0.27 |
+| [[p11_qg_n03_primary]] | sibling | 0.25 |
+| [[p11_qg_agent]] | sibling | 0.25 |
+| [[p01_kc_refinement]] | upstream | 0.24 |

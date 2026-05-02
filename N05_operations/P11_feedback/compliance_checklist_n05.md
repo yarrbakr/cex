@@ -84,7 +84,7 @@ N05 (Gating Wrath) runs these checks before any release, deployment, or major op
 | sev | action | sla |
 |-----|--------|-----|
 | B | Halt pipeline. Fix violation, re-run check before proceeding. | Same session |
-| W | Log in session summary. Dispatch may continue. | Next session |
+| W | Log in session summary. Dispatch WILL continue. | Next session |
 
 ## Reporting
 

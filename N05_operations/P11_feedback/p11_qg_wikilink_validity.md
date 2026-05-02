@@ -88,7 +88,7 @@ python _tools/cex_doctor.py --check orphans --age-days 90
 | WL02 added (kind match) | Memory record `feedback_wikilinks_are_infrastructure.md`: "wikilinks are infrastructure ... NEVER strip [[]] from artifacts; cex_index.py + cex_semantic_lint.py depend on them". Without `kind` match, the index cannot route the link. | mistyped_link_drift -- April 2026: `[[bld_architecture_role_assignment]]` referenced a kind that did not exist; index built with wrong type. |
 | WL03 added (compile check) | A wikilink can resolve to an `.md` file that failed to compile; the link looks valid but the target is dead in the runtime knowledge graph. | uncompiled_target_drift -- February 2026: 7 wikilinks pointed at uncompiled artifacts that doctor flagged but the gate did not block. |
 | WL04 added (cycle check) | Circular references at depth 3 are a graph-rot signature; `cex_retriever.py` ranking degrades when cycles are not detected. | retrieval_loop_corruption -- March 2026: A->B->C->A cycle in P12 caused ranker to score A=0.99 incorrectly. |
-| WL05 added (orphan lifecycle) | Audit found 2 orphan files (deprecated workflow + legacy audit) that should have entered archive but never did. | archive_drift -- Q1 2026: 14 orphan files persisted >90 days because no gate enforced archive policy. |
+| WL05 added (orphan lifecycle) | Audit found 2 orphan files (deprecated workflow + legacy audit) that MUST have entered archive but never did. | archive_drift -- Q1 2026: 14 orphan files persisted >90 days because no gate enforced archive policy. |
 
 ## Bypass Policy
 

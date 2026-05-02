@@ -91,7 +91,7 @@ Pass condition: all 10 hard gates ART01-ART10 PASS AND `artifact_score >= 0.90` 
 
 ## Anti-Sycophancy Clause (F7c COUNCIL)
 
-A producer nucleus MAY NOT score its own artifact. Score MUST come from peer nucleus or `cex_score.py --apply` deterministic checks. If self-score is detected (frontmatter `quality:` non-null on save), trigger BLOCK (per safety_policy SR01).
+A producer nucleus MUST NOT score its own artifact. Score MUST come from peer nucleus or `cex_score.py --apply` deterministic checks. If self-score is detected (frontmatter `quality:` non-null on save), trigger BLOCK (per safety_policy SR01).
 
 When `artifact_score >= 9.0` from a single judge: REQUIRE F7c COUNCIL with N=3 cross-provider judges. Block publication if `divergence_score > 0.3` (stddev of 3 scores). Surface dissent rationales -- do NOT auto-suppress lone outliers.
 
