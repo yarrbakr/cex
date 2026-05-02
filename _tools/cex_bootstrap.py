@@ -41,6 +41,36 @@ BRAND_CONFIG = BRAND_DIR / "brand_config.yaml"
 BRAND_TEMPLATE = BRAND_DIR / "brand_config_template.yaml"
 BRAND_LOCK = BRAND_DIR / ".bootstrapped"
 CLAUDE_MD = ROOT / "CLAUDE.md"
+OSS_DEFAULTS = ROOT / ".cex" / "config" / "oss_defaults.yaml"
+
+
+def load_oss_defaults() -> dict:
+    """Load OSS defaults that ship with the repo.
+
+    These are the universal, non-brand-specific values used as fallback when
+    a user has not bootstrapped yet. Any field missing from the user's
+    brand_config.yaml resolves through this layer before built-in defaults.
+    """
+    if not OSS_DEFAULTS.exists():
+        return {}
+    try:
+        with open(OSS_DEFAULTS, "r", encoding="utf-8") as f:
+            return yaml.safe_load(f) or {}
+    except Exception:
+        return {}
+
+
+def merge_with_oss_defaults(config: dict) -> dict:
+    """Overlay user brand_config on oss_defaults.yaml. User wins per key."""
+    defaults = load_oss_defaults()
+    if not defaults:
+        return config
+    # Shallow merge -- only top-level keys absent in user config get the
+    # default. Nested values are user-controlled.
+    merged = dict(defaults)
+    for k, v in (config or {}).items():
+        merged[k] = v
+    return merged
 
 
 def is_bootstrapped() -> bool:

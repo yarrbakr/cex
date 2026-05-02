@@ -225,6 +225,33 @@ See [QUICKSTART.md](QUICKSTART.md) for a 5-minute walkthrough, or browse the ful
 | Cross-provider council | `python _tools/cex_8f_runner.py "..." --council` | F7c sub-step: same rubric scored by Claude + Gemini + Ollama; consensus + dissent surfaced. |
 | Grid-of-crews launch | `bash _spawn/dispatch.sh grid PRODUCT_LAUNCH` | Multi-nucleus dispatch with handoff coordination; up to 6 parallel builders. |
 
+### MCP setup for new users
+
+Most CEXAI workflows run with **zero MCP configuration**. The default
+`.mcp.json` ships with the free providers enabled (`fetch`, `markitdown`,
+`github`) and the paid ones disabled (`firecrawl`, `canva`, `notebooklm`,
+`postgres`, `playwright`). To activate any optional provider:
+
+1. Set the matching environment variable in `.env` (see `.env.template`).
+   Example: `GITHUB_PAT=ghp_xxxx`, `FIRECRAWL_API_KEY=fc_xxxx`.
+2. Edit `.mcp.json` and change the provider's `"disabled": true` to
+   `false`.
+3. Restart the Claude session so the MCP server picks up the new env.
+
+The MCP security policy lives at
+[`_docs/specs/spec_mcp_security_policy.md`](_docs/specs/spec_mcp_security_policy.md)
+-- read it before enabling any write-capable provider. Validate any
+local change with:
+
+```bash
+python _tools/cex_oss_audit.py --no-wikilinks   # repo-wide hardcoded scan
+python _tools/cex_release_check.py              # release-gate validation
+```
+
+Both tools exit 0 when there are no BLOCKER findings. The OSS audit
+also checks for hardcoded user paths, brand strings, and phantom
+wikilinks across the whole repo (~0.3s).
+
 ### Boot cost
 
 When you open a session inside a CEX repo, your runtime automatically loads ~15K tokens of rules (8F pipeline, GDP protocol, nucleus routing, ubiquitous language). This is the cost of getting the full pipeline for free on every interaction.

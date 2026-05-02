@@ -102,7 +102,23 @@ Read .cex/runtime/handoffs/n07_task.md and execute. If no handoff, report ready.
 '@
 
 # Build argument list (avoids PowerShell parsing -- flags as operators)
-$sessionName = "CEX-N07-$cexTier"
+# Session prefix sourced from oss_defaults.yaml (overridden by brand_config).
+$sessionPrefix = "CEX"
+$ossDefaults = "$cexRoot\.cex\config\oss_defaults.yaml"
+if (Test-Path $ossDefaults) {
+    $defLines = Get-Content $ossDefaults -Raw
+    if ($defLines -match '(?m)^\s+session_prefix:\s*"?([A-Za-z0-9_-]+)"?') {
+        $sessionPrefix = $Matches[1]
+    }
+}
+$brandConfig = "$cexRoot\.cex\brand\brand_config.yaml"
+if (Test-Path $brandConfig) {
+    $brandLines = Get-Content $brandConfig -Raw -EA SilentlyContinue
+    if ($brandLines -match '(?m)^\s+session_prefix:\s*"?([A-Za-z0-9_-]+)"?') {
+        $sessionPrefix = $Matches[1]
+    }
+}
+$sessionName = "$sessionPrefix-N07-$cexTier"
 $cliArgs = @("--dangerously-skip-permissions", "--permission-mode", "bypassPermissions", "--no-chrome", "--effort", "max", "--model", $resolved.model, "--name", $sessionName)
 $cliArgs += "--append-system-prompt", "N07_admin/agent_card_n07.md"
 $cliArgs += "--append-system-prompt", ".cex/P09_config/context_self_select.md"

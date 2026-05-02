@@ -15,7 +15,6 @@
       "Bash(rm -f .git/index.lock)",
       "Bash(git add *)",
       "Bash(git commit -m ' *)",
-      "Bash(rm -f /c/Users/CEX/Documents/GitHub/cex/.git/index.lock)",
       "Bash(git commit *)"
     ],
     "deny": [],

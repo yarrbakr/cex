@@ -19,11 +19,14 @@ voices:
 
 # ---- speaker labels --------------------------------------------------------
 # Mapping from script speaker tag to the role that owns the voice. The skill
-# parses **Gato3:** / **N07:** blocks; these labels are configurable so other
-# series can rebind without code changes.
+# parses **<host>:** / **<guest>:** blocks. Override per series via the
+# script frontmatter or a per-series podcast_config override. Default is
+# "Host" / "Guest" so a fresh OSS clone produces coherent output without
+# bootstrap. Bootstrapped instances can switch to a brand identity (e.g.
+# host: "Gato3") by editing this file.
 speaker_labels:
-  host:  Gato3
-  guest: N07
+  host:  Host
+  guest: Guest
 
 # ---- vault ------------------------------------------------------------------
 # Empty string -> auto-detect by walking up from the repo root looking for

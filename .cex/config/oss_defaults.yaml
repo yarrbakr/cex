@@ -1,0 +1,98 @@
+# oss_defaults.yaml -- single source of truth for OSS-friendly defaults.
+#
+# This file ships in the repo. Every value here is what an unmodified clone
+# uses out of the box. cex_bootstrap.py reads this file and overlays the
+# user's brand_config.yaml on top.
+#
+# Resolution order: brand_config.yaml > oss_defaults.yaml > built-in fallback.
+#
+# Per-field documentation: each block tags whether it CHANGES per user
+# (brand-specific) or STAYS UNIVERSAL (architectural).
+
+# --- Brand identity (CHANGES per user via /init or cex_bootstrap.py) -------
+brand:
+  # The display name shown in window titles, banners, signal payloads.
+  # Default ships as "CEX" so a fresh clone has consistent branding.
+  name: "CEX"
+  # Lower-case slug used in session prefixes (CEX-N07-DEV, MYCO-N07-DEV...).
+  # Recommendation: short, alphanumeric, no spaces.
+  session_prefix: "CEX"
+  # The repo slug for `gh release` defaults. Override in brand_config.yaml
+  # when forking. cex_release.py + cex_template_init.py read this.
+  default_repo: "GatoaoCubo/cex"
+
+# --- Vault (CHANGES per user) ----------------------------------------------
+# Default Obsidian vault name. Empty string means auto-detect by walking up
+# from the repo root looking for `.obsidian/`. cex_obsidian_util.py reads
+# this. Override via env CEX_VAULT_NAME or --vault-name.
+vault:
+  name: ""
+  # Where /podcast and other tools write their generated vaults if no
+  # existing vault is found.
+  default_vault_dir: "_vault"
+
+# --- Speaker labels (CHANGES per user, optional) ---------------------------
+# /podcast scripts use **<host>:** / **<guest>:** markers. Defaults are
+# generic so OSS clones produce coherent output without bootstrap.
+podcast:
+  speaker_labels:
+    host: "Host"
+    guest: "Guest"
+
+# --- Sin names (UNIVERSAL -- architectural) --------------------------------
+# Each nucleus has a canonical sin lens. These ARE the architectural identity
+# and MUST NOT be renamed by users. The sin_name MAY be customized via
+# nucleus_sins.yaml only if the user is creating a derivative architecture.
+# Boot scripts (boot/n0X.ps1) source the displayed sin name from
+# nucleus_sins.yaml at runtime; this section is the authoritative fallback
+# in case nucleus_sins.yaml is missing.
+sin_names:
+  n01: "Analytical Envy"
+  n02: "Creative Lust"
+  n03: "Inventive Pride"
+  n04: "Knowledge Gluttony"
+  n05: "Gating Wrath"
+  n06: "Strategic Greed"
+  n07: "Orchestrating Sloth"
+
+# --- Nucleus domain labels (UNIVERSAL) -------------------------------------
+nucleus_domains:
+  n01: "intelligence"
+  n02: "marketing"
+  n03: "engineering"
+  n04: "knowledge"
+  n05: "operations"
+  n06: "commercial"
+  n07: "orchestrator"
+
+# --- Window titles (UNIVERSAL format, brand-aware prefix) ------------------
+# Window title pattern: "[{tier}] {brand_prefix}-N0X {sin} | {repo}@{branch}"
+# Boot scripts assemble this from runtime values + brand.name above.
+window_title:
+  format: "[{tier}] {brand_prefix}-{nucleus} {sin} | {repo}@{branch} -- {status}"
+  default_tier: "DEV"
+
+# --- Per-tier color scheme (UNIVERSAL) -------------------------------------
+# Used by boot/_shared/theme.ps1 -- portable across Windows Terminal, CMD,
+# iTerm, gnome-terminal. Color names are PowerShell ConsoleColor values.
+tier_colors:
+  LAB: Yellow
+  PUBLIC: Red
+  DEV: Green
+
+# --- Bootstrap behavior (UNIVERSAL) ----------------------------------------
+bootstrap:
+  # If brand_config.yaml does not exist, treat as if oss_defaults.yaml is
+  # the brand. This lets new clones run /podcast, /build, etc. without
+  # mandatory bootstrap. Set to false to force interactive bootstrap.
+  allow_unbootstrapped: true
+  # Files cex_bootstrap.py overwrites with brand-specific values when run.
+  brand_propagation_targets:
+    - boot/cex.ps1
+    - boot/n01.ps1
+    - boot/n02.ps1
+    - boot/n03.ps1
+    - boot/n04.ps1
+    - boot/n05.ps1
+    - boot/n06.ps1
+    - boot/n07.ps1

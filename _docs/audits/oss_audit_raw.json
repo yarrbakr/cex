@@ -1,0 +1,1294 @@
+{
+  "generated_at": "2026-05-02T12:47:45",
+  "duration_seconds": 0.873,
+  "files_scanned": 298,
+  "findings_total": 162,
+  "summary": {
+    "by_severity": {
+      "BLOCKER": 0,
+      "HIGH": 0,
+      "MEDIUM": 92,
+      "LOW": 70
+    },
+    "by_pattern": {
+      "user_path_windows": 3,
+      "user_path_unix": 8,
+      "brand_gato3": 4,
+      "brand_gatoaocubo": 16,
+      "personal_email": 3,
+      "session_prefix_locked": 7,
+      "sin_name_locked": 80,
+      "skill_catalog_cex": 3,
+      "CLAUDE": 1,
+      "cex_bootstrap": 1,
+      "cex_template_init": 1,
+      "cex_compress": 1,
+      "cex_secretariat": 1,
+      "context_window_config": 1,
+      "prompt_cache": 1,
+      "cex_score": 2,
+      "signal_writer": 1,
+      "feedback_consolidate_gpu_memory": 1,
+      "cex_council": 1,
+      "judge_config": 1,
+      "scoring_rubric": 1,
+      "cex_crew": 1,
+      "crew_template": 1,
+      "role_assignment": 1,
+      "team_charter": 1,
+      "kc_pillar_brief_p03_prompt_en": 1,
+      "cex_evolve": 1,
+      "quality_gate": 1,
+      "revision_loop_policy": 1,
+      "decision_record": 1,
+      "cex_intent_resolver": 1,
+      "cex_mission_runner": 1,
+      "dr_podcast_stack": 1,
+      "cex_say_show": 1,
+      "podcast_style_lex_fridman": 1,
+      "int_ep01_what_is_cexai": 1,
+      "cex_preflight_mcp": 1,
+      "preflight_sources": 1,
+      "cex_quota_check": 1,
+      "cex_router_v2": 1,
+      "nucleus_models": 1,
+      "cex_kind_register": 1,
+      "cex_taxonomy_scout": 1,
+      "kinds_meta": 1,
+      "token_trim_v1_mission_complete": 1
+    },
+    "top_files": {
+      "_tools/audit_security_brand.py": 15,
+      ".cex/config/nucleus_sins.yaml": 14,
+      "_tools/cex_oss_audit.py": 13,
+      "_tools/cex_fractal_fill.py": 8,
+      "_tools/cex_new_nucleus_scaffold.py": 8,
+      ".cex/config/oss_defaults.yaml": 8,
+      "_tools/cex_boot_gen.py": 7,
+      "_tools/cex_fractal_align.py": 7,
+      "_tools/cex_gen_fractal_handoffs.py": 7,
+      "boot/cex_nucleus.sh": 7,
+      ".claude/skills/compress_on_huge_context.md": 4,
+      ".claude/skills/crew_on_multi_role.md": 4,
+      ".claude/skills/evolve_on_low_quality.md": 4,
+      ".claude/skills/podcast.md": 4,
+      ".claude/skills/consolidate_on_grid_complete.md": 3
+    }
+  },
+  "findings": [
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 8,
+      "pattern": "user_path_windows",
+      "severity": "LOW",
+      "description": "Hardcoded Windows user path (C:\\Users\\CEX)",
+      "snippet": "- Local-machine paths: C:\\\\Users\\\\CEX, /Users/cex"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 8,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "- Local-machine paths: C:\\\\Users\\\\CEX, /Users/cex"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 31,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "\"brand_cex_user\": re.compile(r\"C:\\\\\\\\Users\\\\\\\\CEX|/Users/CEX|/Users/cex\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 31,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "\"brand_cex_user\": re.compile(r\"C:\\\\\\\\Users\\\\\\\\CEX|/Users/CEX|/Users/cex\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 4,
+      "pattern": "brand_gato3",
+      "severity": "LOW",
+      "description": "Hardcoded brand identifier 'Gato3' (should be configurable)",
+      "snippet": "- Brand strings: Gato3, gato3, gatoaocubo, cex-main"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 4,
+      "pattern": "brand_gato3",
+      "severity": "LOW",
+      "description": "Hardcoded brand identifier 'Gato3' (should be configurable)",
+      "snippet": "- Brand strings: Gato3, gato3, gatoaocubo, cex-main"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 4,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "- Brand strings: Gato3, gato3, gatoaocubo, cex-main"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 5,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "- Personal: financeiro@gatoaocubo3, GATO_TENANT, custom emails"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 29,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "\"brand_gatoaocubo\": re.compile(r\"gatoaocubo\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 29,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "\"brand_gatoaocubo\": re.compile(r\"gatoaocubo\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 34,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "\"email_personal\": re.compile(r\"financeiro@gatoaocubo3|cex@gatoaocubo\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 34,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "\"email_personal\": re.compile(r\"financeiro@gatoaocubo3|cex@gatoaocubo\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 203,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "\"brand_gatoaocubo\": (\"HIGH\", \"Replace with {{BRAND_DOMAIN}} placeholder\"),"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 5,
+      "pattern": "personal_email",
+      "severity": "LOW",
+      "description": "Hardcoded personal email address",
+      "snippet": "- Personal: financeiro@gatoaocubo3, GATO_TENANT, custom emails"
+    },
+    {
+      "file": "_tools/audit_security_brand.py",
+      "line": 34,
+      "pattern": "personal_email",
+      "severity": "LOW",
+      "description": "Hardcoded personal email address",
+      "snippet": "\"email_personal\": re.compile(r\"financeiro@gatoaocubo3|cex@gatoaocubo\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_boot_gen.py",
+      "line": 47,
+      "pattern": "session_prefix_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded session prefix CEX-N0X (should derive from oss_defaults)",
+      "snippet": "\"title\": \"CEX-N07-ORCHESTRATOR\","
+    },
+    {
+      "file": "_tools/cex_boot_gen.py",
+      "line": 54,
+      "pattern": "session_prefix_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded session prefix CEX-N0X (should derive from oss_defaults)",
+      "snippet": "\"title\": \"CEX-N01-RESEARCH\","
+    },
+    {
+      "file": "_tools/cex_boot_gen.py",
+      "line": 61,
+      "pattern": "session_prefix_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded session prefix CEX-N0X (should derive from oss_defaults)",
+      "snippet": "\"title\": \"CEX-N02-MARKETING\","
+    },
+    {
+      "file": "_tools/cex_boot_gen.py",
+      "line": 68,
+      "pattern": "session_prefix_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded session prefix CEX-N0X (should derive from oss_defaults)",
+      "snippet": "\"title\": \"CEX-N03-BUILDER\","
+    },
+    {
+      "file": "_tools/cex_boot_gen.py",
+      "line": 75,
+      "pattern": "session_prefix_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded session prefix CEX-N0X (should derive from oss_defaults)",
+      "snippet": "\"title\": \"CEX-N04-KNOWLEDGE\","
+    },
+    {
+      "file": "_tools/cex_boot_gen.py",
+      "line": 82,
+      "pattern": "session_prefix_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded session prefix CEX-N0X (should derive from oss_defaults)",
+      "snippet": "\"title\": \"CEX-N05-OPERATIONS\","
+    },
+    {
+      "file": "_tools/cex_boot_gen.py",
+      "line": 89,
+      "pattern": "session_prefix_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded session prefix CEX-N0X (should derive from oss_defaults)",
+      "snippet": "\"title\": \"CEX-N06-COMMERCIAL\","
+    },
+    {
+      "file": "_tools/cex_fractal_align.py",
+      "line": 44,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N01_intelligence\":  (\"N01\", \"Intelligence\", \"Analytical Envy\",        \"research and analysis\"),"
+    },
+    {
+      "file": "_tools/cex_fractal_align.py",
+      "line": 45,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N02_marketing\":     (\"N02\", \"Marketing\",    \"Creative Lust\",          \"marketing and copywriting\"),"
+    },
+    {
+      "file": "_tools/cex_fractal_align.py",
+      "line": 46,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N03_engineering\":   (\"N03\", \"Engineering\",  \"Inventive Pride\",        \"artifact construction\"),"
+    },
+    {
+      "file": "_tools/cex_fractal_align.py",
+      "line": 47,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N04_knowledge\":     (\"N04\", \"Knowledge\",    \"Knowledge Gluttony\",     \"knowledge management and RAG\"),"
+    },
+    {
+      "file": "_tools/cex_fractal_align.py",
+      "line": 48,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N05_operations\":    (\"N05\", \"Operations\",   \"Gating Wrath\",           \"operations and deployment\"),"
+    },
+    {
+      "file": "_tools/cex_fractal_align.py",
+      "line": 49,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N06_commercial\":    (\"N06\", \"Commercial\",   \"Strategic Greed\",        \"commercial and monetization\"),"
+    },
+    {
+      "file": "_tools/cex_fractal_align.py",
+      "line": 50,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N07_admin\":         (\"N07\", \"Admin\",        \"Orchestrating Sloth\",    \"orchestration and dispatch\"),"
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 65,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N01_intelligence\": \"Analytical Envy\","
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 66,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N02_marketing\":    \"Creative Lust\","
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 67,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N03_engineering\":  \"Inventive Pride\","
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 68,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N04_knowledge\":    \"Knowledge Gluttony\","
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 69,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N05_operations\":   \"Gating Wrath\","
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 70,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N06_commercial\":   \"Strategic Greed\","
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 71,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"N07_admin\":        \"Orchestrating Sloth\","
+    },
+    {
+      "file": "_tools/cex_fractal_fill.py",
+      "line": 375,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"sin\": \"Strategic Greed\","
+    },
+    {
+      "file": "_tools/cex_gen_fractal_handoffs.py",
+      "line": 20,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"n01\": \"Analytical Envy\","
+    },
+    {
+      "file": "_tools/cex_gen_fractal_handoffs.py",
+      "line": 21,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"n02\": \"Creative Lust\","
+    },
+    {
+      "file": "_tools/cex_gen_fractal_handoffs.py",
+      "line": 22,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"n03\": \"Inventive Pride\","
+    },
+    {
+      "file": "_tools/cex_gen_fractal_handoffs.py",
+      "line": 23,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"n04\": \"Knowledge Gluttony\","
+    },
+    {
+      "file": "_tools/cex_gen_fractal_handoffs.py",
+      "line": 24,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"n05\": \"Gating Wrath\","
+    },
+    {
+      "file": "_tools/cex_gen_fractal_handoffs.py",
+      "line": 25,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"n06\": \"Strategic Greed\","
+    },
+    {
+      "file": "_tools/cex_gen_fractal_handoffs.py",
+      "line": 26,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"n07\": \"Orchestrating Sloth\","
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 23,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "--sin \"Strategic Greed\" --model sonnet --apply"
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 54,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"Analytical Envy\", \"Creative Lust\", \"Inventive Pride\","
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 54,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"Analytical Envy\", \"Creative Lust\", \"Inventive Pride\","
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 54,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"Analytical Envy\", \"Creative Lust\", \"Inventive Pride\","
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 55,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"Knowledge Gluttony\", \"Gating Wrath\", \"Strategic Greed\","
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 55,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"Knowledge Gluttony\", \"Gating Wrath\", \"Strategic Greed\","
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 55,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"Knowledge Gluttony\", \"Gating Wrath\", \"Strategic Greed\","
+    },
+    {
+      "file": "_tools/cex_new_nucleus_scaffold.py",
+      "line": 56,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "\"Orchestrating Sloth\","
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 48,
+      "pattern": "user_path_windows",
+      "severity": "LOW",
+      "description": "Hardcoded Windows user path (C:\\Users\\CEX)",
+      "snippet": "re.compile(r\"C:\\\\\\\\Users\\\\\\\\CEX|C:/Users/CEX\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 50,
+      "pattern": "user_path_windows",
+      "severity": "LOW",
+      "description": "Hardcoded Windows user path (C:\\Users\\CEX)",
+      "snippet": "\"Hardcoded Windows user path (C:\\\\Users\\\\CEX)\","
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 48,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "re.compile(r\"C:\\\\\\\\Users\\\\\\\\CEX|C:/Users/CEX\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 54,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "re.compile(r\"/Users/cex(?:/|\\b)|/home/cex(?:/|\\b)\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 54,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "re.compile(r\"/Users/cex(?:/|\\b)|/home/cex(?:/|\\b)\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 56,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "\"Hardcoded Unix user path (/Users/cex or /home/cex)\","
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 56,
+      "pattern": "user_path_unix",
+      "severity": "LOW",
+      "description": "Hardcoded Unix user path (/Users/cex or /home/cex)",
+      "snippet": "\"Hardcoded Unix user path (/Users/cex or /home/cex)\","
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 62,
+      "pattern": "brand_gato3",
+      "severity": "LOW",
+      "description": "Hardcoded brand identifier 'Gato3' (should be configurable)",
+      "snippet": "\"Hardcoded brand identifier 'Gato3' (should be configurable)\","
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 65,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "\"brand_gatoaocubo\","
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 66,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "re.compile(r\"gatoaocubo3?\\.com|GatoaoCubo\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 66,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "re.compile(r\"gatoaocubo3?\\.com|GatoaoCubo\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 72,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "re.compile(r\"financeiro@gatoaocubo\\d?\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_oss_audit.py",
+      "line": 72,
+      "pattern": "personal_email",
+      "severity": "LOW",
+      "description": "Hardcoded personal email address",
+      "snippet": "re.compile(r\"financeiro@gatoaocubo\\d?\", re.IGNORECASE),"
+    },
+    {
+      "file": "_tools/cex_release.py",
+      "line": 210,
+      "pattern": "brand_gatoaocubo",
+      "severity": "MEDIUM",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "[\"gh\", \"release\", \"view\", tag, \"--repo\", \"GatoaoCubo/cex\"],"
+    },
+    {
+      "file": "_tools/cex_release.py",
+      "line": 227,
+      "pattern": "brand_gatoaocubo",
+      "severity": "MEDIUM",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "\"GatoaoCubo/cex\","
+    },
+    {
+      "file": "_tools/cex_template_init.py",
+      "line": 22,
+      "pattern": "brand_gatoaocubo",
+      "severity": "MEDIUM",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "python _tools/cex_template_init.py --upstream GatoaoCubo/cex --apply"
+    },
+    {
+      "file": "_tools/cex_template_init.py",
+      "line": 40,
+      "pattern": "brand_gatoaocubo",
+      "severity": "MEDIUM",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "DEFAULT_UPSTREAM = \"GatoaoCubo/cex\""
+    },
+    {
+      "file": "boot/cex.ps1",
+      "line": 16,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Orchestrating Sloth\""
+    },
+    {
+      "file": "boot/cex_nucleus.sh",
+      "line": 84,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n01) SIN=\"Analytical Envy\" ;;"
+    },
+    {
+      "file": "boot/cex_nucleus.sh",
+      "line": 85,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n02) SIN=\"Creative Lust\" ;;"
+    },
+    {
+      "file": "boot/cex_nucleus.sh",
+      "line": 86,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n03) SIN=\"Inventive Pride\" ;;"
+    },
+    {
+      "file": "boot/cex_nucleus.sh",
+      "line": 87,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n04) SIN=\"Knowledge Gluttony\" ;;"
+    },
+    {
+      "file": "boot/cex_nucleus.sh",
+      "line": 88,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n05) SIN=\"Gating Wrath\" ;;"
+    },
+    {
+      "file": "boot/cex_nucleus.sh",
+      "line": 89,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n06) SIN=\"Strategic Greed\" ;;"
+    },
+    {
+      "file": "boot/cex_nucleus.sh",
+      "line": 90,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n07) SIN=\"Orchestrating Sloth\" ;;"
+    },
+    {
+      "file": "boot/n01.ps1",
+      "line": 21,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Analytical Envy\""
+    },
+    {
+      "file": "boot/n01_litellm.ps1",
+      "line": 12,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Analytical Envy\""
+    },
+    {
+      "file": "boot/n01_ollama.ps1",
+      "line": 14,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Analytical Envy\""
+    },
+    {
+      "file": "boot/n02.ps1",
+      "line": 21,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Creative Lust\""
+    },
+    {
+      "file": "boot/n02_litellm.ps1",
+      "line": 12,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Creative Lust\""
+    },
+    {
+      "file": "boot/n02_ollama.ps1",
+      "line": 14,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Creative Lust\""
+    },
+    {
+      "file": "boot/n03.ps1",
+      "line": 21,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Inventive Pride\""
+    },
+    {
+      "file": "boot/n03_litellm.ps1",
+      "line": 12,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Inventive Pride\""
+    },
+    {
+      "file": "boot/n03_ollama.ps1",
+      "line": 14,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Inventive Pride\""
+    },
+    {
+      "file": "boot/n04.ps1",
+      "line": 21,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Knowledge Gluttony\""
+    },
+    {
+      "file": "boot/n04_litellm.ps1",
+      "line": 12,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Knowledge Gluttony\""
+    },
+    {
+      "file": "boot/n04_ollama.ps1",
+      "line": 14,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Knowledge Gluttony\""
+    },
+    {
+      "file": "boot/n05.ps1",
+      "line": 22,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Gating Wrath\""
+    },
+    {
+      "file": "boot/n05_litellm.ps1",
+      "line": 12,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Gating Wrath\""
+    },
+    {
+      "file": "boot/n05_ollama.ps1",
+      "line": 14,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Gating Wrath\""
+    },
+    {
+      "file": "boot/n06.ps1",
+      "line": 21,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Strategic Greed\""
+    },
+    {
+      "file": "boot/n06_litellm.ps1",
+      "line": 12,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Strategic Greed\""
+    },
+    {
+      "file": "boot/n06_ollama.ps1",
+      "line": 14,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Strategic Greed\""
+    },
+    {
+      "file": "boot/n07.ps1",
+      "line": 16,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Orchestrating Sloth\""
+    },
+    {
+      "file": "boot/n07_litellm.ps1",
+      "line": 11,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Orchestrating Sloth\""
+    },
+    {
+      "file": "boot/n07_ollama.ps1",
+      "line": 14,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "$sinName = \"Orchestrating Sloth\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 20,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue: \"Analytical Envy\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 21,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue_en: \"Analytical Envy\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 49,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue: \"Creative Lust\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 50,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue_en: \"Creative Lust\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 77,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue: \"Inventive Pride\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 78,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue_en: \"Inventive Pride\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 105,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue: \"Knowledge Gluttony\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 106,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue_en: \"Knowledge Gluttony\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 133,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue: \"Gating Wrath\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 134,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue_en: \"Gating Wrath\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 161,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue: \"Strategic Greed\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 162,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue_en: \"Strategic Greed\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 189,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue: \"Orchestrating Sloth\""
+    },
+    {
+      "file": ".cex/config/nucleus_sins.yaml",
+      "line": 190,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "virtue_en: \"Orchestrating Sloth\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 22,
+      "pattern": "brand_gatoaocubo",
+      "severity": "LOW",
+      "description": "Hardcoded brand domain or org",
+      "snippet": "default_repo: \"GatoaoCubo/cex\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 50,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n01: \"Analytical Envy\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 51,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n02: \"Creative Lust\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 52,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n03: \"Inventive Pride\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 53,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n04: \"Knowledge Gluttony\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 54,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n05: \"Gating Wrath\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 55,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n06: \"Strategic Greed\""
+    },
+    {
+      "file": ".cex/config/oss_defaults.yaml",
+      "line": 56,
+      "pattern": "sin_name_locked",
+      "severity": "MEDIUM",
+      "description": "Hardcoded sin name (should source from nucleus_sins.yaml)",
+      "snippet": "n07: \"Orchestrating Sloth\""
+    },
+    {
+      "file": ".cex/config/podcast_config_pt.yaml",
+      "line": 12,
+      "pattern": "brand_gato3",
+      "severity": "MEDIUM",
+      "description": "Hardcoded brand identifier 'Gato3' (should be configurable)",
+      "snippet": "host: Gato3"
+    },
+    {
+      "file": ".claude/rules/guided-decisions.md",
+      "wikilink": "skill_catalog_cex",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/rules/system-overview.md",
+      "wikilink": "CLAUDE",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/bootstrap_on_first_run.md",
+      "wikilink": "cex_bootstrap",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/bootstrap_on_first_run.md",
+      "wikilink": "cex_template_init",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/compress_on_huge_context.md",
+      "wikilink": "cex_compress",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/compress_on_huge_context.md",
+      "wikilink": "cex_secretariat",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/compress_on_huge_context.md",
+      "wikilink": "context_window_config",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/compress_on_huge_context.md",
+      "wikilink": "prompt_cache",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/consolidate_on_grid_complete.md",
+      "wikilink": "cex_score",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/consolidate_on_grid_complete.md",
+      "wikilink": "signal_writer",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/consolidate_on_grid_complete.md",
+      "wikilink": "feedback_consolidate_gpu_memory",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/council_on_high_score.md",
+      "wikilink": "cex_council",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/council_on_high_score.md",
+      "wikilink": "judge_config",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/council_on_high_score.md",
+      "wikilink": "scoring_rubric",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/crew_on_multi_role.md",
+      "wikilink": "cex_crew",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/crew_on_multi_role.md",
+      "wikilink": "crew_template",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/crew_on_multi_role.md",
+      "wikilink": "role_assignment",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/crew_on_multi_role.md",
+      "wikilink": "team_charter",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/dream.md",
+      "wikilink": "skill_catalog_cex",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/dream.md",
+      "wikilink": "kc_pillar_brief_p03_prompt_en",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/evolve_on_low_quality.md",
+      "wikilink": "cex_evolve",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/evolve_on_low_quality.md",
+      "wikilink": "cex_score",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/evolve_on_low_quality.md",
+      "wikilink": "quality_gate",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/evolve_on_low_quality.md",
+      "wikilink": "revision_loop_policy",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/gdp_on_subjective.md",
+      "wikilink": "decision_record",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/intent_resolution.md",
+      "wikilink": "cex_intent_resolver",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/mission_on_multi_artifact.md",
+      "wikilink": "cex_mission_runner",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/podcast.md",
+      "wikilink": "dr_podcast_stack",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/podcast.md",
+      "wikilink": "cex_say_show",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/podcast.md",
+      "wikilink": "podcast_style_lex_fridman",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/podcast.md",
+      "wikilink": "int_ep01_what_is_cexai",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/preflight_external_context.md",
+      "wikilink": "cex_preflight_mcp",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/preflight_external_context.md",
+      "wikilink": "preflight_sources",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/quota_aware_dispatch.md",
+      "wikilink": "cex_quota_check",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/quota_aware_dispatch.md",
+      "wikilink": "cex_router_v2",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/quota_aware_dispatch.md",
+      "wikilink": "nucleus_models",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/shared_file_proposal.md",
+      "wikilink": "skill_catalog_cex",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/taxonomy_check_before_new_kind.md",
+      "wikilink": "cex_kind_register",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/taxonomy_check_before_new_kind.md",
+      "wikilink": "cex_taxonomy_scout",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/taxonomy_check_before_new_kind.md",
+      "wikilink": "kinds_meta",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    },
+    {
+      "file": ".claude/skills/verify.md",
+      "wikilink": "token_trim_v1_mission_complete",
+      "severity": "LOW",
+      "description": "Phantom wikilink (no matching artifact id)"
+    }
+  ]
+}

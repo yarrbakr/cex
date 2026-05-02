@@ -11,6 +11,17 @@ quality: 8.7
 tags: [security, mcp, open-source, access-control, secrets]
 tldr: "Read-only MCP policy for N07 pre-flight; zero secrets in repo; graceful degradation when keys absent; full audit trail per Phase 0 run."
 density_score: 1.0
+related:
+  - spec_preflight_expansion_smart_routing
+  - kc_mcp_access_matrix
+  - self_audit_n05_20260408
+  - spec_opensource_release_v2
+  - con_secret_config_n07
+  - p04_tool_mcp_config
+  - p01_kc_mcp_server
+  - p01_kc_mcp_server_patterns
+  - kc_orchestration_vocabulary
+  - bld_tools_research_pipeline
 ---
 
 # MCP Security Policy -- CEX Open-Source
@@ -209,6 +220,70 @@ If a mutation is detected via N07 MCP (audit shows `create_*` or `push_*`):
 3. Revoke and rotate the GitHub token
 4. Update this policy with the new constraint
 
+## OSS-friendly MCP config (PODCAST_OSS_V2 W7)
+
+This section documents the contract for shipping `.mcp.json` and
+`.mcp-n0X.json` overlays in a public repo without leaking author-specific
+state. Audit tool: `python _tools/cex_oss_audit.py`.
+
+### Required: secrets via env vars only
+
+Every API-key-bearing field in any committed `.mcp*.json` MUST reference
+an environment variable, never a literal value:
+
+```jsonc
+// CORRECT
+"env": { "GITHUB_TOKEN": "${GITHUB_PAT}" }
+
+// WRONG (commit-time leak)
+"env": { "GITHUB_TOKEN": "ghp_abcdef..." }
+```
+
+### Optional providers ship disabled
+
+Any provider that requires a paid API key MUST ship with
+`"disabled": true` plus a `"_setup":` field describing how to enable.
+Audit verifies this on every release via `cex_release_check.py`.
+
+Today: `firecrawl`, `canva`, `notebooklm`, `postgres`, `playwright`
+all default to `disabled: true` per `.mcp.json` review.
+
+### Absolute paths to platform binaries
+
+The Windows path to `npx.cmd` (`C:\\Program Files\\nodejs\\npx.cmd`) is
+**intentionally hardcoded** in `.mcp.json` for the documented reasons in
+the file's leading comment block (PATH sanitization + post-CVE-2024-27980
+spawn quirks). Mac/Linux users replace this with `npx` (or `cmd /c npx`
+on the n07 overlay). This is the only documented absolute-path exception.
+
+### Hook command portability
+
+Hook commands in `.claude/settings.json` MUST use `${CLAUDE_PROJECT_DIR}`
+to anchor the working directory:
+
+```jsonc
+// CORRECT
+"command": "cd \"${CLAUDE_PROJECT_DIR}\" && python _tools/cex_hooks_native.py session-start"
+
+// WRONG (locks the repo to one user's machine)
+"command": "cd C:/Users/CEX/... && python _tools/cex_hooks_native.py session-start"
+```
+
+This was a BLOCKER finding in the 2026-05-02 OSS audit (W7) and is
+fixed in the current settings.json.
+
+### Validation
+
+Run any of:
+
+```bash
+python _tools/cex_oss_audit.py --no-wikilinks    # quick health check
+python _tools/cex_oss_audit.py --json --out report.json
+python _tools/cex_release_check.py               # release-gate validation
+```
+
+Exit code 0 = no BLOCKER findings.
+
 ## References
 
 | Resource | Path |
@@ -222,3 +297,21 @@ If a mutation is detected via N07 MCP (audit shows `create_*` or `push_*`):
 | Smart router | `_tools/cex_router_v2.py` |
 | Dispatch-depth rule | `.claude/rules/dispatch-depth.md` |
 | Orchestrator rule | `.claude/rules/n07-orchestrator.md` |
+| OSS audit tool | `_tools/cex_oss_audit.py` |
+| OSS audit report | `_docs/audits/audit_oss_hardcoded_2026_05_02.md` |
+| OSS defaults | `.cex/config/oss_defaults.yaml` |
+
+## Related Artifacts
+
+| Artifact | Relationship | Score |
+|----------|-------------|-------|
+| [[spec_preflight_expansion_smart_routing]] | sibling | 0.58 |
+| [[kc_mcp_access_matrix]] | downstream | 0.55 |
+| [[self_audit_n05_20260408]] | upstream | 0.32 |
+| [[spec_opensource_release_v2]] | sibling | 0.29 |
+| [[con_secret_config_n07]] | downstream | 0.26 |
+| [[p04_tool_mcp_config]] | upstream | 0.26 |
+| [[p01_kc_mcp_server]] | upstream | 0.23 |
+| [[p01_kc_mcp_server_patterns]] | upstream | 0.22 |
+| [[kc_orchestration_vocabulary]] | upstream | 0.22 |
+| [[bld_tools_research_pipeline]] | upstream | 0.22 |
