@@ -94,6 +94,12 @@ $env:CEX_ROOT = $cexRoot
 $env:CLAUDE_CODE_USE_POWERSHELL_TOOL = "1"
 Set-Location $env:CEX_ROOT
 
+# Per-cell worktree resolver (spec_n07_per_cell_worktrees, Wave 2).
+# If CEX_WORKTREE_DIR is set, cd into the assigned worktree so git ops use
+# its private .git/index. No-op when unset (legacy behavior).
+$worktreeResolver = Join-Path $PSScriptRoot "_shared/resolve_worktree.ps1"
+if (Test-Path $worktreeResolver) { . $worktreeResolver }
+
 # Load .env (secrets for MCP servers, LLM providers). System env wins.
 . "$PSScriptRoot\_shared\load_dotenv.ps1"
 . "$PSScriptRoot\_shared\check_mcp_env.ps1"  # Pre-flight: warn if MCP env vars are missing

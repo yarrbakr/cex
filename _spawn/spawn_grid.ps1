@@ -268,6 +268,31 @@ function Launch-Nucleus($handoff) {
     $env:CEX_GRID_W = "$gW"
     $env:CEX_GRID_H = "$gH"
 
+    # --- Per-cell worktree wiring (spec_n07_per_cell_worktrees, Wave 2) ---
+    # When dispatch.sh grid was called with -w, it exports CEX_GRID_PERCELL_WORKTREE=1
+    # Each cell then gets its own .cex/worktrees/wt_n0X dir + worktree/wt_n0X branch
+    # (created earlier by Wave 1's cex_worktree_manager.py call).
+    # boot/_shared/resolve_worktree.ps1 reads these env vars and cd's the boot
+    # script into its assigned worktree before claude.exe starts.
+    if ($env:CEX_GRID_PERCELL_WORKTREE -eq "1") {
+        $wtDir = ".cex/worktrees/wt_$nucleus"
+        $wtBranch = "worktree/wt_$nucleus"
+        $wtAbsDir = Join-Path $root $wtDir
+        if (Test-Path $wtAbsDir) {
+            $env:CEX_WORKTREE_DIR = $wtDir
+            $env:CEX_WORKTREE_BRANCH = $wtBranch
+            Write-Output "[$upper] Worktree assigned: $wtDir (branch: $wtBranch)"
+        } else {
+            Write-Output "[$upper] WARN: per-cell worktree expected at $wtDir but missing -- launching in repo root"
+            Remove-Item Env:CEX_WORKTREE_DIR -ErrorAction SilentlyContinue
+            Remove-Item Env:CEX_WORKTREE_BRANCH -ErrorAction SilentlyContinue
+        }
+    } else {
+        # Clear in case sibling launch left it set (per-cell mode is opt-in)
+        Remove-Item Env:CEX_WORKTREE_DIR -ErrorAction SilentlyContinue
+        Remove-Item Env:CEX_WORKTREE_BRANCH -ErrorAction SilentlyContinue
+    }
+
     # ALWAYS boot interactive -- task comes from handoff, never CLI args (avoids nested-quote hell)
     # Capture wrapper stdout+stderr to log file for post-mortem diagnostics (race conditions, crashes)
     $logDir = "$root\.cex\runtime\logs\spawn"

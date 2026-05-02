@@ -214,6 +214,11 @@ case "$MODE" in
                 python _tools/cex_worktree_manager.py create $_NUC_LIST || \
                     echo "[DISPATCH] WARN: cex_worktree_manager create reported errors (see above)"
             fi
+            # Wave 2: tell spawn_grid.ps1 to wire CEX_WORKTREE_DIR per cell.
+            # spawn_grid's Launch-Nucleus reads this sentinel and sets
+            # CEX_WORKTREE_DIR + CEX_WORKTREE_BRANCH for each spawned boot script.
+            export CEX_GRID_PERCELL_WORKTREE=1
+            echo "[DISPATCH] Per-cell worktree mode active (CEX_GRID_PERCELL_WORKTREE=1)"
         fi
         echo "[DISPATCH] Grid: $MISSION (cli=claude)"
         powershell -NoProfile -ExecutionPolicy Bypass -File _spawn/spawn_grid.ps1 -mission "$MISSION" -cli claude -interactive
