@@ -737,7 +737,16 @@ def load_config() -> dict:
         sys.exit(1)
 
 
-def generate(config: dict, only: str = None, dry_run: bool = False, cli_override: str = None):
+def generate(config: dict, only: str = None, dry_run: bool = False, cli_override: str = None,
+             include_n07: bool = False):
+    """Generate boot scripts.
+
+    Notes on boot/cex.ps1 (the N07 Claude entrypoint): this file is
+    intentionally hand-maintained. It diverges from the generated
+    template (TIER-based banner color, CEX_REMOTE fallback, etc.). The
+    generator skips it by default; pass include_n07=True only when you
+    explicitly want to overwrite it.
+    """
     BOOT_DIR.mkdir(exist_ok=True)
     oss = _load_oss_defaults()
     generated = []
@@ -755,6 +764,14 @@ def generate(config: dict, only: str = None, dry_run: bool = False, cli_override
 
         if not builder:
             print(f"[ERROR] Unknown CLI '{cli}' for {nucleus} -- supported: {list(BUILDERS.keys())}")
+            continue
+
+        # Skip the N07/cex.ps1 Claude entrypoint by default -- it is
+        # hand-maintained and the generator template does not capture all
+        # of its features (tier banner, remote fallback, etc.). Use
+        # include_n07=True to override.
+        if nucleus == "n07" and cli == "claude" and not include_n07:
+            print("[SKIP] boot/cex.ps1 (N07 hand-maintained -- use --include-n07 to regenerate)")
             continue
 
         # When --cli override is set, ignore cfg model/flags (they are claude-specific)
@@ -819,6 +836,9 @@ def main():
     parser.add_argument("--nucleus", help="Generate only the specified nucleus.")
     parser.add_argument("--show", action="store_true", help="Show the current config table.")
     parser.add_argument("--cli", help="Override the configured CLI for generation.")
+    parser.add_argument("--include-n07", action="store_true",
+                        help="Also regenerate boot/cex.ps1 (the N07 hand-maintained "
+                             "entrypoint). Default skips it to preserve hand edits.")
     args, _ = parser.parse_known_args()
     config = load_config()
 
@@ -827,9 +847,11 @@ def main():
     if args.show:
         show_table(config)
     elif args.dry_run:
-        generate(config, only=args.nucleus, dry_run=True, cli_override=cli_override)
+        generate(config, only=args.nucleus, dry_run=True, cli_override=cli_override,
+                 include_n07=args.include_n07)
     else:
-        generate(config, only=args.nucleus, cli_override=cli_override)
+        generate(config, only=args.nucleus, cli_override=cli_override,
+                 include_n07=args.include_n07)
 
 
 if __name__ == "__main__":
