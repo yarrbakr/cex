@@ -25,7 +25,7 @@ linked_artifacts:
 related:
   - bld_architecture_kind
   - bld_collaboration_kind
-  - agent_card_engineering_nucleus
+  - agent_card_n03_nucleus
   - kind-builder
   - p03_sp_n03_creation_nucleus
 ---
@@ -129,6 +129,6 @@ version: 1.0.0 | author: agent-builder | quality: null
 |----------|-------------|-------|
 | [[bld_architecture_kind]] | downstream | 0.37 |
 | [[bld_collaboration_kind]] | downstream | 0.36 |
-| [[agent_card_engineering_nucleus]] | related | 0.35 |
+| [[agent_card_n03_nucleus]] | related | 0.35 |
 | [[kind-builder]] | downstream | 0.35 |
 | [[p03_sp_n03_creation_nucleus]] | downstream | 0.32 |

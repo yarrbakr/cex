@@ -47,7 +47,7 @@ related:
 | Subdir | Count | What's There |
 |--------|------:|--------------|
 | `agents/` | 1 | `agent_marketing.md` — minha identidade e instruções operacionais |
-| `architecture/` | 1 | `agent_card_marketing.md` — card P08 com routing e capabilities |
+| `architecture/` | 1 | `agent_card_n02.md` — card P08 com routing e capabilities |
 | `artifacts/` | 3 | `email_sequence_template.md` + `landing_page_template.md` + `ad_copy_template.md` |
 | `compiled/` | 53 | YAML compilados de todos os artefatos fonte (auto-gerado) |
 | `config/` | 2 | `ab_testing_framework.md` + `brand_override_config.md` |

@@ -24,7 +24,7 @@ related:
  - agent_n03
  - p11_fb_ab_test_config
  - p11_fb_golden_test
- - agent_card_engineering_nucleus
+ - agent_card_n03_nucleus
  - p02_agent_creation_nucleus
 ---
 
@@ -87,5 +87,5 @@ bash _spawn/dispatch.sh solo n03 "build kind=knowledge_card domain=memory-taxono
 | [[agent_n03]] | upstream | 0.28 |
 | [[p11_fb_ab_test_config]] | downstream | 0.27 |
 | [[p11_fb_golden_test]] | downstream | 0.27 |
-| [[agent_card_engineering_nucleus]] | upstream | 0.26 |
+| [[agent_card_n03_nucleus]] | upstream | 0.26 |
 | [[p02_agent_creation_nucleus]] | upstream | 0.24 |

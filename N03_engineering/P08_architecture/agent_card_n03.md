@@ -15,7 +15,7 @@ tldr: "N03 deployment spec: Opus 1M context, 10-120s latency per artifact, 300+ 
 keywords: [meta-construction, kind registration, quality validation, nucleus bootstrap, multi-kind crew, artifact build, cex_8f_motor.py, f7 govern gate, runtime signals]
 density_score: 0.88
 related:
-  - agent_card_engineering_nucleus
+  - agent_card_n03_nucleus
   - bld_collaboration_kind
   - p08_pat_builder_construction
   - p12_sc_builder_nucleus
@@ -77,7 +77,7 @@ related:
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[agent_card_engineering_nucleus]] | sibling | 0.40 |
+| [[agent_card_n03_nucleus]] | sibling | 0.40 |
 | [[bld_collaboration_kind]] | downstream | 0.27 |
 | [[p08_pat_builder_construction]] | related | 0.26 |
 | [[p12_sc_builder_nucleus]] | downstream | 0.26 |

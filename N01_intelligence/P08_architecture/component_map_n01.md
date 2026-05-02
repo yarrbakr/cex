@@ -47,7 +47,7 @@ This drives N01 to always compare against at least 2 alternatives and cite sourc
 | Tool Pipeline | tool layer | `N01_intelligence/P04_tools/` | Search, scrape, citation extraction |
 | Evaluation Stack | quality layer | `N01_intelligence/P07_evaluation/` | Benchmarks, evals, scoring criteria |
 | Prompt Layer | prompt layer | `N01_intelligence/P03_prompt/` | Research-specific prompt templates |
-| Agent Card | routing | `N01_intelligence/P08_architecture/agent_card_intelligence.md` | Capability contract for dispatch |
+| Agent Card | routing | `N01_intelligence/P08_architecture/agent_card_n01.md` | Capability contract for dispatch |
 | Nucleus Def | identity | `N01_intelligence/P08_architecture/nucleus_def_n01.md` | Machine-readable nucleus identity |
 | Signal Bus | I/O | `.cex/runtime/signals/signal_n01_*.json` | Completion and error signals |
 | Handoff Reader | I/O | `.cex/runtime/handoffs/n01_task.md` | Receives tasks from N07 |

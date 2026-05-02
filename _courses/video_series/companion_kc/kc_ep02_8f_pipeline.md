@@ -30,7 +30,7 @@ data_source: "docs/WHITEPAPER.md Section 3 + .claude/rules/8f-reasoning.md"
 related:
   - p01_kc_8f_pipeline
   - p06_kind_cex_artifact_type
-  - agent_card_engineering_nucleus
+  - agent_card_n03_nucleus
   - report_intent_resolution_value_prop
   - p01_faq_cex_common_questions
   - p11_fb_landing_page
@@ -154,7 +154,7 @@ Stage 3 VALIDATE (tools only)    0 tokens    --> cex_doctor + cex_compile + git
 |----------|-------------|-------|
 | [[p01_kc_8f_pipeline]] | sibling | 0.28 |
 | [[p06_kind_cex_artifact_type]] | downstream | 0.26 |
-| [[agent_card_engineering_nucleus]] | downstream | 0.26 |
+| [[agent_card_n03_nucleus]] | downstream | 0.26 |
 | [[report_intent_resolution_value_prop]] | related | 0.26 |
 | [[p01_faq_cex_common_questions]] | related | 0.26 |
 | [[p11_fb_landing_page]] | downstream | 0.25 |

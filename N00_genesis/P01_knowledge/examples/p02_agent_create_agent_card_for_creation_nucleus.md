@@ -23,7 +23,7 @@ linked_artifacts:
   primary: "p01_knowledge_card_create_knowledge_card_about_creation_best_practices"
   related: [p03_system_prompt_create_system_prompt_for_creation_nucleus, p02_agent_card_builder_nucleus]
 related:
-  - agent_card_engineering_nucleus
+  - agent_card_n03_nucleus
   - spec_nucleus_interconnection_map
   - bld_collaboration_kind
   - ctx_cex_new_dev_guide
@@ -137,7 +137,7 @@ version: 1.0.0 | author: agent-builder | quality: null
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[agent_card_engineering_nucleus]] | related | 0.39 |
+| [[agent_card_n03_nucleus]] | related | 0.39 |
 | [[spec_nucleus_interconnection_map]] | upstream | 0.34 |
 | [[bld_collaboration_kind]] | downstream | 0.34 |
 | [[ctx_cex_new_dev_guide]] | related | 0.33 |

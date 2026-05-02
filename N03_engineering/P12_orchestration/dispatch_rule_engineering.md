@@ -24,7 +24,7 @@ related:
   - p03_pc_cex_universal
   - bld_sp_collaboration_software_project
   - p02_agent_creation_nucleus
-  - agent_card_engineering_nucleus
+  - agent_card_n03_nucleus
 ---
 
 # Dispatch Rule: Builder Nucleus
@@ -81,4 +81,4 @@ with clarification. Builder is safest default for ambiguous make intents.
 | [[p03_pc_cex_universal]] | upstream | 0.33 |
 | [[bld_sp_collaboration_software_project]] | upstream | 0.33 |
 | [[p02_agent_creation_nucleus]] | upstream | 0.32 |
-| [[agent_card_engineering_nucleus]] | upstream | 0.32 |
+| [[agent_card_n03_nucleus]] | upstream | 0.32 |

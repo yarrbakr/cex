@@ -27,7 +27,7 @@ related:
   - bld_tools_deployment_manifest
   - bld_tools_domain_event
   - p01_kc_8f_pipeline
-  - agent_card_engineering_nucleus
+  - agent_card_n03_nucleus
   - bld_tools_domain_vocabulary
 ---
 
@@ -144,5 +144,5 @@ flowchart TD
 | [[bld_tools_deployment_manifest]] | downstream | 0.21 |
 | [[bld_tools_domain_event]] | downstream | 0.21 |
 | [[p01_kc_8f_pipeline]] | upstream | 0.21 |
-| [[agent_card_engineering_nucleus]] | upstream | 0.21 |
+| [[agent_card_n03_nucleus]] | upstream | 0.21 |
 | [[bld_tools_domain_vocabulary]] | upstream | 0.21 |

@@ -10,7 +10,7 @@ quality: 8.9
 created: 2026-04-07
 updated: 2026-04-13
 8f: "F3_inject"
-keywords: [agents/, agent_commercial.md, axiom_commercial.md, mental_model_commercial.md, architecture/, agent_card_commercial.md, integration_content_factory.md, pattern_brand_pipeline.md, pattern_pricing_framework.md, agent card]
+keywords: [agents/, agent_commercial.md, axiom_commercial.md, mental_model_commercial.md, architecture/, agent_card_n06.md, integration_content_factory.md, pattern_brand_pipeline.md, pattern_pricing_framework.md, agent card]
 density_score: 1.0
 related:
   - p02_mm_commercial_nucleus
@@ -44,7 +44,7 @@ The lens is **monetization-first**: pricing is optimized, funnels are metrified,
 | Subdir | Count | What's There |
 |--------|------:|--------------|
 | `agents/` | 3 | `agent_commercial.md` — N06 agent identity, `axiom_commercial.md` — 12 immutable commercial laws, `mental_model_commercial.md` — decision routing + frameworks |
-| `architecture/` | 5 | `agent_card_commercial.md`, `integration_content_factory.md`, `pattern_brand_pipeline.md`, `pattern_pricing_framework.md`, `pattern_funnel_architecture.md` |
+| `architecture/` | 5 | `agent_card_n06.md`, `integration_content_factory.md`, `pattern_brand_pipeline.md`, `pattern_pricing_framework.md`, `pattern_funnel_architecture.md` |
 | `compiled/` | 33 | Auto-compiled YAML mirrors of source artifacts |
 | `feedback/` | 1 | `quality_gate_commercial.md` — N06 quality gate |
 | `knowledge/` | 14 | Brand KCs: archetypes, book patterns, frameworks, monetization models, naming, propagation, tokens pipeline, voice systems, competitive positioning, ICP frameworks, + AI compliance, SaaS monetization, + 2 knowledge cards |

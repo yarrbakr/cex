@@ -17,7 +17,7 @@ updated: "2026-04-17"
 related:
   - p06_is_build_contract
   - p02_agent_creation_nucleus
-  - agent_card_engineering_nucleus
+  - agent_card_n03_nucleus
   - p01_fse_n07_dispatch
   - p06_ar_infra_apis
 ---
@@ -157,6 +157,6 @@ N03 boot script: `boot/n03.ps1` reads task file, constructs CLI call, executes.
 |----------|-------------|-------|
 | [[p06_is_build_contract]] | downstream | 0.35 |
 | [[p02_agent_creation_nucleus]] | upstream | 0.35 |
-| [[agent_card_engineering_nucleus]] | upstream | 0.35 |
+| [[agent_card_n03_nucleus]] | upstream | 0.35 |
 | [[p01_fse_n07_dispatch]] | upstream | 0.33 |
 | [[p06_ar_infra_apis]] | downstream | 0.30 |

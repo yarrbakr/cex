@@ -44,7 +44,7 @@ related:
 | Subdir | Count | Contents |
 |--------|------:|---------|
 | agents/ | 3 | agent_engineering, axiom_engineering, mental_model_engineering |
-| architecture/ | 6 | agent_card_engineering, crew_dispatch pattern, 3-phase build, construction triad, consultant model, pattern_engineering |
+| architecture/ | 6 | agent_card_n03, crew_dispatch pattern, 3-phase build, construction triad, consultant model, pattern_engineering |
 | compiled/ | 44 | YAML compilations of all source artifacts |
 | config/ | 1 | boot_config_engineering |
 | feedback/ | 3 | guardrail_engineering, quality_gate_12lp, quality_gate_engineering |

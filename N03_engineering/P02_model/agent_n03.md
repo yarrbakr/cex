@@ -27,7 +27,7 @@ related:
  - p03_sp_n03_creation_nucleus
  - p02_agent_creation_nucleus
  - spec_nucleus_interconnection_map
- - agent_card_engineering_nucleus
+ - agent_card_n03_nucleus
  - p01_fse_n07_dispatch
 ---
 
@@ -113,5 +113,5 @@ bash _spawn/dispatch.sh solo n03 "task description"
 | [[p03_sp_n03_creation_nucleus]] | downstream | 0.34 |
 | [[p02_agent_creation_nucleus]] | sibling | 0.34 |
 | [[spec_nucleus_interconnection_map]] | upstream | 0.32 |
-| [[agent_card_engineering_nucleus]] | related | 0.31 |
+| [[agent_card_n03_nucleus]] | related | 0.31 |
 | [[p01_fse_n07_dispatch]] | upstream | 0.30 |
