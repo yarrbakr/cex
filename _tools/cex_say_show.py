@@ -65,6 +65,13 @@ import urllib.parse
 from pathlib import Path
 from typing import Optional
 
+# Shared Obsidian utility: detection + launch + URI firing (cross-OS).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cex_obsidian_util import (  # noqa: E402
+    ensure_obsidian_running,
+    fire_uri,
+)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VOICE_FALLBACK = "en-US-GuyNeural"  # FALLBACK ONLY -- env/config wins
 DEFAULT_CONFIG_PATH = REPO_ROOT / ".cex" / "config" / "podcast_config.yaml"
@@ -156,91 +163,11 @@ def resolve_output_dir(args: argparse.Namespace, config: dict) -> Path:
     return out
 
 
-# ---------- Obsidian process management (cross-OS, non-hardcoded) ----------
-
-def _is_obsidian_running() -> bool:
-    """Check if Obsidian process is alive. Cross-platform."""
-    if IS_WINDOWS:
-        r = subprocess.run(
-            ["tasklist", "/FI", "IMAGENAME eq Obsidian.exe", "/NH"],
-            capture_output=True, text=True,
-        )
-        return "Obsidian.exe" in r.stdout
-    else:
-        r = subprocess.run(["pgrep", "-x", "obsidian"], capture_output=True)
-        return r.returncode == 0
-
-
-def _find_obsidian_executable() -> Optional[str]:
-    """Locate Obsidian without hardcoding. Returns path or None."""
-    import shutil
-    # 1. On PATH (works if user added it)
-    found = shutil.which("obsidian")
-    if found:
-        return found
-    if IS_WINDOWS:
-        # 2. Desktop shortcut (common Windows install pattern)
-        desktop_lnk = Path(os.environ.get("USERPROFILE", "")) / "Desktop" / "Obsidian.lnk"
-        if desktop_lnk.exists():
-            return str(desktop_lnk)
-        # 3. Start menu shortcut
-        appdata = os.environ.get("APPDATA", "")
-        start_lnk = Path(appdata) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Obsidian.lnk"
-        if start_lnk.exists():
-            return str(start_lnk)
-        # 4. Common install locations (LocalAppData pattern for Electron apps)
-        local = os.environ.get("LOCALAPPDATA", "")
-        for candidate in [
-            Path(local) / "Obsidian" / "Obsidian.exe",
-            Path(local) / "Programs" / "Obsidian" / "Obsidian.exe",
-            Path(os.environ.get("PROGRAMFILES", "")) / "Obsidian" / "Obsidian.exe",
-        ]:
-            if candidate.exists():
-                return str(candidate)
-    elif IS_MAC:
-        app = Path("/Applications/Obsidian.app")
-        if app.exists():
-            return str(app)
-    else:
-        # Linux: flatpak, snap, or /usr/bin
-        for candidate in [
-            "/usr/bin/obsidian",
-            "/snap/bin/obsidian",
-        ]:
-            if Path(candidate).exists():
-                return candidate
-        # flatpak
-        r = subprocess.run(
-            ["flatpak", "list", "--app", "--columns=application"],
-            capture_output=True, text=True,
-        )
-        if r.returncode == 0 and "md.obsidian.Obsidian" in r.stdout:
-            return "flatpak run md.obsidian.Obsidian"
-    return None
-
-
-def ensure_obsidian_running() -> None:
-    """Launch Obsidian if not already running. Cross-OS, non-hardcoded."""
-    if _is_obsidian_running():
-        return
-    exe = _find_obsidian_executable()
-    if not exe:
-        print("[WARN] Obsidian not found; visual navigation will be skipped.", file=sys.stderr)
-        return
-    print("[INFO] Launching Obsidian...", file=sys.stderr)
-    if IS_WINDOWS:
-        # .lnk files and .exe both work with Start-Process / os.startfile
-        os.startfile(exe)
-    elif IS_MAC:
-        subprocess.Popen(["open", "-a", exe], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    else:
-        if exe.startswith("flatpak"):
-            parts = exe.split()
-            subprocess.Popen(parts, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        else:
-            subprocess.Popen([exe], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    # Give it time to initialize
-    time.sleep(4)
+# ---------- Obsidian process management (delegated to cex_obsidian_util) ----------
+#
+# `ensure_obsidian_running` and `fire_uri` are imported from cex_obsidian_util
+# (shared with cex_podcast_setup.py). See that module for cross-OS detection
+# and launch logic.
 
 
 # ---------- Obsidian navigation (Advanced URI when present, fallback otherwise) ----------
@@ -258,15 +185,9 @@ def has_advanced_uri() -> bool:
         return False
 
 
-def _fire_uri(uri: str) -> None:
-    """Fire an obsidian:// URI. Cross-platform: webbrowser module handles protocol dispatch."""
-    import webbrowser
-    webbrowser.open(uri)
-
-
 def _ps_fire(uri_expr: str) -> None:
     """Fire an obsidian:// URI via PowerShell expression (legacy, Windows-only path).
-    Kept for backward compat but _fire_uri is preferred for new code."""
+    Kept for backward compat but cex_obsidian_util.fire_uri is preferred for new code."""
     if not IS_WINDOWS:
         # Extract the URI from the PS expression and use cross-platform path
         # This shouldn't normally be reached in new code paths
@@ -276,7 +197,7 @@ def _ps_fire(uri_expr: str) -> None:
             capture_output=True, text=True,
         )
         if r.returncode == 0 and r.stdout.strip():
-            _fire_uri(r.stdout.strip())
+            fire_uri(r.stdout.strip())
         return
     ps_cmd = "$uri = %s; Start-Process -FilePath $uri" % uri_expr
     subprocess.Popen(

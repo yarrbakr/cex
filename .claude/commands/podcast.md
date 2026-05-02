@@ -28,6 +28,25 @@ related:
 
 Load and execute the full skill spec from `.claude/skills/podcast.md`.
 
+## First-time setup
+
+Before the first `/podcast play`, run three one-time steps:
+
+1. `pip install edge-tts pyyaml` -- TTS engine + manifest parser
+2. Open Obsidian, point it at this repo as a vault, install the
+   **Advanced URI** community plugin (Settings -> Community plugins ->
+   Browse -> "Advanced URI"). Required for `obsidian://advanced-uri?heading=`
+   deep-links.
+3. `python _tools/cex_podcast_setup.py --fix` -- validates edge-tts,
+   Obsidian binary (cross-OS via `cex_obsidian_util`), Advanced URI
+   plugin, vault resolution, output directory, voice catalog, and
+   PowerShell MediaPlayer (Windows). Auto-installs missing pip deps and
+   creates the output directory.
+
+Full walkthrough with troubleshooting + voice customization:
+`examples/07_podcast_walkthrough/README.md`. Update mechanics across
+versions: `_docs/UPGRADING.md`.
+
 ## Subcommands
 
 | Sub | What it does |

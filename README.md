@@ -217,6 +217,14 @@ python _tools/cex_flywheel_audit.py audit   # Full system audit (109 checks)
 
 See [QUICKSTART.md](QUICKSTART.md) for a 5-minute walkthrough, or browse the full [documentation](docs/) and [examples](examples/).
 
+### Showcase demos
+
+| Demo | Command | What it shows |
+|------|---------|---------------|
+| Narrated podcast tour | `/podcast play ep01 --tour` | Ten-episode CEXAI walkthrough with edge-tts narration + Obsidian Advanced URI deep-links into companion KCs and storyboards. See [`QUICKSTART.md`](QUICKSTART.md#try-the-podcast-5-minutes), the full walkthrough at [`examples/07_podcast_walkthrough/`](examples/07_podcast_walkthrough/README.md), and update mechanics in [`_docs/UPGRADING.md`](_docs/UPGRADING.md). |
+| Cross-provider council | `python _tools/cex_8f_runner.py "..." --council` | F7c sub-step: same rubric scored by Claude + Gemini + Ollama; consensus + dissent surfaced. |
+| Grid-of-crews launch | `bash _spawn/dispatch.sh grid PRODUCT_LAUNCH` | Multi-nucleus dispatch with handoff coordination; up to 6 parallel builders. |
+
 ### Boot cost
 
 When you open a session inside a CEX repo, your runtime automatically loads ~15K tokens of rules (8F pipeline, GDP protocol, nucleus routing, ubiquitous language). This is the cost of getting the full pipeline for free on every interaction.

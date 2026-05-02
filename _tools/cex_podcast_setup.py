@@ -32,6 +32,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Shared Obsidian utility (cross-OS detection: Windows/Mac/Linux).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cex_obsidian_util import find_obsidian_executable, is_obsidian_running  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = ROOT / ".cex" / "config" / "podcast_config.yaml"
 SAY_SHOW = ROOT / "_tools" / "cex_say_show.py"
@@ -136,6 +140,30 @@ def check_config(config_path):
                   "%s parses (%d top-level keys)" % (
                       config_path.relative_to(ROOT), len(data)),
                   severity="error")
+
+
+def check_obsidian_executable():
+    """Cross-OS Obsidian binary lookup via shared util.
+
+    Replaces the old Windows-only Test-Path approach: uses
+    cex_obsidian_util.find_obsidian_executable() so Mac/Linux installs
+    are recognized too.
+    """
+    exe = find_obsidian_executable()
+    running = is_obsidian_running()
+    if exe:
+        state = "running" if running else "installed"
+        return Result("obsidian_executable", OK,
+                      "%s (%s)" % (exe, state),
+                      severity="warning")
+    if running:
+        return Result("obsidian_executable", WARN,
+                      "process running but executable path not resolvable",
+                      severity="warning")
+    return Result("obsidian_executable", WARN,
+                  "Obsidian not found via PATH/standard locations",
+                  fix_cmd="install from https://obsidian.md",
+                  severity="warning")
 
 
 def check_advanced_uri():
@@ -321,6 +349,7 @@ def run_all(config_path, fix_mode):
         check_edge_tts(),
         check_say_show(),
         check_config(config_path),
+        check_obsidian_executable(),
         check_advanced_uri(),
         check_vault(cfg),
         check_output_dir(cfg, fix_mode),

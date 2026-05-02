@@ -37,6 +37,48 @@ def warn(name: str, detail: str) -> None:
     print(f"  [WARN] {name}: {detail}")
 
 
+def _check_podcast_runnable() -> None:
+    """Validate that /podcast play ep01 --tour is runnable from a fresh clone.
+
+    Checks: skill spec + slash command + manifest schema + 10 episode
+    manifests + 10 interview scripts + universal LLM techniques KC.
+    """
+    skill = CEX_ROOT / ".claude" / "skills" / "podcast.md"
+    check("podcast:skill", skill.exists(),
+          ".claude/skills/podcast.md missing")
+    cmd = CEX_ROOT / ".claude" / "commands" / "podcast.md"
+    check("podcast:command", cmd.exists(),
+          ".claude/commands/podcast.md missing")
+    manifest_dir = CEX_ROOT / "_courses" / "video_series" / "manifests"
+    schema = manifest_dir / "_schema.yaml"
+    check("podcast:manifest_schema", schema.exists(),
+          "_courses/video_series/manifests/_schema.yaml missing")
+    interview_dir = CEX_ROOT / "_courses" / "video_series" / "interview"
+    missing_manifests = []
+    missing_episodes = []
+    for n in range(1, 11):
+        ep_id = "ep%02d" % n
+        m = manifest_dir / ("manifest_%s.yaml" % ep_id)
+        if not m.exists():
+            missing_manifests.append(m.name)
+        eps = list(interview_dir.glob("int_%s_*.md" % ep_id))
+        if not eps:
+            missing_episodes.append("int_%s_*.md" % ep_id)
+    check("podcast:10_manifests", len(missing_manifests) == 0,
+          "missing manifests: %s" % ", ".join(missing_manifests))
+    check("podcast:10_episodes", len(missing_episodes) == 0,
+          "missing episodes: %s" % ", ".join(missing_episodes))
+    kc = CEX_ROOT / "_courses" / "video_series" / "companion_kc" \
+        / "kc_universal_llm_techniques.md"
+    check("podcast:kc_universal", kc.exists(),
+          "kc_universal_llm_techniques.md missing")
+    if (skill.exists() and cmd.exists() and schema.exists()
+            and not missing_manifests and not missing_episodes
+            and kc.exists()):
+        print("  [OK] Podcast runnable: skill+command+10 manifests"
+              "+10 episodes+kc_universal")
+
+
 def main() -> None:
     print("\n=== CEX RELEASE CHECK ===\n")
 
@@ -158,6 +200,10 @@ def main() -> None:
     if m:
         check("health:flywheel_100pct", m.group(1) == "100",
               f"{m.group(1)}% health")
+
+    # -- 6b. Podcast runnable --
+    print("\n--- Podcast runnable ---")
+    _check_podcast_runnable()
 
     # -- 7. No secrets leaked --
     print("\n--- Security ---")

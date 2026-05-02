@@ -56,6 +56,44 @@ python _tools/cex_8f_runner.py "create knowledge card about our product" \
   --kind knowledge_card --execute
 ```
 
+## Try the Podcast (5 minutes)
+
+The repo ships a self-contained narrated walkthrough of CEXAI: ten
+canonical episodes with Obsidian-synchronized visuals, runnable on
+Windows, macOS, and Linux from a fresh clone.
+
+```bash
+# 1. Install the two Python dependencies
+pip install edge-tts pyyaml
+
+# 2. Open Obsidian, point it at this repo as a vault, then install the
+#    "Advanced URI" community plugin (one-time, from the plugin browser)
+
+# 3. Validate dependencies (auto-fixes anything safe to fix)
+python _tools/cex_podcast_setup.py --fix
+```
+
+Then in any Claude Code session loaded against this repo:
+
+```
+/podcast play ep01 --tour
+```
+
+You hear narration while Obsidian deep-links to script sections,
+companion knowledge cards, and storyboard frames -- all driven by
+`_courses/video_series/manifests/manifest_ep01.yaml`.
+
+Preview the tour without firing audio or Obsidian:
+
+```bash
+python _tools/cex_say_show.py \
+    --manifest-file _courses/video_series/manifests/manifest_ep01.yaml \
+    --silent --dry-run-tour
+```
+
+See [`examples/07_podcast_walkthrough/README.md`](examples/07_podcast_walkthrough/README.md)
+for prerequisites, troubleshooting, and voice customization.
+
 ## 6. Compile and export
 
 ```bash
