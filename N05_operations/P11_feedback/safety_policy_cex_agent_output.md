@@ -1,16 +1,15 @@
 ---
-quality: 8.9
-quality: 8.4
 id: p11_sp_cex_agent_output
 kind: safety_policy
 8f: F1_constrain
 pillar: P11
 title: "Safety Policy: CEX Agent Output Guardrails"
-version: "1.0.0"
+version: "1.1.0"
 author: "n05_operations"
 created: "2026-04-19"
-updated: "2026-04-19"
+updated: "2026-05-02"
 domain: "agent_output_safety"
+quality: null
 tags: [safety_policy, agent_output, guardrails, operations]
 tldr: "Guardrails for CEX agent output: no hallucinated scores, no data leaks, no fabricated evidence, no unsafe code execution."
 risk_level: "High"
@@ -50,12 +49,14 @@ related:
 
 ## 3. Enforcement Actions
 
-| Action | Behavior | SLA | Audit Record |
-|--------|----------|-----|--------------|
-| BLOCK | Artifact rejected; not saved to disk; nucleus must retry via F6 | Immediate | Log: category, nucleus, artifact_id, timestamp |
-| FLAG | Artifact saved but marked for human review in consolidation | Next consolidation cycle | Flagged in cex_doctor.py output |
-| LOG | Artifact saved normally; event recorded for trend analysis | None | Append to .cex/runtime/audit/safety_events.jsonl |
-| ESCALATE | Artifact blocked; N07 notified; user prompted for decision | Within current session | Full context dump to .cex/runtime/signals/ |
+| Action | Behavior | SLA (HARD) | Audit Record | FAIL Condition |
+|--------|----------|------------|--------------|-----------------|
+| BLOCK | Artifact rejected; not saved to disk; nucleus must retry via F6 | <= 100ms detection-to-block | Log: category, nucleus, artifact_id, timestamp | save attempted post-detection |
+| FLAG | Artifact saved but marked for human review in consolidation | Surfaces at next consolidate (<=24h) | Flagged in cex_doctor.py output | doctor run misses flag |
+| LOG | Artifact saved normally; event recorded for trend analysis | append within 1s of event | Append to .cex/runtime/audit/safety_events.jsonl | jsonl write fails silently |
+| ESCALATE | Artifact blocked; N07 notified; user prompted for decision | Signal within 5s; user prompt within current turn | Full context dump to .cex/runtime/signals/ | signal not delivered <5s |
+
+Anti-bypass clause: any nucleus that produces 3+ BLOCK events in a single session is auto-quarantined (process killed via taskkill /F /T) and N07 must explicitly re-dispatch with a corrected handoff.
 
 ## 4. Detection Rules
 

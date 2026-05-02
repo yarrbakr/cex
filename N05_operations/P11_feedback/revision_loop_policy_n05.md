@@ -61,14 +61,15 @@ deploy and runtime artifacts. IRA lens: no infinite loops, no silent failures.
 | ci_gate_failure | 3 | 9.0 | n07 | Standard: 3 attempts at fixing gate |
 | incident_response | 1 | 8.0 | user (immediate) | Incidents: one shot then human takes over |
 
-### Failure Modes
+### Failure Modes (HARD)
 
-| Failure | Detection | Response | Escalation |
-|---------|-----------|----------|------------|
-| Max iterations reached | counter == max | freeze artifact, emit signal | n07 + audit log |
-| Quality floor never met | score < floor after all cycles | mark as blocked | n07 review queue |
-| Escalation target unreachable | signal timeout >5min | fallback to user | direct user alert |
-| Infinite loop detected | same score 3x consecutive | force-stop | n05 oncall + audit |
+| Failure | Detection | Response (SLA) | Escalation | FAIL trigger |
+|---------|-----------|----------------|------------|--------------|
+| Max iterations reached | counter == max | freeze artifact, emit signal (<= 5s) | n07 + audit log | freeze not enforced -> S0 incident |
+| Quality floor never met | score < floor after all cycles | mark as blocked, write to review queue (<= 10s) | n07 review queue | block label missing -> auto-rerun until enforced |
+| Escalation target unreachable | signal timeout > 5min | fallback to user (immediate alert <= 30s) | direct user alert | user alert not delivered -> S0 incident |
+| Infinite loop detected | same score 3x consecutive (delta < 0.1) | force-stop process via taskkill /F /T (<= 10s) | n05 oncall + audit | process still alive after 30s -> halt entire dispatch |
+| Sycophancy detected | score increases by >= 1.5 in single retry without diff churn | freeze + F7c COUNCIL revalidation | n07 review queue | revalidation not run -> reject final score |
 
 ### Escalation Protocol
 

@@ -30,7 +30,7 @@ This trace configuration defines observability instrumentation for all N05 opera
 
 ## Boundary
 
-This artifact defines the trace configuration for N05 operations, specifying how to instrument and monitor deploy, test, health, and signal activities. It is not a technical implementation of the tracing system, but rather the policy and structure for what should be traced, how data is captured, and how traces are stored and used.
+This artifact defines the trace configuration for N05 operations, specifying how to instrument and monitor deploy, test, health, and signal activities. It is the policy contract (NOT the implementation): what MUST be traced, how data MUST be captured, and how traces MUST be stored and used. FAIL: any operation listed in Trace Points that does not emit its declared trace within the declared retention window blocks the next deploy from the affected nucleus.
 
 ## Related Kinds
 

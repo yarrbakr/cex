@@ -78,15 +78,21 @@ python _tools/cex_doctor.py
 
 `artifact_score = (SA01 * 0.25) + (SA02 * 0.20) + (SA03 * 0.20) + (SA04 * 0.15) + (SA05 * 0.10) + (SA06 * 0.10)`
 
-Pass condition: all hard gates pass AND `artifact_score >= 0.85`
+Pass condition: all 8 hard gates ART01-ART08 PASS AND `artifact_score >= 0.85`. ANY hard-gate FAIL forces total = 0 regardless of soft-gate score.
+
+## Anti-Sycophancy Clause (F7c COUNCIL)
+
+A producer nucleus MAY NOT score its own artifact. Score MUST come from peer nucleus or `cex_score.py --apply` deterministic checks. If self-score is detected (frontmatter `quality:` non-null on save), trigger BLOCK (per safety_policy SR01).
+
+When `artifact_score >= 9.0` from a single judge: REQUIRE F7c COUNCIL with N=3 cross-provider judges. Block publication if `divergence_score > 0.3` (stddev of 3 scores). Surface dissent rationales -- do NOT auto-suppress lone outliers.
 
 ## Actions
-| Score | Tier | Action |
-|-------|------|--------|
-| >= 9.5 | GOLDEN | Exemplar artifact — reference for builders |
-| >= 8.0 | PUBLISH | Ready for runtime use |
-| >= 7.0 | REVIEW | Needs refinement before publish |
-| < 7.0  | REJECT | Rework frontmatter, content, or structure |
+| Score | Tier | Action | FAIL trigger |
+|-------|------|--------|--------------|
+| >= 9.5 | GOLDEN | Exemplar artifact -- reference for builders | F7c divergence > 0.3 -> downgrade to PUBLISH |
+| >= 8.0 | PUBLISH | Ready for runtime use | any hard gate fail -> REJECT |
+| >= 7.0 | REVIEW | Needs refinement before publish | F6 retry budget exhausted -> escalate to N07 |
+| < 7.0  | REJECT | Rework frontmatter, content, or structure | 3+ rejects in session -> quarantine producer |
 
 ## Boundary
 

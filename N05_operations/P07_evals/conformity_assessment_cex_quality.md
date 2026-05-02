@@ -66,19 +66,19 @@ Annex III: not_applicable. Orchestration; GPAI delegates inference. Sec. 1-5: [A
 | Monitoring | cex_quality_monitor.py + cex_doctor.py | 72 |
 
 ## Sec. 4 -- RMS (Art. 9)
-Iterative. Triggers: new runtime, quality <8.5, --no-verify, doctor FAIL >0.
+Iterative. Triggers (HARD): new runtime added, quality < 8.5 in any artifact, --no-verify hook bypass, doctor FAIL > 0. Any trigger event MUST initiate a fresh RMS pass within 24h or block all dispatches.
 
-| ID | Risk | S | L | Mitigation | Res. |
-|----|------|---|---|-----------|------|
-| R-01 | Hallucinated scores | H | M | quality:null+pre-commit | Low |
-| R-02 | Fabricated references | H | M | F3c GROUND+doctor | Low |
-| R-03 | Data leakage | C | L | sanitize.py+.gitignore | Low |
-| R-04 | Ollama fake-signals | M | H | Multi-runtime+git log | Med |
-| R-05 | Grid git race | M | M | Spawn 5s+lock | Low |
-| R-06 | Orphan processes | M | H | PID+taskkill /F /T | Low |
-| R-07 | Rate limits | M | M | rate_limits.yaml | Low |
+| ID | Risk | S | L | Mitigation | Res. | FAIL action |
+|----|------|---|---|-----------|------|-------------|
+| R-01 | Hallucinated scores | H | M | quality:null+pre-commit | Low | self-score detected -> nucleus quarantined |
+| R-02 | Fabricated references | H | M | F3c GROUND+doctor | Low | phantom ref -> reject artifact + N07 escalate |
+| R-03 | Data leakage | C | L | sanitize.py+.gitignore | Low | secret in artifact -> S0 incident, halt repo |
+| R-04 | Ollama fake-signals | M | H | Multi-runtime+git log | Med | signal without commit within 60s -> reject signal |
+| R-05 | Grid git race | M | M | Spawn 5s+lock | Low | race detected -> rerun affected wave |
+| R-06 | Orphan processes | M | H | PID+taskkill /F /T | Low | orphan after consolidate -> S1 + cleanup |
+| R-07 | Rate limits | M | M | rate_limits.yaml | Low | quota breach -> auto-fallback chain triggers |
 
-Highest residual: R-04. Route to Claude; verify git log.
+Highest residual: R-04 (Med). MITIGATION CONTRACT: every Ollama dispatch MUST be followed within 60s by `git log --since="60 seconds ago" --author=ollama-runtime` showing a real commit; if absent, the signal is rejected and the dispatch counts as FAIL. No grace period. No "advisory" downgrade.
 
 ## Sec. 5 -- PMM (Art. 72)
 | KPI | Target | Tool | Action |

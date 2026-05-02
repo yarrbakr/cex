@@ -73,15 +73,26 @@ related:
 
 `security_score = (SS01 * 0.25) + (SS02 * 0.20) + (SS03 * 0.20) + (SS04 * 0.20) + (SS05 * 0.15)`
 
-Pass condition: all hard gates pass AND `security_score >= 0.90`
+Pass condition: ALL 10 hard gates SEC01-SEC10 PASS AND `security_score >= 0.90`. ANY hard-gate FAIL forces total = 0 and blocks deploy.
+
+## Anti-Sycophancy + Cross-Provider COUNCIL (HARD)
+
+Security findings MUST NOT be self-scored by the producing nucleus. When `security_score >= 9.0` is reported by a single judge, F7c COUNCIL with N=3 cross-provider judges (Claude + Gemini + Codex) is REQUIRED. Block publication if `divergence_score > 0.2` (stricter than artifact gate's 0.3 because security has lower error tolerance). Lone-outlier dissent rationales MUST be surfaced to user; auto-suppression is a BLOCK violation.
+
+## Bypass Policy
+
+- **Allowed by**: User explicit approval ONLY (no nucleus, no N07 alone).
+- **Valid only for**: documented incident response, time-bounded to 30 minutes max.
+- **Required record**: incident_id, evidence, blast_radius, rollback_path, approver, expiration_timestamp. Logged to `.cex/runtime/audit/safety_events.jsonl`.
+- **FAIL**: bypass without user signature OR after 30min expiry -> deploy auto-rolled back + S0 incident.
 
 ## Actions
-| Score | Tier | Action |
-|-------|------|--------|
-| >= 9.5 | GOLDEN | Publish as security exemplar |
-| >= 8.0 | PUBLISH | Ready for runtime |
-| >= 7.0 | REVIEW | Security review required |
-| < 7.0  | REJECT | Security rework mandatory |
+| Score | Tier | Action | FAIL trigger |
+|-------|------|--------|--------------|
+| >= 9.5 | GOLDEN | Publish as security exemplar | F7c divergence > 0.2 -> downgrade to PUBLISH |
+| >= 8.0 | PUBLISH | Ready for runtime | hard gate FAIL or critical CVE detected -> REJECT |
+| >= 7.0 | REVIEW | Security review required (block until reviewed) | review SLA > 7 days -> REJECT |
+| < 7.0  | REJECT | Security rework mandatory | block all deploys touching auth/secrets/env |
 
 ## Boundary
 

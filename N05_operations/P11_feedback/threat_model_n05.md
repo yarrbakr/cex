@@ -85,15 +85,15 @@ L=Likelihood, I=Impact (C=Critical), St=O(Open)/Pt(Partial)/M(Mitigated)
 - Single-machine (Windows 11, local git); cloud/multi-host excluded. API keys via OS env vars; no Vault.
 - Nucleus identity convention-based (dir + PID), not cryptographically attested. CVSS scores are estimates.
 
-## 8. Open Issues
+## 8. Open Issues (HARD: rollback path required)
 
-| Issue | Owner | Due |
-|-------|-------|-----|
-| signal_writer nucleus-ID validation vs PID registry (S01) | N05 | 2026-05-01 |
-| cex_hygiene.py cross-nucleus write detection (E01) | N05 | 2026-05-01 |
-| memory_select.py PII filter (I03) | N04 | 2026-05-15 |
-| Audit artifacts for quality != null (E02) | N05 | 2026-04-30 |
-| brand_config.yaml integrity hash on boot (T02) | N06 | 2026-05-01 |
+| Issue | Owner | Due | Rollback Path | FAIL action |
+|-------|-------|-----|---------------|-------------|
+| signal_writer nucleus-ID validation vs PID registry (S01) | N05 | 2026-05-01 | revert signal_writer.py to pre-validation version; document gap | overdue -> escalate to N07; risk score raised to High |
+| cex_hygiene.py cross-nucleus write detection (E01) | N05 | 2026-05-01 | disable cross-nucleus check; rely on git pre-commit; document gap | overdue -> escalate to N07; manual review required for cross-pillar PRs |
+| memory_select.py PII filter (I03) | N04 | 2026-05-15 | strip memory injection entirely from F3 INJECT until filter ships | overdue -> halt all multi-session work that involves user data |
+| Audit artifacts for quality != null (E02) | N05 | 2026-04-30 | mass-set quality:null via cex_hygiene.py --fix-quality; recompile | overdue -> immediate sweep + freeze new artifact creation until done |
+| brand_config.yaml integrity hash on boot (T02) | N06 | 2026-05-01 | revert to pre-hash boot; flag every boot manually for 30 days | overdue -> brand_config goes read-only; only user can mutate |
 
 ## 9. References
 

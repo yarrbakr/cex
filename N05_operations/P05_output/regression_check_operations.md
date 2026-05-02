@@ -127,10 +127,24 @@ python _tools/cex_quality_monitor.py --snapshot --tag baseline_$(date +%Y%m%d)
 
 ## Integration with Deploy Pipeline
 
-1. Regression check runs BEFORE deploy pre-flight
-2. `blocking` severity regressions prevent `railway up`
-3. `warning` severity regressions are logged but do not block
-4. Regression check results are included in deploy evidence
+1. Regression check runs BEFORE deploy pre-flight (HARD: deploy blocked if check did not run in last 4 hours).
+2. `blocking` severity regressions prevent `railway up` (NO bypass without user signature).
+3. `warning` severity regressions are logged AND counted; 3 warnings in single check = auto-escalate to blocking.
+4. Regression check results are appended to deploy evidence at `.cex/runtime/audit/deploy_*.jsonl`. FAIL = audit entry missing.
+
+## Anti-Sycophancy (Quality Score Regression)
+
+If quality regression check reports `Average artifact quality > 0.5 increase` from previous baseline, treat as suspicious. Trigger F7c COUNCIL with N=2 cross-provider judges to validate the increase. Reasoning: large quality jumps without artifact churn typically indicate a self-scoring sycophancy bug (e.g., model rating its own work generously). Block baseline rotation if `divergence_score > 0.3`.
+
+## FAIL Conditions (per regression dimension)
+
+| Dimension | FAIL trigger | Action |
+|-----------|--------------|--------|
+| Performance | p95 latency > baseline + 25% | block deploy; escalate to N05 perf review |
+| Quality | mean quality drop > 0.5 OR min < 7.0 | block deploy; queue cex_evolve.py |
+| Artifact count | source files decreased OR uncompiled exists | block deploy; force compile sweep |
+| Test pass rate | any test newly failing | block deploy; auto-bisect to find offending commit |
+| Doctor health | any new FAIL | block deploy; auto-fix or escalate |
 
 ## Related Artifacts
 | Artifact | Relationship | Score |
