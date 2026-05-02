@@ -6,6 +6,8 @@ CEXAI (Cognitive Exchange AI) is a typed knowledge system for LLM agents. It org
 
 - [Quickstart](quickstart.md) -- Install, build your first artifact, understand what happened
 - [Concepts](concepts.md) -- Architecture overview: 8F pipeline, pillars, nuclei, kinds
+- [Use Cases](use-cases.md) -- What people build with CEXAI, organized by domain and skill level
+- [Comparison](comparison.md) -- Side-by-side vs LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex, DSPy, Claude Agent SDK
 - [CLI Reference](cli-reference.md) -- Every slash command with usage and examples
 - [SDK Reference](sdk-reference.md) -- Python API: CEXAgent, chat(), tools, workflows
 - [Glossary](glossary.md) -- Plain-English definitions of CEX terminology

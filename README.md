@@ -24,6 +24,54 @@
 
 ---
 
+## Hello CEXAI in 60 seconds
+
+```bash
+# 1. Clone + install (30 seconds)
+git clone https://github.com/GatoaoCubo/cex.git && cd cex
+pip install -r requirements.txt -r requirements-llm.txt
+
+# 2. Build your first typed artifact (30 seconds)
+python _tools/cex_8f_runner.py "API rate limiting patterns" \
+    --kind knowledge_card --execute
+
+# Result: a structured .md file with frontmatter (id, kind, pillar, quality, tags),
+# validated against quality gates, committed to git, ready to retrieve.
+```
+
+That artifact is now permanent typed knowledge in your repo. Other artifacts can reference it. The retriever can find it. Future builds get smarter because it exists. Run `python _tools/cex_doctor.py` to validate, or `/build` inside a Claude Code session for a slash-command experience.
+
+**Prefer Python?**
+
+```python
+from cex_sdk import CEXAgent
+
+agent = CEXAgent(nucleus="n03", kind="knowledge_card")
+result = agent.build("API rate limiting patterns")
+print(result.score, result.passed)   # 9.0+ True
+```
+
+See [`docs/quickstart.md`](docs/quickstart.md) for the full walkthrough or [`docs/use-cases.md`](docs/use-cases.md) for what to build next.
+
+---
+
+## How CEXAI compares
+
+Quick decision matrix. Full side-by-side: [`docs/comparison.md`](docs/comparison.md).
+
+| If you want... | Best fit |
+|---|---|
+| Maximum primitive flexibility, largest ecosystem | LangChain / LangGraph |
+| Polished multi-agent crew abstractions | CrewAI |
+| RAG over documents in 5 lines of code | LlamaIndex |
+| Compile and optimize prompts as code | DSPy |
+| Tight Anthropic-native agent loop with TS + Python | Claude Agent SDK |
+| **Typed, governed, exchangeable knowledge that compounds across Claude / GPT / Gemini / Ollama** | **CEXAI** |
+
+CEXAI is unique on six dimensions across the matrix in [`docs/comparison.md`](docs/comparison.md): typed artifacts with quality scores, cross-provider council scoring (anti-sycophancy), fine-tuned local secretariat, reverse compiler (one source compiles to CLAUDE.md / cursorrules / CustomGPT), 300+ kind taxonomy in a 12-pillar fractal, and runtime sovereignty across 4 LLM providers in one YAML.
+
+---
+
 ## Glossary
 
 New to CEXAI? Here is what the terms mean.
@@ -446,11 +494,13 @@ cex/
 |----------|-------------|
 | [docs/quickstart.md](docs/quickstart.md) | 5-minute setup guide for newcomers |
 | [docs/concepts.md](docs/concepts.md) | Core concepts: kinds, pillars, nuclei, 8F, GDP |
+| [docs/use-cases.md](docs/use-cases.md) | What people build with CEXAI -- by domain, kind, and skill level |
+| [docs/comparison.md](docs/comparison.md) | Side-by-side vs LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex, DSPy, Claude Agent SDK |
 | [docs/cli-reference.md](docs/cli-reference.md) | All 150+ CLI tools with usage examples |
 | [docs/sdk-reference.md](docs/sdk-reference.md) | Python SDK: CEXAgent, providers, memory |
 | [docs/glossary.md](docs/glossary.md) | Canonical vocabulary (100+ terms) |
 | [docs/faq.md](docs/faq.md) | Common questions and answers |
-| [examples/](examples/) | 5 end-to-end patterns (agent, CLI, crew, RAG, grid) |
+| [examples/](examples/) | 9 end-to-end patterns (agent, CLI, crew, RAG, grid, lifecycle, podcast, new nucleus, council) |
 
 ---
 
