@@ -1,0 +1,75 @@
+================================================================
+  CEXAI -- Cognitive Exchange AI                                
+  301 kinds . 12 pillars . 8 nuclei . 8F pipeline               
+================================================================
+$ head -12 README.md
+<p align="center">
+  <h1 align="center">CEXAI — Cognitive Exchange AI</h1>
+  <p align="center"><strong>Open-source AI brain. Intelligence compounds when exchanged.</strong></p>
+  <p align="center"><em>Seven Artificial Sins. Twelve pillars. 300+ typed kinds. Your brain.</em></p>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-v1.5.0-blue" alt="Version">
+  <img src="https://img.shields.io/badge/python-3.10+-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
+  <img src="https://img.shields.io/badge/LLMs-Claude%20%7C%20GPT%20%7C%20Gemini%20%7C%20Ollama-8A2BE2" alt="LLMs">
+  <img src="https://img.shields.io/badge/pillars-12-orange" alt="Pillars">
+# 1/4  Repo health -- cex_doctor.py
+$ python _tools/cex_doctor.py | tail -3
+
+Podcast Manifests: all manifests valid
+========================================================================
+# 2/4  Orchestrator state -- dispatch + N07 self-audit
+$ bash _spawn/dispatch.sh status
+
+  NUCLEUS   STATUS     QUALITY  TIME
+  --------- ---------- -------  ----
+  N03       COMPLETE   9,0      26min
+  N04       COMPLETE   9,0      26min
+  N05       COMPLETE   9,0      26min
+
+  [WARN] Signal-without-deliverable detected:
+    [FAIL] 13 signal(s) without deliverable:
+$ python _tools/cex_n07_self_audit.py | tail -3
+  [OK  ] hooks_native_tool    _tools/cex_hooks_native.py exists
+
+Summary: 13 OK / 0 WARN / 0 FAIL
+# 3/4  Live 8F pipeline -- 'create glossary entry for agent'
+$ python _tools/cex_8f_runner.py "glossary: agent" --dry-run
+
+======================================================================
+  CEX 8F Runner | glossary_entry | P01 | DRY-RUN
+======================================================================
+  Intent:  glossary: agent
+  Builder: C:\Users\CEX\Documents\GitHub\cex\archetypes\builders\glossary-entry-builder
+  Constrain: max=512b, fm=4 fields
+  Knowledge: builder-KC, 1 KCs, examples, memory, memory, retriever
+  Artifact: 6804 words
+  Verdict:  FAIL (2/6 gates, 3 retries)
+    ! H01: Frontmatter missing or invalid YAML
+    ! H02: id '' does not match pattern /^p01_gl_[a-z][a-z0-9_]+$/
+    ! H05: Missing required fields: id, term, definition, synonyms
+    ! H06: Body 45812 bytes > max 512 bytes
+  Timing:   F1=7.1ms | F2=4.5ms | F3=581.3ms | F4=3.5ms | F5=3627.6ms | F6=0.8ms | F6.retry1=0.5ms | F6.retry2=0.5ms | F7=2.6ms | F8=0.2ms | total=4232ms
+======================================================================
+--- STRUCTURED PROMPT (8F) ---
+
+---
+
+# IDENTITY LENS
+
+Virtue: Orchestrating Sloth | Tagline: Too lazy to do it myself. Dispatching.
+
+---
+# 4/4  Proof of life -- recent commits
+$ git log --oneline -5
+472bffa51 [N04][launch_readiness] ROADMAP + SUPPORT + welcome-issue draft
+4bac71cd5 [N03][launch_readiness] asciinema 60s demo script + recording guide + screenshot plan
+a9effcf63 merge worktree/wt_n06 into main
+7f35c3690 merge worktree/wt_n05 into main
+62b126494 merge worktree/wt_n04 into main
+
+================================================================
+  github.com/GatoaoCubo/cex   --   MIT
+================================================================

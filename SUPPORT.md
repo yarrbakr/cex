@@ -49,7 +49,7 @@ CEXAI is solo-built and pre-1.0. This page maps your question to the fastest cha
 ### Discord
 
 - For: real-time chat, quick questions, community discussion, pairing on a CEXAI build.
-- Link: `<DISCORD_INVITE_URL_PLACEHOLDER -- maintainer fills in once server is provisioned>`
+- Link: <https://discord.gg/HK6E2VgfWh>
 - No SLA; community-driven.
 
 ### Security

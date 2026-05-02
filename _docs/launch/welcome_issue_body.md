@@ -28,7 +28,7 @@ We'll add you to a "v1 users" list (with permission) once your first PR or Discu
 ## What you can do today
 
 - [Browse good first issues](https://github.com/GatoaoCubo/cex/labels/good%20first%20issue)
-- [Join Discord](DISCORD_INVITE_URL_PLACEHOLDER) (link goes live once the server is provisioned)
+- [Join Discord](https://discord.gg/HK6E2VgfWh)
 - [Star the repo](https://github.com/GatoaoCubo/cex)
 - [Add yourself to docs/case-studies.md](docs/case-studies.md) once you've shipped something with CEXAI
 - [Sponsor via FUNDING.yml](https://github.com/GatoaoCubo/cex/blob/main/.github/FUNDING.yml) -- accelerates your feature requests + earns a README badge

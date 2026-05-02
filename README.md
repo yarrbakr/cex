@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/assets/cexai-logo.svg" alt="CEXAI" width="280" />
+</p>
+
+<p align="center">
   <h1 align="center">CEXAI — Cognitive Exchange AI</h1>
   <p align="center"><strong>Open-source AI brain. Intelligence compounds when exchanged.</strong></p>
   <p align="center"><em>Seven Artificial Sins. Twelve pillars. 300+ typed kinds. Your brain.</em></p>
@@ -52,6 +56,8 @@ print(result.score, result.passed)   # 9.0+ True
 ```
 
 See [`docs/quickstart.md`](docs/quickstart.md) for the full walkthrough or [`docs/use-cases.md`](docs/use-cases.md) for what to build next.
+
+> **Want to see it live?** [Watch the 60-second terminal demo](docs/assets/demo_capture_clean.txt) (text capture; an animated GIF lands once `asciinema rec _docs/launch/demo_60s.sh` is recorded).
 
 ---
 
