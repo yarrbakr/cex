@@ -6,6 +6,7 @@ pillar: P06
 title: "Freshness Contract"
 version: 1.1.0
 created: 2026-03-31
+updated: "2026-05-02"
 author: n07_orchestrator
 domain: knowledge-management
 quality: null
@@ -13,7 +14,10 @@ tags: [schema, n04, freshness, staleness, monitoring, lifecycle]
 tldr: "Staleness rules: 30/60/90 day thresholds by KC type. Auto-flag, review triggers, deprecation policy. ASCII status tags for code-safe rendering."
 keywords: [freshness contract, staleness rules, review triggers, deprecation policy, schema, freshness, staleness, monitoring, git log --since, implementation guide, freshness score formula, lifecycle rule]
 density_score: null
+<<<<<<< HEAD
 updated: "2026-05-02"
+=======
+>>>>>>> mission/self_hydration_n04
 related:
   - p10_out_kc_audit_report
   - p11_qg_lifecycle_rule
@@ -84,7 +88,11 @@ freshness = max(0, 1 - (days_since_update / threshold_stale))
 
 | Tool | Role | Output |
 |------|------|--------|
+<<<<<<< HEAD
 | `cex_doctor.py` | Hard gate -- frontmatter, sizes, no `freshness` enforcement | PASS/WARN/FAIL counts |
+=======
+| `cex_doctor.py` | Hard gate -- frontmatter, sizes; no `freshness` enforcement | PASS/WARN/FAIL counts |
+>>>>>>> mission/self_hydration_n04
 | `cex_evolve.py` | Reads freshness; queues stale KCs for refresh loop | per-artifact action queue |
 | `cex_compile.py` | Bumps `updated` timestamp on save | side effect |
 | `kc_validator.py` | Optional `--freshness` flag rejects deprecated artifacts | validation report |

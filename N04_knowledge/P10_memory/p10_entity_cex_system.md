@@ -122,6 +122,17 @@ related:
 | P10 | [[p10_bi_bm25_knowledge]] | BM25 index baseline |
 | P08 | [[mental_model_cex_architecture]] | Mental model of CEX as enterprise brain |
 
+## Cross-Pillar References
+
+| Pillar | Artifact | Why it matters |
+|--------|----------|----------------|
+| P01 | [[kc_concept_graph]] | DAG of concept dependencies |
+| P01 | [[kc_knowledge_vocabulary]] | N04 controlled vocabulary |
+| P06 | [[taxonomy_contract]] | Source-of-truth contract for kind / pillar / domain |
+| P10 | [[rag_pipeline_memory]] | Current N04 RAG runtime state |
+| P10 | [[p10_bi_bm25_knowledge]] | BM25 index baseline |
+| P08 | [[mental_model_cex_architecture]] | Mental model of CEX as enterprise brain |
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|

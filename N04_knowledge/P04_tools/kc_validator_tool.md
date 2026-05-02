@@ -173,6 +173,27 @@ sectioning:
 | P07 | [[scoring_rubric_knowledge]] | Rubric this tool feeds |
 | P11 | [[quality_gate_knowledge]] | Quality gate consuming validator output |
 
+## Severity Mapping
+
+| Severity | Doctor state | Effect | Examples |
+|----------|--------------|--------|----------|
+| CRITICAL | FAIL (BLOCKING) | Halt build; no publication | missing kind, broken YAML, quality not null |
+| MAJOR | FAIL (HIGH) | Block + retry F6 once | density < 0.80, broken wikilink |
+| MINOR | WARN (MEDIUM) | Log + proceed | section order, missing optional field |
+| INFO | PASS (OBSERVATION) | Style suggestion | could be denser |
+
+Mapping rule: aligns with `.claude/rules/8f-reasoning.md` Severity Matrix.
+
+## Cross-Pillar References
+
+| Pillar | Artifact | Why it matters |
+|--------|----------|----------------|
+| P06 | [[kc_structure_contract]] | Structural rules this tool enforces |
+| P06 | [[freshness_contract]] | Freshness / lifecycle rules (optional `--freshness`) |
+| P06 | [[taxonomy_contract]] | Kind / pillar validation source-of-truth |
+| P07 | [[scoring_rubric_knowledge]] | Rubric this tool feeds |
+| P11 | [[quality_gate_knowledge]] | Quality gate consuming validator output |
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|

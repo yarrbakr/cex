@@ -16,7 +16,7 @@ version: 1.1.0
 author: N04
 tags: [memory_scope, knowledge, memory-scope, cex, artifact, retrieval, rag]
 tldr: "Persistent technical memory of N04 RAG pipeline state: components, sizes, performance, gaps, and improvement roadmap. Refreshed periodically; updates trigger cex_index.py rebuild."
-updated: 2026-05-02
+updated: "2026-05-02"
 related:
   - n04_knowledge_memory_index
   - p01_kc_rag_hybrid
@@ -34,7 +34,7 @@ related:
 
 ## Current Architecture
 - **Retriever**: TF-IDF based via `cex_retriever.py` (sparse, in-process)
-- **Preflight reranker**: Haiku rerank (Phase 2) for token efficiency, see `cex_preflight.py`
+- **Preflight reranker**: Haiku rerank (Phase 2) for token efficiency
 - **Index Size**: ~10-12 MB (`.cex/retriever_index.json`, depends on commit churn)
 - **Document Count**: ~3,612 artifacts indexed (matches `cex_doctor.py` total)
 - **Query Performance**: 5 results typical, <1s response

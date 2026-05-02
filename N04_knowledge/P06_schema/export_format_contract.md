@@ -99,9 +99,13 @@ p01_kc_example,knowledge_card,P01,domain,Title,"tag1;tag2",0.92,null,350,2026-03
 | `tags` | tags (list) | (filter facets) | tags TEXT[] | tags (semicolon-joined) |
 | `keywords` | keywords | input | (denormalized) | keywords |
 | body | body | output | body TEXT | (truncated to 32KB) |
+<<<<<<< HEAD
 | frontmatter `quality` | quality | (excluded) | quality NUMERIC | quality |
 | `density_score` | density_score | (excluded) | density_score | density |
 | created/updated | created/updated | (timestamp metadata) | created/updated TIMESTAMPTZ | created |
+=======
+| `density_score` | density_score | (excluded) | density_score | density |
+>>>>>>> mission/self_hydration_n04
 
 ## Round-Trip Guarantees
 

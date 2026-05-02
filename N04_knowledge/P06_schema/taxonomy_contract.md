@@ -105,6 +105,7 @@ Compose existing kinds instead. (See `.claude/rules/composable-crew.md`.)
 | no duplication of `kind` | (omit `knowledge_card` from tags) | `tags: [knowledge_card, ...]` |
 | no duplication of `pillar` | (omit `P01` from tags) | `tags: [P01, ...]` |
 
+<<<<<<< HEAD
 ## Domain Conventions
 
 Domain is per-nucleus controlled vocabulary. Each nucleus declares its allowed
@@ -117,6 +118,8 @@ domains in `kc_{domain}_vocabulary.md`. Examples:
 | N04 | knowledge-management, knowledge-infrastructure, taxonomy, rag-pipeline |
 | N05 | operations, devops, ci-cd, quality-assurance, sre |
 
+=======
+>>>>>>> mission/self_hydration_n04
 ## Validation Tools
 
 | Tool | What it checks | On fail |

@@ -132,6 +132,18 @@ INGEST -> CLASSIFY -> DISTILL -> STRUCTURE -> VALIDATE -> INDEX -> EXPORT -> MON
 | Export fails | 7. Export | Quarantine artifact; partial export rest |
 | Stale detection | 8. Monitor | Auto-queue for `cex_evolve.py` |
 
+## Failure Modes & Fallbacks
+
+| Failure | Step | Fallback |
+|---------|------|----------|
+| Source unavailable | 1. Ingest | Skip + log; flag in gap report |
+| Classification ambiguous | 2. Classify | GDP -> ask user; default to most-similar existing artifact |
+| Density < 0.78 | 5. Validate | Return to step 3, re-distill once (max 2 retries) |
+| Compile error | 5. Validate | Block commit; surface YAML diagnostics |
+| Index rebuild slow | 6. Index | Defer to overnight; serve last-known-good index |
+| Export fails | 7. Export | Quarantine artifact; partial export rest |
+| Stale detection | 8. Monitor | Auto-queue for `cex_evolve.py` |
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|

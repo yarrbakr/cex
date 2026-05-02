@@ -73,6 +73,7 @@ You decide WHERE things go, not WHAT they contain.
 6. Domain field uses kebab-case and matches the owning nucleus's controlled vocab
 7. Author field must reference a nucleus_def id (n01..n07 or builder)
 
+<<<<<<< HEAD
 ## Workflow
 
 | Step | Action | Tool |
@@ -86,6 +87,8 @@ You decide WHERE things go, not WHAT they contain.
 | 7. Author KC | Companion `kc_{kind}.md` for every new kind | N04 builds |
 | 8. Spawn builder | 12-ISO builder for new kind | N03 dispatches |
 
+=======
+>>>>>>> mission/self_hydration_n04
 ## 5-Question Test (referenced from taxonomy_contract.md)
 
 Before recommending a new kind:
