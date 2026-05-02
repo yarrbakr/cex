@@ -82,18 +82,18 @@ opus -> 4-7           Dispatch Mode     Release Script + Tags + Docs + CI
                               +---+---+-------+
                                   |
                                   v
-W4 (Lab-only)                 W5                       W6
-Podcast EN v2  -->            Obsidian Nav v2  -->     /podcast OSS Consolidation
-Cut redundancy                Show companion KCs       Final clone-and-run validation
-Add 7 LLM topics              + storyboards + tiers
-        |
-        v
+W4 (Lab-only)                 W5                       W6                W7 (NEW)
+Podcast EN v2  -->            Obsidian Nav v2  -->     /podcast OSS  --> OSS Hardcoded
+Cut redundancy                Show companion KCs       Consolidation     Audit + Fix
+Add 7 LLM topics              + storyboards + tiers    (clone-and-run)   (MCP/flags/tools/
+        |                                                                 plugins/intent/
+        v                                                                 governance/refs)
 W4b (Lab-only, after W4 EN gold master)
 Podcast PT-BR Mirror
 Translate EN v2 -> PT-BR (private fork)
 ```
 
-**Dependencies**: W4 (EN gold) blocks W4b (PT-BR mirror). W5 needs the W4 v2 scripts to write related-files manifests. W6 needs W2 + W5 done. W3 is independent.
+**Dependencies**: W4 (EN gold) blocks W4b (PT-BR mirror). W5 needs the W4 v2 scripts to write related-files manifests. W6 needs W2 + W5 done. W3 is independent. **W7 added 2026-05-02** -- depends on W2 + W3 + W6 done (audits everything they touched).
 
 **Parallelizable now**: W2, W3, W4 can run concurrently after W1.
 
@@ -432,6 +432,64 @@ python _tools/cex_podcast_setup.py --fix
 - [ ] On Linux: same flow works with flatpak Obsidian + mpv/ffplay
 - [ ] `cex_release_check.py` passes with all podcast checks
 - [ ] OSS user can complete the entire flow without reading any code -- only README + QUICKSTART
+
+---
+
+## 11b. Wave 7: OSS Hardcoded Audit + Fix [ADDED 2026-05-02]
+
+**Goal**: Audit and fix every layer of CEX for OSS-friendliness. A fresh OSS clone should work for ANY user without manual surgery. Covers 7 dimensions x 3 layers.
+
+### The 11 audit dimensions [expanded 2026-05-02]
+
+1. **MCPs** -- `.mcp.json`, per-nucleus overlays, secrets, hardcoded paths
+2. **Flags** -- per-CLI flags (claude/gemini/codex) hardcoded vs configurable
+3. **Tools** -- `_tools/*.py` with hardcoded user paths, brand strings, model IDs
+4. **Plugins** -- Obsidian + IDE + hook plugins (required vs optional, documentation)
+5. **Intent resolution** -- prompt_compiler PT/EN drift, hardcoded kind/pillar IDs
+6. **Governance** -- per-nucleus RBAC, hooks, quality gates portability
+7. **Phantom references** -- broken `[[wikilinks]]`, broken paths in YAML, dead `related:` entries
+8. **Window styling** -- hardcoded window titles, session names, ASCII banners, sin lens strings (e.g. "Orchestrating Sloth" hardcoded in `boot/n07.ps1`)
+9. **Headers + footers** -- boot banners, intro/outro text, version display -- should source from `brand_config.yaml` + `oss_defaults.yaml`
+10. **Debugging output** -- log formats, status indicators (`[OK]`/`[FAIL]`/`[WARN]`), tier colors -- portable across Windows Terminal/CMD/iTerm/gnome-terminal
+11. **Cleaning** -- cex_hygiene + cleanup commands handle `os.path.expanduser`; transient state in `.cex/runtime/` cleans cleanly (no stale orphans from prior user sessions)
+
+### The 3 layers
+
+- **Global** -- root configs (`.mcp.json`, `.claude/settings.json`, `.cex/config/*`)
+- **Per-nucleus** -- `.claude/nucleus-settings/n0X.json`, `boot/n0X.ps1`, `.mcp-n0X.json`
+- **OSS-public** -- everything that ships in `git clone public`
+
+### Artifacts to change/create
+
+| Action | Path | Kind | Est. Size | Notes |
+|--------|------|------|-----------|-------|
+| CREATE | `_docs/audits/audit_oss_hardcoded_2026_05_02.md` | audit_log | ~8KB | Full findings report with 9 sections + severity matrix + fix plan |
+| CREATE | `_tools/cex_oss_audit.py` | code | ~4KB | Automated scanner: hardcoded patterns, broken wikilinks, broken paths, JSON output. Runs in <60s. |
+| CREATE | `.cex/config/oss_defaults.yaml` | env_config | ~2KB | Single source of truth for OSS defaults (brand name, vault, repo URL); loaded by cex_bootstrap.py |
+| EDIT | `.mcp.json` | config | varies | Replace user-specific paths with `${env vars}` |
+| EDIT | `_tools/*.py` (varies) | code | varies | Fix hardcoded `C:\Users\CEX` etc. -- use `os.path.expanduser` or repo-relative |
+| EDIT | `.claude/skills/*.md` (varies) | skill | varies | Audit for hardcoded vault names per dr_podcast_stack DP4 (open variables only) |
+| EDIT | `.claude/commands/*.md` (varies) | instruction | varies | Same audit |
+| EDIT | `_docs/specs/spec_mcp_security_policy.md` | spec | +40 lines | Add "OSS-friendly MCP config" section |
+| EDIT | `README.md` | doc | +10 lines | Add "MCP setup for new users" section |
+
+### Acceptance criteria for W7
+
+- [ ] Audit doc has all 9 sections + severity counts
+- [ ] `cex_oss_audit.py --json` produces machine-readable report
+- [ ] `oss_defaults.yaml` exists and is wired into cex_bootstrap.py
+- [ ] Zero BLOCKER issues remaining (HIGH/MEDIUM can defer to next mission)
+- [ ] All fixes documented with before/after snippets
+- [ ] No regressions: solo + grid + /podcast + /build still work after fixes
+
+### Severity rubric for W7
+
+| Severity | Definition | Action |
+|----------|-----------|--------|
+| BLOCKER | OSS user cannot run CEX (e.g., hardcoded API key in .mcp.json) | Fix in W7 |
+| HIGH | OSS user must edit code/config to make it work for them | Fix in W7 if surgical |
+| MEDIUM | OSS user gets warnings or degraded experience | Defer to next mission |
+| LOW | Cosmetic; phantom reference in non-critical artifact | Defer or batch-fix later |
 
 ---
 
