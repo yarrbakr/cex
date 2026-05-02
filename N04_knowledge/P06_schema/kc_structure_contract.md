@@ -4,7 +4,7 @@ kind: schema
 8f: F1_constrain
 pillar: P06
 title: "KC Structure Contract"
-version: 1.1.0
+version: 1.2.0
 created: 2026-03-31
 updated: "2026-05-02"
 author: n07_orchestrator
@@ -13,11 +13,7 @@ quality: null
 tags: [schema, n04, kc, structure, frontmatter, format, contract]
 tldr: "Standard KC format: required frontmatter, section order, density rules, anti-patterns. Every knowledge_card artifact must comply."
 keywords: [kc structure contract, standard kc format, required frontmatter, section order, density rules, schema, structure, frontmatter, format, quality null, anti-patterns, density score]
-density_score: null
-<<<<<<< HEAD
-updated: "2026-05-02"
-=======
->>>>>>> mission/self_hydration_n04
+density_score: 0.91
 related:
   - bld_schema_model_registry
   - bld_schema_experiment_tracker

@@ -6,23 +6,27 @@ kind: knowledge_card
 kc_type: meta_kc
 pillar: P01
 nucleus: n04
-version: 1.0.0
+version: 1.1.0
 created: "2026-04-19"
-updated: "2026-04-19"
+updated: "2026-05-02"
 author: n04_knowledge
 title: "Lens: Factory -- CEX as a Manufacturing System"
 domain: didactic_engine
 subdomain: lens_system
 tags: [lens, factory, metaphor, teaching, mentor, didactic, analogy]
 tldr: "Complete mapping of CEX concepts to a factory/manufacturing metaphor. 8F=assembly line, nuclei=departments, kinds=product specs, builders=machines. For /mentor teaching to non-dev audiences."
-keywords: [8f pipeline, 12 pillars, nucleus, kind, builder, iso, artifact, quality gate, signal, handoff]
-density_score: null
+keywords: [8f pipeline, 12 pillars, nucleus, kind, builder, iso, artifact, quality gate, signal, handoff, manufacturing, assembly line, production batch, qa station]
+density_score: 0.90
 related:
   - kc_lens_index
   - mentor_socratic
   - mental_model_cex_architecture
   - kc_concept_graph
   - mentor_storyteller
+  - p01_kc_quality_gate
+  - kc_crew_template
+  - p01_kc_entity_memory
+  - p01_kc_learning_record
 ---
 
 # Lens: Factory
@@ -61,15 +65,15 @@ related:
 | `prompt_template` | Production mold | "One mold produces thousands of parts. Change the material, get a different result." |
 | `system_prompt` | Worker operating manual | "The manual that defines the worker's identity, rules, and escalation path" |
 | `workflow` | Assembly sequence diagram | "The diagram showing which station feeds which, and what can run in parallel" |
-| `quality_gate` | Inspection checklist | "The 7-point checklist every product must pass before leaving a station" |
+| `quality_gate` ([[p01_kc_quality_gate]]) | Inspection checklist | "The 7-point checklist every product must pass before leaving a station" |
 | `knowledge_index` | Parts catalog | "The searchable index of every component in the warehouse" |
 | `embedding_config` | Component labeling system | "How parts are tagged so they can be found quickly in the warehouse" |
 | `guardrail` | Safety interlock | "The machine physically cannot proceed if a safety condition is violated" |
 | `env_config` | Factory floor settings | "Temperature, voltage, humidity: the ambient conditions production requires" |
 | `api_client` | External supplier connector | "The standardized connector to the external vendor's loading dock" |
-| `learning_record` | Post-production audit log | "What we learned from this production run that we will apply to the next" |
-| `entity_memory` | Customer/product master record | "The persistent file on this client that all departments share" |
-| `crew_template` | Multi-department project plan | "When R&D, Marketing, and QA must all contribute to the same deliverable" |
+| `learning_record` ([[p01_kc_learning_record]]) | Post-production audit log | "What we learned from this production run that we will apply to the next" |
+| `entity_memory` ([[p01_kc_entity_memory]]) | Customer/product master record | "The persistent file on this client that all departments share" |
+| `crew_template` ([[kc_crew_template]]) | Multi-department project plan | "When R&D, Marketing, and QA must all contribute to the same deliverable" |
 | `decision_record` | Engineering change order | "Formal record of why we changed the machine settings on this date" |
 | `benchmark` | Performance test protocol | "The standardized test we run on every machine before it goes live" |
 | `context_doc` | Briefing document | "The 2-page brief every worker reads before starting a new product line" |
@@ -140,11 +144,47 @@ lens: factory
 covers: 8F_pipeline, 12_pillars, 8_nuclei, top_20_kinds
 ```
 
+## Worked Example: Producing a Knowledge Card via the Factory
+
+A user says "Document this RAG pattern as a knowledge_card." The factory lens explains what happens:
+
+1. **Floor manager (N07)** receives the order. Reads the work order: "produce knowledge_card on RAG patterns".
+2. Manager picks the right department: **Knowledge Vault (N04)**, sin lens = Knowledge Gluttony (loves sourcing).
+3. Manager writes the work order (handoff) and walks it to N04: "build knowledge_card, pillar P01, with 12 wikilinks minimum".
+4. N04 worker walks 8 stations:
+   - Station 1 (F1 CONSTRAIN): reads `kinds_meta.json`, sets max_bytes 8KB, naming `kc_<topic>.md`.
+   - Station 2 (F2 BECOME): loads `knowledge-card-builder` machine config (12 ISOs).
+   - Station 3 (F3 INJECT): pulls 5 raw materials from warehouse: existing RAG KCs, brand voice config, recent learning_records, similar artifacts via `cex_retriever`.
+   - Station 4 (F4 REASON): plans 6 sections, density target 0.85.
+   - Station 5 (F5 CALL): pre-flights compile + sanitize tools.
+   - Station 6 (F6 PRODUCE): writes 4KB Markdown + frontmatter.
+   - Station 7 (F7 GOVERN): inspector scores 9.1/10, all 7 hard gates pass.
+   - Station 8 (F8 COLLABORATE): saves, compiles to YAML, commits, sends signal to N07.
+5. N07 sees the green signal, marks the work order complete, moves to the next batch.
+
+End-to-end: ~90 seconds. The user sees the artifact, not the 8 stations. That's the factory's job.
+
+## Edge Cases (when the metaphor breaks down)
+
+| Case | Where the metaphor fails | Reality |
+|------|--------------------------|---------|
+| Cross-department artifacts (e.g., a crew runs N02 + N04 + N05) | A single station cannot produce these | Use [[kc_crew_template]] for multi-role topology |
+| Knowledge that compounds (e.g., learning_records feed back into next builds) | Factories produce identical units; CEX builds differ each run | "Self-assimilating" -- memory bank grows; closer to a research lab than an assembly line |
+| Sin lens (motivational bias) | Real factories are motivation-neutral | Each nucleus over-optimizes one objective; gives CEX its multi-perspective edge |
+| Quality gate retry to F6 | Real assembly lines bin defects; CEX returns them with feedback | Closer to a code review than a QA station |
+| Grid dispatch (N parallel builders) | One assembly line, sequential work | More like "N independent factories per shift" -- swarm execution |
+
+For these cases, switch to [[kc_lens_technical]] (DDD bounded contexts, CI/CD pipeline) or [[kc_lens_biology]] (compound learning analogy).
+
 ## Sources
 
-- CEX CLAUDE.md: nucleus definitions, 8F pipeline, pillar structure
-- `archetypes/builders/` (12 ISOs per kind = 12 department configuration files)
-- Factory/manufacturing metaphor: standard in DevOps (CI/CD pipeline = assembly line)
+- CEX `CLAUDE.md`: nucleus definitions, 8F pipeline, pillar structure (canonical).
+- `archetypes/builders/` (12 ISOs per kind = 12 department configuration files; 302 builders x 12 ISOs = 3,624 config files total).
+- `_docs/specs/spec_metaphor_dictionary.md`: the source-of-truth metaphor table this lens specializes.
+- Manufacturing metaphor in DevOps: Forsgren, Humble & Kim (2018), "Accelerate" -- DORA metrics, deployment as assembly line throughput.
+- Lean manufacturing (Womack & Jones, 1996): waste elimination, just-in-time, pull-based -- mirrors CEX dispatch + signal architecture.
+- Toyota Production System (Ohno, 1988): andon cord = quality gate; jidoka = stop-the-line on defect; kaizen = continuous improvement (compound knowledge).
+- Factory analogy in CI/CD: GitLab "Pipeline as a Factory" (https://about.gitlab.com/topics/ci-cd/) -- conceptually identical to 8F assembly line.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

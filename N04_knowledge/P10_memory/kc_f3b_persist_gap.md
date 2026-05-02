@@ -7,18 +7,21 @@ nucleus: n04
 domain: memory_architecture
 quality: 8.9
 title: "F3b PERSIST Gap: Auto-Wiring Knowledge from Production to Memory"
-version: "1.0.0"
+version: "1.1.0"
 tags: [f3b, persist, memory, 8F, gap_analysis, cex_memory_update]
 created: "2026-04-18"
-updated: "2026-04-18"
+updated: "2026-05-02"
 tldr: "F3b PERSIST is documented in 8f-reasoning.md but never auto-triggered. The gap: no post-F6 hook calls cex_memory_update.py to extract and persist entities, facts, and patterns discovered during artifact production."
-keywords: [b persist gap, md but never auto-triggered, the gap, no post-f, hook calls cex_memory_update, persist, memory, gap_analysis, cex_memory_update, .claude/rules/8f-reasoning.md]
+keywords: [b persist gap, md but never auto-triggered, the gap, no post-f, hook calls cex_memory_update, persist, memory, gap_analysis, cex_memory_update, .claude/rules/8f-reasoning.md, ner extraction, kc fact delta, async daemon]
+density_score: 0.88
 related:
   - bld_memory_default
   - bld_collaboration_entity_memory
   - kc_pillar_brief_p10_memory_en
   - entity-memory-builder
   - component_map_n04
+  - p01_kc_entity_memory
+  - p01_kc_learning_record
 ---
 
 # F3b PERSIST Gap
@@ -72,7 +75,7 @@ F3b fires automatically when ANY of these conditions are true after F6 PRODUCE:
 
 ## What Should Be Persisted Per Category
 
-### Entity Memory (`cex_sdk/memory/manager.py`, kind: entity_memory)
+### Entity Memory (`cex_sdk/memory/manager.py`, kind: [[p01_kc_entity_memory]])
 
 An entity_memory entry captures a named thing:
 ```yaml
@@ -96,9 +99,9 @@ New fact from F6: "document_loader also supports: CSV, JSON (added 2026-04-07)"
 Action: append fact to kc_document_loader.md, update `updated` timestamp
 ```
 
-Use `cex_memory_update.py --from-artifact {artifact_path} --update-kc {kc_path}` to apply the diff.
+Use `cex_memory_update.py --from-artifact {artifact_path} --update-kc {kc_path}` to apply the diff. The diff logic lives in [[bld_collaboration_entity_memory]] -- it owns the "extract, classify, persist" contract.
 
-### Learning Record (kind: learning_record, pillar: P11)
+### Learning Record (kind: [[p01_kc_learning_record]], pillar: P11)
 
 A learning record captures what the nucleus got wrong or surprisingly right:
 ```yaml
@@ -195,6 +198,46 @@ The core CEX promise -- "self-assimilating enterprise brain" -- is broken at the
 - [ ] knowledge_memory_index.md is auto-updated (not hand-maintained)
 - [ ] F3b trace line appears in 8F output: "F3b: Persisted N items"
 - [ ] cex_quality_monitor.py ingests learning records for regression detection
+
+## Worked Example: Wiring F3b for One Builder Run
+
+User runs `/build kc_redis_caching` (a knowledge_card on caching strategies).
+
+Today (no F3b auto):
+1. F1-F8 runs cleanly. KC is saved at `N04_knowledge/P01_knowledge/kc_redis_caching.md`.
+2. The KC mentions "Redis Cluster", "Sentinel", "ElastiCache", "Memcached" -- 4 named entities.
+3. Session ends. Entity memory store unchanged. Next session, the next nucleus re-discovers all 4.
+
+Tomorrow (with F3b auto via Option 1):
+1. F8 commits the artifact. PostToolUse hook fires.
+2. `cex_memory_update.py --from-artifact kc_redis_caching.md --auto` runs:
+   - NER extracts 4 entities, classifies 3 as `external_tool` and 1 as `competitor`.
+   - Diffs against existing KCs -- "Redis Cluster" is new (added to entity_memory_n04.md).
+   - Quality gate result (9.1/10) appended to learning_record store.
+3. Next session, the next nucleus reads the entity_memory store and KNOWS Redis Cluster exists.
+
+Compound effect: 100 grid runs/week x 5 entities each = 500 entities/week persisted. After 1 month: 2000 entries. After 1 year: 24K-entry knowledge graph. This is the "self-assimilating" promise.
+
+## Edge Cases (when F3b auto should NOT fire)
+
+| Case | Why suppress | Adjustment |
+|------|--------------|------------|
+| Pure reformatting commit (whitespace, ascii sanitize) | No new knowledge produced | Hook checks `git diff --stat` -- skip if delta < 5 lines and no new entities |
+| Failed F7 gate (artifact rejected) | No artifact saved; nothing to extract | Hook checks F8 signal status; skip if F7 != PASS |
+| Template-fill with no creative input | Just slot substitution | Hook checks `f3_inject_match_score` >= 0.95; skip extraction (it's all already known) |
+| Sensitive content (secrets, PII) | Privacy violation if persisted | Hook scans for `secret_config` / `api_key` patterns and aborts |
+| Cross-artifact bulk run (N06 pricing tier sweep) | Many similar entries; would duplicate | Hook batches and dedupes via similarity threshold 0.85 |
+
+## Sources
+
+- `.claude/rules/8f-reasoning.md` -- canonical F3b spec (the section this KC argues should fire automatically).
+- `.claude/settings.json` -- existing PostToolUse hook (proves the wiring point exists).
+- `_tools/cex_hooks_native.py` -- the file that needs the post_tool_use detection logic.
+- `_tools/cex_memory_update.py` -- the tool that needs the `--auto` flag.
+- spaCy NER (Honnibal & Montani, 2017): production-grade named entity recognition for the extraction step.
+- LangChain LLM-assisted extraction patterns (`langchain_experimental.tabular_synthetic_data`) -- alternative if spaCy too heavy.
+- AWS Lambda + EventBridge architecture: precedent for the async daemon pattern (Option 3) used by `entity-memory-builder`.
+- A2A handoff protocol (Google, 2024): inter-agent task signals; analog for the F3b -> memory store handoff.
 
 ## Related Artifacts
 | Artifact | Relationship | Score |
