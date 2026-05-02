@@ -12,7 +12,7 @@ author: n01_intelligence
 domain: research-intelligence
 quality: null
 tags: [controlled_vocabulary, ubiquitous_language, n01, intelligence_terms, analytical_envy, canonical]
-tldr: "Canonical vocabulary for N01 Intelligence domain: 26 terms (20 seed + 6 added 2026-05-02 from session learnings) mapped to industry definitions, N01 application, and anti-patterns. Loaded at F2b SPEAK before any N01 artifact generation."
+tldr: "Canonical vocabulary for N01 Intelligence domain: 31 terms (20 seed + 6 added 2026-05-02 from session learnings + 4 added 2026-05-02 from N04 vocab propagation) mapped to industry definitions, N01 application, and anti-patterns. Loaded at F2b SPEAK before any N01 artifact generation."
 keywords: [ubiquitous language protocol, canonical intelligence tradecraft terms, cex metaphors, llm-to-llm interoperability, vocabulary drift, retrieval augmented generation, eval_harness, ground_truth, mcp, ic standard, indicator type]
 density_score: 0.94
 related:
@@ -38,7 +38,7 @@ Loading this KC at F2b SPEAK ensures that:
 - Cross-nucleus communication is unambiguous (LLM-to-LLM interoperability)
 - Vocabulary drift is prevented over time
 
-## Canonical Vocabulary (20 Terms)
+## Canonical Vocabulary (31 Terms)
 
 | Term | Industry Definition | N01 Domain Application | Anti-Pattern (Never Use) |
 |------|-------------------|----------------------|--------------------------|
@@ -69,6 +69,10 @@ Loading this KC at F2b SPEAK ensures that:
 | indicator_type | leading vs lagging vs coincident -- when does signal arrive relative to the trend it tracks | trend_detection_contract mandatory field | "trend timing" |
 | triangulation | requiring >= N independent sources to agree before publishing a claim | quality_gate_intelligence H01 (>= 3 for major claims, >= 2 for L2 briefs) | "checking multiple sources" |
 | stale_flag | mandatory tag for any cited source > 90 days old without explicit justification | quality_gate_intelligence H04 + source_quality_contract | "old source warning" |
+| wikilink_integrity | invariant that every inline reference resolves to an existing target (graph cross-citation analog) | structural twin of evidence_grading H07 -- every [[ref]] in N01 KCs must resolve or stale_flag fires | "broken link", "dead reference" |
+| cross_reference_density | corpus-level metric: ratio of inbound + outbound citations per artifact (graph completeness signal) | Analytical Envy lens corpus-health metric -- pairs with NDCG / P@k as a competitive-intel coverage score | "how connected the docs are", "link count" |
+| named_entity_recognition | NLP task tagging spans as Person / Organization / Location / Money / Date (MUC-7, CoNLL-2003) | technique behind data_extractor_n01 + citation_tracker_n01 -- populates entity_memory + knowledge_graph from raw papers / competitor pages | "entity tagging", "entity finding" |
+| xref_proposal | typed artifact kind enumerating candidate wikilinks (source -> target -> rationale) for review | first-class deliverable from cross_ref_seeker -- delivers competitive-scan cross-references as a research output, not buried inside a knowledge_card | "link suggestion file", "wikilink dump" |
 
 ## Cross-Nucleus Shared Terms (DO NOT REDEFINE HERE)
 
