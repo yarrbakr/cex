@@ -43,7 +43,7 @@ related:
 
 ## Intent
 
-N03 does not chunk text like a commodity RAG stack.
+N03 does not chunk text like a commodity [[p01_gl_rag|RAG]] stack.
 It chunks construction knowledge so retrieval returns artifacts worthy of reuse.
 Inventive Pride means every chunk must preserve design dignity, not just token balance.
 The strategy favors semantic completeness of build rules over maximal shard count.

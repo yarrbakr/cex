@@ -101,7 +101,7 @@ Inventive Pride peaks here: no shortcuts, full reasoning, original construction.
 - Typical composite: 8.3-9.5 (higher variance; depends on domain knowledge)
 
 **Anti-pattern:** Re-inventing things that SHOULD match a template.
-If score < 0.30 on a common kind (knowledge_card, agent, workflow), run F3 INJECT again
+If score < 0.30 on a common kind ([[p01_kc_knowledge_card|knowledge_card]], [[p01_kc_agent|agent]], workflow), run F3 INJECT again
 with broader search before defaulting to Fresh.
 
 ---

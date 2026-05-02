@@ -80,7 +80,7 @@ These are scattered across individual builder ISOs (not templates). Breakdown:
 
 ## Boundary
 
-Contexto de dominio para hidratar prompts. NAO eh knowledge_card (sem density gate) nem glossary_entry (nao define termo).
+Contexto de dominio para hidratar prompts. NAO eh [[p01_kc_knowledge_card|knowledge_card]] (sem density gate) nem glossary_entry (nao define termo).
 
 
 ## 8F Pipeline Function

@@ -105,7 +105,7 @@ N03 requires filtered retrieval, not blind nearest-neighbor theatrics.
 
 ## Lifecycle Rules
 
-1. Rebuild collection on embedding family or dimension change.
+1. Rebuild collection on [[p01_kc_embedding_config|embedding]] family or dimension change.
 2. Soft refresh on content hash drift.
 3. Keep source and compiled corpora logically separated.
 4. Archive deleted-source vectors rather than silently orphaning them.

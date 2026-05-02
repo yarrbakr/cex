@@ -26,7 +26,7 @@ related:
 
 ## Purpose
 
-A builder is not a free-form agent. It is a CONTRACT-BOUND component.
+A builder is not a free-form [[p01_kc_agent|agent]]. It is a CONTRACT-BOUND component.
 This interface defines the bilateral agreement between BUILDER (any builder agent)
 and CALLER (N03 dispatcher, N07 orchestrator, or direct human invocation).
 

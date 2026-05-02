@@ -97,7 +97,7 @@ Tech debt detected during build
   |
   +-> Debt blocks current build? -> FIX NOW
   +-> Debt is in current file? -> FIX NOW (while context is loaded)
-  +-> Debt is elsewhere? -> LOG IT (learning_record) + continue
+  +-> Debt is elsewhere? -> LOG IT ([[p01_kc_learning_record|learning_record]]) + continue
 ```
 
 ### D_006: Improve External Artifact vs Discard

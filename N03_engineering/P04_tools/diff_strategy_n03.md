@@ -50,7 +50,7 @@ Each requires a different diff strategy. Wrong strategy = data loss or incoheren
 3. Generate replacement content for ONLY those sections
 4. Apply using sed-equivalent: match H2 heading -> replace until next H2
 5. Verify: diff --unified shows only intended sections changed
-6. Run cex_compile.py + quality_gate check
+6. Run cex_compile.py + [[p01_kc_quality_gate|quality_gate]] check
 
 **Safety:** `git stash` before patching; restore if compile fails
 

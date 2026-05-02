@@ -74,7 +74,7 @@ python _tools/cex_retriever.py --query "..." # TF-IDF retrieval
 Live: `Builders: 301 | Total files: 3612 | Avg density: 0.89`. Those 3612 ISOs
 are typed, addressable, version-controlled knowledge any nucleus loads at F3.
 **Pattern.** P10 ships seven memory kinds -- working_memory, episodic_memory,
-entity_memory, knowledge_index, prompt_cache, memory_summary, prospective_memory
+[[p01_kc_entity_memory|entity_memory]], knowledge_index, prompt_cache, memory_summary, prospective_memory
 -- each with its own consolidation and lifecycle policy.
 **Evidence.** `git log` over WHITEPAPER_ANNEXES shows every annex committed as
 a typed artifact, not a clipboard paste.
@@ -183,7 +183,7 @@ roles]`. Honesty mechanic is wired, not aspirational.
 **Problem.** N agents invent N synonyms. Handoffs lose information. System
 drifts toward incoherence.
 **Solution.** Ubiquitous Language protocol: F2b SPEAK loads a controlled
-vocabulary KC at every nucleus boot. The prompt_compiler at
+vocabulary KC at every nucleus boot. The [[p03_pc_cex_universal|prompt_compiler]] at
 `N00_genesis/P03_prompt/layers/p03_pc_cex_universal.md` maps any phrase (any
 language) to canonical `{kind, pillar, nucleus, verb}` tuples.
 **Example.**

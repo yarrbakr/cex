@@ -57,7 +57,7 @@ python _tools/cex_intent_resolver.py "build a landing page for our SaaS"
 # kind=landing_page  pillar=P05  nucleus=N02  verb=create
 ```
 Token-free Python pre-filter. Maps any phrase (any language) to a canonical
-tuple. The prompt_compiler at
+tuple. The [[p03_pc_cex_universal|prompt_compiler]] at
 `N00_genesis/P03_prompt/layers/p03_pc_cex_universal.md` is the source of truth.
 
 ### Step 2: Decomposition (N07 plans waves)

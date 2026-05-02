@@ -125,7 +125,7 @@ If an entity record cannot justify its place in the next build cycle, it should 
 
 | Failure | Why it hurts | Remedy |
 |--------|--------------|--------|
-| event log stuffing | retrieval noise replaces facts | move history to learning_record |
+| event log stuffing | retrieval noise replaces facts | move history to [[p01_kc_learning_record|learning_record]] |
 | stale facts | wrong build assumptions | enforce TTL and verification |
 | duplicate aliases | fragmented truth | canonicalize names |
 | prose dumps | weak retrieval precision | compress to attributes |

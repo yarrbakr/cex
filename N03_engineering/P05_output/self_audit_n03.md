@@ -52,7 +52,7 @@ Naming convention: underscore in kind (`action_prompt`) maps to hyphen in agent 
 
 ### Missing Builders: None
 
-All 300 kinds have a dedicated builder agent definition. No gaps.
+All 300 kinds have a dedicated builder [[p01_kc_agent|agent]] definition. No gaps.
 
 ## 2. PI Reference Sweep
 

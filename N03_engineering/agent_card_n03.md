@@ -37,7 +37,7 @@ related:
 **What makes N03 different**: N03 is the factory that builds factories. Every other nucleus consumes what N03 produces. Input is human intent in natural language; output is a validated CEX artifact with correct frontmatter, structured body, compiled YAML, and quality >= 9.0. N03 is the ONLY nucleus that can build any of the 300 artifact kinds across all 12 pillars.
 
 **Routing TO N03**: build, create, construct, design, scaffold, generate, forge, artifact, kind, refactor, enrich.
-**Routing AWAY**: research (N01), marketing copy (N02), knowledge/RAG (N04), deploy/test (N05), pricing (N06).
+**Routing AWAY**: research (N01), marketing copy (N02), knowledge/[[p01_gl_rag|RAG]] (N04), deploy/test (N05), pricing (N06).
 
 ## My Artifacts
 

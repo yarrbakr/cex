@@ -44,7 +44,7 @@ related:
 
 # Process Manager: GridDispatch
 
-Coordinates the multi-wave lifecycle of a grid mission dispatch.
+Coordinates the multi-wave lifecycle of a grid [[p01_kc_mission_plan|mission]] dispatch.
 N07 orchestrator uses this process manager pattern (implemented in `cex_mission_runner.py`)
 to manage concurrent nucleus execution without blocking the orchestrator's own reasoning loop.
 
