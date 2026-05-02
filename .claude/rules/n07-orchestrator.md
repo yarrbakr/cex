@@ -71,6 +71,11 @@ bash _spawn/dispatch.sh solo n03 "task description"
 # Grid — up to 6 parallel builders (handoffs in .cex/runtime/handoffs/)
 bash _spawn/dispatch.sh grid MISSION_NAME
 
+# Grid + per-cell worktrees (race-free: each cell gets its own .git/index)
+# Spec: _docs/specs/spec_n07_per_cell_worktrees.md
+# After completion, N7 must run the worktree consolidate flow (see Step 4b).
+bash _spawn/dispatch.sh grid MISSION_NAME -w
+
 # Monitor
 bash _spawn/dispatch.sh status
 
@@ -126,6 +131,14 @@ Security: GitHub MCP read-only. Policy: _docs/specs/spec_mcp_security_policy.md
 2. VERIFY: python _tools/cex_doctor.py
 3. STOP: bash _spawn/dispatch.sh stop (MY session only)
 4. COMMIT (if Gemini): git add N0x_*/ ; git commit
+4b. **MERGE WORKTREES (when grid was dispatched with -w):**
+    a. Pre-flight verify: `python _tools/cex_worktree_consolidate.py verify`
+    b. Sequential merge: `python _tools/cex_worktree_consolidate.py merge-all --cleanup`
+       - Each worktree branch (worktree/wt_n0X) merges into main one at a time
+       - After each merge, doctor MUST be 0 FAIL (auto-revert if not)
+       - On conflict: stop and surface conflict files to user; do NOT auto-resolve
+    c. Verify after merge-all: `git worktree list` shows only main; `.cex/worktrees/` is empty
+    d. Doctor + self-audit pass on main HEAD before proceeding to step 5 (REPORT)
 5. REPORT: Output consolidation summary
 
 ## Boot Architecture
