@@ -76,6 +76,16 @@ bash _spawn/dispatch.sh grid MISSION_NAME
 # After completion, N7 must run the worktree consolidate flow (see Step 4b).
 bash _spawn/dispatch.sh grid MISSION_NAME -w
 
+# WHEN to add -w (decision rule):
+#   YES if N >= 3 cells AND (multi-commit per cell OR cell wall-clock >= 5min)
+#   YES for any 3-role crew dispatch (each role commits => 3x race window)
+#   YES for hydration / refactor missions touching shared kinds
+#   NO  if 1 commit/cell AND N <= 2 (race window narrow enough)
+#   NO  if all cells write the SAME file (worktree merge would conflict)
+#   NO  for quick smoke tests where 30s setup overhead matters
+# When unsure, prefer -w. The cost is ~5s per cell setup; the upside is
+# eliminating a class of races that have bitten 3 of the last 4 grid missions.
+
 # Monitor
 bash _spawn/dispatch.sh status
 
