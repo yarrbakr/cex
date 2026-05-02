@@ -488,6 +488,13 @@ cex/
 
 ---
 
+## Using CEXAI?
+
+Add your story to [docs/case-studies.md](docs/case-studies.md) -- earn a
+"v1 user" mention + shape the roadmap.
+
+---
+
 ## Documentation
 
 | Resource | Description |
@@ -500,6 +507,7 @@ cex/
 | [docs/sdk-reference.md](docs/sdk-reference.md) | Python SDK: CEXAgent, providers, memory |
 | [docs/glossary.md](docs/glossary.md) | Canonical vocabulary (100+ terms) |
 | [docs/faq.md](docs/faq.md) | Common questions and answers |
+| [docs/case-studies.md](docs/case-studies.md) | Adopter stories + contribution template (be first) |
 | [examples/](examples/) | 9 end-to-end patterns (agent, CLI, crew, RAG, grid, lifecycle, podcast, new nucleus, council) |
 
 ---
