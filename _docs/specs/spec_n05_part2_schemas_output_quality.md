@@ -128,7 +128,7 @@ FastAPI /health + /ready template based on the actual model:
 
 ## WAVE 4B: ORCHESTRATION (P12) -- 3 REWRITE
 
-### 4.2 dispatch_rule_operations.md
+### 4.2 dispatch_rule_n05.md
 keywords: deploy, railway, backend, api, production, staging, database, migration, rollback, health, uvicorn, nixpacks, infra, scale, postgres, middleware, cors, rate-limit
 receives_from: [N03, N07, N02(html assets)], handoff_to: [N03]
 model: opus, mcps: [railway, postgresql]

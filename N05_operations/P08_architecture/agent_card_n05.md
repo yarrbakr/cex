@@ -15,7 +15,7 @@ mcps: [railway, postgresql]
 domain_area: railway-backend-operations
 boot_sequence:
   - Load Railway Superintendent identity from agent_operations.md
-  - Load Railway-specific execution rules from system_prompt_operations.md
+  - Load Railway-specific execution rules from system_prompt_n05.md
   - Load Railway infrastructure knowledge from knowledge_card_operations.md
   - Read .cex/runtime/handoffs/n05_task.md if present
   - Check railway status and validate railway.toml configuration

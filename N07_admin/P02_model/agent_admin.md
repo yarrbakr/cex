@@ -21,7 +21,7 @@ keywords: [orchestrator nucleus agent, specialized nuclei via spawn, never build
 density_score: 0.91
 linked_artifacts:
   primary: "N07_admin/P08_architecture/agent_card_n07.md"
-  related: [N07_admin/P03_prompt/system_prompt_admin.md, N07_admin/P12_orchestration/dispatch_rule_admin.md]
+  related: [N07_admin/P03_prompt/system_prompt_n07.md, N07_admin/P12_orchestration/dispatch_rule_n07.md]
 related:
   - p03_sp_admin_orchestrator
   - p01_kc_orchestration

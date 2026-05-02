@@ -52,7 +52,7 @@ related:
 | memory/ | 1 | learning_record_engineering |
 | orchestration/ | 9 | dag, dispatch_rules (2), handoff, signal, spawn_config, workflows: code_review, spec_to_code, engineering |
 | output/ | 6 | cf_templates_and_tools, competitive_architecture, monetization_architecture, readme_technical, response_format, self_review |
-| prompts/ | 3 | chain_engineering, prompt_template_engineering, system_prompt_engineering |
+| prompts/ | 3 | chain_engineering, prompt_template_engineering, system_prompt_n03 |
 | quality/ | 3 | benchmark_engineering, scoring_rubric_5d, scoring_rubric_engineering |
 | schemas/ | 2 | input_schema_engineering, interface_engineering |
 | tools/ | 2 | function_def_engineering, software_project_tool |

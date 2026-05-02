@@ -68,7 +68,7 @@ python -c "from _tools.signal_writer import write_signal; write_signal('{nucleus
   "task": "bootstrap_f1",
   "artifacts": [
     "N07_admin/P02_model/agent_admin.md",
-    "N07_admin/P03_prompt/system_prompt_admin.md",
+    "N07_admin/P03_prompt/system_prompt_n07.md",
     "N07_admin/P01_knowledge/knowledge_card_admin.md"
   ],
   "artifacts_count": 3,

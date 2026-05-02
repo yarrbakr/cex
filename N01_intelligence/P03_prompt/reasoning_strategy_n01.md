@@ -23,7 +23,7 @@ related:
   - quality_gate_advanced_n01
 ---
 
-<!-- 8F: F1 constrain=P03/reasoning_strategy F2 become=reasoning-strategy-builder F3 inject=search_strategy_n01+eval_framework_n01+bias_audit_n01+system_prompt_intelligence F4 reason=N01 needs a structured reasoning protocol to ensure Analytical Envy is operationalized -- not just a vibe but a method F5 call=cex_compile F6 produce=reasoning_strategy_n01.md F7 govern=frontmatter+ascii+tables F8 collaborate=N01_intelligence/P03_prompt/ -->
+<!-- 8F: F1 constrain=P03/reasoning_strategy F2 become=reasoning-strategy-builder F3 inject=search_strategy_n01+eval_framework_n01+bias_audit_n01+system_prompt_n01 F4 reason=N01 needs a structured reasoning protocol to ensure Analytical Envy is operationalized -- not just a vibe but a method F5 call=cex_compile F6 produce=reasoning_strategy_n01.md F7 govern=frontmatter+ascii+tables F8 collaborate=N01_intelligence/P03_prompt/ -->
 
 ## Purpose
 

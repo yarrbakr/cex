@@ -142,7 +142,7 @@ Dual scoring: COPY (hook 0-3, CTA 0-3, formula 0-2, audience 0-2) + VISUAL (layo
 
 ## WAVE 4B: ORCHESTRATION (P12) -- 2 REWRITE
 
-### 4.3 dispatch_rule_marketing.md
+### 4.3 dispatch_rule_n02.md
 keywords: html, frontend, landing, visual, design, tailwind, component, css, responsive, email, dashboard, copy, ad, headline, campaign, CTA, brand.
 receives_from: [N01, N06], handoff_to: [N05(deploy)], coexists_with: copywriting.
 model: sonnet (default), opus (HTML-heavy). mcps: [markitdown, browser-mcp].

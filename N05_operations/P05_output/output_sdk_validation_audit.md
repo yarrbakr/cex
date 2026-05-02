@@ -150,7 +150,7 @@ Recent commits show healthy progression:
 - `memory/` — checkpoint_operations.md
 - `orchestration/` — spawn_config + workflow + dispatch_rule
 - `output/` — deploy checklist, health endpoint, railway toml, etc.
-- `prompts/` — system_prompt_operations.md
+- `prompts/` — system_prompt_n05.md
 - `schemas/` — 6 contracts (API response, env, health, middleware, railway, startup)
 
 Real domain-specific content throughout — no placeholders detected.

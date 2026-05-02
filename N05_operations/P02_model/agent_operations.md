@@ -21,7 +21,7 @@ density_score: 0.96
 quality: 9.2
 linked_artifacts:
   primary: workflow_operations
-  related: [system_prompt_operations, quality_gate_operations, checkpoint_operations, spawn_config_operations]
+  related: [system_prompt_n05, quality_gate_operations, checkpoint_operations, spawn_config_operations]
 mcp_servers: [railway, postgresql]
 model: opus
 related:

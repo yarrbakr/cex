@@ -21,7 +21,7 @@ tldr: "N05 engineering specialist — generates, validates, and maintains projec
 density_score: 0.87
 linked_artifacts:
   primary: p02_agent_railway_superintendent
-  related: [p03_system_prompt_operations, p12_workflow_operations, p12_spawn_config_operations]
+  related: [p03_system_prompt_n05, p12_workflow_operations, p12_spawn_config_operations]
 related:
   - p04_tool_software_project
   - p12_dr_railway_superintendent

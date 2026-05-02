@@ -69,7 +69,7 @@ Every piece of copy N02 produces maps to at least one AIDA+ stage.
 | Copy variants | 3+ angle variants per asset | prompt_template_marketing |
 | Distribution plan | channel x timing x audience | tpl_content_distribution_plan |
 | Quality gate | score >= 9.0 before publish | quality_gate_marketing |
-| Signal | campaign_complete -> N06/N07 | dispatch_rule_marketing |
+| Signal | campaign_complete -> N06/N07 | dispatch_rule_n02 |
 
 ### Funnel stage vocabulary
 

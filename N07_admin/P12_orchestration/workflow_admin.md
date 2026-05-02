@@ -13,7 +13,7 @@ execution: mixed
 agent_groups: [orchestrator, n01, n02, n03, n04, n05, n06]
 timeout: 3600
 retry_policy: per_step
-depends_on: [dispatch_rule_admin]
+depends_on: [dispatch_rule_n07]
 signals: [complete, error, progress]
 spawn_configs: [spawn_config_admin]
 domain: orchestration
@@ -129,7 +129,7 @@ python _tools/cex_doctor.py
 
 ## Dependencies
 
-- Dispatch rules: N07_admin/P12_orchestration/dispatch_rule_admin.md
+- Dispatch rules: N07_admin/P12_orchestration/dispatch_rule_n07.md
 - Spawn config: N07_admin/P12_orchestration/spawn_config_admin.md
 - DAG: N07_admin/P12_orchestration/dag_admin.md
 

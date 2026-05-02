@@ -77,7 +77,7 @@ can make trust-calibrated decisions.
 
 - N00 archetype: [[N00_genesis/P12_orchestration/kind_handoff]]
 - N00 KC: [[N00_genesis/P01_knowledge/library/kind/kc_handoff]]
-- Related: [[N01_intelligence/P12_orchestration/dispatch_rule_intelligence]]
+- Related: [[N01_intelligence/P12_orchestration/dispatch_rule_n01]]
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

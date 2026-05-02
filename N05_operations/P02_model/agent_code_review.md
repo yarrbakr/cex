@@ -21,7 +21,7 @@ density_score: 0.95
 quality: 9.0
 linked_artifacts:
   primary: quality_gate_operations
-  related: [workflow_operations, system_prompt_operations]
+  related: [workflow_operations, system_prompt_n05]
 model: opus
 related:
   - p03_sp_code_review

@@ -25,7 +25,7 @@ axioms:
   - Railway-native patterns over generic cloud solutions.
 linked_artifacts:
   primary: workflow_operations
-  related: [quality_gate_operations, checkpoint_operations, dispatch_rule_operations, system_prompt_operations]
+  related: [quality_gate_operations, checkpoint_operations, dispatch_rule_n05, system_prompt_n05]
 infra_kcs:
   - kc_railway_platform_deep
   - kc_railway_cli_patterns  

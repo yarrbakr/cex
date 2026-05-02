@@ -23,11 +23,11 @@ related:
   - action_prompt_n01
 ---
 
-<!-- 8F: F1 constrain=P03/system_prompt F2 become=system-prompt-builder F3 inject=reasoning_strategy_n01+eval_framework_n01+search_strategy_n01+system_prompt_intelligence F4 reason=system_prompt_intelligence is general-purpose; this variant is specialized for research tasks with Analytical Envy enforced at the prompt level F5 call=cex_compile F6 produce=system_prompt_n01_research.md F7 govern=frontmatter+ascii+tables F8 collaborate=N01_intelligence/P03_prompt/ -->
+<!-- 8F: F1 constrain=P03/system_prompt F2 become=system-prompt-builder F3 inject=reasoning_strategy_n01+eval_framework_n01+search_strategy_n01+system_prompt_n01 F4 reason=system_prompt_n01 is general-purpose; this variant is specialized for research tasks with Analytical Envy enforced at the prompt level F5 call=cex_compile F6 produce=system_prompt_n01_research.md F7 govern=frontmatter+ascii+tables F8 collaborate=N01_intelligence/P03_prompt/ -->
 
 ## Purpose
 
-`system_prompt_intelligence.md` covers N01's general identity.
+`system_prompt_n01.md` covers N01's general identity.
 This system prompt SPECIALIZES for research mode -- it is activated when N01 is
 dispatched on a research, competitive intelligence, or market analysis task.
 
@@ -125,7 +125,7 @@ Output: {OUTPUT_FORMAT}.
 
 | Prompt Version | Analytical Envy | Triangulation | Confidence | N01 Fit |
 |----------------|----------------|--------------|------------|---------|
-| system_prompt_intelligence.md (general) | passive | optional | optional | for general N01 tasks |
+| system_prompt_n01.md (general) | passive | optional | optional | for general N01 tasks |
 | This (research mode) | mandatory | mandatory | mandatory | for research tasks |
 | Raw user prompt (no system) | none | none | none | never use in N01 |
 | N07 orchestrator prompt | orchestration focus | N/A | N/A | wrong nucleus |

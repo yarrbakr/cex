@@ -106,9 +106,9 @@ Each entry: `query` + `ground_truth_answer` + `ground_truth_sources` (1-3 files)
 
 | ID | Query | Ground Truth Sources |
 |----|-------|---------------------|
-| XP-01 | How does the 8F pipeline apply to N04 knowledge card creation? | P03/system_prompt_knowledge.md + P07/quality_gate_knowledge.md |
+| XP-01 | How does the 8F pipeline apply to N04 knowledge card creation? | P03/system_prompt_n04.md + P07/quality_gate_knowledge.md |
 | XP-02 | What is the quality gate for N04 artifacts? | P07/quality_gate_knowledge.md + P07/scoring_rubric_knowledge.md |
-| XP-03 | How does N04 signal completion to N07? | P12/dispatch_rule_knowledge.md + procedural_memory_n04.md |
+| XP-03 | How does N04 signal completion to N07? | P12/dispatch_rule_n04.md + procedural_memory_n04.md |
 | XP-04 | What schemas govern N04 RAG pipeline inputs and outputs? | P06 artifacts + P01/retriever_config_knowledge.md |
 | XP-05 | How is N04 agent identity defined for external systems? | P02/agent_knowledge.md + P02/agent_profile_n04.md |
 | XP-06 | What workflow orchestrates the RAG ingestion pipeline? | P12/workflow_rag_ingestion.md + P04/document_loader_n04.md |

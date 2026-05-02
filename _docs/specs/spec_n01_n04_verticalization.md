@@ -31,7 +31,7 @@ updated: "2026-04-07"
 | # | Path | Action | Notes |
 |---|------|--------|-------|
 | 1 | N01/P02_model/agent_intelligence.md | REWRITE | Research Analyst identity, hybrid provider, 12 capabilities |
-| 2 | N01/P03_prompt/system_prompt_intelligence.md | REWRITE | 12 rules: research methodology, triangulation, sourcing |
+| 2 | N01/P03_prompt/system_prompt_n01.md | REWRITE | 12 rules: research methodology, triangulation, sourcing |
 | 3 | N01/architecture/agent_card_n01.md | REWRITE | Capabilities map, routing, provider config |
 | 4 | N01/P12_orchestration/workflow_intelligence.md | REWRITE | Research pipeline: brief→search→triangulate→synthesize→deliver |
 | 5 | N01/P11_feedback/quality_gate_intelligence.md | REWRITE | Source count, triangulation, citation, freshness gates |
@@ -42,7 +42,7 @@ updated: "2026-04-07"
 | # | Path | Action | Notes |
 |---|------|--------|-------|
 | 7 | N04/P02_model/agent_knowledge.md | REWRITE | Knowledge Engineer identity, DB layer, ML prep |
-| 8 | N04/P03_prompt/system_prompt_knowledge.md | REWRITE | 12 rules: taxonomy, density, freshness, DB ops |
+| 8 | N04/P03_prompt/system_prompt_n04.md | REWRITE | 12 rules: taxonomy, density, freshness, DB ops |
 | 9 | N04/architecture/agent_card_n04.md | REWRITE | KC lifecycle, DB integration, export formats |
 | 10 | N04/P12_orchestration/workflow_knowledge.md | REWRITE | KC pipeline: ingest→classify→structure→validate→index→export |
 | 11 | N04/P11_feedback/quality_gate_knowledge.md | REWRITE | Density, freshness, coverage, schema compliance |

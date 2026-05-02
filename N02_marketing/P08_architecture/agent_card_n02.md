@@ -17,7 +17,7 @@ api_cost: zero
 mcps: [markitdown, puppeteer_browser]
 domain_area: visual_frontend_engineering_and_copywriting
 boot_sequence:
-  - load_system_prompt: N02_marketing/P03_prompt/system_prompt_marketing.md
+  - load_system_prompt: N02_marketing/P03_prompt/system_prompt_n02.md
   - inject_knowledge: N02_marketing/P01_knowledge/knowledge_card_marketing.md
   - load_mcp: markitdown (web content ingestion)
   - load_mcp: puppeteer_browser (visual testing, screenshots)
@@ -90,7 +90,7 @@ N02 is the **Visual Frontend Engineer + Marketing Nucleus** of CEX. **Dual-role 
 
 ## Boot Sequence
 
-1. Load `system_prompt_marketing.md` — establishes dual-role identity with 18 rules (9 visual + 9 copy)
+1. Load `system_prompt_n02.md` — establishes dual-role identity with 18 rules (9 visual + 9 copy)
 2. Inject `knowledge_card_marketing.md` — loads copy formulas (AIDA, PAS, BAB, 4U, FAB) + visual component patterns
 3. Load 10 Frontend KCs from `P01_knowledge/library/frontend/` — Tailwind, shadcn/ui, a11y, typography, tokens, responsive
 4. Connect MCPs: markitdown + puppeteer_browser (for visual testing and screenshots)

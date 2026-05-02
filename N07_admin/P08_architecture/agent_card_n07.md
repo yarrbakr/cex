@@ -207,8 +207,8 @@ directly -- it coordinates the work of N01-N06.
 
 - Nucleus def: `N07_admin/P08_architecture/nucleus_def_n07.md`
 - Component map: `N07_admin/P08_architecture/component_map_n07.md`
-- System prompt: `N07_admin/P03_prompt/system_prompt_admin.md`
-- Dispatch rules: `N07_admin/P12_orchestration/dispatch_rule_admin.md`
+- System prompt: `N07_admin/P03_prompt/system_prompt_n07.md`
+- Dispatch rules: `N07_admin/P12_orchestration/dispatch_rule_n07.md`
 
 ## Related Artifacts
 

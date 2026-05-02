@@ -70,7 +70,7 @@ N00 schedule is generic recurrence. N01 schedule declares **what intelligence to
 
 - N00 archetype: [[N00_genesis/P12_orchestration/kind_schedule]]
 - N00 KC: [[N00_genesis/P01_knowledge/library/kind/kc_schedule]]
-- Related: [[N01_intelligence/P12_orchestration/dispatch_rule_intelligence]]
+- Related: [[N01_intelligence/P12_orchestration/dispatch_rule_n01]]
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

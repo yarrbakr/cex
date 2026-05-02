@@ -132,7 +132,7 @@ On quality rejection at `accept_or_reject`:
 
 ## References
 
-- Dispatch rules: N07_admin/P12_orchestration/dispatch_rule_admin.md
+- Dispatch rules: N07_admin/P12_orchestration/dispatch_rule_n07.md
 - Workflow: N07_admin/P12_orchestration/workflow_admin.md
 
 ## Related Artifacts

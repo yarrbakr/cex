@@ -25,8 +25,8 @@ boot_sequence:
   - "Check if .cex/brand/brand_config.yaml exists"
   - "Load N06_commercial/P02_model/agent_commercial.md (dual-role identity)"
   - "Load N06_commercial/P01_knowledge/kc_brand_*.md (10 brand KCs, 180KB)"
-  - "Load N06_commercial/P03_prompt/system_prompt_commercial.md (16 rules)"
-  - "Load N06_commercial/P12_orchestration/dispatch_rule_commercial.md (routing)"
+  - "Load N06_commercial/P03_prompt/system_prompt_n06.md (16 rules)"
+  - "Load N06_commercial/P12_orchestration/dispatch_rule_n06.md (routing)"
   - "Load N06_commercial/P06_schema/brand_config_schema.md (41 variable validation)"
   - "If NO brand_config: enter Brand Discovery mode"
   - "If YES brand_config: enter Revenue Engineer mode"
@@ -88,7 +88,7 @@ It handles brand identity discovery and codification (Phase 1) and revenue-facin
 1. Check `.cex/brand/brand_config.yaml` existence → determines Phase 1 or Phase 2
 2. Load `agent_commercial.md` — establish dual-role identity
 3. Load all `kc_brand_*.md` KCs (10 files, ~180KB brand knowledge)
-4. Load `system_prompt_commercial.md` — activate 16 ALWAYS/NEVER rules
+4. Load `system_prompt_n06.md` — activate 16 ALWAYS/NEVER rules
 5. Load brand schemas for validation
 6. Initialize MCPs (fetch, stripe, hotmart)
 7. Ready for dispatch

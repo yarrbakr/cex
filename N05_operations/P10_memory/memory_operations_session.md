@@ -54,7 +54,7 @@ approaches), conventions (established patterns), and accumulated context
 | convention | example | scope |
 |------------|---------|-------|
 | Agent frontmatter includes `llm_function: BECOME` | agent_operations.md | all agents |
-| System prompts include sin lens block at top | system_prompt_operations.md | all prompts |
+| System prompts include sin lens block at top | system_prompt_n05.md | all prompts |
 | Quality gates have hard gates (blocking) + soft gates (weighted) | quality_gate_operations.md | all gates |
 | Output artifacts use `output_` prefix | output_health_endpoint.md | all outputs |
 | Schemas define YAML validation rules | env_contract_schema.md | all schemas |

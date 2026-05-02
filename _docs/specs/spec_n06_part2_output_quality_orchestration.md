@@ -121,7 +121,7 @@ Dual: BRAND(archetype 0-3, voice 0-2, positioning 0-2, visual 0-2, narrative 0-1
 
 ## WAVE 4B: ORCHESTRATION (P12) -- 2 REWRITE
 
-### 4.3 dispatch_rule_commercial.md
+### 4.3 dispatch_rule_n06.md
 keywords: brand, marca, identidade, brand-book, persona, arquetipo, voz, naming, tagline, posicionamento, UVP, ICP, design-tokens, paleta, pricing, curso, funnel, monetizar, receita, upsell, checkout.
 receives_from: [N01, N07]. handoff_to: [N02(voice+visual), N03(tokens), N05(deploy)].
 model: sonnet(discovery)/opus(brand book). mcps: [fetch, stripe, hotmart].

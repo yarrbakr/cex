@@ -134,7 +134,7 @@ knowledge_index_updated: false
 - N00 archetype: [[N00_genesis/P12_orchestration/tpl_handoff.md]]
 - N00 KC: [[N00_genesis/P01_knowledge/library/kind/kc_handoff.md]]
 - Related: [[N04_knowledge/P10_memory/session_state_n04.md]]
-- Related: [[N04_knowledge/P12_orchestration/dispatch_rule_knowledge.md]]
+- Related: [[N04_knowledge/P12_orchestration/dispatch_rule_n04.md]]
 
 ## Related Artifacts
 | Artifact | Relationship | Score |

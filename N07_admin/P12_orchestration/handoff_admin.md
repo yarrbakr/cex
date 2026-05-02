@@ -20,7 +20,7 @@ dependencies: []
 seeds: [handoff, dispatch, task, context, scope_fence, commit, signal, autonomy, quality]
 keywords: [handoff, delegation, dispatch, task-packaging]
 linked_artifacts:
-  primary: "N07_admin/P12_orchestration/dispatch_rule_admin.md"
+  primary: "N07_admin/P12_orchestration/dispatch_rule_n07.md"
   related: [N07_admin/P12_orchestration/workflow_admin.md, N07_admin/P12_orchestration/signal_admin.md]
 density_score: 0.91
 related:
@@ -119,7 +119,7 @@ N07 artefatos com quality: null. Reconstruir com identidade real do orquestrador
 
 ## TAREFAS
 1. Build agent_admin.md — complete N07 identity
-2. Build system_prompt_admin.md — orchestrator rules
+2. Build system_prompt_n07.md — orchestrator rules
 3. Build knowledge_card_admin.md — dispatch knowledge
 
 ## COMMIT
@@ -131,7 +131,7 @@ python -c "from _tools.signal_writer import write_signal; write_signal('n03', 'c
 
 ## References
 
-- Dispatch rules: N07_admin/P12_orchestration/dispatch_rule_admin.md
+- Dispatch rules: N07_admin/P12_orchestration/dispatch_rule_n07.md
 - Signal protocol: N07_admin/P12_orchestration/signal_admin.md
 - Grid ops (recovery, fallbacks): N07_admin/P10_memory/grid_orchestration_mastery.md
 
