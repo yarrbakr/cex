@@ -1,5 +1,26 @@
 # New Nucleus Bootstrap Rule (N08+)
 
+## Quick Start (using cex_new_nucleus)
+
+For most users, the one-command scaffolder is the right path. It implements
+every step in this rule automatically and runs `cex_doctor.py` on the result.
+
+```bash
+# Preview the plan first (always recommended)
+python _tools/cex_new_nucleus.py 08 healthcare gluttony --dry-run
+
+# Apply -- generates 15 dirs + 11 files + 1 yaml append in ~1 second
+python _tools/cex_new_nucleus.py 08 healthcare gluttony
+```
+
+Positional args: `<nucleus_num> <domain> <sin>` (sin = one of
+envy/lust/pride/gluttony/wrath/greed/sloth). Full reference: `_tools/cex_new_nucleus.md`.
+End-to-end OSS walkthrough with worked example: `examples/08_new_nucleus_walkthrough/README.md`.
+
+The manual steps below are the **fallback / reference** -- read them when you
+need to understand what the scaffolder produces, when you need to customize
+beyond the defaults, or when you are debugging a partially-scaffolded nucleus.
+
 ## When This Fires
 
 Any request to create, scaffold, or bootstrap a new nucleus beyond N07.

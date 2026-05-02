@@ -349,6 +349,26 @@ python _tools/cex_crew.py run product_launch \
 
 ---
 
+## Extending CEXAI — Add Your Own Vertical
+
+Any domain can become a CEXAI nucleus. Healthcare, fintech, edtech, legal, govtech — N08+ are **community verticals**: clone the N00 archetype, assign a sin lens, populate 12 pillars with domain-specific artifacts. The taxonomy scales horizontally without architectural changes.
+
+The one-command scaffolder generates the 9 required assets (rule file, nucleus_def, agent_card, vocabulary KC, component_map, sub-agent, 4 boot scripts, scoped permissions) plus the 12-pillar fractal in under a second:
+
+```bash
+# Preview first
+python _tools/cex_new_nucleus.py 08 healthcare gluttony --dry-run
+
+# Apply (generates 15 dirs + 11 files + 1 yaml append)
+python _tools/cex_new_nucleus.py 08 healthcare gluttony
+```
+
+Pick a sin that matches your domain's optimization target: `envy` (research), `lust` (creative), `pride` (engineering), `gluttony` (knowledge), `wrath` (compliance), `greed` (commercial), `sloth` (orchestration).
+
+End-to-end walkthrough with a worked legal-vertical example: [`examples/08_new_nucleus_walkthrough/README.md`](examples/08_new_nucleus_walkthrough/README.md). Full CLI reference: [`_tools/cex_new_nucleus.md`](_tools/cex_new_nucleus.md). Canonical bootstrap spec: [`.claude/rules/new-nucleus-bootstrap.md`](.claude/rules/new-nucleus-bootstrap.md).
+
+---
+
 ## Reverse compiler
 
 CEX artifacts compile *down* to any format an LLM consumes. Edit once, deploy everywhere.
