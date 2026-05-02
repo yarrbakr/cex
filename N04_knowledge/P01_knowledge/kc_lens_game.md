@@ -1,6 +1,5 @@
 ---
-quality: 9.1
-quality: 7.9
+quality: null
 id: kc_lens_game
 kind: knowledge_card
 8f: F3_inject

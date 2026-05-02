@@ -4,21 +4,28 @@ kind: schema
 8f: F1_constrain
 pillar: P06
 title: "Embedding Contract"
-version: 1.0.0
+version: 1.1.0
 created: 2026-03-31
+updated: "2026-05-02"
 author: n07_orchestrator
 domain: knowledge-management
-quality: 9.0
-tags: [schema, n04, embedding, vector, chunking, rag, similarity]
-tldr: "Embedding config: model, dimensions, chunking strategy (fixed/semantic/sentence), similarity threshold, index type."
-keywords: [embedding contract, embedding config, chunking strategy, similarity threshold, index type, schema, embedding, vector, chunking, similarity]
-density_score: 0.93
+quality: null
+tags: [schema, n04, embedding, vector, chunking, rag, similarity, contract]
+tldr: "Embedding config: model, dimensions, chunking strategy (fixed/semantic/sentence), similarity threshold, index type. Cross-pillar contract for any embedder_provider artifact."
+keywords: [embedding contract, embedding config, chunking strategy, similarity threshold, index type, schema, embedding, vector, chunking, similarity, dimensions, ivfflat, hnsw, pgvector]
+density_score: null
 related:
   - p01_emb_openai_text_embedding_3_small
   - p01_kc_vector_embedding_model_selection
   - kno_embedder_provider_n02
   - bld_knowledge_card_embedding_config
   - kno_embedder_provider_n06
+  - kno_embedder_provider_n04
+  - p01_gl_embedding
+  - p01_gl_rag
+  - kc_structure_contract
+  - freshness_contract
+  - taxonomy_contract
 ---
 
 # Embedding Contract
@@ -69,6 +76,45 @@ index_type: ivfflat
 distance_metric: cosine
 ```
 
+## Index Types Compared
+
+| Index | Backend | Build cost | Query speed | Recall | Use when |
+|-------|---------|------------|-------------|--------|----------|
+| `ivfflat` | pgvector | low | fast | medium | < 1M vectors, default |
+| `hnsw` | pgvector / FAISS | high | very fast | high | > 1M vectors, latency-sensitive |
+| `flat` (brute) | FAISS / NumPy | none | slow | perfect | < 10K vectors, dev/test |
+| `ivfpq` | FAISS | medium | fast | good | RAM-constrained large indexes |
+| `hnsw_pq` | FAISS | high | very fast | good | huge indexes with quantization |
+
+## Distance Metrics
+
+| Metric | Range | Best for | Notes |
+|--------|-------|----------|-------|
+| cosine | [-1, 1] (sim) | text similarity, default | requires L2-normalized vectors |
+| dot product | unbounded | normalized embeddings | faster than cosine |
+| L2 (euclidean) | >= 0 (distance) | image, audio embeddings | not interchangeable with cosine |
+| Manhattan (L1) | >= 0 | sparse / count vectors | rare for transformer embeddings |
+
+## Anti-Patterns
+
+| Anti-pattern | Why wrong | Correct |
+|--------------|-----------|---------|
+| Mixing dimensions in one index | Schema breaks query | Pin one model per index, version-tag |
+| Using cosine without L2 normalization | Skewed scores | Normalize on insert OR use dot product |
+| Re-embedding full corpus on small change | Cost + drift | Incremental update via document hash |
+| Same threshold across domains | Different domains differ | Calibrate per domain (FAQ vs KB vs code) |
+| Using `text-embedding-3-small` with 3072 dims | 1536 max for small | Use `-large` for 3072 |
+
+## Cross-Pillar Bindings
+
+| Pillar | Artifact | Why it matters |
+|--------|----------|----------------|
+| P01 | [[p01_gl_embedding]] | Glossary (definition, models, properties) |
+| P01 | [[p01_gl_rag]] | RAG pipeline that consumes embeddings |
+| P10 | [[p10_bi_bm25_knowledge]] | Sparse counterpart for hybrid retrieval |
+| P10 | [[rag_pipeline_memory]] | Current N04 RAG runtime state |
+| P11 | [[quality_gate_knowledge]] | Recall gate consuming similarity scores |
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
@@ -77,3 +123,8 @@ distance_metric: cosine
 | [[kno_embedder_provider_n02]] | upstream | 0.36 |
 | [[bld_knowledge_card_embedding_config]] | upstream | 0.35 |
 | [[kno_embedder_provider_n06]] | upstream | 0.35 |
+| [[kno_embedder_provider_n04]] | sibling | 0.40 |
+| [[p01_gl_embedding]] | upstream | 0.45 |
+| [[p01_gl_rag]] | related | 0.30 |
+| [[kc_structure_contract]] | sibling | 0.30 |
+| [[freshness_contract]] | sibling | 0.28 |

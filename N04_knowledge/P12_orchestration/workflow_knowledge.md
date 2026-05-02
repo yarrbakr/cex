@@ -3,23 +3,31 @@ id: p12_wf_knowledge
 kind: workflow
 8f: F8_collaborate
 pillar: P12
-title: "N04 Workflow — Knowledge Lifecycle Pipeline"
-version: 4.0.0
+title: "N04 Workflow -- Knowledge Lifecycle Pipeline"
+version: 4.1.0
 created: 2026-03-31
+updated: "2026-05-02"
 author: n07_orchestrator
 domain: knowledge-management
 step_count: 8
-quality: 9.0
-tags: [workflow, n04, knowledge, lifecycle, pipeline, taxonomy]
-tldr: "8-step KC lifecycle: ingest→classify→distill→structure→validate→index→export→monitor."
-keywords: [knowledge lifecycle pipeline, step kc lifecycle, workflow, knowledge, lifecycle, pipeline, taxonomy, knowledge lifecycle, export formats, usage guidelines]
-density_score: 0.93
+quality: null
+tags: [workflow, n04, knowledge, lifecycle, pipeline, taxonomy, ingestion, indexing, export]
+tldr: "8-step KC lifecycle: ingest -> classify -> distill -> structure -> validate -> index -> export -> monitor. Owned by N04; downstream tools wire each step."
+keywords: [knowledge lifecycle pipeline, step kc lifecycle, workflow, knowledge, lifecycle, pipeline, taxonomy, export formats, usage guidelines, classification, distillation, validation, indexing, monitoring]
+density_score: null
 related:
   - p12_wf_knowledge_pipeline
   - p03_sp_knowledge_nucleus
   - n04_agent_knowledge
   - p02_card_knowledge
   - bld_collaboration_knowledge_card
+  - kc_structure_contract
+  - taxonomy_contract
+  - export_format_contract
+  - freshness_contract
+  - quality_gate_knowledge
+  - kc_validator_tool
+  - rag_pipeline_memory
 ---
 
 # N04 Workflow — Knowledge Lifecycle
@@ -63,11 +71,30 @@ INGEST → CLASSIFY → DISTILL → STRUCTURE → VALIDATE → INDEX → EXPORT 
 - Manual indexing instead of using cex_index.py
 - Creating KCs without monitoring freshness (stale knowledge)
 
+## Failure Modes & Fallbacks
+
+| Failure | Step | Fallback |
+|---------|------|----------|
+| Source unavailable | 1. Ingest | Skip + log; flag in gap report |
+| Classification ambiguous | 2. Classify | GDP -> ask user; default to most-similar existing artifact |
+| Density < 0.78 | 5. Validate | Return to step 3, re-distill once (max 2 retries) |
+| Compile error | 5. Validate | Block commit; surface YAML diagnostics |
+| Index rebuild slow | 6. Index | Defer to overnight; serve last-known-good index |
+| Export fails | 7. Export | Quarantine artifact; partial export rest |
+| Stale detection | 8. Monitor | Auto-queue for `cex_evolve.py` |
+
 ## Related Artifacts
 | Artifact | Relationship | Score |
 |----------|-------------|-------|
-| [[p12_wf_knowledge_pipeline]] | sibling | 0.36 |
+| [[p12_wf_knowledge_pipeline]] | sibling | 0.40 |
 | [[p03_sp_knowledge_nucleus]] | upstream | 0.35 |
 | [[n04_agent_knowledge]] | upstream | 0.33 |
 | [[p02_card_knowledge]] | upstream | 0.32 |
-| [[bld_collaboration_knowledge_card]] | related | 0.24 |
+| [[bld_collaboration_knowledge_card]] | related | 0.28 |
+| [[kc_structure_contract]] | upstream | 0.45 |
+| [[taxonomy_contract]] | upstream | 0.40 |
+| [[export_format_contract]] | downstream | 0.40 |
+| [[freshness_contract]] | downstream | 0.35 |
+| [[quality_gate_knowledge]] | upstream | 0.40 |
+| [[kc_validator_tool]] | downstream | 0.40 |
+| [[rag_pipeline_memory]] | related | 0.28 |
