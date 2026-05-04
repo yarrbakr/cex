@@ -6,12 +6,12 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 
 ## 8F Pipeline
 
-- **Definition**: Eight-step reasoning protocol that every task passes through, regardless of domain.
+- **Definition**: An eight-step reasoning protocol that every task passes through, regardless of domain.
 - **Input**: A user intent or dispatch handoff (any natural language instruction).
 - **Output**: A governed, compiled, committed artifact with quality score and signal.
 - **Owner**: Universal (all nuclei N01-N07).
 - **Example**: `python _tools/cex_8f_runner.py "pricing strategy for SaaS" --kind content_monetization --execute`
-- **Anti-pattern**: Not a build-only checklist. 8F applies to research, writing, analysis, and orchestration -- not just artifact construction.
+- **Anti-pattern**: This is not a build-only checklist. 8F applies to research, writing, analysis, and orchestration -- not just artifact construction.
 
 ---
 
@@ -20,9 +20,9 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 - **Definition**: Any structured file CEX produces, with YAML frontmatter and markdown body.
 - **Input**: An 8F pipeline run (F6 PRODUCE generates the artifact).
 - **Output**: A `.md` file with `id`, `kind`, `pillar`, `version`, `quality`, and `tags` in frontmatter.
-- **Owner**: The producing nucleus (N01-N06); N07 orchestrates but never produces.
-- **Example**: `N01_intelligence/P01_knowledge/kc_competitor_pricing.md` -- a knowledge card about competitor pricing.
-- **Anti-pattern**: Not a loose markdown file. Artifacts without frontmatter are not CEX artifacts -- they are untyped notes.
+- **Owner**: The producing nuclei (N01-N06); N07 orchestrates but never produces.
+- **Example**: `N01_intelligence/P01_knowledge/kc_competitor_pricing.md` -- a knowledge card on competitor pricing.
+- **Anti-pattern**: This is not a loose markdown file. Artifacts without frontmatter are not CEX artifacts -- they are untyped notes.
 
 ---
 
@@ -32,15 +32,15 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 - **Input**: Nucleus definition (declared in `nucleus_def_n0X.md`).
 - **Output**: A decision heuristic that determines what the nucleus optimizes for under ambiguity.
 - **Owner**: P02 Model (sin lens is part of nucleus identity).
-- **Example**: N01's Analytical Envy drives exhaustive research -- it will not stop until it has more data than any competitor. N06's Strategic Greed maximizes revenue per artifact.
-- **Anti-pattern**: Not branding or marketing. The sin is a functional decision heuristic baked into the LLM's system prompt, not a mascot.
+- **Example**: N01's Analytical Envy drives exhaustive research -- it continues until it has more data than any competitor. N06's Strategic Greed maximizes revenue per artifact.
+- **Anti-pattern**: Not branding or marketing. The "sin" is a functional decision heuristic embedded into the LLM's system prompt, not a mascot.
 
 ---
 
 ## Builder
 
-- **Definition**: A 12-file specification (one per pillar) that teaches an LLM how to produce a specific kind of artifact.
-- **Input**: A kind name and a user intent.
+- **Definition**: A 12-file specification (one per pillar) that instructs an LLM how to produce a specific type of artifact.
+- **Input**: A kind name and user intent.
 - **Output**: 12 ISO files in `archetypes/builders/{kind}-builder/` that an LLM loads at F2 BECOME.
 - **Owner**: P02 Model (builder identity lives in the model layer).
 - **Example**: `archetypes/builders/agent-builder/` contains `bld_knowledge_agent.md`, `bld_model_agent.md`, through `bld_orchestration_agent.md`.
@@ -50,23 +50,23 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 
 ## CEXAI (Cognitive Exchange AI)
 
-- **Definition**: The full name of the system. The X stands for Exchange: intelligence compounds when shared.
-- **Input**: A brand, a team, a domain -- any context that benefits from typed, compounding AI knowledge.
+- **Definition**: The full name of the system. "X" stands for Exchange: intelligence compounds when shared.
+- **Input**: A brand, a team, or a domain -- any context that benefits from typed, compounding AI knowledge.
 - **Output**: A sovereign AI brain with 300 artifact kinds, 7 nuclei, 12 pillars, and 4 runtime options.
 - **Owner**: System-level.
 - **Example**: `git clone https://github.com/GatoaoCubo/cex.git && cd cex && python _tools/cex_bootstrap.py`
-- **Anti-pattern**: Not a chatbot, API wrapper, or prompt library. CEXAI is a typed knowledge system where artifacts are classified, scored, connected, and compounded.
+- **Anti-pattern**: Not a chatbot, API wrapper, or prompt library. CEXAI is a typed knowledge system in which artifacts are classified, scored, connected, and compounded.
 
 ---
 
 ## Crew
 
-- **Definition**: A multi-role team assembled for work that requires several specialists with structured handoffs.
+- **Definition**: A multi-role team assembled for work that requires multiple specialists with structured handoffs.
 - **Input**: A crew_template (roles + process topology) and a team_charter (mission parameters).
 - **Output**: A coherent deliverable produced by N roles in sequence, hierarchy, or consensus.
 - **Owner**: P12 Orchestration.
 - **Example**: `python _tools/cex_crew.py run product_launch --charter charter_prod_A.md --execute` runs a 4-role sequential crew (research -> copy -> design -> QA).
-- **Anti-pattern**: Not a grid. A crew has handoffs between roles; a grid runs independent parallel tasks. Use a crew when roles depend on each other's output.
+- **Anti-pattern**: Not a grid. A crew has handoffs between roles; a grid runs independent, parallel tasks. Use a crew when roles depend on each other's output.
 
 ---
 
@@ -84,9 +84,9 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 ## Exchange
 
 - **Definition**: The sharing model that gives CEXAI its name. Typed artifacts are the exchange units.
-- **Input**: Any self-describing artifact (`.md` with YAML frontmatter carrying kind, quality, pillar, nucleus).
+- **Input**: Any self-describing artifact (`.md` with YAML frontmatter carrying kind, quality, pillar,and nucleus).
 - **Output**: A portable knowledge unit that validates automatically in any CEXAI instance via `cex_doctor.py`.
-- **Owner**: System-wide (the X in CEXAI).
+- **Owner**: System-wide (the "X" in CEXAI).
 - **Example**: Import `N08_healthcare/` into your CEXAI instance -- instant typed expertise in clinical workflows.
 - **Anti-pattern**: Not a marketplace or API. The exchange is git-native: fork, import, validate. No platform intermediary.
 
@@ -105,11 +105,11 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 
 ## F7c COUNCIL
 
-- **Definition**: Optional cross-provider review sub-step within F7 GOVERN that runs independent LLM judges against sycophancy and hallucination.
+- **Definition**: Optional cross-provider review sub-step within F7 GOVERN that runs independent LLM judges for sycophancy and hallucination detection.
 - **Input**: A completed artifact that passed within-model F7 GOVERN scoring.
 - **Output**: Consensus score, divergence_score, and per-provider rationales. Blocks publication if divergence > 0.3.
-- **Owner**: P07 Evaluation (composition of crew_template + judge_config + scoring_rubric).
-- **Example**: `python _tools/cex_council.py --auto path/to/artifact.md` runs 3 providers in parallel and reports divergence.
+- **Owner**: P07 Evaluation (composition of crew_template, judge_config, and scoring_rubric).
+- **Example**: `python _tools/cex_council.py --auto path/to/artifact.md` runs three providers in parallel and reports divergence.
 - **Anti-pattern**: Not a new kind. F7c is a composition of existing kinds (crew_template with consensus topology + judge_config with provider_override). No ontological addition to the 300-kind taxonomy.
 
 ---
@@ -117,7 +117,7 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 ## GDP (Guided Decision Protocol)
 
 - **Definition**: The protocol that separates subjective decisions (WHAT) from technical execution (HOW).
-- **Input**: A user intent that contains subjective choices (tone, audience, style, layout).
+- **Input**: A user intent containing subjective choices (tone, audience, style, layout).
 - **Output**: A `decision_manifest.yaml` recording all user decisions, consumed by nuclei during autonomous execution.
 - **Owner**: P12 Orchestration (N07 facilitates; user decides).
 - **Example**: Before `/mission build landing page`, N07 asks: "Formal or casual tone? Which CTA?" Answers go into the manifest; N03 reads the manifest and builds without re-asking.
@@ -138,11 +138,11 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 
 ## Handoff
 
-- **Definition**: A structured file that N07 writes to tell a nucleus what to do.
+- **Definition**: A structured file that N07 writes to instruct a nucleus on what to do.
 - **Input**: A mission plan decomposed into nucleus-specific tasks.
 - **Output**: A `.md` file in `.cex/runtime/handoffs/` with task description, artifact references, decision manifest pointer, and expected output format.
 - **Owner**: N07 Orchestrator (writes); target nucleus (reads and executes).
-- **Example**: `.cex/runtime/handoffs/BRAND_LAUNCH_n02.md` tells N02 to write ad copy using decisions from the manifest.
+- **Example**: `.cex/runtime/handoffs/BRAND_LAUNCH_n02.md` instructs N02 to write ad copy using decisions from the manifest.
 - **Anti-pattern**: Not a prompt. A handoff is richer -- it includes context references, artifact pointers, depth amplifiers, and acceptance tests.
 
 ---
@@ -172,22 +172,22 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 ## Nucleus
 
 - **Definition**: A specialized AI agent that acts as a business department with its own memory, tools, sub-agents, and behavioral bias.
-- **Input**: A handoff from N07 (or a direct user interaction in co-pilot mode).
+- **Input**: A handoff from N07 or a direct user interaction in co-pilot mode.
 - **Output**: Artifacts produced via the full 8F pipeline, committed and signaled.
 - **Owner**: System-level (each nucleus owns its `N0X_*` directory tree).
 - **Example**: N01 Intelligence (Analytical Envy) exhaustively researches competitors. N06 Commercial (Strategic Greed) maximizes revenue per artifact.
-- **Anti-pattern**: Not a chatbot or a single prompt. A nucleus is a full department: sub-agents, tools, memory, quality gates, crew participation, and cultural DNA.
+- **Anti-pattern**: Not a chatbot or single prompt. A nucleus is a full department: sub-agents, tools, memory, quality gates, crew participation, and cultural DNA.
 
 ---
 
 ## Pillar
 
 - **Definition**: One of 12 domain categories (P01-P12) that organize artifacts and builder ISOs.
-- **Input**: An artifact or ISO file to classify.
+- **Input**: An artifact or ISO file for classification.
 - **Output**: A taxonomic assignment: P01 Knowledge, P02 Model, P03 Prompt, P04 Tools, P05 Output, P06 Schema, P07 Evals, P08 Architecture, P09 Config, P10 Memory, P11 Feedback, P12 Orchestration.
 - **Owner**: N00 Genesis (pillar schemas live in `N00_genesis/P{01-12}_*/_schema.yaml`).
 - **Example**: A `scoring_rubric` artifact lives in P07 Evaluation. Its builder has 12 ISOs, one per pillar.
-- **Anti-pattern**: Not a department. Pillars are taxonomic axes exercised by ALL nuclei. N01 Intelligence produces P01 artifacts AND P07 artifacts. Pillars cut across nuclei.
+- **Anti-pattern**: Not a department. Pillars are taxonomic axes exercised by all nuclei. N01 Intelligence produces P01 artifacts and P07 artifacts. Pillars cut across nuclei.
 
 ---
 
@@ -208,14 +208,14 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 - **Input**: A completed 8F pipeline run (F8 COLLABORATE writes the signal).
 - **Output**: A `.json` file in `.cex/runtime/signals/` with nucleus ID, status, quality score, kind, and timestamp.
 - **Owner**: P12 Orchestration (N07 polls signals to track dispatch progress).
-- **Example**: `signal_n03_complete_agent_9.2.json` tells N07 that N03 finished an agent artifact scoring 9.2.
+- **Example**: `signal_n03_complete_agent_9.2.json` indicates that N03 finished an agent artifact scoring 9.2.
 - **Anti-pattern**: Not a log. A signal is a completion event, not a stream of debug output. One signal per task, not one per line.
 
 ---
 
 ## Sycophancy
 
-- **Definition**: The tendency of an LLM to agree with, praise, or inflate scores for output it produced or was told to produce.
+- **Definition**: The tendency of an LLM to agree with, praise, or inflate scores for output it produced or was instructed to produce.
 - **Input**: An artifact scored by the same model (or model family) that built it.
 - **Output**: Artificially high quality scores (typically 9.0+ from within-model review when honest review would yield 6-7).
 - **Owner**: P07 Evaluation (mitigated by F7c COUNCIL cross-provider review).
@@ -232,3 +232,5 @@ Canonical vocabulary for CEXAI. Each entry follows a structured schema: definiti
 - **Owner**: Community contributors (follows the N00 Genesis archetype template).
 - **Example**: `N08_healthcare/` brings FHIR, HL7, and clinical workflow expertise. Import it into any CEXAI instance for instant healthcare AI capabilities.
 - **Anti-pattern**: Not a plugin or add-on. A vertical nucleus is a full fractal copy of the CEXAI architecture, specialized for one domain. It has its own memory, rules, and quality gates.
+
+---
